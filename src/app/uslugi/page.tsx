@@ -13,31 +13,31 @@ export const metadata: Metadata = {
 const PROCESS_STEPS = [
   {
     title: "Консултация с начална оферта",
-    description: "Кратко обсъждаме Вашите нужди и даваме ориентировъчна цена.",
+    description: "Обсъждаме Вашите нужди по телефон, имейл или Viber и даваме ориентировъчна цена. Безплатно, без ангажимент.",
   },
   {
     title: "Оглед на място",
-    description: "Посещаваме обекта за точни размери и уточняване на детайлите.",
+    description: "Посещаваме обекта за точни размери и уточняване на детайлите. Огледът е безплатен при поръчка на дограма. При оглед без последваща поръчка — 20 €, които се приспадат изцяло при поръчка.",
   },
   {
     title: "Финална оферта",
-    description: "Изготвяме точна оферта според проекта и избраните решения.",
+    description: "Изготвяме точна оферта според проекта и избраните решения. Можете да я получите по имейл или на място в офиса.",
   },
   {
     title: "Сключване на договор",
-    description: "Уточняваме срокове, параметри и всички важни детайли.",
+    description: "Уточняваме срокове, параметри и всички важни детайли. Плащането е 50% депозит при подписване, или 100% с 5% отстъпка.",
   },
   {
     title: "Изработка",
-    description: "Произвеждаме продуктите по поръчка според договореното.",
+    description: "Произвеждаме продуктите по поръчка в собствен цех. Срок: до 15 работни дни за алуминиева дограма и комарници, до 20 работни дни за PVC дограма.",
   },
   {
     title: "Доставка и монтаж",
-    description: "Доставяме и монтираме професионално и внимателно.",
+    description: "Доставяме и монтираме професионално с наш екип. Работим в радиус до 70 км от София, понеделник–петък, 09:30–17:00.",
   },
   {
     title: "Гаранционна поддръжка",
-    description: "Оставаме на разположение при нужда от съдействие и обслужване.",
+    description: "Предоставяме 12-месечна гаранция. При попълнена обратна връзка до 30 дни след монтажа — гаранцията се удължава с още 12 месеца.",
   },
 ] as const;
 
@@ -100,41 +100,32 @@ export default function ServicesPage() {
             Работим по ясен и подреден процес, за да осигурим спокойствие, точност и качество на всяка стъпка.
           </p>
 
-          <div className="relative mt-8 sm:mt-10">
-            <ol className="space-y-2 sm:space-y-3">
-              {PROCESS_STEPS.map((step, index) => {
-                const stepNumber = index + 1;
-                const isLast = index === PROCESS_STEPS.length - 1;
-
-                return (
-                  <li key={step.title} className="relative cursor-default rounded-xl">
-                    {!isLast ? (
-                      <span
-                        className="absolute left-[1.12rem] top-12 h-[calc(100%-1.75rem)] w-px bg-slate-200"
-                        aria-hidden
-                      />
-                    ) : null}
-
-                    <article className="grid gap-3 px-3 py-4 sm:grid-cols-[2.25rem_minmax(0,1fr)] sm:gap-5 sm:px-4">
-                      <div className="relative">
-                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700">
-                          {stepNumber}
-                        </span>
-                      </div>
-                      <div className="pt-0.5">
-                        <h3 className="text-base font-semibold leading-snug text-slate-900 sm:text-lg">
-                          {step.title}
-                        </h3>
-                        <p className="mt-1.5 max-w-3xl text-sm font-normal leading-relaxed text-slate-500 sm:text-base">
-                          {step.description}
-                        </p>
-                      </div>
-                    </article>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+          <ol className="mt-8 space-y-4 sm:mt-10">
+            {PROCESS_STEPS.map((step, index) => {
+              const isLast = index === PROCESS_STEPS.length - 1;
+              return (
+                <li key={step.title} className="group relative flex gap-5">
+                  {!isLast ? (
+                    <span
+                      className="pointer-events-none absolute left-[1.125rem] top-9 -bottom-4 w-px bg-slate-200"
+                      aria-hidden
+                    />
+                  ) : null}
+                  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition-colors duration-200 group-hover:border-brand-900 group-hover:bg-brand-900 group-hover:text-white">
+                    {index + 1}
+                  </span>
+                  <article className="flex-1 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm ring-1 ring-slate-900/[0.03] transition-colors duration-200 group-hover:border-brand-900 sm:p-6">
+                    <h3 className="text-lg font-semibold leading-snug text-slate-900">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm font-normal leading-relaxed text-slate-500 sm:text-base">
+                      {step.description}
+                    </p>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 

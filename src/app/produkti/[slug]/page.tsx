@@ -172,7 +172,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Термомост или студен профил</h2>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
-                <div className="flex h-full flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_12px_30px_rgba(0,180,120,0.12)] ring-1 ring-emerald-400/10 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_14px_34px_rgba(0,180,120,0.16)] sm:p-7">
+                <div className="flex h-full flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_12px_30px_rgba(0,180,120,0.12)] ring-1 ring-emerald-400/10 sm:p-7">
                   <div className="h-8 w-8 rounded-full bg-emerald-500/15 ring-1 ring-emerald-500/20" aria-hidden />
                   <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700/80">
                     ПРЕПОРЪЧИТЕЛНО ЗА ЖИЛИЩА
@@ -185,7 +185,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-висока цена</li>
                   </ul>
                 </div>
-                <div className="flex h-full flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_12px_30px_rgba(0,120,255,0.12)] ring-1 ring-sky-400/10 transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:shadow-[0_14px_34px_rgba(0,120,255,0.16)] sm:p-7">
+                <div className="flex h-full flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_12px_30px_rgba(0,120,255,0.12)] ring-1 ring-sky-400/10 sm:p-7">
                   <div className="h-8 w-8 rounded-full bg-sky-500/15 ring-1 ring-sky-500/20" aria-hidden />
                   <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-700/75">
                     ПОДХОДЯЩО ЗА ВЪТРЕШНИ РЕШЕНИЯ
@@ -370,29 +370,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       { name: "Декоративно", image: "https://images.unsplash.com/photo-1616594039964-3e6b1f3b0d52?auto=format&fit=crop&w=900&q=82" },
     ] as const;
 
-    const metrics = [
-      {
-        code: "Ug",
-        title: "Топлопреминаване",
-        text: "Коефициент на топлопреминаване. Колкото е по-нисък, толкова по-добра е топлоизолацията.",
-      },
-      {
-        code: "Rw",
-        title: "Шумоизолация",
-        text: "Показател за шумоизолация. По-високата стойност означава по-добро намаляване на шума.",
-      },
-      {
-        code: "UV",
-        title: "Ултравиолетови лъчи",
-        text: "Преминаване на ултравиолетови лъчи, влияещо върху избледняването на мебели и настилки.",
-      },
-      {
-        code: "Соларен фактор",
-        title: "Контрол на слънчевата енергия",
-        text: "Показва каква част от слънчевата енергия преминава през стъклото и влияе върху прегряването.",
-      },
-    ] as const;
-
     return (
       <>
         <section className="border-b border-slate-200 bg-white">
@@ -472,7 +449,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">С две или три стъкла</h2>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
-                <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-sky-400/10 transition-all duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-[1.01] motion-safe:hover:border-sky-300/90 motion-safe:hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] motion-safe:hover:ring-sky-400/20 sm:p-7">
+                <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-sky-400/10 sm:p-7">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-700/75">ПОПУЛЯРЕН ИЗБОР</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Двоен стъклопакет</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -481,7 +458,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden />Подходящо за много стандартни приложения</li>
                   </ul>
                 </div>
-                <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-emerald-400/10 transition-all duration-300 ease-out motion-safe:hover:-translate-y-1.5 motion-safe:hover:scale-[1.01] motion-safe:hover:border-emerald-300/90 motion-safe:hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] motion-safe:hover:ring-emerald-400/20 sm:p-7">
+                <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-emerald-400/10 sm:p-7">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700/80">ЗА ПО-ВИСОКИ ИЗИСКВАНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Троен стъклопакет</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -553,52 +530,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <p className="px-4 py-3 text-sm font-medium text-slate-800">{option.name}</p>
                   </div>
                 ))}
-              </div>
-            </article>
-
-            <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">Основни показатели</h2>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {metrics.map((metric) => (
-                  <div key={metric.code} className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{metric.code}</p>
-                    <h3 className="mt-1 text-base font-semibold text-slate-900">{metric.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{metric.text}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-7 overflow-hidden rounded-2xl border border-slate-200">
-                <div className="grid grid-cols-2 gap-px bg-slate-200 text-sm sm:grid-cols-4">
-                  <div className="bg-slate-50 px-4 py-3 font-semibold text-slate-700">Показател</div>
-                  <div className="bg-slate-50 px-4 py-3 font-semibold text-slate-700">Примерна стойност</div>
-                  <div className="bg-slate-50 px-4 py-3 font-semibold text-slate-700">Какво означава</div>
-                  <div className="bg-slate-50 px-4 py-3 font-semibold text-slate-700">Насока</div>
-                </div>
-                <div className="grid grid-cols-2 gap-px bg-slate-200 text-sm sm:grid-cols-4">
-                  <div className="bg-white px-4 py-3 text-slate-800">Ug</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">1.1 W/m2K</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">Топлинни загуби през стъклото</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">По-ниско = по-добре</div>
-                </div>
-                <div className="grid grid-cols-2 gap-px bg-slate-200 text-sm sm:grid-cols-4">
-                  <div className="bg-white px-4 py-3 text-slate-800">Rw</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">34-42 dB</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">Ниво на шумоизолация</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">По-високо = по-добре</div>
-                </div>
-                <div className="grid grid-cols-2 gap-px bg-slate-200 text-sm sm:grid-cols-4">
-                  <div className="bg-white px-4 py-3 text-slate-800">UV</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">0-30%</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">UV лъчи към интериора</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">По-ниско = повече защита</div>
-                </div>
-                <div className="grid grid-cols-2 gap-px bg-slate-200 text-sm sm:grid-cols-4">
-                  <div className="bg-white px-4 py-3 text-slate-800">Соларен фактор</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">35-60%</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">Слънчева енергия в помещението</div>
-                  <div className="bg-white px-4 py-3 text-slate-700">Според изложението</div>
-                </div>
               </div>
             </article>
 
@@ -750,6 +681,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Устойчиви алуминиеви рамки</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Подходящи за прозорци и врати</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Различни варианти според нуждите</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Лесна поддръжка — достатъчно е периодично почистване</li>
                   </ul>
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
@@ -770,7 +702,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 {mosquitoTypes.map((item) => (
                   <div
                     key={item.title}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_20px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_12px_28px_rgba(0,0,0,0.08)]"
+                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_20px_rgba(0,0,0,0.05)]"
                   >
                     <div className="relative aspect-[16/10]">
                       <Image src={item.image} alt={item.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 42vw" />
@@ -884,14 +816,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   </li>
                 </ol>
               </div>
-            </article>
-
-            <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">Поддръжка</h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-700">
-                Комарниците не изискват специална поддръжка. Достатъчно е периодично почистване, за да останат в добро
-                състояние.
-              </p>
             </article>
 
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
@@ -1513,20 +1437,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           </article>
 
           <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Има ли недостатъци</h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-700">
-              PVC дограмата има много предимства, но е важно да се отчетат и някои особености. В сравнение с
-              алуминиевата дограма, PVC старее по-бързо във времето. При големи температурни амплитуди е възможно
-              временно провисване на отваряемите части, но когато е използван качествен обков, това обикновено може да
-              се регулира.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-slate-700">
-              Затова правилният избор на профили, обков и професионален монтаж са решаващи за дългосрочната надеждност
-              на дограмата.
-            </p>
-          </article>
-
-          <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">Цени на PVC дограма</h2>
             <p className="mt-5 text-base leading-relaxed text-slate-700">Цената на PVC дограмата зависи от няколко основни фактора:</p>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -1601,14 +1511,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               размери, за да получите решение, което е едновременно практично, надеждно и съобразено с бюджета Ви.
             </p>
           </article>
-
-          <aside className="rounded-3xl border border-accent/25 bg-accent/5 p-6 shadow-sm ring-1 ring-accent/10 sm:p-8">
-            <h2 className="text-xl font-bold tracking-tight text-slate-900">Важно при избора</h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-700">
-              Качествените профили, надеждният обков и точният монтаж са трите основни фактора, които определят колко
-              добре ще работи PVC дограмата във времето.
-            </p>
-          </aside>
 
           <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
             <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>

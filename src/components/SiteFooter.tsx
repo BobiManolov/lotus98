@@ -34,7 +34,7 @@ export function SiteFooter() {
               className="relative inline-flex w-fit shrink-0 items-center rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-white/15 transition-opacity duration-300 hover:opacity-88 sm:rounded-2xl sm:px-3.5 sm:py-2.5"
             >
               <Image
-                src="/brand/logo-lotos98.png"
+                src="/images/logo/logo-new.png"
                 alt={SITE.name}
                 width={200}
                 height={48}
@@ -67,8 +67,8 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-x-8">
             {/* Left column — Продукти */}
             <div>
-              <p className="text-sm font-bold text-white">
-                Продукти:
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                ПРОДУКТИ:
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 <li>

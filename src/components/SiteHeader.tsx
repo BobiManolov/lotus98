@@ -121,7 +121,7 @@ export function SiteHeader() {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/brand/logo-lotos98.png"
+            src="/images/logo/logo-new.png"
             alt={SITE.name}
             width={200}
             height={48}

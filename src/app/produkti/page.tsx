@@ -22,6 +22,16 @@ export default function ProductsPage() {
 
       <section className="bg-gradient-to-b from-slate-50/80 to-white pb-16 pt-16 sm:pb-20 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            as="h2"
+            align="start"
+            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          >
+            Категории
+          </SectionHeading>
+          <p className="mt-3 mb-8 max-w-2xl text-base leading-relaxed text-slate-600">
+            Изберете категория, за да научите повече за продукта и да видите ориентировъчни цени.
+          </p>
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
             {PRODUCT_PAGE_CARD_DATA.map((p) => (
               <ProductCatalogCard

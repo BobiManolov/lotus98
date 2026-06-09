@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AboutSectionNav } from "@/components/AboutSectionNav";
+import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { ABOUT, SITE } from "@/content/site";
 
@@ -120,33 +121,10 @@ const STRENGTH_ICONS = [IconExperience, IconFactory, IconLayers, IconHandshake] 
 export default function AboutPage() {
   return (
     <>
-      <header className="relative overflow-hidden border-b border-slate-200/90">
-        <div className="pointer-events-none absolute inset-0" aria-hidden>
-          <Image
-            src={ABOUT.hero.imageSrc}
-            alt=""
-            fill
-            className="object-cover brightness-[0.9] contrast-[1.08] saturate-[0.88]"
-            sizes="100vw"
-            priority
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.2)_0%,rgba(15,23,42,0.09)_42%,rgba(248,250,252,0.34)_100%)]" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-3xl px-4 py-10 text-center sm:px-6 sm:py-12">
-          <div className="relative">
-            <div
-              className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-[1.75rem] bg-[radial-gradient(ellipse_92%_125%_at_50%_28%,rgba(0,0,0,0.58)_0%,rgba(15,23,42,0.28)_46%,rgba(15,23,42,0.08)_62%,transparent_74%)] sm:-inset-x-10 sm:-inset-y-5 sm:rounded-3xl"
-              aria-hidden
-            />
-            <h1 className="relative text-3xl font-bold tracking-tight text-white [text-shadow:0_1px_2px_rgb(0_0_0/_0.55),0_2px_16px_rgb(0_0_0/_0.28)] sm:text-4xl">
-              {ABOUT.hero.title}
-            </h1>
-            <p className="relative mx-auto mt-3 max-w-2xl text-base font-medium leading-relaxed text-white [text-shadow:0_1px_2px_rgb(0_0_0/_0.5),0_1px_12px_rgb(0_0_0/_0.22)] sm:mt-4 sm:text-lg">
-              {ABOUT.hero.subtitle}
-            </p>
-          </div>
-        </div>
-      </header>
+      <InnerPageHero
+        title={ABOUT.hero.title}
+        subtitle={ABOUT.hero.subtitle}
+      />
 
       <AboutSectionNav items={SUBNAV} />
 

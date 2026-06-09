@@ -13,7 +13,7 @@ const OVERLAY_CLASS =
   "absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.42)_0%,rgba(15,23,42,0.35)_45%,rgba(15,23,42,0.44)_100%)]";
 
 const OUTER_CONTENT_CLASS =
-  "relative z-10 mx-auto flex min-h-[260px] max-w-6xl items-center justify-center px-4 py-8 text-center sm:px-6 sm:py-9 md:min-h-[290px] lg:min-h-[310px]";
+  "relative z-10 mx-auto flex min-h-[220px] max-w-6xl items-center justify-center px-4 py-7 text-center sm:px-6 sm:py-8 md:min-h-[250px] lg:min-h-[270px]";
 
 const RADIAL_CLASS =
   "pointer-events-none absolute -inset-x-3 -inset-y-3 rounded-[1.4rem] bg-[radial-gradient(ellipse_88%_115%_at_50%_35%,rgba(2,6,23,0.54)_0%,rgba(15,23,42,0.25)_48%,rgba(15,23,42,0.1)_68%,transparent_82%)] sm:-inset-x-4 sm:-inset-y-4 sm:rounded-3xl";

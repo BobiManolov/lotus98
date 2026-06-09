@@ -196,7 +196,7 @@ export default function AboutPage() {
               </SectionHeading>
               <div className={`relative aspect-[16/9] w-full min-h-0 overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/5 lg:mx-0 lg:min-h-0 lg:flex-1 lg:aspect-auto ${sectionAfterHeadingSpacing}`}>
                 <Image
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                  src="/images/workshop.jpeg"
                   alt="Производствена база и офис — Горни Лозен"
                   fill
                   className="object-cover"

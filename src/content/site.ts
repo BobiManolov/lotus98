@@ -186,7 +186,7 @@ export const ABOUT = {
     id: "kachestvo",
     heading: "Качество и гаранция",
     imageSrc:
-      "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1647549972576-187cbb91a9b8?auto=format&fit=crop&w=1200&q=80",
     imageAlt: "Работа по монтаж и изработка на дограма",
     bullets: [
       "Работим с утвърдени производители и материали в бранша",

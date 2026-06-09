@@ -21,7 +21,7 @@ export default function HomePage() {
 
       <HomeTrustStatement />
 
-      <section className="relative z-10 overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 pt-20 pb-20 sm:pt-24 sm:pb-24">
+      <section className="relative z-10 overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 pt-12 pb-8 sm:pt-14 sm:pb-10">
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200/90 to-transparent"
           aria-hidden
@@ -43,7 +43,7 @@ export default function HomePage() {
 
       <HomeServicesProcess />
 
-      <section className="border-y border-slate-200 bg-gradient-to-b from-white to-slate-50/60 py-10 sm:py-11">
+      <section className="border-y border-slate-200 bg-gradient-to-b from-white to-slate-50/60 pt-6 pb-10 sm:pt-8 sm:pb-11">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-x-16 xl:gap-x-20 2xl:gap-x-24">
             <div className="order-1 flex w-full max-w-xl shrink-0 flex-col text-left">
@@ -76,7 +76,7 @@ export default function HomePage() {
             <div className="order-2 flex min-h-0 min-w-0 flex-1 justify-end lg:pt-0">
               <div className="relative aspect-[4/3] w-full max-w-full min-w-0 overflow-hidden rounded-xl shadow-md ring-1 ring-slate-900/5 sm:aspect-[5/4] sm:max-w-lg lg:ml-8 lg:aspect-[4/3] lg:max-w-xl xl:ml-12">
                 <Image
-                  src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1200&q=80"
+                  src="https://images.unsplash.com/photo-1581578731256-de834a1fc8af?auto=format&fit=crop&w=1200&q=80"
                   alt="Монтаж и измерване на обект"
                   fill
                   className="object-cover"
@@ -94,7 +94,7 @@ export default function HomePage() {
             <div className="order-1 flex w-full min-h-0 min-w-0 items-start justify-start lg:flex-1 lg:pt-0">
               <div className="relative aspect-[4/3] w-full max-w-full min-w-0 overflow-hidden rounded-xl shadow-md ring-1 ring-slate-900/5 sm:aspect-[5/4] sm:max-w-xl lg:mr-8 lg:-translate-y-2 lg:aspect-[4/3] lg:max-w-2xl xl:mr-12 xl:-translate-y-2.5">
                 <Image
-                  src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
+                  src="https://images.unsplash.com/photo-1766603636611-bd03b0a9965c?auto=format&fit=crop&w=1200&q=80"
                   alt="Модерни прозорци и интериор"
                   fill
                   className="object-cover"

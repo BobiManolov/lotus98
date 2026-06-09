@@ -49,7 +49,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
         aria-label={`${item.title} — подробна информация`}
         className="relative block min-h-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/55"
       >
-        <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden sm:min-h-[300px] lg:aspect-[4/5] lg:min-h-[320px]">
+        <div className="relative h-[260px] overflow-hidden sm:h-[280px] lg:h-[300px]">
           <Image
             src={src}
             alt=""

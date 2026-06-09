@@ -1,140 +1,32 @@
-import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { HOME_SERVICES_PROCESS_STEPS } from "@/content/homeServicesProcess";
+import { CONTACTS } from "@/content/site";
 import { SectionHeadingAccentRule } from "@/components/SectionHeading";
 
-function StepIcon({ step }: { step: number }) {
-  const common =
-    "h-4 w-4 text-brand-800/85 transition-transform duration-300 group-hover:scale-105 group-hover:text-accent sm:h-[1.125rem] sm:w-[1.125rem]";
-  switch (step) {
-    case 1:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-          />
-        </svg>
-      );
-    case 2:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      );
-    case 3:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      );
-    case 4:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 3v4a1 1 0 001 1h4" />
-        </svg>
-      );
-    case 5:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-          />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      );
-    case 6:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1h-1m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"
-          />
-        </svg>
-      );
-    default:
-      return (
-        <svg className={common} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden>
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-          />
-        </svg>
-      );
-  }
-}
-
-function ArrowRight({ className }: { className?: string }) {
+function PhoneIcon({ className }: { className?: string }) {
   return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center text-brand-800/45 [&>svg]:block ${className ?? ""}`}
-      aria-hidden
-    >
-      <svg className="h-3.5 w-5 sm:h-4 sm:w-6" viewBox="0 0 44 20" fill="none">
-        <path d="M2 10h30" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M36 10l-7-5.5v11z" fill="currentColor" />
-      </svg>
-    </span>
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+    </svg>
   );
-}
-
-function ArrowDownSimple() {
-  return (
-    <span className="inline-flex shrink-0 text-brand-800/40" aria-hidden>
-      <svg className="h-5 w-4" viewBox="0 0 20 44" fill="none">
-        <path d="M10 4v28" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M10 36l-5-6h10z" fill="currentColor" />
-      </svg>
-    </span>
-  );
-}
-
-function StepBox({ n, title, delay }: { n: number; title: string; delay: number }) {
-  return (
-    <div
-      style={{ animationDelay: `${delay}ms` }}
-      className="services-step-animate group relative flex min-h-[7.5rem] w-full max-w-[11.5rem] flex-col items-center rounded-lg border border-slate-200/95 bg-white px-2.5 pb-3 pt-3 text-center shadow-[0_4px_18px_-10px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/[0.04] transition duration-300 hover:-translate-y-0.5 hover:border-brand-800/20 hover:shadow-[0_10px_28px_-12px_rgba(30,85,102,0.18)] sm:min-h-[7.75rem] sm:rounded-xl sm:px-3 sm:pb-3.5 sm:pt-3.5"
-    >
-      <span className="absolute left-2 top-2 flex h-5 min-w-[1.25rem] items-center justify-center rounded bg-brand-800 px-1 text-[10px] font-bold text-white shadow-sm transition group-hover:bg-accent sm:left-2.5 sm:top-2.5 sm:h-5 sm:text-[11px]">
-        {n}
-      </span>
-      <div className="mx-auto mb-2 mt-5 flex h-8 w-8 items-center justify-center rounded-lg bg-brand-800/[0.07] text-brand-800 transition group-hover:bg-accent/12 sm:mb-2.5 sm:h-9 sm:w-9">
-        <StepIcon step={n} />
-      </div>
-      <p className="text-[11px] font-semibold leading-snug tracking-tight text-slate-900 sm:text-xs sm:leading-snug">
-        {title}
-      </p>
-    </div>
-  );
-}
-
-function interleaveWithArrows(
-  steps: readonly string[],
-  renderStep: (title: string, i: number) => ReactNode,
-  arrowClass?: string,
-) {
-  const nodes: ReactNode[] = [];
-  steps.forEach((title, i) => {
-    nodes.push(renderStep(title, i));
-    if (i < steps.length - 1) {
-      nodes.push(<ArrowRight key={`a-${i}`} className={arrowClass} />);
-    }
-  });
-  return nodes;
 }
 
 export function HomeServicesProcess() {
   const steps = HOME_SERVICES_PROCESS_STEPS;
 
+  const STEPS = [
+    { n: 1, label: "Консултация", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80", left: "9%", top: "18%" },
+    { n: 2, label: "Оглед на място", img: "https://images.unsplash.com/photo-1667923006173-9e0d2251f608?w=800&q=80", left: "37%", top: "18%" },
+    { n: 3, label: "Финална оферта", img: "https://images.unsplash.com/photo-1608303588026-884930af2559?w=800&q=80", left: "65%", top: "18%" },
+    { n: 4, label: "Сключване на договор", img: "https://images.unsplash.com/photo-1627518788331-b3b7fdaa382f?w=800&q=80", left: "90%", top: "50%" },
+    { n: 5, label: "Изработка", img: "https://images.unsplash.com/photo-1598302936625-6075fbd98dd7?w=800&q=80", left: "65%", top: "82%" },
+    { n: 6, label: "Доставка и монтаж", img: "https://images.unsplash.com/photo-1662394027253-dc37506c2587?w=800&q=80", left: "37%", top: "82%" },
+    { n: 7, label: "Гаранционна поддръжка", img: "https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=800&q=80", left: "9%", top: "82%" },
+  ];
+
   return (
-    <section className="relative overflow-x-hidden bg-gradient-to-b from-slate-100/90 via-white to-[var(--background)] py-16 sm:py-20 lg:py-24">
+    <section className="relative overflow-x-hidden bg-gradient-to-b from-slate-100/90 via-white to-[var(--background)] py-8 sm:py-10">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"
         aria-hidden
@@ -161,53 +53,107 @@ export function HomeServicesProcess() {
           </p>
         </header>
 
-        {/* Mobile: vertical stack, simplified connector */}
-        <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-3 sm:mt-12 md:hidden">
-          {steps.map((title, i) => (
-            <div key={title} className="flex w-full flex-col items-center gap-3">
-              <StepBox n={i + 1} title={title} delay={i * 35} />
-              {i < steps.length - 1 ? <ArrowDownSimple /> : null}
+        <div className="mt-6 flex flex-col gap-10 sm:mt-8 lg:flex-row lg:items-start lg:gap-12">
+          {/* LEFT COLUMN — process timeline graphic */}
+          <div className="lg:w-[73%]">
+          {/* MOBILE: simple vertical stack */}
+          <div className="md:hidden flex flex-col items-center gap-8">
+            {STEPS.map((s) => (
+              <div key={s.n} className="flex flex-col items-center">
+                <div className="relative h-28 w-28 overflow-hidden rounded-full border border-gray-200 shadow-sm">
+                  <Image src={s.img} alt={s.label} fill className="object-cover" sizes="112px" />
+                  <span className="absolute left-[14%] top-[14%] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-900 text-xs font-medium text-white">{s.n}</span>
+                </div>
+                <span className="mt-2 text-center text-sm text-gray-700">{s.label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* DESKTOP: S-shaped timeline with SVG arrows */}
+          <div className="relative mx-auto hidden h-[480px] max-w-[920px] md:block">
+            <svg
+              viewBox="0 0 920 480"
+              preserveAspectRatio="xMidYMid meet"
+              overflow="visible"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              aria-hidden="true"
+            >
+              <defs>
+                <marker id="lt-arrow" markerWidth="10" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+                  <path d="M0,0 L7,3 L0,6" fill="none" stroke="#9ca3af" strokeWidth="1.3" />
+                </marker>
+              </defs>
+              <g stroke="#9ca3af" strokeWidth="2" strokeDasharray="6 7" fill="none" markerEnd="url(#lt-arrow)">
+                {/* 1→2 */}
+                <line x1="160" y1="86" x2="263" y2="86" />
+                {/* 2→3 */}
+                <line x1="417" y1="86" x2="521" y2="86" />
+                {/* 3→4 */}
+                <line x1="663" y1="130" x2="757" y2="192" />
+                {/* 4→5 */}
+                <line x1="763" y1="288" x2="663" y2="350" />
+                {/* 5→6 */}
+                <line x1="521" y1="394" x2="417" y2="394" />
+                {/* 6→7 */}
+                <line x1="263" y1="394" x2="160" y2="394" />
+              </g>
+            </svg>
+
+            {STEPS.map((s) => (
+              <div
+                key={s.n}
+                className="absolute aspect-square w-[14%] -translate-x-1/2 -translate-y-1/2"
+                style={{ left: s.left, top: s.top }}
+              >
+                <div className="relative h-full w-full overflow-hidden rounded-full border border-gray-200 shadow-sm">
+                  <Image src={s.img} alt={s.label} fill className="object-cover" sizes="160px" />
+                </div>
+                <span className="absolute left-[14%] top-[14%] flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-900 text-xs font-medium text-white">{s.n}</span>
+                <span className="absolute left-1/2 top-full mt-3 w-32 -translate-x-1/2 text-center text-sm leading-tight text-gray-700">{s.label}</span>
+              </div>
+            ))}
+          </div>
+          </div>
+
+          {/* RIGHT COLUMN — contact + services cards */}
+          <div className="flex flex-col gap-4 lg:w-[27%]">
+            {/* Card 1 — Интересувате се? */}
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
+              <h3 className="text-xl font-bold tracking-tight text-brand-900">Интересувате се?</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Свържете се с нас за консултация. Огледът на място е безплатен при поръчка на дограма.
+              </p>
+              <Link
+                href="/kontakti"
+                className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
+              >
+                Запитване за оферта
+              </Link>
+              <a
+                href={`tel:+359${CONTACTS.officeLozenets.phones[0].replace(/\D/g, "").replace(/^0/, "")}`}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent transition hover:bg-accent hover:text-white"
+              >
+                <PhoneIcon className="h-5 w-5 shrink-0" />
+                {CONTACTS.officeLozenets.phones[0]}
+              </a>
             </div>
-          ))}
-        </div>
 
-        {/* Tablet: two balanced rows */}
-        <div className="mx-auto mt-10 hidden max-w-5xl flex-col items-center gap-10 md:flex lg:hidden sm:mt-12">
-          <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {interleaveWithArrows(steps.slice(0, 4), (title, i) => (
-              <StepBox key={title} n={i + 1} title={title} delay={i * 40} />
-            ))}
-          </div>
-          <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {interleaveWithArrows(steps.slice(4), (title, i) => (
-              <StepBox key={title} n={i + 5} title={title} delay={(i + 4) * 40} />
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop: single row */}
-        <div className="mx-auto mt-10 hidden w-full justify-center lg:mt-12 lg:flex">
-          <div className="flex max-w-full flex-nowrap items-stretch justify-center gap-1.5 overflow-x-auto pb-3 pt-1 sm:gap-2 md:gap-2.5 xl:overflow-visible xl:pb-0">
-            {interleaveWithArrows(steps, (title, i) => (
-              <StepBox key={title} n={i + 1} title={title} delay={i * 35} />
-            ))}
+            {/* Card 2 — Разгледайте услугите ни */}
+            <div className="rounded-3xl border-l-4 border-accent bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
+              <h3 className="text-base font-bold tracking-tight text-brand-900">Разгледайте услугите ни</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Поемаме целия процес — от консултацията до монтажа и гаранцията.
+              </p>
+              <Link
+                href="/uslugi"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-dark"
+              >
+                Подробности за услугите →
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="mx-auto mt-12 flex max-w-xl flex-col items-center justify-center gap-3 sm:mt-14 sm:flex-row sm:gap-4">
-          <Link
-            href="/kontakti"
-            className="inline-flex w-full min-w-[14rem] items-center justify-center rounded-lg bg-brand-800 px-6 py-3 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-brand-900 hover:shadow-md sm:w-auto sm:min-w-[12rem]"
-          >
-            Поискайте оферта
-          </Link>
-          <Link
-            href="/uslugi"
-            className="inline-flex w-full min-w-[14rem] items-center justify-center rounded-lg border border-slate-200/95 bg-white px-6 py-3 text-center text-sm font-semibold text-slate-800 transition hover:border-brand-800/35 hover:bg-slate-50 hover:text-brand-900 sm:w-auto sm:min-w-[12rem]"
-          >
-            Подробности за услугите
-          </Link>
-        </div>
       </div>
     </section>
   );

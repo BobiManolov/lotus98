@@ -163,7 +163,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </p>
                   <Link
                     href="/kontakti"
-                    className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+                    className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
                   >
                     Запитване за оферта
                   </Link>

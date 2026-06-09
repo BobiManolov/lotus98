@@ -37,7 +37,7 @@ export function ProductCategoryCard({
         "motion-safe:hover:ring-slate-300/90",
       ].join(" ")}
     >
-      <div className="relative aspect-[3/4] min-h-[280px] overflow-hidden sm:min-h-[300px] lg:aspect-[4/5] lg:min-h-[340px]">
+      <div className="relative h-[320px] overflow-hidden">
         <Image
           src={src}
           alt=""

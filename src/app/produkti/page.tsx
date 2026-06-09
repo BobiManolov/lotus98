@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCatalogCard } from "@/components/ProductCatalogCard";
+import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_PAGE_CARD_DATA, SITE } from "@/content/site";
 
@@ -13,20 +14,15 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 pb-14 pt-16 sm:pb-16 sm:pt-20">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200/90 to-transparent"
-          aria-hidden
-        />
+      <InnerPageHero
+        title="Нашите продукти"
+        subtitle="PVC и алуминиева дограма, комарници, первази, щори и стъклопакети — производство и монтаж от Лотос 98."
+        imageSrc="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=82"
+      />
+
+      <section className="bg-gradient-to-b from-slate-50/80 to-white pb-16 pt-16 sm:pb-20 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            as="h1"
-            align="start"
-            titleClassName="max-w-3xl text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
-          >
-            Каталог на продуктите
-          </SectionHeading>
-          <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-7">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
             {PRODUCT_PAGE_CARD_DATA.map((p) => (
               <ProductCatalogCard
                 key={p.slug}
@@ -74,7 +70,6 @@ export default function ProductsPage() {
                   aria-hidden
                 />
               </div>
-
               <div className="relative flex items-center">
                 <div
                   className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white via-white to-slate-50/90"
@@ -89,7 +84,7 @@ export default function ProductsPage() {
                   </p>
                   <Link
                     href="/galeriya"
-                    className="mt-7 inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-[background-color,transform,box-shadow] duration-300 hover:bg-brand-700 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md"
+                    className="mt-7 inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-[background-color,transform,box-shadow] duration-300 hover:bg-brand-600 hover:shadow-md motion-safe:hover:-translate-y-0.5"
                   >
                     Виж проектите →
                   </Link>

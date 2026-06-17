@@ -1,7 +1,7 @@
 /** Изображения за визуални карти на категориите (Unsplash). Съдържанието на категориите е в PRODUCT_CATEGORIES. */
 export const PRODUCT_CATEGORY_IMAGES: Record<string, string> = {
   "pvc-dograma":
-    "https://images.pexels.com/photos/9315332/pexels-photo-9315332.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "https://images.pexels.com/photos/9315332/pexels-photo-9315332.jpeg?auto=compress&cs=tinysrgb&w=1400&h=900&fit=crop&crop=top",
   "al-dograma":
     "https://images.unsplash.com/photo-1758998256408-ab2c9fbec19b?auto=format&fit=crop&w=1400&q=82",
   komarnitsi:

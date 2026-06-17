@@ -172,12 +172,12 @@ export default function AboutPage() {
               >
                 {ABOUT.base.text}
               </SectionHeading>
-              <div className={`relative aspect-[16/9] w-full min-h-0 overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/5 lg:mx-0 lg:min-h-0 lg:flex-1 lg:aspect-auto ${sectionAfterHeadingSpacing}`}>
+              <div className={`relative w-full overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/5 lg:mx-0 ${sectionAfterHeadingSpacing}`} style={{aspectRatio: '16/9'}}>
                 <Image
-                  src="/images/workshop.jpeg"
+                  src="/images/base-exterior.jpg"
                   alt="Производствена база и офис — Горни Лозен"
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>

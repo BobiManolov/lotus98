@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lotos 98 — Company Website
 
-## Getting Started
+A production website I designed and built for **Lotos 98**, a Bulgarian company that manufactures and installs windows, doors and related joinery — PVC and aluminium frames (дограма), glazing units, blinds, mosquito nets and window sills.
 
-First, run the development server:
+It's a real client project (built for my father's business), currently **~90% complete and in active development**.
+
+> 🔗 **Live demo:** https://lotus98.vercel.app
+
+<!-- Add a screenshot of the homepage, e.g. docs/screenshot.png, then reference it:
+![Homepage](docs/screenshot.png)
+-->
+
+## Overview
+
+A multi-page marketing and catalogue site with structured product data, price lists and interactive calculators that let visitors estimate a price before contacting the company.
+
+Main sections:
+
+- **Products & services** — categorised catalogue for PVC and aluminium joinery, glazing units, blinds, mosquito nets and window sills, with detail pages.
+- **Price calculators** — interactive tools that estimate cost for PVC frames and mosquito nets based on the visitor's inputs.
+- **Price lists** — dedicated pricing pages per product category.
+- **Gallery** — photos of completed work and the workshop.
+- **Articles** — a small content section (blog-style) with dynamic per-article pages.
+- **Certificates** — supplier/quality certificates (Aluplast, Viva-Plast, Lenox).
+- **Promotions & special offers, About, FAQ, Contact.**
+
+## Tech stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **UI:** React 19
+- **Styling:** Tailwind CSS 4
+- **Tooling:** ESLint
+- **Content:** typed content/data modules (`src/content`, `src/data`) that separate copy and product data from the components
+
+## Highlights
+
+- Structured, typed content layer so product and pricing data lives separately from the UI and is easy to update.
+- Interactive client-side price calculators.
+- Dynamic routes for products and articles (`/produkti/[slug]`, `/statii/[slug]`).
+- Fully in Bulgarian, aimed at the company's local customers.
+
+## Run locally
+
+Requires Node.js 18+.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+├── app/          # routes (App Router): products, prices, gallery, articles, calculators, contact, ...
+├── components/   # reusable UI components
+├── content/      # typed page content & product data
+└── data/         # articles and other structured data
+public/           # images, brand assets, certificates
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Status & roadmap
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The site is around 90% complete. Remaining work includes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Images are placeholders and not final** — the current product, gallery and workshop photos are temporary and will be replaced with the company's final photography.
+- Final content polish across pages.
+- Completing the remaining calculator and price pages.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<sub>Built with Next.js · a real project for Lotos 98</sub>

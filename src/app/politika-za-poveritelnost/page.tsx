@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   LegalPageLayout,
   LegalHeading,
@@ -6,11 +5,9 @@ import {
   LegalParagraph,
 } from "@/components/LegalPageLayout";
 import { CONTACTS, SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Политика за поверителност",
-  description: `Как ${SITE.name} събира, използва и защитава личните данни съгласно GDPR.`,
-};
+export const metadata = staticPageMetadata("/politika-za-poveritelnost");
 
 const PRINCIPLES = [
   "Законосъобразност, добросъвестност и прозрачност на обработката",

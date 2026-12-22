@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
@@ -20,15 +19,12 @@ import {
   FOUR_PANEL_SLIDING_PRICE_CARDS,
   SINGLE_SLIDING_PRICE_CARDS,
 } from "@/content/aluminumPricesPageData";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const PRICING_CARD_ARTICLE_CLASS =
   "flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] transition-shadow duration-300 hover:shadow-md";
 
-export const metadata: Metadata = {
-  title: ALUMINUM_PRICES_TITLE,
-  description: `${ALUMINUM_PRICES_SUBTITLE} — ${SITE.name}, София.`,
-};
+export const metadata = staticPageMetadata("/prices/al-dograma");
 
 type DoorPriceEntry = {
   label: string;

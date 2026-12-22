@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
@@ -6,7 +5,7 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pervazi"];
 // ── Price data ────────────────────────────────────────────────────────────────
@@ -69,10 +68,7 @@ function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; ro
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  title: "Първази и козирки — цени",
-  description: `Ориентировъчни цени за PVC и алуминиеви подпрозоречни поли и козирки в София — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/prices/pervazi");
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 

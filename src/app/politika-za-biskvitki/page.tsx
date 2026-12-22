@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   LegalPageLayout,
   LegalHeading,
@@ -6,12 +5,10 @@ import {
 } from "@/components/LegalPageLayout";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { COOKIE_ROWS } from "@/content/legal";
-import { CONTACTS, SITE } from "@/content/site";
+import { CONTACTS } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Политика за бисквитки",
-  description: `Какви бисквитки използва ${SITE.name}, за какво служат и как да промените избора си.`,
-};
+export const metadata = staticPageMetadata("/politika-za-biskvitki");
 
 const CATEGORY_STYLES: Record<string, string> = {
   Необходими: "bg-emerald-50 text-emerald-800 ring-emerald-200",

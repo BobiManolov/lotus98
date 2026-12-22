@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
@@ -7,7 +6,7 @@ import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["komarnitsi"];
 
@@ -48,10 +47,7 @@ const MOSQUITO_TYPES = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Комарници — цени",
-  description: `Ориентировъчни цени за комарници в София — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/prices/komarnici");
 
 export default function KomahniciPricesPage() {
   return (

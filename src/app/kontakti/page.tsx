@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { MapEmbed } from "@/components/MapEmbed";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { companyJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
-  title: "Контакти",
-  description: `Офис Лозенец и производствена база Горни Лозен — телефон, имейл, работно време, ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/kontakti");
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={companyJsonLd()} />
       <InnerPageHero
         title="Контакти"
         subtitle="Свържете се с нас по телефон, имейл или Viber, посетете офиса ни в Лозенец или производствената база в Горни Лозен."

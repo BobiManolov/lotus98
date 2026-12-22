@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
 import { LegalPageLayout, LegalParagraph } from "@/components/LegalPageLayout";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Условия за ползване",
-  description: `Условия за ползване на уебсайта на ${SITE.name} — авторски права и отговорност.`,
-};
+export const metadata = staticPageMetadata("/usloviya-za-polzvane");
 
 const PARAGRAPHS = [
   "Всички материали, звуци, изображения, текстове, документи, търговски марки и останалите елементи, съдържащи се в този уебсайт, са собственост на Лотос 98 ООД и могат да бъдат използвани само с изричното му разрешение, съгласно защитата, предоставена от Закона за авторското право и сродните му права.",

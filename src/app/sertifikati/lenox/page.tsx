@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import type { SupplierCertificateItem } from "@/components/SupplierCertificateGallery";
 import { SupplierCertificateGallery } from "@/components/SupplierCertificateGallery";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const INTRO =
   "На тази страница са представени сертификати, свързани със системите на Ленокс, които използваме в нашата работа. Те удостоверяват техническите характеристики, съответствието със стандартите и качеството на предлаганите алуминиеви решения.";
@@ -25,10 +24,7 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Сертификати – Ленокс",
-  description: `Сертификати Ленокс — декларация за съответствие, технически изчисления и анализ. ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/sertifikati/lenox");
 
 export default function LenoxCertificatesPage() {
   return (

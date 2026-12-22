@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import type { SupplierCertificateItem } from "@/components/SupplierCertificateGallery";
 import { SupplierCertificateGallery } from "@/components/SupplierCertificateGallery";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const INTRO =
   "На тази страница можете да разгледате сертификатите, удостоверяващи качеството, произхода и оторизацията на системите Aluplast, с които работим. Те потвърждават съответствието с утвърдени стандарти и ангажимента ни към надеждни и сертифицирани решения.";
@@ -30,10 +29,7 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Сертификати – Aluplast",
-  description: `Сертификати Aluplast — BSI, гаранция и оторизация. ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/sertifikati/aluplast");
 
 export default function AluplastCertificatesPage() {
   return (

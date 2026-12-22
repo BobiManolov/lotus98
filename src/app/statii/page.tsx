@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { ARTICLES } from "@/data/articles";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Статии",
-  description: `Полезни съвети и информация за PVC и алуминиева дограма, стъклопакети, комарници и поддръжка — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/statii");
 
 export default function ArticlesPage() {
   return (

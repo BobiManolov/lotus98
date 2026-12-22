@@ -11,10 +11,16 @@ import {
   PRODUCT_CATEGORIES,
   WHY_US,
 } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { companyJsonLd } from "@/lib/structuredData";
+
+export const metadata = staticPageMetadata("/");
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={companyJsonLd()} />
       <div className="flex flex-col bg-brand-900">
         <HomeHero />
       </div>

@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Услуги",
-  description: `Оферти, размери, доставка, монтаж, гаранция и рекламации — ${SITE.name}, София.`,
-};
+export const metadata = staticPageMetadata("/uslugi");
 
 const PROCESS_STEPS = [
   {

@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: `${SITE.name} | PVC и алуминиева дограма, комарници София`,
     template: `%s | ${SITE.name}`,
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     "София",
     "Лотос 98",
   ],
+  twitter: { card: "summary_large_image" },
   openGraph: {
     type: "website",
     locale: "bg_BG",

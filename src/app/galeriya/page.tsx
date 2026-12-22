@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Галерия",
-  description: `Страницата с проекти е в процес на изграждане — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/galeriya");
 
 export default function GalleryPage() {
   return (

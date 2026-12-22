@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { ProductCategoryCard } from "@/components/ProductCategoryCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getPricesCategoriesForCards, PRICES_OVERVIEW_SUBTITLE } from "@/content/pricesPage";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Цени",
-  description: `Ориентировъчни цени по категории — ${SITE.name}, София.`,
-};
+export const metadata = staticPageMetadata("/prices");
 
 export default function PricesOverviewPage() {
   const categories = getPricesCategoriesForCards();

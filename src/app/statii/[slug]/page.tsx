@@ -5,7 +5,9 @@ import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { RelatedArticles } from "@/components/RelatedArticles";
 import { ARTICLES, getArticleBySlug, type ArticleBlock } from "@/data/articles";
-import { SITE } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
+import { articleJsonLd } from "@/lib/structuredData";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -18,16 +20,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
-  if (!article) {
-    return {
-      title: "Статия",
-      description: `Статия от ${SITE.name}.`,
-    };
-  }
-  return {
-    title: `${article.title} | Статии`,
-    description: `${article.excerpt} ${SITE.name}.`,
-  };
+  if (!article) return {};
+  return pageMetadata({
+    path: `/statii/${article.slug}`,
+    title: article.seoTitle,
+    description: article.description,
+    type: "article",
+  });
 }
 
 function PhoneIcon({ className }: { className?: string }) {
@@ -128,6 +127,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <>
+      <JsonLd data={articleJsonLd(article)} />
       <InnerPageHero
         title={article.title}
         subtitle="Полезни съвети и информация от нашия екип"

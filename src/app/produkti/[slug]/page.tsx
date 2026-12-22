@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { EXTERNAL, SITE } from "@/content/site";
+import { EXTERNAL } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
 type ProductDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -17,29 +18,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const detail = getProductDetailBySlug(slug);
-  if (!detail) {
-    return {
-      title: "Продукт",
-      description: `Продуктова страница от ${SITE.name}.`,
-    };
-  }
-  return {
-    title: `${detail.title} | Продукти`,
-    description:
-      slug === "pvc-dograma"
-        ? `PVC дограма — предимства, цени, измерване и избор на отваряемост. ${SITE.name}.`
-        : slug === "aluminieva-dograma"
-          ? `Алуминиева дограма — термомост, приложения, цени и избор на система. ${SITE.name}.`
-          : slug === "staklopaketi"
-            ? `Стъклопакети — видове стъкла, коефициенти, дебелини и избор според нуждите. ${SITE.name}.`
-            : slug === "komarnitsi"
-              ? `Комарници — видове, предимства, практични насоки и важно при поръчка. ${SITE.name}.`
-              : slug === "pervazi-i-kozirki"
-                ? `Первази и козирки — вътрешни и външни решения, планиране и практични насоки за монтаж. ${SITE.name}.`
-                : slug === "vatreshni-shtori"
-                  ? `Вътрешни щори — хоризонтални щори, комфорт, контрол на светлината и подходящи решения за дом и офис. ${SITE.name}.`
-        : `${detail.description} ${SITE.name}.`,
-  };
+  if (!detail) return {};
+  return pageMetadata({
+    path: `/produkti/${detail.slug}`,
+    title: detail.seoTitle,
+    description: detail.description,
+  });
 }
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {

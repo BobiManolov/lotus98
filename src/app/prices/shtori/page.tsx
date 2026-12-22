@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
@@ -6,15 +5,12 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["shtori"];
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  title: "Вътрешни щори — цени",
-  description: `Ориентировъчни цени за вътрешни хоризонтални щори за PVC дограма в София — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/prices/shtori");
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 

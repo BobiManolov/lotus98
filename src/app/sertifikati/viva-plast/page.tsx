@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import type { SupplierCertificateItem } from "@/components/SupplierCertificateGallery";
 import { SupplierCertificateGallery } from "@/components/SupplierCertificateGallery";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const INTRO =
   "Тук можете да разгледате сертификати, свързани със системите и профилите на Вива пласт, с които работим. Те удостоверяват съответствие с приложимите стандарти и допълват ангажимента ни към надеждни, проверени и качествени решения.";
@@ -27,10 +26,7 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "Сертификати – Вива пласт",
-  description: `Сертификати Вива пласт — ISO 9001, PVC профили, регистрация на марка. ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/sertifikati/viva-plast");
 
 export default function VivaPlastCertificatesPage() {
   return (

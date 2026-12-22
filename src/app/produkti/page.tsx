@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCatalogCard } from "@/components/ProductCatalogCard";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { PRODUCT_PAGE_CARD_DATA, SITE } from "@/content/site";
+import { PRODUCT_PAGE_CARD_DATA } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Продукти",
-  description: `Продукти от ${SITE.name}: PVC и алуминиева дограма, комарници, первази, щори, стъклопакети.`,
-};
+export const metadata = staticPageMetadata("/produkti");
 
 export default function ProductsPage() {
   return (

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
@@ -11,14 +10,13 @@ import {
   PVC_GLAZING_SURCHARGES,
   PVC_NOTES,
   PVC_PRICE_INCLUDES,
-  PVC_PRICES_PAGE_TITLE_LINE,
   PVC_PRICING_CARDS,
   PVC_TWO_WAY_MECHANISM,
   type PvcRectangleDiagram,
 } from "@/content/pvcPricesPageData";
 import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pvc-dograma"];
 
@@ -34,10 +32,7 @@ const EXT_DOOR_CARDS = [
 const HERO_SUBTITLE =
   "Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, конфигурация, цвят, стъклопакет и монтаж.";
 
-export const metadata: Metadata = {
-  title: "PVC дограма — цени",
-  description: `${PVC_PRICES_PAGE_TITLE_LINE} — ${SITE.name}, София.`,
-};
+export const metadata = staticPageMetadata("/prices/pvc-dograma");
 
 export default function PvcPricesPage() {
   return (

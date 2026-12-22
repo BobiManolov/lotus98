@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { FaqSection } from "@/components/FaqSection";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Често задавани въпроси",
-  description: `Отговори на най-честите въпроси за PVC и алуминиева дограма, монтаж и гаранция — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/chesto-zadavani-vaprosi");
 
 export default function FaqPage() {
   return (

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
@@ -7,16 +6,13 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { StaklopaketiPriceTable } from "@/components/StaklopaketiPriceTable";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { EXTRA_FEES, EXTRA_FEE_NOTES } from "@/content/staklopaketi";
-import { SITE } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["staklopaketi"];
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  title: "Стъклопакети и стъкла — цени",
-  description: `Ценова листа за стъклопакети и единични стъкла в София — ${SITE.name}.`,
-};
+export const metadata = staticPageMetadata("/prices/staklopaketi");
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 

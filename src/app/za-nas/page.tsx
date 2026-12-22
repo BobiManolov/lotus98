@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AboutSectionNav } from "@/components/AboutSectionNav";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
-import { ABOUT, SITE } from "@/content/site";
+import { ABOUT } from "@/content/site";
+import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "За нас",
-  description: `История, качество и екип — ${SITE.name}, производител на дограма и комарници в София от 1998 г.`,
-};
+export const metadata = staticPageMetadata("/za-nas");
 
 const SUBNAV = [
   { href: "#koi-sme", label: "Кои сме ние" },

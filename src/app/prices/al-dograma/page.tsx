@@ -19,6 +19,7 @@ import {
   FOUR_PANEL_SLIDING_PRICE_CARDS,
   SINGLE_SLIDING_PRICE_CARDS,
 } from "@/content/aluminumPricesPageData";
+import { TRANSPORT } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const PRICING_CARD_ARTICLE_CLASS =
@@ -507,7 +508,7 @@ export default function AluminumPricesPage() {
               <h3 className="text-xl font-bold tracking-tight text-slate-900">Двойно плъзгане</h3>
               <ul className="mt-1.5 space-y-1 text-[13px] leading-[1.45] text-slate-700 sm:text-[14px]">
                 <li>• При двойно плъзгане с две крила касата се изработва с размера на отвора и дограмата запълва целия отвор.</li>
-                <li>• При четири крила касата също се прави на голямата на отвора.</li>
+                <li>• При четири крила касата също се прави с размера на отвора.</li>
               </ul>
             </article>
           </div>
@@ -526,10 +527,10 @@ export default function AluminumPricesPage() {
               <h3 className="text-base font-semibold text-blue-900/90">{ALUMINUM_DOORS_EXTRA_PRICING.title}</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {[
-                  { label: "първаз (перо) 28 мм. – бял цвят", value: "30 €" },
-                  { label: "първаз (перо) 28 мм. – цветен", value: "40 €" },
-                  { label: "първаз 50 мм. – бял цвят", value: "50 €" },
-                  { label: "първаз 50 мм. – цветен", value: "60 €" },
+                  { label: "перваз (перо) 28 мм – бял цвят", value: "30 €" },
+                  { label: "перваз (перо) 28 мм – цветен", value: "40 €" },
+                  { label: "перваз 50 мм – бял цвят", value: "50 €" },
+                  { label: "перваз 50 мм – цветен", value: "60 €" },
                   { label: "WC патрон", value: "+ 10 €" },
                 ].map((row) => (
                   <li key={row.label} className="flex flex-col gap-0.5 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
@@ -583,8 +584,8 @@ export default function AluminumPricesPage() {
                   Цената с монтаж включва: ДДС, снемане на размери, монтаж, демонтаж на старата дървена дограма, алуминиеви профили,
                   различни видове пълнежи, обков, отстъпки – 7% + 5% за авансово плащане на цялата сума.
                 </p>
-                <p>Транспортът е безплатен в границите на гр. София при поръчка с монтаж.</p>
-                <p>Извън гр. София таксата за транспорт е 0,60 €/км, измерено от метростанция СЕРДИКА.</p>
+                <p>{TRANSPORT.sofia}</p>
+                <p>{TRANSPORT.outside}</p>
               </div>
             </div>
             <p className="mt-8 text-center">

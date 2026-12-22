@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HERO } from "@/content/site";
+import { HERO, RESPONSE_TIME } from "@/content/site";
 
 export function HomeHero() {
   return (
@@ -56,8 +56,8 @@ export function HomeHero() {
 
       <div className="relative z-10 shrink-0 border-t border-white/15 bg-slate-900/35 px-4 py-3 backdrop-blur-[2px] sm:px-6 sm:py-3.5">
         <p className="mx-auto max-w-6xl text-center text-xs font-normal leading-relaxed text-white/85 sm:text-sm">
-          ✓ Безплатна доставка в София · ✓ Безплатен оглед при поръчка · ✓ Отговор в рамките на деня · ✓ Гаранция от
-          производител
+          ✓ Безплатна доставка в София при дограма с монтаж · ✓ Безплатен оглед при поръчка на дограма · ✓ Отговор до{" "}
+          {RESPONSE_TIME} · ✓ Гаранция от производител
         </p>
       </div>
     </section>

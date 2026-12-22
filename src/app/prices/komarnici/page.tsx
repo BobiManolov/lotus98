@@ -6,6 +6,7 @@ import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
+import { SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["komarnitsi"];
@@ -18,7 +19,7 @@ const MOSQUITO_TYPES = [
   {
     title: "Статични комарници за прозорци",
     img: "/images/komarnici/statichni.png",
-    desc: "Изработени от алуминиев профил 25/17 мм. и мрежа от фибростъкло. Закрепват се неподвижно от външната страна чрез рапидки. Хоризонтален делител при височина над 1200 мм.",
+    desc: "Изработени от алуминиев профил 25/17 мм и мрежа от фибростъкло. Закрепват се неподвижно от външната страна чрез рапидки. Хоризонтален делител при височина над 1200 мм.",
   },
   {
     title: "Отваряеми комарници на панти за прозорци",
@@ -38,7 +39,7 @@ const MOSQUITO_TYPES = [
   {
     title: "Комарници едностранно плисе",
     img: "/images/komarnici/plise-edno.png",
-    desc: "Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолтсвагени. Максимални размери: 2400 × 2600 мм. Събира се хоризонтално в единия край.",
+    desc: "Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. Максимални размери: 2400 × 2600 мм. Събира се хоризонтално в единия край.",
   },
   {
     title: "Комарници двустранно плисе",
@@ -185,7 +186,7 @@ export default function KomahniciPricesPage() {
                       key={w}
                       className="border-b border-r border-slate-200 px-3 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
                     >
-                      {w} мм.
+                      {w} мм
                     </th>
                   ))}
                 </tr>
@@ -193,7 +194,7 @@ export default function KomahniciPricesPage() {
               <tbody>
                 <tr className="hover:bg-slate-50/60">
                   <td className="whitespace-nowrap border-b border-r border-slate-200 px-3 py-3 text-xs font-semibold text-slate-700">
-                    до 1600 мм.
+                    до 1600 мм
                   </td>
                   {UNDER_EUR.map((eur, i) => (
                     <td
@@ -206,7 +207,7 @@ export default function KomahniciPricesPage() {
                 </tr>
                 <tr className="hover:bg-slate-50/60">
                   <td className="whitespace-nowrap border-r border-slate-200 px-3 py-3 text-xs font-semibold text-slate-700">
-                    над 1600 мм.
+                    над 1600 мм
                   </td>
                   {OVER_EUR.map((eur, i) => (
                     <td
@@ -230,7 +231,7 @@ export default function KomahniciPricesPage() {
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Доставка на комарници в София</span>
-                <span className="font-semibold tabular-nums text-slate-900">20 € за цялата поръчка</span>
+                <span className="font-semibold tabular-nums text-slate-900">{SOFIA_DELIVERY_EUR} € за цялата поръчка</span>
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Монтаж</span>
@@ -242,10 +243,9 @@ export default function KomahniciPricesPage() {
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
             <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
-              <li>*Транспортът е безплатен в границите на гр. София при поръчка на комарници</li>
+              <li>* {TRANSPORT.sofia}</li>
               <li>
-                *Извън рамките на гр. София таксата за транспорт е 0,60 €/км. Разстоянието се
-                измерва от метростанция СЕРДИКА.
+                * {TRANSPORT.outside}
               </li>
             </ul>
           </div>

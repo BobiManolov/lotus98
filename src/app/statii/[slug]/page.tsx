@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { RelatedArticles } from "@/components/RelatedArticles";
+import { VISIT } from "@/content/site";
 import { ARTICLES, getArticleBySlug, type ArticleBlock } from "@/data/articles";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
@@ -53,6 +54,14 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
           }`}
         >
           {block.text}
+          {block.link ? (
+            <>
+              {" "}
+              <Link href={block.link.href} className="font-semibold text-accent-dark underline">
+                {block.link.label}
+              </Link>
+            </>
+          ) : null}
         </p>
       );
     case "heading":
@@ -159,7 +168,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
                   <h2 className="text-xl font-bold tracking-tight text-brand-900">Интересувате се?</h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    Свържете се с нас за консултация. Огледът на място е безплатен при поръчка на дограма.
+                    Свържете се с нас за консултация. {VISIT.free}
                   </p>
                   <Link
                     href="/kontakti"

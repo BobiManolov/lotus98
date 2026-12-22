@@ -5,18 +5,19 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
+import { SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pervazi"];
 // ── Price data ────────────────────────────────────────────────────────────────
 
-const PVC_WIDTHS = ["до 190 мм.", "200 мм.", "250 мм.", "300 мм."];
+const PVC_WIDTHS = ["до 190 мм", "200 мм", "250 мм", "300 мм"];
 const PVC_ROWS = [
   { label: "Бял цвят", eurs: [13, 13, 15, 19] },
   { label: "Дървесен цвят", eurs: [20, 20, 24, 28] },
 ];
 
-const AL_WIDTHS = ["100 мм.", "150 мм.", "200 мм.", "250 мм."];
+const AL_WIDTHS = ["100 мм", "150 мм", "200 мм", "250 мм"];
 const AL_ROWS = [
   { label: "Бял цвят", eurs: [9, 13, 16, 23] },
   { label: "Дървесен цвят", eurs: [12, 17, 22, 30] },
@@ -76,7 +77,7 @@ export default function PervaziKozirkiPricesPage() {
   return (
     <>
       <InnerPageHero
-        title="Първази и козирки — Цени"
+        title="Первази и козирки — Цени"
         subtitle="Ориентировъчни стандартни цени за София. Крайната оферта зависи от ширина, материал и монтаж."
         imageSrc={HERO_IMAGE}
       />
@@ -111,9 +112,9 @@ export default function PervaziKozirkiPricesPage() {
                     стъпи върху полата по време на монтажа на дограмата.
                   </p>
                   <p className="mt-3 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
-                    Изработват се от PVC профили с ширина <span className="font-semibold">200 мм., 250 мм. или 300 мм.</span>{" "}
-                    Ефективната ширина се намалява с 60–70 мм., скрити под рамката на прозореца. Поли под 200 мм. се режат
-                    надлъжно от 200 мм. пола. Дебелина при всички ширини: <span className="font-semibold">20 мм.</span>
+                    Изработват се от PVC профили с ширина <span className="font-semibold">200 мм, 250 мм или 300 мм</span>{" "}
+                    Ефективната ширина се намалява с 60–70 мм, скрити под рамката на прозореца. Поли под 200 мм се режат
+                    надлъжно от 200 мм пола. Дебелина при всички ширини: <span className="font-semibold">20 мм.</span>
                   </p>
                   <p className="mt-3 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Полата разполага с горен гребен, който влиза между ребрата на рамката за по-добро уплътнение.
@@ -234,15 +235,15 @@ export default function PervaziKozirkiPricesPage() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Монтаж на алуминиеви поли" tone="teal">
-              <p>Снемане на размери: <span className="font-semibold">20 €</span></p>
+              <p>Снемане на размери: <span className="font-semibold">{VISIT_FEE_EUR} €</span></p>
               <p className="mt-2">Транспорт в София:</p>
-              <p className="mt-1 font-semibold">20 € за цялата поръчка</p>
+              <p className="mt-1 font-semibold">{SOFIA_DELIVERY_EUR} € за цялата поръчка</p>
               <p className="mt-2">Монтаж: <span className="font-semibold">10 €/л.м.</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Допълнителни услуги" tone="amber">
               <p>Рязане под 45°: <span className="font-semibold">30 €</span></p>
-              <p className="mt-2">Сваляне и монтаж на стъклопакет до 1.5 кв.м.: <span className="font-semibold">20 €/бр.</span></p>
-              <p className="mt-2">Сваляне и монтаж на стъклопакет над 1.5 кв.м.: <span className="font-semibold">40 €/бр.</span></p>
+              <p className="mt-2">Сваляне и монтаж на стъклопакет до 1,5 м²: <span className="font-semibold">20 €/бр.</span></p>
+              <p className="mt-2">Сваляне и монтаж на стъклопакет над 1,5 м²: <span className="font-semibold">40 €/бр.</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Поръчки без монтаж" tone="slate">
               <p>
@@ -277,7 +278,7 @@ export default function PervaziKozirkiPricesPage() {
               </span>
               <div>
                 <p className="text-sm font-bold uppercase tracking-wide text-red-700">
-                  В МОМЕНТА НЕ ПРЕДЛАГАМЕ МОНТИРАНЕ НА ПОДПРОЗОРЕЧНИ ПОЛИ НА ДОГРАМА НЕМОНТИРАНА ОТ НАС!
+                  В МОМЕНТА НЕ ПРЕДЛАГАМЕ МОНТИРАНЕ НА ПОДПРОЗОРЕЧНИ ПОЛИ НА ДОГРАМА, КОЯТО НЕ Е МОНТИРАНА ОТ НАС!
                 </p>
               </div>
             </div>
@@ -309,10 +310,9 @@ export default function PervaziKozirkiPricesPage() {
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
             <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
-              <li>* Транспортът е безплатен в границите на гр. София при поръчка с монтаж.</li>
+              <li>* {TRANSPORT.sofia}</li>
               <li>
-                * Извън рамките на гр. София таксата за транспорт е 0,60 €/км. Разстоянието се измерва
-                от метростанция СЕРДИКА.
+                * {TRANSPORT.outside}
               </li>
             </ul>
           </div>

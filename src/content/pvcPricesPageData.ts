@@ -3,8 +3,7 @@
  * Не променяйте стойностите без нова официална таблица.
  */
 
-export const PVC_PRICES_PAGE_TITLE_LINE =
-  "Цени за СОФИЯ на пет камерна PVC дограма със стъклопакет бяло/бяло-24 мм. за АПРИЛ 2026 г.";
+import { TRANSPORT } from "@/content/site";
 
 export type PvcAccessoryRow = {
   label: string;
@@ -161,8 +160,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "280 €",
     aluplastWithoutInstall: "220 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "23 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "30 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "23 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "30 €" },
       { label: "комарник на панти", value: "35 €" },
       { label: "ролетен комарник", value: "75 €" },
     ],
@@ -182,8 +181,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "340 €",
     aluplastWithoutInstall: "250 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
       { label: "комарник на панти", value: "34 €" },
       { label: "ролетен комарник", value: "72 €" },
     ],
@@ -202,8 +201,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "360 €",
     aluplastWithoutInstall: "270 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
       { label: "комарник на панти", value: "34 €" },
       { label: "ролетен комарник", value: "72 €" },
     ],
@@ -226,8 +225,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "420 €",
     aluplastWithoutInstall: "330 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
       { label: "комарник на панти", value: "34 €" },
       { label: "ролетен комарник", value: "72 €" },
     ],
@@ -251,8 +250,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "670 €",
     aluplastWithoutInstall: "500 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "52 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "67 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "52 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "67 €" },
       { label: "комарник на панти", value: "39 €" },
       { label: "ролетен комарник", value: "83 €" },
     ],
@@ -275,8 +274,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "610 €",
     aluplastWithoutInstall: "460 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "44 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "57 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "44 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "57 €" },
       { label: "комарник на панти", value: "38 €" },
       { label: "ролетен комарник", value: "80 €" },
     ],
@@ -290,8 +289,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "440 €",
     aluplastWithoutInstall: "330 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "22 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "28 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "22 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "28 €" },
       { label: "комарник на панти", value: "69 €" },
       { label: "комарник плисе", value: "197 €" },
     ],
@@ -306,8 +305,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "600 €",
     aluplastWithoutInstall: "460 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
       { label: "комарник на панти", value: "34 €" },
       { label: "ролетен комарник", value: "72 €" },
     ],
@@ -321,8 +320,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "240 €",
     aluplastWithoutInstall: "190 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "няма" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "няма" },
+      { label: "вътрешен PVC перваз 200 мм", value: "няма" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "няма" },
       { label: "комарник на панти", value: "65 €" },
       { label: "комарник плисе", value: "178 €" },
     ],
@@ -336,8 +335,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     aluplastWithInstall: "140 €",
     aluplastWithoutInstall: "90 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "8 €" },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "10 €" },
+      { label: "вътрешен PVC перваз 200 мм", value: "8 €" },
+      { label: "външен ал. перваз (козирка) 200 мм", value: "10 €" },
       { label: "комарник на панти", value: "19 €" },
       { label: "ролетен комарник", value: "46 €" },
     ],
@@ -345,9 +344,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
 ];
 
 export const PVC_GLAZING_SURCHARGES = [
-  { label: "бяло/Ка 24 мм.", value: "+ 5 €/м²" },
-  { label: "4 сезона/бяло 24 мм.", value: "+ 7 €/м²" },
-  { label: "4 сезона/бяло/Ка 32 мм.", value: "+ 42 €/м²" },
+  { label: "бяло/Ка 24 мм", value: "+ 5 €/м²" },
+  { label: "4 сезона/бяло 24 мм", value: "+ 7 €/м²" },
+  { label: "4 сезона/бяло/Ка 32 мм", value: "+ 42 €/м²" },
 ] as const;
 
 export const PVC_COLOR_SURCHARGES = [
@@ -358,11 +357,11 @@ export const PVC_COLOR_SURCHARGES = [
 export const PVC_TWO_WAY_MECHANISM = "20 €";
 
 export const PVC_PRICE_INCLUDES =
-  "ДДС, вземане на размери, монтаж, демонтаж на старата дървена дограма, бял ПВЦ профил, стъклопакет Бяло/Бяло-24мм, обков Сигения, отстъпки – 7% + 5% за авансово плащане на цялата сума.";
+  "ДДС, вземане на размери, монтаж, демонтаж на старата дървена дограма, бял PVC профил, стъклопакет Бяло/Бяло – 24 мм, обков Siegenia, отстъпки – 7% + 5% за авансово плащане на цялата сума.";
 
 export const PVC_NOTES = [
-  "*транспортът е безплатен в границите на гр.София при поръчка на дограма",
-  "*извън рамките на гр.София таксата за транспорт е 0,60 €/км. Разстоянието се измерва от метростанция СЕРДИКА.",
+  TRANSPORT.sofia,
+  TRANSPORT.outside,
 ] as const;
 
 export const PVC_COLOR_SWATCHES = [

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CONTACTS, LEAD_TIME, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -343,8 +344,8 @@ export function KomarnitsiKalkulator() {
     const sumItems = basket.reduce((s, i) => s + i.price, 0);
     const pieces = basket.reduce((s, i) => s + i.qty, 0);
     const montage = services.montage ? pieces * 10 : 0;
-    const delivery = services.delivery ? 20 : 0;
-    const measurement = services.measurement ? 20 : 0;
+    const delivery = services.delivery ? SOFIA_DELIVERY_EUR : 0;
+    const measurement = services.measurement ? VISIT_FEE_EUR : 0;
     return { sumItems, pieces, montage, delivery, measurement, grand: sumItems + montage + delivery + measurement };
   }, [basket, services]);
 
@@ -402,7 +403,7 @@ export function KomarnitsiKalkulator() {
 
   function handlePrint() {
     if (basket.length === 0) {
-      alert("Моля, добавете поне един комарник преди да генерирате оферта.");
+      alert("Моля, добавете поне един комарник, преди да генерирате оферта.");
       return;
     }
     const { pieces, montage, grand } = totals;
@@ -442,8 +443,8 @@ export function KomarnitsiKalkulator() {
     if (hasMont || hasDeliv || hasMeas) {
       let rows = "";
       if (hasMont) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Монтаж (${pieces} бр. × 10 €)</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${montage} €</td></tr>`;
-      if (hasDeliv) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Доставка в гр. София</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">20 €</td></tr>`;
-      if (hasMeas) rows += `<tr><td style="padding:6px 10px;font-size:12px;">Вземане на размери и консултация в гр. София</td><td style="padding:6px 10px;font-size:12px;text-align:right;font-weight:600;">20 €</td></tr>`;
+      if (hasDeliv) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Доставка в гр. София</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${SOFIA_DELIVERY_EUR} €</td></tr>`;
+      if (hasMeas) rows += `<tr><td style="padding:6px 10px;font-size:12px;">Вземане на размери и консултация в гр. София</td><td style="padding:6px 10px;font-size:12px;text-align:right;font-weight:600;">${VISIT_FEE_EUR} €</td></tr>`;
       servicesSection = `<p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:20px 0 8px;">Допълнителни услуги</p><table style="width:100%;border-collapse:collapse;border:1px solid #eee;"><tbody>${rows}</tbody></table>`;
     }
 
@@ -452,7 +453,7 @@ export function KomarnitsiKalkulator() {
 </head><body>
 <table style="width:100%;border-collapse:collapse;border-bottom:2px solid #143e4a;padding-bottom:14px;margin-bottom:20px;">
   <tr>
-    <td style="vertical-align:top;padding-bottom:14px;"><div style="font-size:22px;font-weight:700;color:#143e4a;letter-spacing:0.05em;margin-bottom:5px;">Лотос 98 ООД</div><div style="font-size:11px;color:#555;line-height:1.7;">София 1421, ул. Резньовете №7, вх. В, ап. 29<br>с. Лозен 1151, ул. Райовец №13<br>GSM: 0894 724 164 · 0899 859 276<br>office@lotos98.eu</div></td>
+    <td style="vertical-align:top;padding-bottom:14px;"><div style="font-size:22px;font-weight:700;color:#143e4a;letter-spacing:0.05em;margin-bottom:5px;">${SITE.name}</div><div style="font-size:11px;color:#555;line-height:1.7;">${CONTACTS.officeLozenets.addressLines.join(", ")} (${CONTACTS.officeLozenets.hoursShort})<br>${CONTACTS.production.addressLines.join(", ")} (${CONTACTS.production.hoursShort})<br>GSM: ${CONTACTS.officeLozenets.phones[0]} · ${CONTACTS.production.phones[0]}<br>${CONTACTS.officeLozenets.email}</div></td>
     <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ценова оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС · Валидни от 06.04.2026 г.</div></td>
   </tr>
 </table>
@@ -474,7 +475,11 @@ ${servicesSection}
   <div style="font-size:32px;font-weight:700;color:#143e4a;line-height:1;">${grand} €</div>
 </div>
 <div style="margin-top:24px;font-size:11px;color:#777;line-height:1.6;border-top:1px solid #eee;padding-top:12px;">
-  Забележка: При закръгляне на размерите нагоре стойностите „табл." показват таблично закръгления размер, по който е определена цената. Цените са с включен ДДС. Офертата е изготвена на ${dateStr} в ${timeStr}.
+  Срок за изработка на комарници: ${LEAD_TIME.nets}.<br>
+  ${TRANSPORT.sofia} ${TRANSPORT.outside}<br>
+  ${VISIT.free} ${VISIT.fee}<br>
+  ${WARRANTY.short}<br>
+  Забележка: При закръгляне на размерите нагоре стойностите „табл.“ показват таблично закръгления размер, по който е определена цената. Цените са с включен ДДС. Офертата е изготвена на ${dateStr} в ${timeStr}
 </div>
 </body></html>`;
 
@@ -613,7 +618,7 @@ ${servicesSection}
                   <CheckboxOption
                     checked={form.hasFrame}
                     onChange={(v) => setForm((f) => ({ ...f, hasFrame: v }))}
-                    label={`С каса от профил 25/17 мм.`}
+                    label="С каса от профил 25/17 мм"
                     sublabel={`+${frameHintPrice} €`}
                   />
                   <CheckboxOption
@@ -771,7 +776,7 @@ ${servicesSection}
                 <div className="flex items-center justify-between py-3">
                   <div>
                     <p className="text-sm text-slate-800">Доставка в гр. София</p>
-                    <p className="text-xs text-slate-500">+20 € еднократно</p>
+                    <p className="text-xs text-slate-500">+{SOFIA_DELIVERY_EUR} € еднократно</p>
                   </div>
                   <div className="flex items-center gap-2">
                     {services.montage && (
@@ -780,7 +785,7 @@ ${servicesSection}
                       </span>
                     )}
                     <span className="text-sm tabular-nums text-slate-500">
-                      {services.delivery ? "20 €" : "—"}
+                      {services.delivery ? `${SOFIA_DELIVERY_EUR} €` : "—"}
                     </span>
                     <Toggle
                       checked={services.delivery}
@@ -794,11 +799,11 @@ ${servicesSection}
                 <div className="flex items-center justify-between py-3 last:pb-0">
                   <div>
                     <p className="text-sm text-slate-800">Вземане на размери и консултация</p>
-                    <p className="text-xs text-slate-500">+20 € еднократно · гр. София</p>
+                    <p className="text-xs text-slate-500">+{VISIT_FEE_EUR} € еднократно · гр. София</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm tabular-nums text-slate-500">
-                      {services.measurement ? "20 €" : "—"}
+                      {services.measurement ? `${VISIT_FEE_EUR} €` : "—"}
                     </span>
                     <Toggle
                       checked={services.measurement}
@@ -827,13 +832,13 @@ ${servicesSection}
                   {services.delivery && (
                     <div className="flex justify-between text-sm text-white/75">
                       <span>Доставка</span>
-                      <span className="text-white/90 font-medium">20 €</span>
+                      <span className="text-white/90 font-medium">{SOFIA_DELIVERY_EUR} €</span>
                     </div>
                   )}
                   {services.measurement && (
                     <div className="flex justify-between text-sm text-white/75">
                       <span>Вземане на размери</span>
-                      <span className="text-white/90 font-medium">20 €</span>
+                      <span className="text-white/90 font-medium">{VISIT_FEE_EUR} €</span>
                     </div>
                   )}
                 </div>
@@ -892,7 +897,7 @@ ${servicesSection}
                 {
                   n: "1",
                   title: "Изберете вид комарник",
-                  text: "От полето „Вид комарник\" изберете желания тип — статичен, на панти за прозорец, на панти за балконска врата, ролетен, едностранно или двустранно плисе.",
+                  text: "От полето „Вид комарник“ изберете желания тип — статичен, на панти за прозорец, на панти за балконска врата, ролетен, едностранно или двустранно плисе.",
                 },
                 {
                   n: "2",
@@ -902,22 +907,22 @@ ${servicesSection}
                 {
                   n: "3",
                   title: "Изберете цвят и брой",
-                  text: "Изберете бял или цветен комарник — цветният вариант е с 40% по-скъп. Въведете желания брой бройки.",
+                  text: "Изберете бял или цветен комарник — цветният вариант е с 40% по-скъп. Въведете желания брой.",
                 },
                 {
                   n: "4",
                   title: "Добавете към поръчката",
-                  text: "Натиснете „+ Добави към поръчката\". Можете да добавите множество комарници с различни размери и видове.",
+                  text: "Натиснете „+ Добави към поръчката“. Можете да добавите множество комарници с различни размери и видове.",
                 },
                 {
                   n: "5",
                   title: "Изберете допълнителни услуги",
-                  text: "При нужда включете монтаж (10 € / бр.), доставка (20 € еднократно) или вземане на размери (20 € еднократно). При включен монтаж доставката е задължителна.",
+                  text: `При нужда включете монтаж (10 €/бр.), доставка (${SOFIA_DELIVERY_EUR} € еднократно) или вземане на размери (${VISIT_FEE_EUR} € еднократно). При включен монтаж доставката е задължителна.`,
                 },
                 {
                   n: "6",
                   title: "Запазете офертата",
-                  text: "Натиснете „Печат / Запази като PDF\" за разпечатка или запазване на офертата в PDF формат.",
+                  text: "Натиснете „Печат / Запази като PDF“ за разпечатка или запазване на офертата в PDF формат.",
                 },
               ].map((step) => (
                 <div key={step.n} className="flex gap-4">

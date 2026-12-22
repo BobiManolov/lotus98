@@ -7,7 +7,7 @@ import { ProductCategoryCard } from "@/components/ProductCategoryCard";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { SectionTitle } from "@/components/SectionTitle";
 import {
-  MONTAGE_TIMING,
+  LEAD_TIME,
   PRODUCT_CATEGORIES,
   WHY_US,
 } from "@/content/site";
@@ -57,11 +57,11 @@ export default function HomePage() {
                 align="start"
                 titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.65rem] sm:leading-snug md:text-[1.85rem] lg:text-3xl"
               >
-                Срок за монтаж
+                Срок за изработка
               </SectionHeading>
 
               <ul className={`flex list-none flex-col gap-4 p-0 ${sectionAfterHeadingSpacing}`} role="list">
-                {MONTAGE_TIMING.detail.map((line) => (
+                {LEAD_TIME.list.map((line) => (
                   <li key={line} className="flex gap-2.5 text-base leading-snug text-slate-600 sm:text-[1.0625rem] sm:leading-relaxed">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
                     <span className="min-w-0">{line}</span>

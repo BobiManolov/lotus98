@@ -2,11 +2,14 @@ import { ContactForm } from "@/components/ContactForm";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { MapEmbed } from "@/components/MapEmbed";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CONTACTS, RESPONSE_TIME } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { companyJsonLd } from "@/lib/structuredData";
 
 export const metadata = staticPageMetadata("/kontakti");
+
+const { officeLozenets, production } = CONTACTS;
 
 export default function ContactPage() {
   return (
@@ -39,7 +42,7 @@ export default function ContactPage() {
               <p className="mt-2">
                 <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg font-semibold text-[#1e4d5e]">0894 724 164</span>
               </p>
-              <p className="mt-2 text-sm text-slate-600">понеделник – петък, 08:30 – 19:00</p>
+              <p className="mt-2 text-sm text-slate-600">{officeLozenets.hours}</p>
             </a>
 
             <a
@@ -56,7 +59,7 @@ export default function ContactPage() {
               <p className="mt-2">
                 <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg font-semibold text-[#1e4d5e]">office@lotos98.eu</span>
               </p>
-              <p className="mt-2 text-sm text-slate-600">Отговаряме в рамките на 1 работен ден</p>
+              <p className="mt-2 text-sm text-slate-600">Отговаряме в рамките на {RESPONSE_TIME}</p>
             </a>
 
             <a
@@ -108,13 +111,13 @@ export default function ContactPage() {
                     </h2>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    София 1421, Лозенец, ул. „Резньовете“ №7, бл. 128, вх.В, ап.29
+                    {officeLozenets.addressLines.join(", ")}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     инж. Борислав Манолов – 0894 724 164
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    понеделник – петък, 08:30 – 19:00
+                    {officeLozenets.hours}
                   </p>
                   <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[13px] sm:leading-snug">
                     Моля да се обаждате преди посещение в нашия офис.
@@ -158,13 +161,13 @@ export default function ContactPage() {
                     </h2>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    София 1151, с. Лозен, Бивш Стопански двор, ул. Райовец №13
+                    {production.addressLines.join(", ")}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     инж. Петър Петров – 0899 859 276
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    понеделник – петък, 08:30 – 18:30
+                    {production.hours}
                   </p>
                   <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[13px] sm:leading-snug">
                     Моля да се обаждате преди посещение в нашата производствена база.

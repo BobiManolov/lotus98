@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { StaklopaketiPriceTable } from "@/components/StaklopaketiPriceTable";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { EXTRA_FEES, EXTRA_FEE_NOTES } from "@/content/staklopaketi";
+import { SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["staklopaketi"];
@@ -95,7 +96,7 @@ export default function StaklopaketiPricesPage() {
                 </svg>
               </span>
               <p className="text-sm font-bold uppercase tracking-wide text-red-700">
-                В МОМЕНТА НЕ ПРЕДЛАГАМЕ СМЯНА НА СТЪКЛОПАКЕТИ НА ДОГРАМА НЕМОНТИРАНА ОТ НАС!
+                В МОМЕНТА НЕ ПРЕДЛАГАМЕ СМЯНА НА СТЪКЛОПАКЕТИ НА ДОГРАМА, КОЯТО НЕ Е МОНТИРАНА ОТ НАС!
               </p>
             </div>
           </div>
@@ -115,11 +116,11 @@ export default function StaklopaketiPricesPage() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Смяна на стъклопакет" tone="teal">
               <p>
-                До 1.5 кв.м.:{" "}
+                До 1,5 м²:{" "}
                 <span className="font-semibold">20 €/бр.</span>
               </p>
               <p className="mt-2">
-                Над 1.5 кв.м.:{" "}
+                Над 1,5 м²:{" "}
                 <span className="font-semibold">40 €/бр.</span>
               </p>
             </PvcInfoBox>
@@ -129,8 +130,8 @@ export default function StaklopaketiPricesPage() {
                 <span className="font-semibold">3 €/м² на етаж</span>
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Пример: стъклопакет 1.5 кв.м. до 4-ти етаж
-                = 1.5 × 3 × 4 ={" "}
+                Пример: стъклопакет 1,5 м² до 4-ти етаж
+                = 1,5 × 3 × 4 ={" "}
                 <span className="font-semibold text-slate-700">18 €</span>
               </p>
             </PvcInfoBox>
@@ -138,16 +139,14 @@ export default function StaklopaketiPricesPage() {
             <PvcInfoBox title="Вземане на размери и доставка" tone="slate">
               <p>
                 Вземане на размери:{" "}
-                <span className="font-semibold">20 €</span> за цялата поръчка
+                <span className="font-semibold">{VISIT_FEE_EUR} €</span> за цялата поръчка
               </p>
               <p className="mt-2">
                 Транспорт в София:{" "}
-                <span className="font-semibold">20 €</span> за цялата поръчка
+                <span className="font-semibold">{SOFIA_DELIVERY_EUR} €</span> за цялата поръчка
               </p>
               <p className="mt-2">
-                Транспорт извън София:{" "}
-                <span className="font-semibold">0,60 €/км</span>{" "}
-                (от метростанция Сердика)
+                {TRANSPORT.outside}
               </p>
               <p className="mt-2">
                 При поръчка без монтаж — вземате от:{" "}

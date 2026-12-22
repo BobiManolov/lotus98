@@ -86,7 +86,7 @@ export default function PvcPricesPage() {
                         </p>
                         <dl className="mt-2 text-sm">
                           <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                            <dt className="text-slate-600">с монтаж и лишване</dt>
+                            <dt className="text-slate-600">с монтаж</dt>
                             <dd className="font-semibold text-slate-900">
                               {door.vivaEur} €
                             </dd>
@@ -99,7 +99,7 @@ export default function PvcPricesPage() {
                         </p>
                         <dl className="mt-2 text-sm">
                           <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                            <dt className="text-slate-600">с монтаж и лишване</dt>
+                            <dt className="text-slate-600">с монтаж</dt>
                             <dd className="font-semibold text-slate-900">
                               {door.aluplastEur} €
                             </dd>
@@ -202,7 +202,7 @@ export default function PvcPricesPage() {
               <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
               <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
                 {PVC_NOTES.map((note) => (
-                  <li key={note}>{note}</li>
+                  <li key={note}>* {note}</li>
                 ))}
               </ul>
             </div>

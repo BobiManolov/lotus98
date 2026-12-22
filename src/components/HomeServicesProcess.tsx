@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HOME_SERVICES_PROCESS_STEPS } from "@/content/homeServicesProcess";
-import { CONTACTS } from "@/content/site";
+import { CONTACTS, VISIT } from "@/content/site";
 import { SectionHeadingAccentRule } from "@/components/SectionHeading";
 
 function PhoneIcon({ className }: { className?: string }) {
@@ -121,7 +121,7 @@ export function HomeServicesProcess() {
             <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
               <h3 className="text-xl font-bold tracking-tight text-brand-900">Интересувате се?</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Свържете се с нас за консултация. Огледът на място е безплатен при поръчка на дограма.
+                Свържете се с нас за консултация. {VISIT.free}
               </p>
               <Link
                 href="/kontakti"

@@ -7,22 +7,22 @@ export function PvcPricingCard({ card }: { card: PvcPricingCardData }) {
   const isSingleDoorCard = card.id === "single-door-700-2000";
   const isSingleDoorMissingValue = (value: string) => isSingleDoorCard && value === "няма";
   const formatSingleDoorAccessoryLabel = (label: string) => {
-    if (label === "вътрешен PVC перваз 200 мм.") {
+    if (label === "вътрешен PVC перваз 200 мм") {
       return (
         <>
           вътрешен PVC перваз 200
           <br />
-          мм.
+          мм
         </>
       );
     }
 
-    if (label === "външен ал.перваз (козирка) 200 мм.") {
+    if (label === "външен ал. перваз (козирка) 200 мм") {
       return (
         <>
-          външен ал.перваз (козирка)
+          външен ал. перваз (козирка)
           <br />
-          200 мм.
+          200 мм
         </>
       );
     }

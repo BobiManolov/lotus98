@@ -5,6 +5,7 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
+import { SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["shtori"];
@@ -109,8 +110,8 @@ export default function ShtoriPricesPage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <PvcInfoBox title="Монтаж" tone="teal">
               <p>Монтаж: <span className="font-semibold">10 €/бр.</span></p>
-              <p className="mt-2">Вземане на размери в София: <span className="font-semibold">20 € за цялата поръчка</span></p>
-              <p className="mt-2">Доставка в София: <span className="font-semibold">20 € за цялата поръчка</span></p>
+              <p className="mt-2">Вземане на размери в София: <span className="font-semibold">{VISIT_FEE_EUR} € за цялата поръчка</span></p>
+              <p className="mt-2">Доставка в София: <span className="font-semibold">{SOFIA_DELIVERY_EUR} € за цялата поръчка</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Поръчки без монтаж" tone="slate">
               <p>
@@ -129,8 +130,10 @@ export default function ShtoriPricesPage() {
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
             <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
-              <li>* Щори под 0.5 кв.м. се смятат за 0.5 кв.м.</li>
+              <li>* Щори под 0,5 м² се смятат за 0,5 м².</li>
               <li>* Щорите са с водачи от корда.</li>
+              <li>* {TRANSPORT.sofia}</li>
+              <li>* {TRANSPORT.outside}</li>
             </ul>
           </div>
 

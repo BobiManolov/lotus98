@@ -335,9 +335,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       },
       {
         title: "Високоенергийно (четири сезона) стъкло",
-        text: "Четири сезонното стъкло ограничава прегряването през лятото и същевременно подпомага добрата изолация през зимата. Подходящо е за изложени на слънце помещения и модерни жилищни решения.",
+        text: "Четирисезонното стъкло ограничава прегряването през лятото и същевременно подпомага добрата изолация през зимата. Подходящо е за изложени на слънце помещения и модерни жилищни решения.",
         image: "https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?auto=format&fit=crop&w=1200&q=82",
-        alt: "Слънчево изложение с четири сезонно стъкло",
+        alt: "Слънчево изложение с четирисезонно стъкло",
       },
       {
         title: "Цветни стъкла",
@@ -530,7 +530,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За слънчеви изложения</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Четири сезонно стъкло</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Четирисезонно стъкло</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За повече дискретност</h3>
@@ -728,7 +728,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <h2 className="text-2xl font-bold tracking-tight text-slate-900">Калкулатор за комарници</h2>
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700">
                   Можете сами да изчислите ориентировъчната цена на комарниците според размерите и избрания тип. Това е
-                  най-бързият начин да получите представа за цената преди да направите запитване.
+                  най-бързият начин да получите представа за цената, преди да направите запитване.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
                   <Link
@@ -981,7 +981,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </svg>
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-slate-900">Гъвкав монтаж</h3>
-                  <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600">Управлението може да бъде от ляво или дясно</p>
+                  <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600">Управлението може да бъде отляво или отдясно</p>
                 </div>
                 <div className="flex flex-1 flex-col items-center text-center lg:min-w-0 lg:px-6 last:lg:pr-0">
                   <span className="text-slate-500" aria-hidden>

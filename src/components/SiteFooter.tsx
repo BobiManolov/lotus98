@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CurrentYear } from "@/components/CurrentYear";
 import { CookieSettingsLink } from "@/components/CookieSettingsButton";
 import { LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
-import { SITE } from "@/content/site";
+import { CONTACTS, SITE } from "@/content/site";
 
 function PhoneIcon({ className }: { className?: string }) {
   return (
@@ -157,15 +157,15 @@ export function SiteFooter() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
                   ОФИС — СОФИЯ, ЛОЗЕНЕЦ
                 </p>
-                <p>пон. – пет., 08:30 – 19:00</p>
-                <p className="text-white/95">ул. „Резньовете“ №7, Лозенец</p>
+                <p>{CONTACTS.officeLozenets.hoursShort}</p>
+                <p className="text-white/95">{CONTACTS.officeLozenets.addressShort}</p>
               </div>
               <div className="space-y-2">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
                   ЦЕХ — ГОРНИ ЛОЗЕН
                 </p>
-                <p>пон. – пет., 08:30 – 18:30</p>
-                <p className="text-white/95">ул. Райовец №13, с. Лозен</p>
+                <p>{CONTACTS.production.hoursShort}</p>
+                <p className="text-white/95">{CONTACTS.production.addressShort}</p>
               </div>
             </div>
           </div>

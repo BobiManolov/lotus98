@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CurrentYear } from "@/components/CurrentYear";
 import { CookieSettingsLink } from "@/components/CookieSettingsButton";
-import { LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
+import { LEGAL_GUARANTEE, LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
 import { CONTACTS, SITE } from "@/content/site";
 
 function PhoneIcon({ className }: { className?: string }) {
@@ -193,6 +193,12 @@ export function SiteFooter() {
             </span>
             <Link href={LEGAL_ROUTES.terms} className="transition hover:text-white hover:underline">
               {LEGAL_LABELS.terms}
+            </Link>
+            <span className="text-white/35" aria-hidden>
+              |
+            </span>
+            <Link href={LEGAL_GUARANTEE.href} className="transition hover:text-white hover:underline">
+              {LEGAL_GUARANTEE.label}
             </Link>
             <span className="text-white/35" aria-hidden>
               |

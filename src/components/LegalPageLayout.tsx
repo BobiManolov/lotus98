@@ -5,10 +5,13 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 export function LegalPageLayout({
   title,
   subtitle,
+  updated,
   children,
 }: {
   title: string;
   subtitle: string;
+  /** Дата „Последна промяна“ – от LEGAL_UPDATED. */
+  updated: string;
   children: ReactNode;
 }) {
   return (
@@ -18,6 +21,7 @@ export function LegalPageLayout({
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8 lg:p-10">
             <div className="legal-content text-[15px] leading-relaxed text-slate-700 sm:text-base">
+              <p className="mb-6 text-sm text-slate-500">Последна промяна: {updated}</p>
               {children}
             </div>
           </div>
@@ -28,9 +32,9 @@ export function LegalPageLayout({
 }
 
 /** Заглавие на номерирана секция. */
-export function LegalHeading({ children }: { children: ReactNode }) {
+export function LegalHeading({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 className="mt-10 text-xl font-bold tracking-tight text-brand-900 first:mt-0 sm:text-2xl">
+    <h2 id={id} className="mt-10 scroll-mt-28 text-xl font-bold tracking-tight text-brand-900 first:mt-0 sm:text-2xl">
       {children}
     </h2>
   );
@@ -42,6 +46,33 @@ export function LegalSubheading({ children }: { children: ReactNode }) {
     <h3 className="mt-6 text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
       {children}
     </h3>
+  );
+}
+
+export function LegalList({ items }: { items: readonly ReactNode[] }) {
+  return (
+    <ul className="mt-4 space-y-2.5">
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-3">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+          <span className="min-w-0">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Връзка в правен текст; външните адреси се отварят в нов раздел. */
+export function LegalLink({ href, children }: { href: string; children: ReactNode }) {
+  const external = href.startsWith("https://");
+  return (
+    <a
+      href={href}
+      className="text-accent-dark underline hover:text-brand-800"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {children}
+    </a>
   );
 }
 

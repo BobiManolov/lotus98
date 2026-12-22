@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
+import { EuGuaranteeNotice } from "@/components/EuGuaranteeNotice";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading } from "@/components/SectionHeading";
+import { LEGAL_GUARANTEE } from "@/content/legal";
 import { JOINTS, LEAD_TIME, VISIT, WARRANTY } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -127,6 +129,22 @@ export default function ServicesPage() {
               );
             })}
           </ol>
+
+          <div className="mt-10 grid gap-6 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-10">
+            <div>
+              <SectionHeading align="start" titleClassName="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                Гаранция и Вашите права
+              </SectionHeading>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">{WARRANTY.full}</p>
+              <Link
+                href={LEGAL_GUARANTEE.href}
+                className="mt-4 inline-block text-sm font-semibold text-accent-dark underline hover:text-brand-800 sm:text-base"
+              >
+                Как се подава рекламация
+              </Link>
+            </div>
+            <EuGuaranteeNotice />
+          </div>
         </div>
       </section>
 

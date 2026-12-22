@@ -4,7 +4,7 @@ import {
   LegalParagraph,
 } from "@/components/LegalPageLayout";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
-import { COOKIE_ROWS } from "@/content/legal";
+import { COOKIE_ROWS, LEGAL_UPDATED } from "@/content/legal";
 import { CONTACTS } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -23,6 +23,7 @@ export default function CookiePolicyPage() {
     <LegalPageLayout
       title="Политика за бисквитки"
       subtitle="Какво представляват бисквитките, кои използваме и как да промените избора си."
+      updated={LEGAL_UPDATED.cookies}
     >
       <LegalParagraph>
         Бисквитките („cookies“) са малки текстови файлове, които уебсайтовете запазват във Вашия

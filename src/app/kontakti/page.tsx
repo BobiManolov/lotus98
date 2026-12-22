@@ -109,7 +109,7 @@ export default function ContactPage() {
                     </h2>
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    София 1421, Лозенец, ул. „Резньовете" №7, бл. 128, вх.В, ап.29
+                    София 1421, Лозенец, ул. „Резньовете“ №7, бл. 128, вх.В, ап.29
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     инж. Борислав Манолов – 0894 724 164

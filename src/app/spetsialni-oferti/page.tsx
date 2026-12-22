@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CtaStrip } from "@/components/CtaStrip";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
-import { SITE, SPECIAL_OFFERS } from "@/content/site";
+import { SPECIAL_OFFERS } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Специални оферти",

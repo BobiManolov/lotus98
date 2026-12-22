@@ -5,35 +5,23 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { AluminumDoorDiagram } from "@/components/prices/AluminumDoorDiagram";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
-  ALUMINUM_COLOR_OPTIONS,
   ALUMINUM_DOORS_ADDITIONAL_CONDITIONS,
   ALUMINUM_DOORS_EXTRA_PRICING,
   ALUMINUM_DOORS_FILLINGS,
-  ALUMINUM_DOORS_INSTALLATION_NOTE,
-  ALUMINUM_DOORS_INTRO,
   ALUMINUM_DOORS_MATERIAL_NOTE,
   ALUMINUM_DOORS_SIZE_NOTES,
   ALUMINUM_DOORS_STANDARD_CONFIGURATION,
   ALUMINUM_DOORS_THRESHOLD_OPTIONS,
-  ALUMINUM_DOORS_TRANSPORT_NOTES,
   ALUMINUM_DOOR_PRICE_CARDS,
   ALUMINUM_HERO_IMAGE,
   ALUMINUM_PRICES_SUBTITLE,
   ALUMINUM_PRICES_TITLE,
-  DOUBLE_SLIDING_EXPLANATION,
   DOUBLE_SLIDING_PRICE_CARDS,
   FOUR_PANEL_SLIDING_PRICE_CARDS,
-  SINGLE_SLIDING_EXPLANATION,
   SINGLE_SLIDING_PRICE_CARDS,
-  SLIDING_INSTALLATION_NOTE,
-  SLIDING_INTRO,
-  SLIDING_TRANSPORT_NOTES,
 } from "@/content/aluminumPricesPageData";
 import { SITE } from "@/content/site";
 
-const CARD_SECTION_LABEL_CLASS = "text-[13px] font-bold uppercase tracking-wide text-slate-900";
-const INFO_CARD_CLASS =
-  "rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-6";
 const PRICING_CARD_ARTICLE_CLASS =
   "flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] transition-shadow duration-300 hover:shadow-md";
 

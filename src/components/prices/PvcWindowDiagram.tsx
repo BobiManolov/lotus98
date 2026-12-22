@@ -319,7 +319,7 @@ function roundBraceSegment(
  * Точка върху горния ляв закръглен ъгъл: права острият ъгъл → apex, пресечена с дъгата (център (x+r,y+r)).
  */
 function glassTopLeftCornerOnArc(glass: Box, r: number, ax: number, ay: number): { x: number; y: number } {
-  const { x: gx, y: gy, w, h } = glass;
+  const { x: gx, y: gy } = glass;
   const dx = ax - gx;
   const dy = ay - gy;
   const A = dx * dx + dy * dy;
@@ -341,7 +341,7 @@ function glassTopLeftCornerOnArc(glass: Box, r: number, ax: number, ay: number):
  * Точка върху долния ляв закръглен ъгъл: център (x+r, y+h−r).
  */
 function glassBottomLeftCornerOnArc(glass: Box, r: number, ax: number, ay: number): { x: number; y: number } {
-  const { x: gx, y: gy, w, h } = glass;
+  const { x: gx, y: gy, h } = glass;
   const sx = gx;
   const sy = gy + h;
   const dx = ax - sx;

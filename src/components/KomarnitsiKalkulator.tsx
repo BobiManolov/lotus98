@@ -411,7 +411,7 @@ export function KomarnitsiKalkulator() {
       alert("Моля, добавете поне един комарник преди да генерирате оферта.");
       return;
     }
-    const { pieces, montage, delivery, measurement, grand } = totals;
+    const { pieces, montage, grand } = totals;
     const hasMont = services.montage;
     const hasDeliv = services.delivery;
     const hasMeas = services.measurement;

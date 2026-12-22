@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HERO, SITE } from "@/content/site";
+import { HERO } from "@/content/site";
 
 export function HomeHero() {
   return (

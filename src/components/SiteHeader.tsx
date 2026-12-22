@@ -92,12 +92,12 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (!open) {
-      setMobileProdukti(false);
-      setMobilePolezno(false);
-    }
-  }, [open]);
+  /** Затваря мобилното меню заедно с подменютата му. */
+  function closeMenu() {
+    setOpen(false);
+    setMobileProdukti(false);
+    setMobilePolezno(false);
+  }
 
   return (
     <header
@@ -118,7 +118,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="relative flex shrink-0 items-center justify-self-start transition-opacity duration-300 ease-out hover:opacity-88"
-          onClick={() => setOpen(false)}
+          onClick={closeMenu}
         >
           <Image
             src="/images/logo/logo-new.png"
@@ -260,7 +260,7 @@ export function SiteHeader() {
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200/90 text-slate-800 shadow-sm shadow-slate-900/5 transition-all duration-300 ease-out hover:border-slate-300 hover:bg-slate-50/90 hover:shadow-md hover:shadow-slate-900/8 active:scale-[0.98] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
+            onClick={open ? closeMenu : () => setOpen(true)}
           >
             <span className="sr-only">Меню</span>
             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
@@ -290,7 +290,7 @@ export function SiteHeader() {
                 ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
                 : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
             ].join(" ")}
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
             За нас
           </Link>
@@ -316,21 +316,21 @@ export function SiteHeader() {
                     <Link
                       href={p.href}
                       className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
-                      onClick={() => setOpen(false)}
+                      onClick={closeMenu}
                     >
                       {p.title}
                     </Link>
                     <Link
                       href={p.href}
                       className="block px-8 py-2 text-[14px] font-medium text-slate-500 transition-colors duration-200 hover:bg-white hover:text-slate-800"
-                      onClick={() => setOpen(false)}
+                      onClick={closeMenu}
                     >
                       Полезна информация
                     </Link>
                     <Link
                       href={p.pricesHref}
                       className="block px-8 py-2 text-[14px] font-medium text-slate-500 transition-colors duration-200 hover:bg-white hover:text-slate-800"
-                      onClick={() => setOpen(false)}
+                      onClick={closeMenu}
                     >
                       Цени
                     </Link>
@@ -340,14 +340,14 @@ export function SiteHeader() {
                 <Link
                   href="/prices"
                   className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                 >
                   Цени →
                 </Link>
                 <Link
                   href="/produkti"
                   className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800"
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                 >
                   Всички продукти →
                 </Link>
@@ -363,7 +363,7 @@ export function SiteHeader() {
                 ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
                 : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
             ].join(" ")}
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
             Услуги
           </Link>
@@ -394,7 +394,7 @@ export function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
-                    onClick={() => setOpen(false)}
+                    onClick={closeMenu}
                   >
                     {link.label}
                   </Link>
@@ -411,7 +411,7 @@ export function SiteHeader() {
                 ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
                 : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
             ].join(" ")}
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
             Проекти
           </Link>
@@ -436,7 +436,7 @@ export function SiteHeader() {
                       ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
                       : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
                   ].join(" ")}
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                 >
                   {item.label}
                 </Link>

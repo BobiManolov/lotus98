@@ -30,10 +30,12 @@ export function AboutSectionNav({ items }: { items: readonly AboutSectionNavItem
   }, [ids]);
 
   useEffect(() => {
-    updateActive();
+    // Първото изчисление е в следващия кадър, след като страницата е подредена.
+    const frame = requestAnimationFrame(updateActive);
     window.addEventListener("scroll", updateActive, { passive: true });
     window.addEventListener("resize", updateActive, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { EXTERNAL, SITE } from "@/content/site";
+import { SITE } from "@/content/site";
 
 type ProductDetailPageProps = {
   params: Promise<{ slug: string }>;

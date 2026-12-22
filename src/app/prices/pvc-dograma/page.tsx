@@ -25,10 +25,10 @@ const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pvc-dograma"];
 // ── Exterior PVC door cards ───────────────────────────────────────────────────
 
 const EXT_DOOR_CARDS = [
-  { id: "ext-door-700",  widthMm: 700,  diagramRefTotal: 1500, vivaEur: 330, vivaBgn: "645.42",  aluplastEur: 390, aluplastBgn: "762.77"  },
-  { id: "ext-door-800",  widthMm: 800,  diagramRefTotal: 1647, vivaEur: 350, vivaBgn: "684.54",  aluplastEur: 410, aluplastBgn: "801.89"  },
-  { id: "ext-door-900",  widthMm: 900,  diagramRefTotal: 1789, vivaEur: 370, vivaBgn: "723.66",  aluplastEur: 430, aluplastBgn: "841.01"  },
-  { id: "ext-door-1000", widthMm: 1000, diagramRefTotal: 1935, vivaEur: 390, vivaBgn: "762.77",  aluplastEur: 450, aluplastBgn: "880.12"  },
+  { id: "ext-door-700",  widthMm: 700,  diagramRefTotal: 1500, vivaEur: 330,  aluplastEur: 390  },
+  { id: "ext-door-800",  widthMm: 800,  diagramRefTotal: 1647, vivaEur: 350,  aluplastEur: 410  },
+  { id: "ext-door-900",  widthMm: 900,  diagramRefTotal: 1789, vivaEur: 370,  aluplastEur: 430  },
+  { id: "ext-door-1000", widthMm: 1000, diagramRefTotal: 1935, vivaEur: 390,  aluplastEur: 450  },
 ] as const;
 
 const HERO_SUBTITLE =
@@ -93,7 +93,7 @@ export default function PvcPricesPage() {
                           <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
                             <dt className="text-slate-600">с монтаж и лишване</dt>
                             <dd className="font-semibold text-slate-900">
-                              {door.vivaEur} € / {door.vivaBgn} лв.
+                              {door.vivaEur} €
                             </dd>
                           </div>
                         </dl>
@@ -106,7 +106,7 @@ export default function PvcPricesPage() {
                           <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
                             <dt className="text-slate-600">с монтаж и лишване</dt>
                             <dd className="font-semibold text-slate-900">
-                              {door.aluplastEur} € / {door.aluplastBgn} лв.
+                              {door.aluplastEur} €
                             </dd>
                           </div>
                         </dl>

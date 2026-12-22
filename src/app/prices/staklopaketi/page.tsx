@@ -49,11 +49,8 @@ export default function StaklopaketiPricesPage() {
                   <th className="border-b border-r border-slate-200 px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Описание
                   </th>
-                  <th className="border-b border-r border-slate-200 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    €
-                  </th>
                   <th className="border-b border-slate-200 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    лв.
+                    €
                   </th>
                 </tr>
               </thead>
@@ -66,11 +63,8 @@ export default function StaklopaketiPricesPage() {
                     <td className="border-r border-slate-200 px-5 py-3 text-[13px] text-slate-800">
                       {fee.description}
                     </td>
-                    <td className="border-r border-slate-200 px-4 py-3 text-center text-[13px] tabular-nums font-semibold text-slate-900">
+                    <td className="px-4 py-3 text-center text-[13px] tabular-nums font-semibold text-slate-900">
                       {fee.eur}
-                    </td>
-                    <td className="px-4 py-3 text-center text-[13px] tabular-nums text-slate-600">
-                      {fee.bgn}
                     </td>
                   </tr>
                 ))}
@@ -126,37 +120,37 @@ export default function StaklopaketiPricesPage() {
             <PvcInfoBox title="Смяна на стъклопакет" tone="teal">
               <p>
                 До 1.5 кв.м.:{" "}
-                <span className="font-semibold">20 €/бр. / 39.12 лв./бр.</span>
+                <span className="font-semibold">20 €/бр.</span>
               </p>
               <p className="mt-2">
                 Над 1.5 кв.м.:{" "}
-                <span className="font-semibold">40 €/бр. / 78.23 лв./бр.</span>
+                <span className="font-semibold">40 €/бр.</span>
               </p>
             </PvcInfoBox>
 
             <PvcInfoBox title="Качване по стълби (без асансьор)" tone="amber">
               <p>
-                <span className="font-semibold">3 €/кв.м. на етаж / 5.87 лв./кв.м. на етаж</span>
+                <span className="font-semibold">3 €/м² на етаж</span>
               </p>
               <p className="mt-2 text-xs text-slate-500">
                 Пример: стъклопакет 1.5 кв.м. до 4-ти етаж
                 = 1.5 × 3 × 4 ={" "}
-                <span className="font-semibold text-slate-700">18 € / 35.20 лв.</span>
+                <span className="font-semibold text-slate-700">18 €</span>
               </p>
             </PvcInfoBox>
 
             <PvcInfoBox title="Вземане на размери и доставка" tone="slate">
               <p>
                 Вземане на размери:{" "}
-                <span className="font-semibold">20 € / 39.12 лв.</span> за цялата поръчка
+                <span className="font-semibold">20 €</span> за цялата поръчка
               </p>
               <p className="mt-2">
                 Транспорт в София:{" "}
-                <span className="font-semibold">20 € / 39.12 лв.</span> за цялата поръчка
+                <span className="font-semibold">20 €</span> за цялата поръчка
               </p>
               <p className="mt-2">
                 Транспорт извън София:{" "}
-                <span className="font-semibold">0.60 €/км / 1.17 лв./км</span>{" "}
+                <span className="font-semibold">0,60 €/км</span>{" "}
                 (от метростанция Сердика)
               </p>
               <p className="mt-2">

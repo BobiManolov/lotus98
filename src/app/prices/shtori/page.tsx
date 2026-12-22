@@ -9,9 +9,6 @@ import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { SITE } from "@/content/site";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["shtori"];
-const EUR_BGN = 1.956;
-const fmtBgn = (eur: number) => (eur * EUR_BGN).toFixed(2);
-
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
@@ -83,8 +80,7 @@ export default function ShtoriPricesPage() {
                           Бял цвят
                         </td>
                         <td className="px-4 py-2.5 text-center tabular-nums">
-                          <span className="block font-semibold text-slate-900">45 €/кв.м.</span>
-                          <span className="block text-xs text-slate-500">{fmtBgn(45)} лв./кв.м.</span>
+                          <span className="block font-semibold text-slate-900">45 €/м²</span>
                         </td>
                       </tr>
                       <tr>
@@ -92,8 +88,7 @@ export default function ShtoriPricesPage() {
                           Дървесен цвят
                         </td>
                         <td className="px-4 py-2.5 text-center tabular-nums">
-                          <span className="block font-semibold text-slate-900">70 €/кв.м.</span>
-                          <span className="block text-xs text-slate-500">{fmtBgn(70)} лв./кв.м.</span>
+                          <span className="block font-semibold text-slate-900">70 €/м²</span>
                         </td>
                       </tr>
                     </tbody>
@@ -117,9 +112,9 @@ export default function ShtoriPricesPage() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <PvcInfoBox title="Монтаж" tone="teal">
-              <p>Монтаж: <span className="font-semibold">10 €/бр. / 19.56 лв./бр.</span></p>
-              <p className="mt-2">Вземане на размери в София: <span className="font-semibold">20 € / 39.12 лв. за цялата поръчка</span></p>
-              <p className="mt-2">Доставка в София: <span className="font-semibold">20 € / 39.12 лв. за цялата поръчка</span></p>
+              <p>Монтаж: <span className="font-semibold">10 €/бр.</span></p>
+              <p className="mt-2">Вземане на размери в София: <span className="font-semibold">20 € за цялата поръчка</span></p>
+              <p className="mt-2">Доставка в София: <span className="font-semibold">20 € за цялата поръчка</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Поръчки без монтаж" tone="slate">
               <p>

@@ -10,9 +10,6 @@ import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { SITE } from "@/content/site";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["komarnitsi"];
-const EUR_BGN = 1.956;
-const fmtBgn = (eur: number) => (eur * EUR_BGN).toFixed(2);
-
 
 const ROLLER_WIDTHS = [500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600];
 const UNDER_EUR = [28, 32, 35, 39, 42, 45, 49, 52, 56, 59, 62, 65];
@@ -150,18 +147,18 @@ export default function KomahniciPricesPage() {
           </SectionHeading>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Смяна на мрежа" tone="teal">
-              <p>10 €/кв.м. – 19.56 лв./кв.м.</p>
-              <p className="mt-1">плюс 10 €/бр. – 19.56 лв./бр.</p>
+              <p>10 €/м²</p>
+              <p className="mt-1">плюс 10 €/бр.</p>
             </PvcInfoBox>
             <PvcInfoBox title="Смяна на части и уплътнение" tone="amber">
               <p>Смяна на части (панта, шнапер, дръжка, магнит, сглобка):</p>
-              <p className="mt-1 font-semibold">1 €/бр. – 1.96 лв./бр.</p>
+              <p className="mt-1 font-semibold">1 €/бр.</p>
               <p className="mt-2">Смяна на гумено уплътнение:</p>
-              <p className="mt-1 font-semibold">1.5 €/бр. – 2.93 лв./бр.</p>
+              <p className="mt-1 font-semibold">1,50 €/бр.</p>
             </PvcInfoBox>
             <PvcInfoBox title="Вземане и връщане" tone="slate">
-              <p>Вземане: 20 € – 39.12 лв. за цялата поръчка</p>
-              <p className="mt-2">Връщане: 20 € – 39.12 лв. за цялата поръчка</p>
+              <p>Вземане: 20 € за цялата поръчка</p>
+              <p className="mt-2">Връщане: 20 € за цялата поръчка</p>
             </PvcInfoBox>
           </div>
         </div>
@@ -208,7 +205,6 @@ export default function KomahniciPricesPage() {
                       className="border-b border-r border-slate-200 px-3 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
-                      <span className="block text-xs text-slate-500">{fmtBgn(eur)} лв.</span>
                     </td>
                   ))}
                 </tr>
@@ -222,7 +218,6 @@ export default function KomahniciPricesPage() {
                       className="border-r border-slate-200 px-3 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
-                      <span className="block text-xs text-slate-500">{fmtBgn(eur)} лв.</span>
                     </td>
                   ))}
                 </tr>
@@ -235,15 +230,15 @@ export default function KomahniciPricesPage() {
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Вземане на комарници от адрес в София</span>
-                <span className="font-semibold tabular-nums text-slate-900">20 € – 39.12 лв. за цялата поръчка</span>
+                <span className="font-semibold tabular-nums text-slate-900">20 € за цялата поръчка</span>
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Доставка на комарници в София</span>
-                <span className="font-semibold tabular-nums text-slate-900">20 € – 39.12 лв. за цялата поръчка</span>
+                <span className="font-semibold tabular-nums text-slate-900">20 € за цялата поръчка</span>
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Монтаж</span>
-                <span className="font-semibold tabular-nums text-slate-900">10 €/бр. – 19.56 лв./бр.</span>
+                <span className="font-semibold tabular-nums text-slate-900">10 €/бр.</span>
               </li>
             </ul>
           </div>
@@ -253,7 +248,7 @@ export default function KomahniciPricesPage() {
             <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
               <li>*Транспортът е безплатен в границите на гр. София при поръчка на комарници</li>
               <li>
-                *Извън рамките на гр. София таксата за транспорт е 0.60 €/км. (1.17 лв./км.). Разстоянието се
+                *Извън рамките на гр. София таксата за транспорт е 0,60 €/км. Разстоянието се
                 измерва от метростанция СЕРДИКА.
               </li>
             </ul>

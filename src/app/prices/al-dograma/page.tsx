@@ -205,24 +205,6 @@ function SlidingSystemDiagram({ variant, size }: { variant: "single" | "double" 
   );
 }
 
-/** Renders "X € / Y лв." so each amount stays intact; the row may wrap between € and лв. if space is tight. */
-function AluminumDoorPriceParts({ value }: { value: string }) {
-  const parts = value.split(/\s*\/\s*/);
-  if (parts.length !== 2) {
-    return <span className="whitespace-nowrap font-semibold tabular-nums text-slate-800">{value}</span>;
-  }
-  const [a, b] = parts;
-  return (
-    <span className="inline-flex min-w-0 flex-wrap items-baseline gap-x-1 tabular-nums text-slate-800">
-      <span className="whitespace-nowrap font-semibold">{a}</span>
-      <span className="font-normal text-slate-400" aria-hidden>
-        /
-      </span>
-      <span className="whitespace-nowrap font-semibold">{b}</span>
-    </span>
-  );
-}
-
 function AluminumDoorPriceCell({ entry }: { entry: DoorPriceEntry }) {
   const rowClass = "min-w-0 text-[13px] leading-snug text-slate-800 sm:text-[14px]";
   const labelClass = "font-normal text-slate-500";
@@ -231,11 +213,11 @@ function AluminumDoorPriceCell({ entry }: { entry: DoorPriceEntry }) {
     <div className="flex min-w-0 flex-col gap-1.5">
       <p className={rowClass}>
         <span className={labelClass}>с монтаж: </span>
-        <AluminumDoorPriceParts value={entry.withInstall} />
+        <span className="whitespace-nowrap font-semibold tabular-nums text-slate-800">{entry.withInstall}</span>
       </p>
       <p className={rowClass}>
         <span className={labelClass}>без монтаж: </span>
-        <AluminumDoorPriceParts value={entry.withoutInstall} />
+        <span className="whitespace-nowrap font-semibold tabular-nums text-slate-800">{entry.withoutInstall}</span>
       </p>
     </div>
   );
@@ -548,11 +530,11 @@ export default function AluminumPricesPage() {
               <h3 className="text-base font-semibold text-blue-900/90">{ALUMINUM_DOORS_EXTRA_PRICING.title}</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {[
-                  { label: "първаз (перо) 28 мм. – бял цвят", value: "30 € / 58,67 лв." },
-                  { label: "първаз (перо) 28 мм. – цветен", value: "40 € / 78,23 лв." },
-                  { label: "първаз 50 мм. – бял цвят", value: "50 € / 97,79 лв." },
-                  { label: "първаз 50 мм. – цветен", value: "60 € / 117,35 лв." },
-                  { label: "WC патрон", value: "+ 10 € / 19,56 лв." },
+                  { label: "първаз (перо) 28 мм. – бял цвят", value: "30 €" },
+                  { label: "първаз (перо) 28 мм. – цветен", value: "40 €" },
+                  { label: "първаз 50 мм. – бял цвят", value: "50 €" },
+                  { label: "първаз 50 мм. – цветен", value: "60 €" },
+                  { label: "WC патрон", value: "+ 10 €" },
                 ].map((row) => (
                   <li key={row.label} className="flex flex-col gap-0.5 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <span className="text-[#4b5563]">{row.label}</span>
@@ -606,7 +588,7 @@ export default function AluminumPricesPage() {
                   различни видове пълнежи, обков, отстъпки – 7% + 5% за авансово плащане на цялата сума.
                 </p>
                 <p>Транспортът е безплатен в границите на гр. София при поръчка с монтаж.</p>
-                <p>Извън гр. София таксата за транспорт е 0,60 €/км. (1,17 лв./км.), измерено от метростанция СЕРДИКА.</p>
+                <p>Извън гр. София таксата за транспорт е 0,60 €/км, измерено от метростанция СЕРДИКА.</p>
               </div>
             </div>
             <p className="mt-8 text-center">

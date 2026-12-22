@@ -8,7 +8,7 @@ export const PVC_PRICES_PAGE_TITLE_LINE =
 
 export type PvcAccessoryRow = {
   label: string;
-  /** Пълна стойност като в източника, напр. "44 € - 86,06 лв." или "няма" */
+  /** Пълна стойност като в източника, напр. "44 €" или "няма" */
   value: string;
 };
 
@@ -156,15 +156,15 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     id: "std-2pane-1500-1400",
     diagram: PVC_FIRST_CARD_1500_1400_DIAGRAM,
     dimensionsDisplay: "1500 mm × 1400 mm",
-    vivaWithInstall: "260 € - 508,52 лв.",
-    vivaWithoutInstall: "190 € - 371,61 лв.",
-    aluplastWithInstall: "280 € - 547,63 лв.",
-    aluplastWithoutInstall: "220 € - 430,28 лв.",
+    vivaWithInstall: "260 €",
+    vivaWithoutInstall: "190 €",
+    aluplastWithInstall: "280 €",
+    aluplastWithoutInstall: "220 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "23 € - 44,98 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "30 € - 58,67 лв." },
-      { label: "комарник на панти", value: "35 € - 68,45 лв." },
-      { label: "ролетен комарник", value: "75 € - 146,69 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "23 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "30 €" },
+      { label: "комарник на панти", value: "35 €" },
+      { label: "ролетен комарник", value: "75 €" },
     ],
   },
   {
@@ -177,15 +177,15 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       panels: [{ type: "opening", openingStyle: "tilt-turn" }, { type: "fixed" }],
     },
     dimensionsDisplay: "2050 mm × 1350 mm",
-    vivaWithInstall: "310 € - 606,31 лв.",
-    vivaWithoutInstall: "220 € - 430,28 лв.",
-    aluplastWithInstall: "340 € - 664,98 лв.",
-    aluplastWithoutInstall: "250 € - 488,96 лв.",
+    vivaWithInstall: "310 €",
+    vivaWithoutInstall: "220 €",
+    aluplastWithInstall: "340 €",
+    aluplastWithoutInstall: "250 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 € - 62,59 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 € - 82,14 лв." },
-      { label: "комарник на панти", value: "34 € - 66,50 лв." },
-      { label: "ролетен комарник", value: "72 € - 140,82 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "комарник на панти", value: "34 €" },
+      { label: "ролетен комарник", value: "72 €" },
     ],
   },
   {
@@ -197,15 +197,15 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       panels: [{ type: "fixed" }, { type: "opening", openingStyle: "tilt-turn" }, { type: "fixed" }],
     },
     dimensionsDisplay: "2050 mm × 1350 mm",
-    vivaWithInstall: "320 € - 625,87 лв.",
-    vivaWithoutInstall: "240 € - 469,40 лв.",
-    aluplastWithInstall: "360 € - 704,10 лв.",
-    aluplastWithoutInstall: "270 € - 528,07 лв.",
+    vivaWithInstall: "320 €",
+    vivaWithoutInstall: "240 €",
+    aluplastWithInstall: "360 €",
+    aluplastWithoutInstall: "270 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 € - 62,59 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 € - 82,14 лв." },
-      { label: "комарник на панти", value: "34 € - 66,50 лв." },
-      { label: "ролетен комарник", value: "72 € - 140,82 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "комарник на панти", value: "34 €" },
+      { label: "ролетен комарник", value: "72 €" },
     ],
   },
   {
@@ -221,15 +221,15 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       ],
     },
     dimensionsDisplay: "2050 mm × 1350 mm",
-    vivaWithInstall: "370 € - 723,66 лв.",
-    vivaWithoutInstall: "280 € - 547,63 лв.",
-    aluplastWithInstall: "420 € - 821,45 лв.",
-    aluplastWithoutInstall: "330 € - 645,42 лв.",
+    vivaWithInstall: "370 €",
+    vivaWithoutInstall: "280 €",
+    aluplastWithInstall: "420 €",
+    aluplastWithoutInstall: "330 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 € - 62,59 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 € - 82,14 лв." },
-      { label: "комарник на панти", value: "34 € - 66,50 лв." },
-      { label: "ролетен комарник", value: "72 € - 140,82 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "комарник на панти", value: "34 €" },
+      { label: "ролетен комарник", value: "72 €" },
     ],
   },
   {
@@ -246,15 +246,15 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       ],
     },
     dimensionsDisplay: "3300 mm × 1600 mm",
-    vivaWithInstall: "610 € - 1193,06 лв.",
-    vivaWithoutInstall: "440 € - 860,57 лв.",
-    aluplastWithInstall: "670 € - 1310,41 лв.",
-    aluplastWithoutInstall: "500 € - 977,92 лв.",
+    vivaWithInstall: "610 €",
+    vivaWithoutInstall: "440 €",
+    aluplastWithInstall: "670 €",
+    aluplastWithoutInstall: "500 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "52 € - 101,70 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "67 € - 131,04 лв." },
-      { label: "комарник на панти", value: "39 € - 76,28 лв." },
-      { label: "ролетен комарник", value: "83 € - 162,33 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "52 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "67 €" },
+      { label: "комарник на панти", value: "39 €" },
+      { label: "ролетен комарник", value: "83 €" },
     ],
   },
   {
@@ -270,30 +270,30 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       ],
     },
     dimensionsDisplay: "2800 mm × 1700 mm",
-    vivaWithInstall: "550 € - 1075,71 лв.",
-    vivaWithoutInstall: "400 € - 782,33 лв.",
-    aluplastWithInstall: "610 € - 1193,06 лв.",
-    aluplastWithoutInstall: "460 € - 899,68 лв.",
+    vivaWithInstall: "550 €",
+    vivaWithoutInstall: "400 €",
+    aluplastWithInstall: "610 €",
+    aluplastWithoutInstall: "460 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "44 € - 86,06 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "57 € - 111,48 лв." },
-      { label: "комарник на панти", value: "38 € - 74,32 лв." },
-      { label: "ролетен комарник", value: "80 € - 156,47 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "44 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "57 €" },
+      { label: "комарник на панти", value: "38 €" },
+      { label: "ролетен комарник", value: "80 €" },
     ],
   },
   {
     id: "l-door-window",
     diagram: PVC_L_DOOR_PAIR_DIAGRAM,
     dimensionsDisplay: PVC_L_DOOR_PAIR_DIMENSIONS_DISPLAY,
-    vivaWithInstall: "390 € - 762,77 лв.",
-    vivaWithoutInstall: "290 € - 567,19 лв.",
-    aluplastWithInstall: "440 € - 860,57 лв.",
-    aluplastWithoutInstall: "330 € - 645,42 лв.",
+    vivaWithInstall: "390 €",
+    vivaWithoutInstall: "290 €",
+    aluplastWithInstall: "440 €",
+    aluplastWithoutInstall: "330 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "22 € - 43,06 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "28 € - 54,76 лв." },
-      { label: "комарник на панти", value: "69 € - 134,95 лв." },
-      { label: "комарник плисе", value: "197 € - 385,30 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "22 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "28 €" },
+      { label: "комарник на панти", value: "69 €" },
+      { label: "комарник плисе", value: "197 €" },
     ],
   },
   {
@@ -301,53 +301,53 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     diagram: PVC_L_DOOR_TRIPLE_DIAGRAM,
     dimensionsDisplay:
       "Вертикална част (врата): 700×2250 mm. Хоризонтална част (двоен прозорец): 2050×1350 mm. Обща ширина: 2750 mm.",
-    vivaWithInstall: "540 € - 1056,15 лв.",
-    vivaWithoutInstall: "400 € - 782,33 лв.",
-    aluplastWithInstall: "600 € - 1173,50 лв.",
-    aluplastWithoutInstall: "460 € - 899,68 лв.",
+    vivaWithInstall: "540 €",
+    vivaWithoutInstall: "400 €",
+    aluplastWithInstall: "600 €",
+    aluplastWithoutInstall: "460 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "32 € - 62,59 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 € - 82,14 лв." },
-      { label: "комарник на панти", value: "34 € - 66,50 лв." },
-      { label: "ролетен комарник", value: "72 € - 140,82 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "32 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "42 €" },
+      { label: "комарник на панти", value: "34 €" },
+      { label: "ролетен комарник", value: "72 €" },
     ],
   },
   {
     id: "single-door-700-2000",
     diagram: PVC_FIRST_CARD_LEFT_PANE_ONLY_DIAGRAM,
     dimensionsDisplay: "700 mm × 2000 mm",
-    vivaWithInstall: "210 € - 410,72 лв.",
-    vivaWithoutInstall: "170 € - 332,49 лв.",
-    aluplastWithInstall: "240 € - 469,40 лв.",
-    aluplastWithoutInstall: "190 € - 371,61 лв.",
+    vivaWithInstall: "210 €",
+    vivaWithoutInstall: "170 €",
+    aluplastWithInstall: "240 €",
+    aluplastWithoutInstall: "190 €",
     accessories: [
       { label: "вътрешен PVC перваз 200 мм.", value: "няма" },
       { label: "външен ал.перваз (козирка) 200 мм.", value: "няма" },
-      { label: "комарник на панти", value: "65 € - 127,13 лв." },
-      { label: "комарник плисе", value: "178 € - 348,14 лв." },
+      { label: "комарник на панти", value: "65 €" },
+      { label: "комарник плисе", value: "178 €" },
     ],
   },
   {
     id: "square-500-500",
     diagram: PVC_STD_2PANE_1500_1400_DIAGRAM,
     dimensionsDisplay: "500 mm × 500 mm",
-    vivaWithInstall: "130 € - 254,26 лв.",
-    vivaWithoutInstall: "80 € - 156,47 лв.",
-    aluplastWithInstall: "140 € - 273,82 лв.",
-    aluplastWithoutInstall: "90 € - 176,02 лв.",
+    vivaWithInstall: "130 €",
+    vivaWithoutInstall: "80 €",
+    aluplastWithInstall: "140 €",
+    aluplastWithoutInstall: "90 €",
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм.", value: "8 € - 15,69 лв." },
-      { label: "външен ал.перваз (козирка) 200 мм.", value: "10 € - 19,56 лв." },
-      { label: "комарник на панти", value: "19 € - 37,16 лв." },
-      { label: "ролетен комарник", value: "46 € - 89,97 лв." },
+      { label: "вътрешен PVC перваз 200 мм.", value: "8 €" },
+      { label: "външен ал.перваз (козирка) 200 мм.", value: "10 €" },
+      { label: "комарник на панти", value: "19 €" },
+      { label: "ролетен комарник", value: "46 €" },
     ],
   },
 ];
 
 export const PVC_GLAZING_SURCHARGES = [
-  { label: "бяло/Ка 24 мм.", value: "+ (5 €/m² - 9,78 лв./м²)" },
-  { label: "4 сезона/бяло 24 мм.", value: "+ (7 €/m² - 13,69 лв./м²)" },
-  { label: "4 сезона/бяло/Ка 32 мм.", value: "+ (42 €/m² - 82,14 лв./м²)" },
+  { label: "бяло/Ка 24 мм.", value: "+ 5 €/м²" },
+  { label: "4 сезона/бяло 24 мм.", value: "+ 7 €/м²" },
+  { label: "4 сезона/бяло/Ка 32 мм.", value: "+ 42 €/м²" },
 ] as const;
 
 export const PVC_COLOR_SURCHARGES = [
@@ -355,14 +355,14 @@ export const PVC_COLOR_SURCHARGES = [
   { brand: "ALUPLAST", value: "+30%" },
 ] as const;
 
-export const PVC_TWO_WAY_MECHANISM = "20 € - 39,12 лв.";
+export const PVC_TWO_WAY_MECHANISM = "20 €";
 
 export const PVC_PRICE_INCLUDES =
   "ДДС, вземане на размери, монтаж, демонтаж на старата дървена дограма, бял ПВЦ профил, стъклопакет Бяло/Бяло-24мм, обков Сигения, отстъпки – 7% + 5% за авансово плащане на цялата сума.";
 
 export const PVC_NOTES = [
   "*транспортът е безплатен в границите на гр.София при поръчка на дограма",
-  "*извън рамките на гр.София таксата за транспорт е 0,60 €/км. (1,17 лв./км.). Разстоянието се измерва от метростанция СЕРДИКА.",
+  "*извън рамките на гр.София таксата за транспорт е 0,60 €/км. Разстоянието се измерва от метростанция СЕРДИКА.",
 ] as const;
 
 export const PVC_COLOR_SWATCHES = [

@@ -151,9 +151,6 @@ export function StaklopaketiPriceTable() {
                           <th className="border-l border-slate-200 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 tabular-nums">
                             €/м²
                           </th>
-                          <th className="border-l border-slate-200 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 tabular-nums">
-                            лв./м²
-                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -167,10 +164,7 @@ export function StaklopaketiPriceTable() {
                               {row.name}
                             </td>
                             <td className="border-l border-slate-100 px-4 py-2.5 text-center text-[13px] tabular-nums font-semibold text-slate-900">
-                              {row.eur.toFixed(2)} €
-                            </td>
-                            <td className="border-l border-slate-100 px-4 py-2.5 text-center text-[13px] tabular-nums text-slate-600">
-                              {row.bgn.toFixed(2)} лв.
+                              {row.eur.toFixed(2).replace(".", ",")} €
                             </td>
                           </tr>
                         ))}

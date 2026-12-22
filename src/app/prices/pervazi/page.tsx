@@ -9,9 +9,6 @@ import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { SITE } from "@/content/site";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pervazi"];
-const EUR_BGN = 1.956;
-const fmtBgn = (eur: number) => (eur * EUR_BGN).toFixed(2);
-
 // ── Price data ────────────────────────────────────────────────────────────────
 
 const PVC_WIDTHS = ["до 190 мм.", "200 мм.", "250 мм.", "300 мм."];
@@ -35,13 +32,13 @@ function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; ro
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className={headerBg === "white" ? "bg-white" : "bg-slate-50"}>
-            <th className="whitespace-nowrap border-b border-r border-slate-200 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <th className="whitespace-nowrap border-b border-r border-slate-200 px-2 sm:px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               Ширина
             </th>
             {widths.map((w) => (
               <th
                 key={w}
-                className="border-b border-r border-slate-200 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
+                className="border-b border-r border-slate-200 px-2 sm:px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
               >
                 {w}
               </th>
@@ -54,13 +51,12 @@ function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; ro
               key={row.label}
               className={ri < rows.length - 1 ? "border-b border-slate-200" : ""}
             >
-              <td className="whitespace-nowrap border-r border-slate-200 px-4 py-3 text-xs font-semibold text-slate-700">
+              <td className="whitespace-nowrap border-r border-slate-200 px-2 sm:px-4 py-3 text-xs font-semibold text-slate-700">
                 {row.label}
               </td>
               {row.eurs.map((e, i) => (
-                <td key={i} className="border-r border-slate-200 px-4 py-2.5 text-center tabular-nums last:border-r-0">
-                  <span className="block font-semibold text-slate-900">{e} €/м.</span>
-                  <span className="block text-xs text-slate-500">{fmtBgn(e)} лв./м.</span>
+                <td key={i} className="border-r border-slate-200 px-1.5 sm:px-4 py-2.5 text-center tabular-nums last:border-r-0">
+                  <span className="block whitespace-nowrap font-semibold text-slate-900">{e} €/м</span>
                 </td>
               ))}
             </tr>
@@ -140,7 +136,7 @@ export default function PervaziKozirkiPricesPage() {
           <PriceTable widths={PVC_WIDTHS} rows={PVC_ROWS} />
 
           <p className="mt-4 text-sm text-slate-600">
-            * Цената на комплект капачки за PVC перваз е <span className="font-semibold">5 € / 9.78 лв.</span>
+            * Цената на комплект капачки за PVC перваз е <span className="font-semibold">5 €</span>
           </p>
         </div>
       </section>
@@ -242,15 +238,15 @@ export default function PervaziKozirkiPricesPage() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Монтаж на алуминиеви поли" tone="teal">
-              <p>Снемане на размери: <span className="font-semibold">20 € / 39.12 лв.</span></p>
+              <p>Снемане на размери: <span className="font-semibold">20 €</span></p>
               <p className="mt-2">Транспорт в София:</p>
-              <p className="mt-1 font-semibold">20 € / 39.12 лв. за цялата поръчка</p>
-              <p className="mt-2">Монтаж: <span className="font-semibold">10 €/л.м. / 19.56 лв./л.м.</span></p>
+              <p className="mt-1 font-semibold">20 € за цялата поръчка</p>
+              <p className="mt-2">Монтаж: <span className="font-semibold">10 €/л.м.</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Допълнителни услуги" tone="amber">
-              <p>Рязане под 45°: <span className="font-semibold">30 € / 58.67 лв.</span></p>
-              <p className="mt-2">Сваляне и монтаж на стъклопакет до 1.5 кв.м.: <span className="font-semibold">20 €/бр. / 39.12 лв./бр.</span></p>
-              <p className="mt-2">Сваляне и монтаж на стъклопакет над 1.5 кв.м.: <span className="font-semibold">40 €/бр. / 78.23 лв./бр.</span></p>
+              <p>Рязане под 45°: <span className="font-semibold">30 €</span></p>
+              <p className="mt-2">Сваляне и монтаж на стъклопакет до 1.5 кв.м.: <span className="font-semibold">20 €/бр.</span></p>
+              <p className="mt-2">Сваляне и монтаж на стъклопакет над 1.5 кв.м.: <span className="font-semibold">40 €/бр.</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Поръчки без монтаж" tone="slate">
               <p>
@@ -319,7 +315,7 @@ export default function PervaziKozirkiPricesPage() {
             <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
               <li>* Транспортът е безплатен в границите на гр. София при поръчка с монтаж.</li>
               <li>
-                * Извън рамките на гр. София таксата за транспорт е 0.60 €/км. (1.17 лв./км.). Разстоянието се измерва
+                * Извън рамките на гр. София таксата за транспорт е 0,60 €/км. Разстоянието се измерва
                 от метростанция СЕРДИКА.
               </li>
             </ul>

@@ -161,8 +161,6 @@ const TYPE_LABELS: Record<NetType, string> = {
   plisse2: "Комарник двустранно плисе",
 };
 
-const EUR_BGN = 1.956;
-
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 function roundUp(val: number, steps: readonly number[]): number | null {
@@ -218,10 +216,6 @@ function getBasePrice(tp: NetType, wv: number, hv: number): PriceResult {
     return { price: PLISSE2_DATA.table[rh][PLISSE2_DATA.wSteps.indexOf(rw)], rw, rh };
   }
   return { err: "Непознат вид комарник." };
-}
-
-function fmtLv(eur: number): string {
-  return `${(eur * EUR_BGN).toFixed(2)} лв.`;
 }
 
 // ── Sub-components ────────────────────────────────────────────────────────────
@@ -439,7 +433,7 @@ export function KomarnitsiKalkulator() {
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.hInput}${hRound}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.qty}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;">${item.unitPrice} €</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${item.price} €<br><span style="color:#888;font-size:11px;font-weight:400;">${fmtLv(item.price)}</span></td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${item.price} €</td>
         </tr>`;
       })
       .join("");
@@ -478,7 +472,6 @@ ${servicesSection}
 <div style="margin-top:20px;border-top:2px solid #143e4a;padding-top:14px;text-align:right;">
   <div style="font-size:12px;color:#555;margin-bottom:4px;">Обща сума (${pieces} бр. комарници)</div>
   <div style="font-size:32px;font-weight:700;color:#143e4a;line-height:1;">${grand} €</div>
-  <div style="font-size:16px;color:#555;margin-top:4px;">${fmtLv(grand)}</div>
 </div>
 <div style="margin-top:24px;font-size:11px;color:#777;line-height:1.6;border-top:1px solid #eee;padding-top:12px;">
   Забележка: При закръгляне на размерите нагоре стойностите „табл." показват таблично закръгления размер, по който е определена цената. Цените са с включен ДДС. Офертата е изготвена на ${dateStr} в ${timeStr}.
@@ -672,7 +665,6 @@ ${servicesSection}
                       </div>
                       <div className="text-right">
                         <p className="text-2xl font-bold tabular-nums text-accent-dark">{preview.total} €</p>
-                        <p className="text-xs text-slate-500">{fmtLv(preview.total ?? 0)}</p>
                       </div>
                     </div>
                   )}
@@ -735,7 +727,6 @@ ${servicesSection}
                       </div>
                       <div className="text-right">
                         <p className="text-lg font-bold tabular-nums text-accent-dark">{item.price} €</p>
-                        <p className="text-xs text-slate-400">{fmtLv(item.price)}</p>
                       </div>
                       <button
                         type="button"
@@ -849,7 +840,6 @@ ${servicesSection}
                 <hr className="border-white/20" />
                 <div className="mt-3 flex items-baseline gap-3 flex-wrap">
                   <span className="text-4xl font-bold tabular-nums text-white">{totals.grand} €</span>
-                  <span className="text-lg text-white/70">({fmtLv(totals.grand)})</span>
                 </div>
               </div>
             )}

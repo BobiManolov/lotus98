@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
+import { CookieConsent } from "@/components/CookieConsent";
 import { FloatingPhoneButton } from "@/components/FloatingPhoneButton";
 import { SiteShell } from "@/components/SiteShell";
 import { SITE } from "@/content/site";
@@ -53,6 +54,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col antialiased">
         <SiteShell>{children}</SiteShell>
         <FloatingPhoneButton />
+        <CookieConsent />
       </body>
     </html>
   );

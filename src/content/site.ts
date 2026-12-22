@@ -12,9 +12,7 @@ export const EXTERNAL = {
   home: "https://lotos98.eu/",
   pvcCalculator: "/prices/pvc-dograma",
   prices: "/prices",
-  privacy: "https://lotos98.eu/privacy-policy/",
-  terms: "https://lotos98.eu/terms-of-use/",
-  cookie: "https://lotos98.eu/cookie-policy/",
+  // Правните страници вече са част от сайта — виж LEGAL_ROUTES в @/content/legal.
 } as const;
 
 export const NAV = {

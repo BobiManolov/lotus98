@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { EXTERNAL, SITE } from "@/content/site";
+import { CookieSettingsLink } from "@/components/CookieSettingsButton";
+import { LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
+import { SITE } from "@/content/site";
 
 function PhoneIcon({ className }: { className?: string }) {
   return (
@@ -176,24 +178,28 @@ export function SiteFooter() {
             © 2026 Лотос 98 ООД. Всички права запазени.
           </p>
           <nav
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-white sm:justify-end sm:text-sm"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-white/80 sm:justify-end sm:text-[0.8125rem]"
             aria-label="Правна информация"
           >
-            <a href={EXTERNAL.privacy} className="hover:underline">
-              Политика за поверителност
-            </a>
+            <Link href={LEGAL_ROUTES.privacy} className="transition hover:text-white hover:underline">
+              {LEGAL_LABELS.privacy}
+            </Link>
             <span className="text-white/35" aria-hidden>
               |
             </span>
-            <a href={EXTERNAL.terms} className="hover:underline">
-              Условия за ползване
-            </a>
+            <Link href={LEGAL_ROUTES.terms} className="transition hover:text-white hover:underline">
+              {LEGAL_LABELS.terms}
+            </Link>
             <span className="text-white/35" aria-hidden>
               |
             </span>
-            <a href={EXTERNAL.cookie} className="hover:underline">
-              Бисквитки
-            </a>
+            <Link href={LEGAL_ROUTES.cookies} className="transition hover:text-white hover:underline">
+              {LEGAL_LABELS.cookies}
+            </Link>
+            <span className="text-white/35" aria-hidden>
+              |
+            </span>
+            <CookieSettingsLink className="transition hover:text-white hover:underline" />
           </nav>
         </div>
       </div>

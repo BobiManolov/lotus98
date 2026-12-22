@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { MapEmbed } from "@/components/MapEmbed";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SITE } from "@/content/site";
 
@@ -8,21 +9,6 @@ export const metadata: Metadata = {
   title: "Контакти",
   description: `Офис Лозенец и производствена база Горни Лозен — телефон, имейл, работно време, ${SITE.name}.`,
 };
-
-function MapEmbed({ query, label }: { query: string; label: string }) {
-  const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
-  return (
-    <div className="flex h-full min-h-64 flex-col overflow-hidden rounded-2xl border border-slate-200 shadow-sm lg:min-h-0">
-      <iframe
-        title={label}
-        src={src}
-        className="h-full min-h-64 w-full flex-1 border-0 grayscale-[20%] lg:min-h-0"
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
-    </div>
-  );
-}
 
 export default function ContactPage() {
   return (

@@ -703,7 +703,7 @@ ${servicesSection}
                 <ul className="space-y-0 divide-y divide-slate-100">
                   {basket.map((item, i) => (
                     <li key={item.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
-                      <span className="mt-0.5 flex h-6 w-6 min-w-6 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">
+                      <span className="mt-0.5 flex h-6 w-6 min-w-6 items-center justify-center rounded-full bg-accent-dark text-xs font-semibold text-white">
                         {i + 1}
                       </span>
                       <div className="min-w-0 flex-1">
@@ -931,7 +931,7 @@ ${servicesSection}
                 },
               ].map((step) => (
                 <div key={step.n} className="flex gap-4">
-                  <span className="flex h-7 w-7 min-w-7 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">
+                  <span className="flex h-7 w-7 min-w-7 items-center justify-center rounded-full bg-accent-dark text-xs font-semibold text-white">
                     {step.n}
                   </span>
                   <div>

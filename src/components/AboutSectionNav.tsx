@@ -61,7 +61,7 @@ export function AboutSectionNav({ items }: { items: readonly AboutSectionNavItem
                     pillBase,
                     "px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm",
                     "border-slate-200/65 bg-white/90 text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.06)]",
-                    "motion-safe:hover:scale-[1.03] motion-reduce:hover:scale-100 hover:border-slate-200/45 hover:bg-slate-100 hover:text-accent motion-safe:active:scale-[0.99]",
+                    "motion-safe:hover:scale-[1.03] motion-reduce:hover:scale-100 hover:border-slate-200/45 hover:bg-slate-100 hover:text-accent-dark motion-safe:active:scale-[0.99]",
                     active
                       ? "border-accent/35 bg-accent/[0.11] text-accent-dark shadow-[0_2px_8px_-2px_rgba(14,162,201,0.22)] motion-safe:hover:scale-100 hover:border-accent/40 hover:bg-accent/[0.14] hover:text-accent-dark"
                       : "",

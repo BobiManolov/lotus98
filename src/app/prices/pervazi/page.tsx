@@ -217,7 +217,7 @@ export default function PervaziKozirkiPricesPage() {
                   <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
                     <p className="text-[13px] text-slate-600">
                       За цени на козирки —{" "}
-                      <Link href="/kontakti" className="font-semibold text-accent hover:underline">
+                      <Link href="/kontakti" className="font-semibold text-accent-dark hover:underline">
                         свържете се с нас
                       </Link>
                       .
@@ -259,7 +259,7 @@ export default function PervaziKozirkiPricesPage() {
               </p>
               <p className="mt-2">
                 Позвънете за наличност:{" "}
-                <a href="tel:0899859276" className="font-semibold hover:underline">
+                <a href="tel:+359899859276" className="font-semibold hover:underline">
                   0899 859 276
                 </a>
               </p>
@@ -326,7 +326,7 @@ export default function PervaziKozirkiPricesPage() {
           </div>
 
           <p className="mt-8 text-center">
-            <Link href="/prices" className="text-sm font-semibold text-accent transition-colors hover:underline">
+            <Link href="/prices" className="text-sm font-semibold text-accent-dark transition-colors hover:underline">
               ← Към всички категории цени
             </Link>
           </p>

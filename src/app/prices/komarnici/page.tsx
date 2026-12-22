@@ -260,7 +260,7 @@ export default function KomahniciPricesPage() {
           </div>
 
           <p className="mt-8 text-center">
-            <Link href="/prices" className="text-sm font-semibold text-accent transition-colors hover:underline">
+            <Link href="/prices" className="text-sm font-semibold text-accent-dark transition-colors hover:underline">
               ← Към всички категории цени
             </Link>
           </p>

@@ -5,7 +5,7 @@ import { HERO } from "@/content/site";
 export function HomeHero() {
   return (
     <section
-      className="relative isolate flex h-[440px] max-h-[440px] w-full max-w-full shrink-0 flex-col overflow-hidden bg-transparent"
+      className="relative isolate flex min-h-[440px] w-full max-w-full shrink-0 flex-col overflow-hidden bg-transparent lg:h-[440px] lg:max-h-[440px]"
       aria-labelledby="hero-brand"
     >
       <div
@@ -25,11 +25,11 @@ export function HomeHero() {
         <div className="absolute inset-0 min-h-full min-w-full bg-[radial-gradient(100%_65%_at_20%_15%,rgba(14,162,201,0.14),transparent_60%)]" />
       </div>
 
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-0">
         <div className="mx-auto w-full max-w-5xl text-center">
           <h1
             id="hero-brand"
-            className="text-[48px] font-bold leading-[1.06] tracking-tight text-white"
+            className="text-[32px] font-bold leading-[1.12] sm:text-[40px] lg:text-[48px] lg:leading-[1.06] tracking-tight text-white"
           >
             Качествена дограма директно от производител
           </h1>
@@ -37,7 +37,7 @@ export function HomeHero() {
             Алуминиева и PVC дограма, комарници и щори. Производство, доставка и монтаж в София.
           </p>
 
-          <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="mx-auto mt-8 flex max-w-[17.5rem] flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center">
             <Link
               href={HERO.secondaryCta.href}
               className="inline-flex min-h-11 min-w-[10.5rem] items-center justify-center rounded-md bg-brand-800 px-5 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-900"

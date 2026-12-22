@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { SITE } from "@/content/site";
+import { EXTERNAL, SITE } from "@/content/site";
 
 type ProductDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -68,7 +68,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
             {detail.placeholder}
           </p>
-          <Link href="/produkti" className="mt-8 inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+          <Link href="/produkti" className="mt-8 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
             Към всички продукти →
           </Link>
         </div>
@@ -324,7 +324,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </section>
 
             <div className="pt-1">
-              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Към всички продукти →
               </Link>
             </div>
@@ -590,7 +590,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </section>
 
             <div className="pt-1">
-              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Към всички продукти →
               </Link>
             </div>
@@ -651,7 +651,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Калкулатор за комарници
                 </Link>
               </div>
-              <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Запитване за оферта →
               </Link>
             </div>
@@ -852,7 +852,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </section>
 
             <div className="pt-1">
-              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Към всички продукти →
               </Link>
             </div>
@@ -898,7 +898,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Запитване за оферта
                 </Link>
               </div>
-              <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Запитване за оферта →
               </Link>
             </div>
@@ -1045,7 +1045,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </section>
 
             <div className="pt-1">
-              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Към всички продукти →
               </Link>
             </div>
@@ -1293,7 +1293,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </section>
 
             <div className="pt-1">
-              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+              <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Към всички продукти →
               </Link>
             </div>
@@ -1327,14 +1327,16 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               >
                 Цени
               </Link>
-              <Link
-                href="/pvc-kalkulator"
+              <a
+                href={EXTERNAL.pvcCalculator}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
               >
                 PVC калкулатор
-              </Link>
+              </a>
             </div>
-            <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+            <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
               Запитване за оферта →
             </Link>
             <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Основни предимства на PVC дограмата">
@@ -1542,18 +1544,20 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               >
                 Цени
               </Link>
-              <Link
-                href="/pvc-kalkulator"
+              <a
+                href={EXTERNAL.pvcCalculator}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
               >
                 PVC калкулатор
-              </Link>
+              </a>
             </div>
             </div>
           </section>
 
           <div className="pt-1">
-            <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent transition-colors hover:underline">
+            <Link href="/produkti" className="inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
               Към всички продукти →
             </Link>
           </div>

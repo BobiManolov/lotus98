@@ -22,7 +22,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-5 md:grid-cols-3">
             <a
-              href="tel:0894724164"
+              href="tel:+359894724164"
               className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff1ec] text-[#c2410c]">
@@ -36,7 +36,7 @@ export default function ContactPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Телефон</h3>
+              <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Телефон</h2>
               <p className="mt-2">
                 <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg font-semibold text-[#1e4d5e]">0894 724 164</span>
               </p>
@@ -53,7 +53,7 @@ export default function ContactPage() {
                   <path d="m5 8 7 5 7-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Имейл</h3>
+              <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Имейл</h2>
               <p className="mt-2">
                 <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg font-semibold text-[#1e4d5e]">office@lotos98.eu</span>
               </p>
@@ -61,7 +61,7 @@ export default function ContactPage() {
             </a>
 
             <a
-              href="viber://chat?number=0894724164"
+              href="viber://chat?number=%2B359894724164"
               className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
@@ -76,7 +76,7 @@ export default function ContactPage() {
                   <path d="M9.5 10.2h5M9.5 13h3.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                 </svg>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Viber</h3>
+              <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Viber</h2>
               <p className="mt-2">
                 <span className="inline-flex rounded-full bg-[#f3e8ff] px-4 py-1.5 text-lg font-semibold text-[#7c3aed]">Пишете ни във Viber</span>
               </p>

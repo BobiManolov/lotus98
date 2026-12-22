@@ -51,7 +51,7 @@ export function CookieConsent() {
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
             Използваме само необходими бисквитки за работата на сайта. С Ваше съгласие зареждаме и
             вградени карти на Google.{" "}
-            <Link href={LEGAL_ROUTES.cookies} className="text-accent underline hover:text-accent-dark">
+            <Link href={LEGAL_ROUTES.cookies} className="text-accent-dark underline hover:text-brand-800">
               Политика за бисквитки
             </Link>
           </p>

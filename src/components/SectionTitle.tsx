@@ -26,7 +26,7 @@ export function SectionTitle({
   return (
     <div className={`max-w-3xl ${alignClass}`}>
       {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+        <p className="text-sm font-semibold uppercase tracking-wider text-accent-dark">
           {eyebrow}
         </p>
       ) : null}

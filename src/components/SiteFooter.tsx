@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CurrentYear } from "@/components/CurrentYear";
 import { CookieSettingsLink } from "@/components/CookieSettingsButton";
 import { LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
 import { SITE } from "@/content/site";
@@ -171,11 +172,14 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar: на малки екрани pb-24 оставя място за кръглите бутони (56 px + 24 px от долния ръб) */}
       <div className="border-t border-white/10 bg-brand-950">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10 xl:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 pb-24 pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10 lg:pb-6 xl:px-12">
           <p className="text-center text-xs text-white sm:text-left sm:text-sm">
-            © 2026 Лотос 98 ООД. Всички права запазени.
+            © <CurrentYear buildYear={new Date().getFullYear()} /> {SITE.name}. Всички права запазени.
+            <span className="mt-1 block text-white/80">
+              ЕИК {SITE.eik} · ДДС № {SITE.vat}
+            </span>
           </p>
           <nav
             className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-white/80 sm:justify-end sm:text-[0.8125rem]"

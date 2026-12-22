@@ -169,7 +169,7 @@ export default function StaklopaketiPricesPage() {
           <p className="mt-8 text-center">
             <Link
               href="/prices"
-              className="text-sm font-semibold text-accent transition-colors hover:underline"
+              className="text-sm font-semibold text-accent-dark transition-colors hover:underline"
             >
               ← Към всички категории цени
             </Link>

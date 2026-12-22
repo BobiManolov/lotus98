@@ -128,7 +128,7 @@ export default function ShtoriPricesPage() {
               </p>
               <p className="mt-2">
                 Позвънете за информация:{" "}
-                <a href="tel:0899859276" className="font-semibold hover:underline">
+                <a href="tel:+359899859276" className="font-semibold hover:underline">
                   0899 859 276
                 </a>
               </p>
@@ -144,7 +144,7 @@ export default function ShtoriPricesPage() {
           </div>
 
           <p className="mt-8 text-center">
-            <Link href="/prices" className="text-sm font-semibold text-accent transition-colors hover:underline">
+            <Link href="/prices" className="text-sm font-semibold text-accent-dark transition-colors hover:underline">
               ← Към всички категории цени
             </Link>
           </p>

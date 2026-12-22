@@ -16,7 +16,7 @@ export function HomeTrustStatement() {
           className="text-center text-[1.125rem] font-bold leading-snug tracking-tight text-slate-900 sm:text-xl md:text-2xl md:leading-tight lg:text-[1.65rem]"
         >
           С над{" "}
-          <span className="font-extrabold text-accent">25-годишен опит</span> в индустрията
+          <span className="font-extrabold text-accent-dark">25-годишен опит</span> в индустрията
         </p>
 
         <div className="mx-auto mt-6 max-w-xl text-center sm:mt-7 md:max-w-2xl">

@@ -24,7 +24,7 @@ function RelatedCard({ article }: { article: Article }) {
         <h3 className="text-lg font-bold leading-snug tracking-tight text-brand-900 sm:text-xl">
           {article.title}
         </h3>
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-accent">
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-accent-dark">
           Прочети повече
           <span
             aria-hidden

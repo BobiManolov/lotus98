@@ -169,7 +169,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </Link>
                   <a
                     href="tel:+359894724164"
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent transition hover:bg-accent hover:text-white"
+                    className="mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent-dark transition hover:bg-accent-dark hover:text-white"
                   >
                     <PhoneIcon className="h-5 w-5 shrink-0" />
                     0894 724 164
@@ -183,7 +183,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </p>
                   <Link
                     href="/za-nas"
-                    className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent-dark"
+                    className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-accent-dark px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
                   >
                     Научете повече →
                   </Link>
@@ -196,7 +196,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </p>
                   <Link
                     href="/prices"
-                    className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent transition hover:bg-accent hover:text-white"
+                    className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent-dark transition hover:bg-accent-dark hover:text-white"
                   >
                     Към цените →
                   </Link>

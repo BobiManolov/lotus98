@@ -223,7 +223,7 @@ export default function AboutPage() {
                 {i < ABOUT.timeline.steps.length - 1 ? (
                   <li
                     aria-hidden
-                    className="hidden h-[8.5rem] shrink-0 list-none items-center justify-center self-start px-2 text-3xl font-medium leading-none text-accent sm:text-4xl md:flex md:px-5 md:py-0"
+                    className="hidden h-[8.5rem] shrink-0 list-none items-center justify-center self-start px-2 text-3xl font-medium leading-none text-accent-dark sm:text-4xl md:flex md:px-5 md:py-0"
                   >
                     →
                   </li>
@@ -291,7 +291,7 @@ export default function AboutPage() {
                 {ABOUT.quality.bullets.map((line) => (
                   <li key={line} className="flex gap-3.5 text-left sm:gap-4">
                     <span
-                      className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent"
+                      className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/12 text-accent-dark"
                       aria-hidden
                     >
                       <IconCheck className="h-3.5 w-3.5" />

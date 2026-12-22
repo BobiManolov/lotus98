@@ -127,7 +127,7 @@ export default function CookiePolicyPage() {
       </LegalParagraph>
       <LegalParagraph>
         При въпроси относно тази политика ни пишете на{" "}
-        <a href={`mailto:${email}`} className="text-accent underline hover:text-accent-dark">
+        <a href={`mailto:${email}`} className="text-accent-dark underline hover:text-brand-800">
           {email}
         </a>
         .

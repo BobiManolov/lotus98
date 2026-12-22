@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
 
       <LegalHeading>1. Данни за администратора</LegalHeading>
       <LegalParagraph>
-        Лотос 98 ООД, с ЕИК 121711918, със седалище и адрес на управление: гр. София 1421, ж.к.
+        Лотос 98 ООД, с ЕИК {SITE.eik}, със седалище и адрес на управление: гр. София 1421, ж.к.
         Лозенец, ул. „Резньовете“ № 7, бл. 128, вх. В, ет. 2, България, е администратор на лични
         данни по смисъла на Общия регламент относно защитата на данните (GDPR) — Регламент (ЕС)
         2016/679 на Европейския парламент и на Съвета от 27 април 2016 г. относно защитата на
@@ -84,7 +84,7 @@ export default function PrivacyPolicyPage() {
       </LegalParagraph>
       <LegalParagraph>
         По всички въпроси относно Вашите лични данни можете да се свържете с нас на{" "}
-        <a href={`mailto:${email}`} className="text-accent underline hover:text-accent-dark">
+        <a href={`mailto:${email}`} className="text-accent-dark underline hover:text-brand-800">
           {email}
         </a>
         .
@@ -171,7 +171,7 @@ export default function PrivacyPolicyPage() {
           href="https://cpdp.bg/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent underline hover:text-accent-dark"
+          className="text-accent-dark underline hover:text-brand-800"
         >
           https://cpdp.bg/
         </a>

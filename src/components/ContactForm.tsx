@@ -241,7 +241,7 @@ export function ContactForm() {
       {status === "error" ? (
         <p className="text-center text-sm text-red-600">
           {errorText}{" "}
-          <a className="text-accent underline" href={`mailto:${CONTACTS.officeLozenets.email}`}>
+          <a className="text-accent-dark underline" href={`mailto:${CONTACTS.officeLozenets.email}`}>
             {CONTACTS.officeLozenets.email}
           </a>
         </p>

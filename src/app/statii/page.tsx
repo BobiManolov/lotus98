@@ -41,7 +41,7 @@ export default function ArticlesPage() {
                   <h2 className="text-lg font-bold leading-snug tracking-tight text-brand-900 sm:text-xl">
                     {article.title}
                   </h2>
-                  <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent">
+                  <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-dark">
                     Прочети повече
                     <span
                       aria-hidden

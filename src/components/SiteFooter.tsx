@@ -172,9 +172,9 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Bottom bar: pb-24 оставя място за кръглите бутони (56 px + 24 px от долния ръб) */}
+      {/* Bottom bar: място за кръглите бутони — отдолу на малки екрани, отдясно на компютър */}
       <div className="border-t border-white/10 bg-brand-950">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 pb-24 pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10 xl:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 pb-[84px] pt-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:pb-6 lg:pl-10 lg:pr-40 xl:pl-12 xl:pr-[max(3rem,calc(50rem-50vw))]">
           <p className="text-center text-xs text-white sm:text-left sm:text-sm">
             © <CurrentYear buildYear={new Date().getFullYear()} /> {SITE.name}. Всички права запазени.
             <span className="mt-1 block text-white/80">

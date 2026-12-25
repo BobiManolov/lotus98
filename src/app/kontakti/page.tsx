@@ -190,7 +190,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[#f8f9fa] py-8 sm:py-10">
+      <section id="zapitvane" className="scroll-mt-20 bg-[#f8f9fa] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="center" titleClassName="text-2xl font-bold tracking-tight text-[#1e2a3a] sm:text-3xl">
             Изпратете ни вашето запитване

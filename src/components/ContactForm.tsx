@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useIsHydrated } from "@/components/useConsent";
 import { CONTACTS } from "@/content/site";
 import {
   ACCEPT_ATTRIBUTE,
@@ -9,6 +10,7 @@ import {
   formatFileSize,
   validateFiles,
 } from "@/lib/contactUpload";
+import { clearInquiry, readInquiry, type Inquiry } from "@/lib/dogramaStorage";
 
 const FIELD_CLASS =
   "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-slate-900 outline-none ring-accent/30 transition focus:border-accent focus:ring-2";
@@ -29,7 +31,14 @@ function PaperclipIcon({ className }: { className?: string }) {
   );
 }
 
+/** Ако клиентът идва от калкулатора, формата се попълва с офертата му. */
 export function ContactForm() {
+  const hydrated = useIsHydrated();
+  return <Form key={hydrated ? "browser" : "server"} canPrefill={hydrated} />;
+}
+
+function Form({ canPrefill }: { canPrefill: boolean }) {
+  const [inquiry, setInquiry] = useState<Inquiry | null>(() => (canPrefill ? readInquiry() : null));
   const [status, setStatus] = useState<Status>("idle");
   const [errorText, setErrorText] = useState<string | null>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -66,6 +75,8 @@ export function ContactForm() {
 
       if (res.ok && data.ok) {
         setStatus("sent");
+        clearInquiry();
+        setInquiry(null);
         formEl.reset();
         setFiles([]);
         setFileErrors([]);
@@ -89,13 +100,33 @@ export function ContactForm() {
       onSubmit={onSubmit}
       className="space-y-4 rounded-2xl border border-slate-200 bg-card p-6 shadow-sm"
     >
+      {inquiry ? (
+        <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-sm leading-relaxed text-slate-800">
+          <p>
+            Попълнихме съобщението с офертата ви от калкулатора. Проверете го, допълнете името и имейла и натиснете
+            „Изпрати“.
+          </p>
+          <button
+            type="button"
+            className="mt-1 min-h-11 font-semibold text-accent-dark underline underline-offset-4"
+            onClick={() => {
+              clearInquiry();
+              setInquiry(null);
+            }}
+          >
+            Изчисти и напиши друго
+          </button>
+        </div>
+      ) : null}
       <div>
         <label htmlFor="name" className={LABEL_CLASS}>
           Име
         </label>
         <input
+          key={inquiry ? "filled" : "empty"}
           id="name"
           name="name"
+          defaultValue={inquiry?.name}
           required
           autoComplete="name"
           placeholder="Вашето име"
@@ -107,8 +138,10 @@ export function ContactForm() {
           Имейл
         </label>
         <input
+          key={inquiry ? "filled" : "empty"}
           id="email"
           name="email"
+          defaultValue={inquiry?.email}
           type="email"
           required
           autoComplete="email"
@@ -121,8 +154,10 @@ export function ContactForm() {
           Телефон
         </label>
         <input
+          key={inquiry ? "filled" : "empty"}
           id="phone"
           name="phone"
+          defaultValue={inquiry?.phone}
           type="tel"
           autoComplete="tel"
           placeholder="Вашият телефон"
@@ -133,7 +168,15 @@ export function ContactForm() {
         <label htmlFor="message" className={LABEL_CLASS}>
           Съобщение
         </label>
-        <textarea id="message" name="message" required rows={5} className={FIELD_CLASS} />
+        <textarea
+          key={inquiry ? "filled" : "empty"}
+          id="message"
+          name="message"
+          required
+          rows={inquiry ? 14 : 5}
+          defaultValue={inquiry?.message}
+          className={FIELD_CLASS}
+        />
       </div>
 
       {/* Прикачване на файлове */}

@@ -1,0 +1,324 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import type { DogramaColor } from "@/content/dogramaPrices";
+import { COLOR_LABELS } from "@/content/dogramaTexts";
+import { LEGAL_ROUTES } from "@/content/legal";
+import { TRANSPORT } from "@/content/site";
+import type { GlassId, TransportPlace } from "@/lib/dogramaCalc";
+import {
+  effectiveTransport,
+  euro,
+  MAX_TRIPS,
+  minTrips,
+  needsKilometers,
+  ROUNDING_NOTE,
+  TRANSPORT_FINAL,
+  transportPlaces,
+  tripsText,
+  type ClientForm,
+  type Offer,
+  type OfferDoc,
+  type TransportForm,
+} from "@/lib/dogramaOffer";
+import { NumberField, SECONDARY_BUTTON, SelectField, TextField } from "./fields";
+import { GlassSelect } from "./GlassFields";
+
+const PLACE_LABELS: Record<TransportPlace, string> = {
+  free: "София – безплатно",
+  none: "Без вземане на размери и без доставка",
+  measure: `София – размери и доставка (около ${TRANSPORT_FINAL.measure} на курс)`,
+  delivery: `София – само доставка (около ${TRANSPORT_FINAL.delivery} на курс)`,
+  outside: "Извън София",
+};
+
+export type BulkChange = { color: DogramaColor | ""; glass: GlassId | ""; install: "" | "yes" | "no" };
+
+const ITEM_BUTTON =
+  "inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:opacity-40";
+/** Бутони върху тъмното поле с общата сума. */
+const DARK_BUTTON =
+  "inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70";
+
+export function OfferPanel({
+  offer,
+  doc,
+  editingId,
+  busy,
+  message,
+  canSave,
+  onEdit,
+  onCopyItem,
+  onMove,
+  onRemove,
+  onClear,
+  onBulk,
+  onClient,
+  onTransport,
+  onPdf,
+  onPrint,
+  onCopyText,
+  onInquiry,
+}: {
+  offer: Offer;
+  doc: OfferDoc;
+  editingId: string | null;
+  busy: boolean;
+  message: string;
+  canSave: boolean;
+  onEdit: (id: string) => void;
+  onCopyItem: (id: string) => void;
+  onMove: (id: string, by: -1 | 1) => void;
+  onRemove: (id: string) => void;
+  onClear: () => void;
+  onBulk: (change: BulkChange) => void;
+  onClient: (patch: Partial<ClientForm>) => void;
+  onTransport: (patch: Partial<TransportForm>) => void;
+  onPdf: () => void;
+  onPrint: () => void;
+  onCopyText: () => void;
+  onInquiry: () => void;
+}) {
+  if (doc.items.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
+        <h2 className="text-xl font-bold text-slate-900">Вашата оферта</h2>
+        <p className="mx-auto mt-2 max-w-lg text-base text-slate-600">
+          Още няма изделия. Въведете размерите и натиснете „Добави в офертата“. Можете да съберете всички прозорци и врати в една оферта.
+        </p>
+      </div>
+    );
+  }
+
+  const transport = effectiveTransport(offer);
+  const trips = Array.from(
+    { length: MAX_TRIPS - minTrips(transport.place) + 1 },
+    (_, i) => i + minTrips(transport.place),
+  );
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+      <div className="space-y-5">
+        <section aria-labelledby="offer-items" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="offer-items" className="text-xl font-bold text-slate-900">
+              Вашата оферта
+            </h2>
+            <button type="button" onClick={onClear} className={ITEM_BUTTON}>
+              Изчисти всичко
+            </button>
+          </div>
+          <ol className="mt-4 divide-y divide-slate-200">
+            {doc.items.map((item, i) => (
+              <li key={item.id} className={`py-5 first:pt-0 last:pb-0 ${item.id === editingId ? "opacity-60" : ""}`}>
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="min-w-0 text-base font-bold text-slate-900">
+                    {i + 1}. {item.title}
+                  </h3>
+                  <p className="shrink-0 text-right">
+                    <span className="block text-lg font-bold tabular-nums text-accent-dark">{euro(item.price100)}</span>
+                    <span className="block text-sm tabular-nums text-slate-600">{euro(item.price50)} при 50%</span>
+                  </p>
+                </div>
+                <div className="mt-1.5 space-y-0.5 text-sm leading-snug text-slate-600">
+                  {item.lines.map((l) => (
+                    <p key={l} className="break-words">
+                      {l}
+                    </p>
+                  ))}
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className={ITEM_BUTTON} onClick={() => onEdit(item.id)} aria-label={`Редактирай изделие ${i + 1}`}>
+                    {item.id === editingId ? "Редактира се…" : "Редактирай"}
+                  </button>
+                  <button type="button" className={ITEM_BUTTON} onClick={() => onCopyItem(item.id)} aria-label={`Копирай изделие ${i + 1}`}>
+                    Копирай
+                  </button>
+                  <button type="button" className={ITEM_BUTTON} onClick={() => onRemove(item.id)} aria-label={`Изтрий изделие ${i + 1}`}>
+                    Изтрий
+                  </button>
+                  {doc.items.length > 1 ? (
+                    <>
+                      <button type="button" className={ITEM_BUTTON} disabled={i === 0} onClick={() => onMove(item.id, -1)} aria-label={`Премести изделие ${i + 1} нагоре`}>
+                        ↑
+                      </button>
+                      <button type="button" className={ITEM_BUTTON} disabled={i === doc.items.length - 1} onClick={() => onMove(item.id, 1)} aria-label={`Премести изделие ${i + 1} надолу`}>
+                        ↓
+                      </button>
+                    </>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {doc.items.length > 1 ? <BulkEditor onApply={onBulk} /> : null}
+        </section>
+
+        <section aria-labelledby="offer-transport" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
+          <h2 id="offer-transport" className="text-lg font-bold text-slate-900">
+            Транспорт
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <SelectField
+              label="Къде е обектът?"
+              value={transport.place}
+              onChange={(place) =>
+                onTransport({ place: place as TransportPlace, trips: String(minTrips(place as TransportPlace)) })
+              }
+            >
+              {transportPlaces(offer.items).map((p) => (
+                <option key={p} value={p}>
+                  {PLACE_LABELS[p]}
+                </option>
+              ))}
+            </SelectField>
+            {transport.place === "free" || transport.place === "none" ? null : (
+              <SelectField label="Брой курсове" value={String(transport.trips)} onChange={(t) => onTransport({ trips: t })}>
+                {trips.map((t) => (
+                  <option key={t} value={t}>
+                    {tripsText(t)}
+                  </option>
+                ))}
+              </SelectField>
+            )}
+            {transport.place === "outside" ? (
+              <>
+                <TextField label="Населено място" value={offer.transport.city} onChange={(city) => onTransport({ city })} placeholder="Например: Перник" />
+                <NumberField
+                  label="Разстояние в едната посока"
+                  value={offer.transport.km}
+                  onChange={(km) => onTransport({ km })}
+                  unit="км"
+                  placeholder="30"
+                  issue={needsKilometers(offer) ? { level: "warning", text: "Въведете километрите, за да сметнем и транспорта." } : undefined}
+                />
+              </>
+            ) : null}
+          </div>
+          <p className="mt-3 text-sm leading-snug text-slate-600">
+            {transport.place === "outside" ? (
+              <>
+                <strong className="font-semibold text-slate-800">
+                  Смятат се поне 2 курса, по около {TRANSPORT_FINAL.perKm} за всеки (при 100% аванс).
+                </strong>{" "}
+                Например 30 км са 30 × 2 = 60 км за плащане. Разстоянието се мери от метростанция Сердика в едната посока.
+              </>
+            ) : transport.place === "free" ? (
+              "Доставката в София е безплатна при поръчка на дограма с монтаж."
+            ) : (
+              TRANSPORT.sofia.split(". ")[0] + "."
+            )}
+          </p>
+        </section>
+
+        <section aria-labelledby="offer-client" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
+          <h2 id="offer-client" className="text-lg font-bold text-slate-900">
+            Вашите данни <span className="font-normal text-slate-600">(по желание)</span>
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <TextField label="Име" value={offer.client.name} onChange={(name) => onClient({ name })} autoComplete="name" />
+            <TextField label="Телефон или имейл" value={offer.client.contact} onChange={(contact) => onClient({ contact })} />
+            <div className="sm:col-span-2">
+              <TextField label="Адрес на обекта" value={offer.client.address} onChange={(address) => onClient({ address })} autoComplete="street-address" />
+            </div>
+          </div>
+          <p className="mt-3 text-sm leading-snug text-slate-600">
+            {canSave
+              ? "Офертата и данните се пазят само в този браузър до 30 дни след последната промяна. Не ги виждаме, докато не ни изпратите запитване. "
+              : "Браузърът не позволява запазване. Изтеглете офертата като PDF, преди да затворите страницата. "}
+            <Link href={LEGAL_ROUTES.cookies} className="font-semibold text-accent-dark underline underline-offset-4">
+              Повече
+            </Link>
+          </p>
+        </section>
+      </div>
+
+      <section aria-labelledby="offer-total" className="rounded-2xl bg-brand-900 p-5 text-white shadow-md sm:p-6 lg:sticky lg:top-24">
+        <h2 id="offer-total" className="text-lg font-bold">
+          Общо за офертата
+        </h2>
+        <dl className="mt-4 space-y-2 text-[15px]">
+          {doc.area ? (
+            <div className="flex justify-between gap-4 text-white/85">
+              <dt>Площ на дограмата</dt>
+              <dd className="shrink-0 tabular-nums">{doc.area}</dd>
+            </div>
+          ) : null}
+          <div className="flex justify-between gap-4 text-white/85">
+            <dt>{doc.transport.label}</dt>
+            <dd className="shrink-0 text-right tabular-nums">{doc.transport.value}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4 border-t border-white/25 pt-3">
+            <dt>При 50% аванс</dt>
+            <dd className="shrink-0 text-xl font-bold tabular-nums">{euro(doc.price50)}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="font-semibold">При 100% аванс</dt>
+            <dd className="shrink-0 text-3xl font-bold tabular-nums">{euro(doc.price100)}</dd>
+          </div>
+        </dl>
+        <p className="mt-3 text-sm leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
+        <div className="mt-5 grid gap-2.5">
+          <button type="button" onClick={onInquiry} className={`${DARK_BUTTON} bg-white text-brand-900 hover:bg-slate-100`}>
+            Изпратете запитване
+          </button>
+          <button type="button" onClick={onPdf} disabled={busy} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
+            {busy ? "Подготвяме файла…" : "Изтегли PDF"}
+          </button>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button type="button" onClick={onPrint} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
+              Печат
+            </button>
+            <button type="button" onClick={onCopyText} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
+              Копирай
+            </button>
+          </div>
+        </div>
+        <p role="status" className="mt-3 min-h-5 text-sm font-semibold">
+          {message}
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function BulkEditor({ onApply }: { onApply: (change: BulkChange) => void }) {
+  const [change, setChange] = useState<BulkChange>({ color: "", glass: "", install: "" });
+  const [useGlass, setUseGlass] = useState(false);
+  const ready = change.color || change.install || (useGlass && change.glass);
+  return (
+    <details className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70">
+      <summary className="flex min-h-12 cursor-pointer items-center rounded-xl px-4 text-[15px] font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-dark">
+        Промени всички изделия наведнъж
+      </summary>
+      <div className="grid gap-4 border-t border-slate-200 p-4 sm:grid-cols-2">
+        <SelectField label="Цвят" value={change.color} onChange={(v) => setChange({ ...change, color: v as BulkChange["color"] })}>
+          <option value="">Без промяна</option>
+          <option value="white">{COLOR_LABELS.white}</option>
+          <option value="colored">{COLOR_LABELS.colored}</option>
+        </SelectField>
+        <SelectField label="Монтаж" value={change.install} onChange={(v) => setChange({ ...change, install: v as BulkChange["install"] })}>
+          <option value="">Без промяна</option>
+          <option value="yes">С монтаж</option>
+          <option value="no">Без монтаж</option>
+        </SelectField>
+        <SelectField
+          label="Стъкло на дограмата"
+          value={useGlass ? "change" : ""}
+          onChange={(v) => {
+            setUseGlass(v === "change");
+            setChange({ ...change, glass: v === "change" ? change.glass || "bw-bw-24" : "" });
+          }}
+        >
+          <option value="">Без промяна</option>
+          <option value="change">Смени с…</option>
+        </SelectField>
+        {useGlass ? <GlassSelect label="Ново стъкло" value={change.glass || "bw-bw-24"} onChange={(glass) => setChange({ ...change, glass })} /> : null}
+        <button type="button" disabled={!ready} className={`${SECONDARY_BUTTON} sm:col-span-2`} onClick={() => onApply(change)}>
+          Приложи за всички
+        </button>
+      </div>
+    </details>
+  );
+}

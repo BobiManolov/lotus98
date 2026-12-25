@@ -67,13 +67,8 @@ const OFFICE_HOURS = "08:30 – 19:00";
 const PRODUCTION_HOURS = "08:30 – 18:30";
 const PRODUCTION_STREET = "ул. Райовец №13";
 
-export const EXTERNAL = {
-  home: "https://lotos98.eu/",
-  /** PVC калкулаторът е отделен HTML файл — при нова версия се сменя само този адрес. */
-  pvcCalculator: "https://d2-1.lotos98.eu/dograma/dograma_kalkulator_publichen_v3.html",
-  prices: "/prices",
-  // Правните страници вече са част от сайта — виж LEGAL_ROUTES в @/content/legal.
-} as const;
+/** Калкулаторът за PVC и алуминиева дограма – страница в сайта. */
+export const PVC_CALCULATOR_PATH = "/pvc-kalkulator";
 
 export const NAV = {
   main: [
@@ -87,6 +82,7 @@ export const NAV = {
   useful: {
     label: "Полезно",
     items: [
+      { href: PVC_CALCULATOR_PATH, label: "Калкулатор за дограма" },
       { href: "/statii", label: "Статии" },
       { href: "/chesto-zadavani-vaprosi", label: "Често задавани въпроси" },
     ],

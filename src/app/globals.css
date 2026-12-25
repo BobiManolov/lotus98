@@ -101,3 +101,27 @@ body {
     opacity: 1;
   }
 }
+
+/* Калкулатор за дограма: на телефон долу стои лентата с цената. Плаващите бутони се скриват, а футърът остава над нея. */
+@media screen and (max-width: 1023px) {
+  body:has([data-bottom-bar]) {
+    padding-bottom: 5.5rem;
+  }
+  body:has([data-bottom-bar]) .site-fab {
+    display: none;
+  }
+}
+
+/* Когато страницата има [data-print-only], се печата само тя. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body:has([data-print-only]) {
+    background: #fff;
+  }
+  body:has([data-print-only]) *:not(:has([data-print-only]), [data-print-only], [data-print-only] *) {
+    display: none !important;
+  }
+}

@@ -1,7 +1,7 @@
 const fabShadow = "shadow-[0_8px_24px_rgba(15,23,42,0.28)]";
 
 const fabBase =
-  `fixed bottom-6 z-[9999] flex h-14 w-14 items-center justify-center rounded-full ${fabShadow} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
+  `site-fab fixed bottom-6 z-[9999] flex h-14 w-14 items-center justify-center rounded-full ${fabShadow} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
 
 export function FloatingPhoneButton() {
   return (

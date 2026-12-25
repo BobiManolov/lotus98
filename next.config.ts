@@ -7,8 +7,6 @@ const nextConfig: NextConfig = {
       { source: "/spetsialni-oferti", destination: "/prices", permanent: true },
       { source: "/prices/komarnitsi", destination: "/prices/komarnici", permanent: true },
       { source: "/prices/komarnici-kalkulator", destination: "/prices/komarnici", permanent: true },
-      // Временно: адресът може да потрябва за калкулатор в самия сайт.
-      { source: "/pvc-kalkulator", destination: "/prices/pvc-dograma", permanent: false },
     ];
   },
   async headers() {

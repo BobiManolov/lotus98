@@ -67,11 +67,7 @@ export function SiteHeader() {
   const [mobilePolezno, setMobilePolezno] = useState(false);
   const [activeProduktiSub, setActiveProduktiSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const usefulNavActive =
-    pathname === "/statii" ||
-    pathname.startsWith("/statii/") ||
-    pathname === "/chesto-zadavani-vaprosi" ||
-    pathname.startsWith("/chesto-zadavani-vaprosi/");
+  const usefulNavActive = NAV.useful.items.some((item) => navActive(pathname, item.href));
   const PRICES_SLUG_OVERRIDES: Record<string, string> = { komarnitsi: "komarnici" };
   const produktiItems = PRODUCT_PAGE_CARD_DATA.map((p) => ({
     ...p,

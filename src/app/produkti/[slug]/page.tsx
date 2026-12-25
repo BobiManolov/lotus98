@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { EXTERNAL } from "@/content/site";
+import { PVC_CALCULATOR_PATH } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 type ProductDetailPageProps = {
@@ -1311,14 +1311,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               >
                 Цени
               </Link>
-              <a
-                href={EXTERNAL.pvcCalculator}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={PVC_CALCULATOR_PATH}
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
               >
                 PVC калкулатор
-              </a>
+              </Link>
             </div>
             <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
               Запитване за оферта →
@@ -1528,14 +1526,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               >
                 Цени
               </Link>
-              <a
-                href={EXTERNAL.pvcCalculator}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={PVC_CALCULATOR_PATH}
                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
               >
                 PVC калкулатор
-              </a>
+              </Link>
             </div>
             </div>
           </section>

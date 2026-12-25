@@ -1,0 +1,78 @@
+/** Имена и обяснения в калкулатора за дограма (/pvc-kalkulator) и в офертата от него. */
+import type { DogramaColor, GlassGroup, NetType } from "@/content/dogramaPrices";
+import type { Demolition, ExtraAdapterType, ProductId } from "@/lib/dogramaCalc";
+
+export const DOGRAMA_TITLE = "Калкулатор за PVC и алуминиева дограма";
+
+export const DOGRAMA_DISCLAIMER =
+  "Цените са в евро с ДДС и са ориентировъчни. Важи писмената оферта, която изпращаме след проверка на размерите.";
+
+export const PRODUCT_LABELS: Record<ProductId, string> = {
+  vivaplast: "PVC прозорец Вива пласт",
+  aluplast: "PVC прозорец Алупласт",
+  vivaplastDoor: "PVC врата с брава Вива пласт",
+  aluplastDoor: "PVC врата с брава Алупласт",
+  alWindow: "Алуминиев прозорец",
+  alDoor: "Алуминиева врата с брава",
+  alSlidingSingle: "Плъзгаща алуминиева дограма с единична релса",
+  alSlidingDouble: "Плъзгаща алуминиева дограма с двойна релса",
+  alSlidingTriple: "Плъзгаща алуминиева дограма с тройна релса",
+};
+
+export const COLOR_LABELS: Record<DogramaColor, string> = {
+  white: "Бял",
+  colored: "Дървесен или антрацитно сив",
+};
+
+export const GLASS_GROUP_LABELS: Record<GlassGroup, string> = {
+  double: "Двойни стъклопакети",
+  triple: "Тройни стъклопакети",
+  decor: "Матирани, цветни и огледални",
+  single: "Единични стъкла",
+};
+/** Четирите стъклопакета, които се показват като големи бутони. */
+export const FEATURED_GLASS = [
+  { id: "bw-bw-24", title: "Двоен, стандартен", text: "Бяло/бяло, 24 мм" },
+  { id: "bw-ka-24", title: "Двоен, пази топлината", text: "Бяло/Ка, 24 мм. Стъклото Ка не пуска топлината от стаята навън." },
+  { id: "4s-bw-24", title: "Двоен „4 сезона“", text: "4 сезона/бяло, 24 мм. Отразява топлината в двете посоки." },
+  { id: "4s-bw-ka-32", title: "Троен „4 сезона“ и Ка", text: "4 сезона/бяло/Ка, 32 мм. Три стъкла, от които две пазят топлината." },
+] as const;
+export const PANEL_LABEL = "PVC термопанел (плътен, без стъкло)";
+export const PANEL_MIRROR_LABEL = "PVC термопанел с огледало";
+export const NO_GLASS_LABEL = "Без стъкло и пълнеж";
+
+export const NET_LABELS: Record<NetType, string> = {
+  static: "Статичен (25/17 мм)",
+  window: "На панти за прозорец (25/17 мм)",
+  door: "На панти за врата (42/17 мм)",
+  roller: "Ролетен",
+  plisse: "Плисе, едностранно",
+  plisse2: "Плисе, двустранно",
+};
+
+export const DEMOLITION_LABELS: Record<Demolition, string> = {
+  none: "Няма какво да се сваля",
+  wood: "Дървена – свалянето е безплатно",
+  pvc: "PVC или алуминиева",
+  metal: "Винкелна (метална)",
+};
+/** Как се пише в офертата. */
+export const DEMOLITION_OFFER: Record<Demolition, string> = {
+  none: "без демонтаж",
+  wood: "безплатен демонтаж на дървена дограма",
+  pvc: "демонтаж на PVC или алуминиева дограма",
+  metal: "демонтаж на винкелна дограма",
+};
+
+export const ADAPTER_LABELS: Record<ExtraAdapterType, string> = {
+  pvcStraight: "PVC, за прав ъгъл",
+  pvcFree: "PVC, за произволен ъгъл",
+  aluminiumStraight: "Алуминиев, за прав ъгъл",
+  aluminiumFree: "Алуминиев, за произволен ъгъл",
+};
+
+export const SILL_LABELS = { internal: "Вътрешен перваз", external: "Външен перваз", canopy: "Козирка" } as const;
+export const DOOR_TRIM_LABELS = { none: "Без перваз", "28": "Перваз 28 мм", "50": "Перваз 50 мм" } as const;
+export const THRESHOLD_LABELS = { open: "Без праг", closed: "С праг" } as const;
+export const CYLINDER_LABELS = { key: "Патрон с ключ", wc: "WC патрон" } as const;
+export const FRAME_PROFILE_LABELS = { high: "Висока каса", low: "Ниска каса" } as const;

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PRODUCT_CATEGORY_IMAGE_FALLBACK, PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { EXTERNAL } from "@/content/site";
+import { PVC_CALCULATOR_PATH } from "@/content/site";
 
 export type ProductCatalogCardData = {
   slug: string;
@@ -23,7 +23,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
   const pricesHref = `/prices/${PRICES_SLUG_MAP[item.slug] ?? item.slug}`;
   const calculatorHref =
     item.slug === "pvc-dograma"
-      ? EXTERNAL.pvcCalculator
+      ? PVC_CALCULATOR_PATH
       : item.slug === "komarnitsi"
         ? "/prices/komarnici#kalkulator"
         : null;
@@ -121,13 +121,9 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
                 </Link>
               </div>
               <div className="flex w-full items-center justify-between gap-4">
-                <a
-                  href={calculatorHref}
-                  {...(item.slug === "pvc-dograma" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={calculatorButtonClass}
-                >
+                <Link href={calculatorHref} className={calculatorButtonClass}>
                   {calculatorLabel}
-                </a>
+                </Link>
                 <Link
                   href={item.href}
                   className="ml-auto inline-flex items-center text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"

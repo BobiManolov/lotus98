@@ -167,6 +167,9 @@ export default function PrivacyPolicyPage() {
         законът.
       </LegalParagraph>
       <LegalParagraph>
+        Отговорите от анкетната карта пазим 2 години, докато изтече удължената гаранция.
+      </LegalParagraph>
+      <LegalParagraph>
         Данните за отделните посещения в Google Analytics се пазят най-много 14 месеца. Обобщените
         отчети, например броят посещения за месец, остават и след това. Сроковете на бисквитките са в{" "}
         <LegalLink href={LEGAL_ROUTES.cookies}>{LEGAL_LABELS.cookies}</LegalLink>.

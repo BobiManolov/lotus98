@@ -1,8 +1,8 @@
 /**
  * Сметките на калкулатора за дограма. Само чисти функции, без React и без достъп до страницата.
  *
- * Редът на събиране и закръгляването са като в стария калкулатор на фирмата и се пазят от
- * tests/dogramaCalc.test.ts. Не ги „подреждайте“, без да пуснете `npm test`.
+ * Редът на събиране и закръгляването са като в стария калкулатор на фирмата, с пет потвърдени
+ * поправки, и се пазят от tests/dogramaCalc.test.ts. Не ги „подреждайте“, без да пуснете `npm test`.
  * Цените идват от src/content/dogramaPrices.ts, поправките – от src/content/dogramaFixes.ts.
  */
 import type { DogramaFixes } from "@/content/dogramaFixes";
@@ -205,6 +205,11 @@ function withAdvance(prices: DogramaPrices, gross: number): PriceResult {
     price50: Number(price50.toFixed(0)),
     price100: Number(price100.toFixed(0)),
   };
+}
+
+/** Цена „на готово“: при 100% аванс е точно `amount`, при 50% аванс – малко повече. */
+export function readyPrice(prices: DogramaPrices, amount: number): PriceResult {
+  return withAdvance(prices, beforeAdvance(prices, amount));
 }
 
 const m = (mm: number) => mm / 1000 || 0;

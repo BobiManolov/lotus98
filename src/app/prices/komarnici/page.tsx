@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
+import { NET_EXTRAS } from "@/lib/netPricing";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["komarnitsi"];
@@ -234,8 +235,8 @@ export default function KomahniciPricesPage() {
                 <span className="font-semibold tabular-nums text-slate-900">{SOFIA_DELIVERY_EUR} € за цялата поръчка</span>
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
-                <span>Монтаж</span>
-                <span className="font-semibold tabular-nums text-slate-900">10 €/бр.</span>
+                <span>Монтаж (при 100% аванс)</span>
+                <span className="font-semibold tabular-nums text-slate-900">{NET_EXTRAS.install} €/бр.</span>
               </li>
             </ul>
           </div>

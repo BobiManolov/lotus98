@@ -2,11 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
+import type { NetType } from "@/content/dogramaPrices";
 import { CONTACTS, LEAD_TIME, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
+import { at50, NET_EXTRAS, quoteNet } from "@/lib/netPricing";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
-
-type NetType = "static" | "window" | "door" | "roller" | "plisse" | "plisse2";
 
 interface BasketItem {
   id: number;
@@ -25,134 +25,6 @@ interface BasketItem {
   hasHinges: boolean;
 }
 
-interface PriceResult {
-  price?: number;
-  rw?: number;
-  rh?: number;
-  err?: string;
-}
-
-// ── Pricing Data ──────────────────────────────────────────────────────────────
-
-const STATIC_DATA = {
-  wSteps: [500, 600, 700, 800, 900, 1000, 1100, 1200],
-  hSteps: [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400],
-  table: {
-    600: [14, 15, 16, 18, 19, 20, 21, 22],
-    800: [16, 18, 19, 20, 21, 22, 23, 25],
-    1000: [18, 20, 21, 22, 24, 25, 26, 27],
-    1200: [21, 22, 23, 25, 26, 27, 29, 30],
-    1400: [26, 28, 30, 31, 34, 35, 38, 39],
-    1600: [28, 30, 32, 34, 36, 38, 40, 42],
-    1800: [31, 32, 35, 36, 39, 40, 43, 44],
-    2000: [33, 35, 37, 39, 41, 43, 45, 47],
-    2200: [35, 38, 39, 41, 44, 45, 48, 50],
-    2400: [38, 40, 42, 44, 46, 48, 51, 53],
-  } as Record<number, number[]>,
-};
-
-const WINDOW_DATA = {
-  wSteps: [500, 600, 700, 800, 900, 1000, 1100, 1200],
-  hSteps: [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400],
-  table: {
-    600: [16, 17, 18, 19, 20, 22, 23, 24],
-    800: [18, 19, 20, 22, 23, 24, 26, 27],
-    1000: [20, 22, 23, 24, 26, 27, 28, 30],
-    1200: [23, 24, 26, 27, 28, 30, 31, 32],
-    1400: [28, 30, 32, 34, 36, 38, 39, 41],
-    1600: [30, 32, 34, 36, 38, 40, 42, 44],
-    1800: [32, 35, 36, 39, 41, 43, 45, 47],
-    2000: [35, 37, 39, 41, 43, 45, 47, 49],
-    2200: [38, 39, 41, 44, 45, 48, 50, 52],
-    2400: [40, 41, 44, 46, 48, 51, 53, 55],
-  } as Record<number, number[]>,
-};
-
-const DOOR_DATA = {
-  wSteps: [600, 700, 800, 900, 1000, 1100, 1200, 1300],
-  hSteps: [1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500],
-  table: {
-    1800: [49, 52, 55, 57, 60, 63, 66, 69],
-    1900: [51, 54, 57, 60, 62, 65, 68, 71],
-    2000: [53, 56, 59, 61, 64, 67, 70, 73],
-    2100: [55, 57, 60, 63, 66, 69, 72, 74],
-    2200: [56, 59, 62, 65, 68, 70, 73, 77],
-    2300: [58, 61, 64, 66, 70, 73, 76, 78],
-    2400: [60, 62, 65, 69, 72, 74, 77, 80],
-    2500: [61, 64, 68, 70, 73, 76, 79, 82],
-  } as Record<number, number[]>,
-};
-
-const ROLLER_DATA = {
-  wSteps: [500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500],
-  hSteps: [600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400],
-  groups: [
-    {
-      widths: [500, 600, 700, 800],
-      data: [
-        [39,42,45,49],[41,44,47,51],[43,46,49,53],[45,48,52,55],[47,51,54,57],
-        [49,52,56,59],[51,55,58,61],[53,57,60,64],[56,59,62,65],[58,61,64,68],
-        [60,63,66,70],[64,67,70,74],[65,69,73,76],[68,71,75,78],[70,73,77,81],
-        [72,76,79,83],[74,78,81,85],[76,80,84,87],[78,82,85,89],
-      ],
-    },
-    {
-      widths: [900, 1000, 1100, 1200],
-      data: [
-        [54,57,61,64],[56,59,63,66],[58,62,65,69],[60,64,67,71],[62,65,69,73],
-        [64,68,71,75],[66,70,73,77],[69,72,76,79],[71,74,78,82],[73,76,80,84],
-        [75,79,82,86],[79,83,86,90],[81,85,89,93],[83,87,91,95],[85,89,93,97],
-        [87,91,95,99],[89,93,97,101],[91,95,99,103],[93,97,101,105],
-      ],
-    },
-    {
-      widths: [1300, 1400, 1500],
-      data: [
-        [65,69,72],[67,70,74],[69,73,76],[72,75,78],[74,77,80],
-        [76,79,82],[78,81,85],[80,84,87],[82,85,89],[84,87,91],
-        [86,90,93],[92,96,99],[94,98,102],[97,100,104],[99,102,106],
-        [101,105,108],[103,106,110],[105,109,112],[107,111,114],
-      ],
-    },
-  ],
-};
-
-const PLISSE_DATA = {
-  wSteps: [700, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400],
-  hSteps: [600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600],
-  table: {
-    600:  [114,118,125,134,147,160,173,186,199,212],
-    800:  [122,125,134,141,155,168,181,193,207,220],
-    1000: [129,134,141,149,162,174,188,202,214,228],
-    1200: [137,141,149,157,169,183,195,209,223,235],
-    1400: [144,149,157,164,178,190,204,216,230,243],
-    1600: [153,157,164,173,186,199,212,226,238,252],
-    1800: [161,164,173,181,193,207,220,233,247,259],
-    2000: [168,173,181,188,202,214,228,240,254,267],
-    2200: [177,181,188,195,209,223,235,248,261,274],
-    2400: [187,190,199,209,223,236,252,267,282,298],
-    2600: [199,204,214,228,243,259,276,294,313,332],
-  } as Record<number, number[]>,
-};
-
-const PLISSE2_DATA = {
-  wSteps: [1200, 1500, 1800, 2100, 2400, 2700, 3000, 3300, 3600, 4000],
-  hSteps: [1600, 1700, 1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600],
-  table: {
-    1600: [233,258,284,316,355,397,449,499,558,636],
-    1700: [239,264,290,322,361,402,454,506,564,641],
-    1800: [244,269,295,327,366,407,460,511,569,647],
-    1900: [249,274,300,332,371,414,465,516,574,652],
-    2000: [255,280,306,337,376,419,470,522,579,657],
-    2100: [260,285,311,344,382,424,476,527,585,662],
-    2200: [265,291,316,349,387,429,481,532,590,668],
-    2300: [271,296,322,354,392,435,487,537,596,673],
-    2400: [276,301,327,360,398,440,492,543,601,678],
-    2500: [285,311,337,369,407,450,501,552,611,688],
-    2600: [290,315,342,373,412,454,506,557,615,692],
-  } as Record<number, number[]>,
-};
-
 const TYPE_LABELS: Record<NetType, string> = {
   static:  "Статичен комарник (25/17 мм)",
   window:  "Комарник на панти за прозорец (25/17 мм)",
@@ -161,63 +33,6 @@ const TYPE_LABELS: Record<NetType, string> = {
   plisse:  "Комарник едностранно плисе",
   plisse2: "Комарник двустранно плисе",
 };
-
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-function roundUp(val: number, steps: readonly number[]): number | null {
-  for (const step of steps) {
-    if (val <= step) return step;
-  }
-  return null;
-}
-
-function getBasePrice(tp: NetType, wv: number, hv: number): PriceResult {
-  if (tp === "static" || tp === "window") {
-    const d = tp === "static" ? STATIC_DATA : WINDOW_DATA;
-    const rw = roundUp(wv, d.wSteps);
-    const rh = roundUp(hv, d.hSteps);
-    if (!rw) return { err: `Широчината трябва да е между ${d.wSteps[0]} и ${d.wSteps[d.wSteps.length - 1]} мм.` };
-    if (!rh) return { err: `Височината трябва да е между ${d.hSteps[0]} и ${d.hSteps[d.hSteps.length - 1]} мм.` };
-    return { price: d.table[rh][d.wSteps.indexOf(rw)], rw, rh };
-  }
-  if (tp === "door") {
-    const rw = roundUp(wv, DOOR_DATA.wSteps);
-    const rh = roundUp(hv, DOOR_DATA.hSteps);
-    if (!rw) return { err: `Широчината трябва да е между ${DOOR_DATA.wSteps[0]} и ${DOOR_DATA.wSteps[DOOR_DATA.wSteps.length - 1]} мм.` };
-    if (!rh) return { err: `Височината трябва да е между ${DOOR_DATA.hSteps[0]} и ${DOOR_DATA.hSteps[DOOR_DATA.hSteps.length - 1]} мм.` };
-    return { price: DOOR_DATA.table[rh][DOOR_DATA.wSteps.indexOf(rw)], rw, rh };
-  }
-  if (tp === "roller") {
-    const rw = roundUp(wv, ROLLER_DATA.wSteps);
-    const rh = roundUp(hv, ROLLER_DATA.hSteps);
-    if (!rw) return { err: "Широчината трябва да е между 500 и 1500 мм." };
-    if (!rh) return { err: "Височината трябва да е между 600 и 2400 мм." };
-    let foundGroup: (typeof ROLLER_DATA.groups)[0] | null = null;
-    let colIdx = -1;
-    for (const g of ROLLER_DATA.groups) {
-      const ci = g.widths.indexOf(rw);
-      if (ci !== -1) { foundGroup = g; colIdx = ci; break; }
-    }
-    const rowIdx = ROLLER_DATA.hSteps.indexOf(rh);
-    if (!foundGroup || colIdx === -1 || rowIdx === -1) return { err: "Размерите са извън обхвата на ценовата таблица." };
-    return { price: foundGroup.data[rowIdx][colIdx], rw, rh };
-  }
-  if (tp === "plisse") {
-    const rw = roundUp(wv, PLISSE_DATA.wSteps);
-    const rh = roundUp(hv, PLISSE_DATA.hSteps);
-    if (!rw) return { err: "Широчината трябва да е между 700 и 2400 мм." };
-    if (!rh) return { err: "Височината трябва да е между 600 и 2600 мм." };
-    return { price: PLISSE_DATA.table[rh][PLISSE_DATA.wSteps.indexOf(rw)], rw, rh };
-  }
-  if (tp === "plisse2") {
-    const rw = roundUp(wv, PLISSE2_DATA.wSteps);
-    const rh = roundUp(hv, PLISSE2_DATA.hSteps);
-    if (!rw) return { err: "Широчината трябва да е между 1200 и 4000 мм." };
-    if (!rh) return { err: "Височината трябва да е между 1600 и 2600 мм." };
-    return { price: PLISSE2_DATA.table[rh][PLISSE2_DATA.wSteps.indexOf(rw)], rw, rh };
-  }
-  return { err: "Непознат вид комарник." };
-}
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
@@ -307,6 +122,16 @@ const INPUT_CLASS =
 
 let idCounter = 0;
 
+const quote = (form: { tp: NetType; isColor: boolean; hasFrame: boolean; hasHinges: boolean }, width: number, height: number) =>
+  quoteNet({
+    type: form.tp,
+    width,
+    height,
+    colored: form.isColor,
+    frame: form.hasFrame,
+    springHinges: form.hasHinges,
+  });
+
 export function KomarnitsiKalkulator() {
   const [form, setForm] = useState({
     tp: "static" as NetType,
@@ -328,25 +153,30 @@ export function KomarnitsiKalkulator() {
     const wv = parseInt(form.w);
     const hv = parseInt(form.h);
     if (!form.w || !form.h || isNaN(wv) || isNaN(hv)) return null;
-    const res = getBasePrice(form.tp, wv, hv);
-    if (res.err) return { err: res.err };
+    const res = quote(form, wv, hv);
+    if (res.err !== undefined) return { err: res.err };
     const qty = Math.max(1, parseInt(form.qty) || 1);
-    let unit = res.price!;
-    if (form.isColor) unit = Math.round(unit * 1.4);
-    const frameAdd = form.hasFrame ? (form.isColor ? Math.round(30 * 1.4) : 30) : 0;
-    const hingesAdd = form.hasHinges ? 20 : 0;
-    unit += frameAdd + hingesAdd;
-    return { ok: true, unit, total: unit * qty, qty, rw: res.rw!, rh: res.rh!, wv, hv, frameAdd, hingesAdd };
+    const { unit, frameAdd, hingesAdd } = res;
+    return { ok: true, unit, total: unit * qty, qty, rw: res.tableWidth, rh: res.tableHeight, wv, hv, frameAdd, hingesAdd };
   }, [form]);
 
   // ── Totals ────────────────────────────────────────────────────────────────
   const totals = useMemo(() => {
     const sumItems = basket.reduce((s, i) => s + i.price, 0);
     const pieces = basket.reduce((s, i) => s + i.qty, 0);
-    const montage = services.montage ? pieces * 10 : 0;
+    const montage = services.montage ? pieces * NET_EXTRAS.install : 0;
     const delivery = services.delivery ? SOFIA_DELIVERY_EUR : 0;
     const measurement = services.measurement ? VISIT_FEE_EUR : 0;
-    return { sumItems, pieces, montage, delivery, measurement, grand: sumItems + montage + delivery + measurement };
+    return {
+      sumItems,
+      pieces,
+      montage,
+      delivery,
+      measurement,
+      grand: sumItems + montage + delivery + measurement,
+      // Доставката и огледът са с една цена, независимо от аванса.
+      grand50: at50(sumItems + montage) + delivery + measurement,
+    };
   }, [basket, services]);
 
   // ── Handlers ──────────────────────────────────────────────────────────────
@@ -361,22 +191,18 @@ export function KomarnitsiKalkulator() {
       alert("Моля, въведете широчина и височина.");
       return;
     }
-    const res = getBasePrice(form.tp, wv, hv);
-    if (res.err) { alert(res.err); return; }
+    const res = quote(form, wv, hv);
+    if (res.err !== undefined) { alert(res.err); return; }
 
     const qty = Math.max(1, parseInt(form.qty) || 1);
-    let unitPrice = res.price!;
-    if (form.isColor) unitPrice = Math.round(unitPrice * 1.4);
-    const frameAdd = form.hasFrame ? (form.isColor ? Math.round(30 * 1.4) : 30) : 0;
-    const hingesAdd = form.hasHinges ? 20 : 0;
-    unitPrice += frameAdd + hingesAdd;
+    const { unit: unitPrice, frameAdd } = res;
 
     const item: BasketItem = {
       id: ++idCounter,
       tp: form.tp,
       label: TYPE_LABELS[form.tp],
       wInput: wv, hInput: hv,
-      rw: res.rw!, rh: res.rh!,
+      rw: res.tableWidth, rh: res.tableHeight,
       isColor: form.isColor,
       qty,
       unitPrice,
@@ -406,7 +232,7 @@ export function KomarnitsiKalkulator() {
       alert("Моля, добавете поне един комарник, преди да генерирате оферта.");
       return;
     }
-    const { pieces, montage, grand } = totals;
+    const { pieces, montage, grand, grand50 } = totals;
     const hasMont = services.montage;
     const hasDeliv = services.delivery;
     const hasMeas = services.measurement;
@@ -425,7 +251,7 @@ export function KomarnitsiKalkulator() {
         if (item.hasFrame || item.hasHinges) {
           const p: string[] = [];
           if (item.hasFrame) p.push(`Каса +${item.frameAdd} €`);
-          if (item.hasHinges) p.push("Напрегнати панти +20 €");
+          if (item.hasHinges) p.push(`Напрегнати панти +${NET_EXTRAS.springHinges} €`);
           extras = `<br><span style="color:#143e4a;font-size:11px;">${p.join(" · ")}</span>`;
         }
         return `<tr style="${bg}">
@@ -442,7 +268,7 @@ export function KomarnitsiKalkulator() {
     let servicesSection = "";
     if (hasMont || hasDeliv || hasMeas) {
       let rows = "";
-      if (hasMont) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Монтаж (${pieces} бр. × 10 €)</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${montage} €</td></tr>`;
+      if (hasMont) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Монтаж (${pieces} бр. × ${NET_EXTRAS.install} €)</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${montage} €</td></tr>`;
       if (hasDeliv) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Доставка в гр. София</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${SOFIA_DELIVERY_EUR} €</td></tr>`;
       if (hasMeas) rows += `<tr><td style="padding:6px 10px;font-size:12px;">Вземане на размери и консултация в гр. София</td><td style="padding:6px 10px;font-size:12px;text-align:right;font-weight:600;">${VISIT_FEE_EUR} €</td></tr>`;
       servicesSection = `<p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:20px 0 8px;">Допълнителни услуги</p><table style="width:100%;border-collapse:collapse;border:1px solid #eee;"><tbody>${rows}</tbody></table>`;
@@ -454,7 +280,7 @@ export function KomarnitsiKalkulator() {
 <table style="width:100%;border-collapse:collapse;border-bottom:2px solid #143e4a;padding-bottom:14px;margin-bottom:20px;">
   <tr>
     <td style="vertical-align:top;padding-bottom:14px;"><div style="font-size:22px;font-weight:700;color:#143e4a;letter-spacing:0.05em;margin-bottom:5px;">${SITE.name}</div><div style="font-size:11px;color:#555;line-height:1.7;">${CONTACTS.officeLozenets.addressLines.join(", ")} (${CONTACTS.officeLozenets.hoursShort})<br>${CONTACTS.production.addressLines.join(", ")} (${CONTACTS.production.hoursShort})<br>GSM: ${CONTACTS.officeLozenets.phones[0]} · ${CONTACTS.production.phones[0]}<br>${CONTACTS.officeLozenets.email}</div></td>
-    <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ценова оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС · Валидни от 06.04.2026 г.</div></td>
+    <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ценова оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС, при 100% аванс · Валидни от ${NET_EXTRAS.pricesFrom}</div></td>
   </tr>
 </table>
 <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:0 0 8px;">Комарници</p>
@@ -471,8 +297,9 @@ export function KomarnitsiKalkulator() {
 </table>
 ${servicesSection}
 <div style="margin-top:20px;border-top:2px solid #143e4a;padding-top:14px;text-align:right;">
-  <div style="font-size:12px;color:#555;margin-bottom:4px;">Обща сума (${pieces} бр. комарници)</div>
+  <div style="font-size:12px;color:#555;margin-bottom:4px;">Обща сума при 100% аванс (${pieces} бр. комарници)</div>
   <div style="font-size:32px;font-weight:700;color:#143e4a;line-height:1;">${grand} €</div>
+  <div style="font-size:13px;color:#555;margin-top:6px;">При 50% аванс: <strong>${grand50} €</strong></div>
 </div>
 <div style="margin-top:24px;font-size:11px;color:#777;line-height:1.6;border-top:1px solid #eee;padding-top:12px;">
   Срок за изработка на комарници: ${LEAD_TIME.nets}.<br>
@@ -493,7 +320,7 @@ ${servicesSection}
 
   // ── Render ────────────────────────────────────────────────────────────────
 
-  const frameHintPrice = form.isColor ? 42 : 30;
+  const frameHintPrice = NET_EXTRAS.frame[form.isColor ? "colored" : "white"];
 
   return (
     <section id="kalkulator" className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
@@ -513,7 +340,10 @@ ${servicesSection}
             Как работи?
           </button>
         </div>
-        <p className="mt-1 text-sm text-slate-500">Цени с ДДС · Валидни от 06.04.2026 г.</p>
+        <p className="mt-1 text-sm text-slate-600">
+          Цените са с ДДС и са <strong className="font-semibold text-slate-900">при 100% аванс</strong>. Цената при 50%
+          аванс е показана до тях. Валидни от {NET_EXTRAS.pricesFrom}
+        </p>
 
         {/* Main grid */}
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -588,7 +418,7 @@ ${servicesSection}
                       className={INPUT_CLASS + " cursor-pointer appearance-none pr-9"}
                     >
                       <option value="white">Бял</option>
-                      <option value="color">Цветен (+40%)</option>
+                      <option value="color">Цветен (+{NET_EXTRAS.coloredPercent}%)</option>
                     </select>
                     <svg className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 16 16" fill="none" aria-hidden>
                       <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -625,7 +455,7 @@ ${servicesSection}
                     checked={form.hasHinges}
                     onChange={(v) => setForm((f) => ({ ...f, hasHinges: v }))}
                     label="С напрегнати панти"
-                    sublabel="+20 €"
+                    sublabel={`+${NET_EXTRAS.springHinges} €`}
                   />
                 </div>
               )}
@@ -661,7 +491,7 @@ ${servicesSection}
                           <p className="mt-0.5 text-xs text-accent-dark">
                             {(preview.frameAdd ?? 0) > 0 && `+ каса ${preview.frameAdd} €`}
                             {(preview.frameAdd ?? 0) > 0 && form.hasHinges && " · "}
-                            {form.hasHinges && "+ напрегнати панти 20 €"}
+                            {form.hasHinges && `+ напрегнати панти ${NET_EXTRAS.springHinges} €`}
                           </p>
                         )}
                         {(preview.qty ?? 0) > 1 && (
@@ -670,6 +500,7 @@ ${servicesSection}
                       </div>
                       <div className="text-right">
                         <p className="text-2xl font-bold tabular-nums text-accent-dark">{preview.total} €</p>
+                        <p className="text-xs tabular-nums text-slate-600">{at50(preview.total!)} € при 50% аванс</p>
                       </div>
                     </div>
                   )}
@@ -723,7 +554,7 @@ ${servicesSection}
                           <p className="mt-0.5 text-xs text-accent-dark">
                             {item.hasFrame && `+ каса ${item.frameAdd} €`}
                             {item.hasFrame && item.hasHinges && " · "}
-                            {item.hasHinges && "+ напрегнати панти 20 €"}
+                            {item.hasHinges && `+ напрегнати панти ${NET_EXTRAS.springHinges} €`}
                           </p>
                         )}
                         {item.qty > 1 && (
@@ -732,6 +563,7 @@ ${servicesSection}
                       </div>
                       <div className="text-right">
                         <p className="text-lg font-bold tabular-nums text-accent-dark">{item.price} €</p>
+                        <p className="text-xs tabular-nums text-slate-600">{at50(item.price)} € при 50%</p>
                       </div>
                       <button
                         type="button"
@@ -758,7 +590,7 @@ ${servicesSection}
                   <div>
                     <p className="text-sm text-slate-800">Монтаж</p>
                     <p className="text-xs text-slate-500">
-                      {basket.length > 0 ? `${totals.pieces} × 10 € = ${totals.pieces * 10} €` : "+10 € за всеки комарник"}
+                      {basket.length > 0 ? `${totals.pieces} × ${NET_EXTRAS.install} € = ${totals.pieces * NET_EXTRAS.install} €` : `+${NET_EXTRAS.install} € за всеки комарник`}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -825,7 +657,7 @@ ${servicesSection}
                   </div>
                   {services.montage && (
                     <div className="flex justify-between text-sm text-white/75">
-                      <span>Монтаж ({totals.pieces} × 10 €)</span>
+                      <span>Монтаж ({totals.pieces} × {NET_EXTRAS.install} €)</span>
                       <span className="text-white/90 font-medium">{totals.montage} €</span>
                     </div>
                   )}
@@ -845,7 +677,11 @@ ${servicesSection}
                 <hr className="border-white/20" />
                 <div className="mt-3 flex items-baseline gap-3 flex-wrap">
                   <span className="text-4xl font-bold tabular-nums text-white">{totals.grand} €</span>
+                  <span className="text-sm text-white/85">при 100% аванс</span>
                 </div>
+                <p className="mt-2 text-sm text-white/85">
+                  При 50% аванс: <strong className="font-semibold tabular-nums text-white">{totals.grand50} €</strong>
+                </p>
               </div>
             )}
           </div>
@@ -907,7 +743,7 @@ ${servicesSection}
                 {
                   n: "3",
                   title: "Изберете цвят и брой",
-                  text: "Изберете бял или цветен комарник — цветният вариант е с 40% по-скъп. Въведете желания брой.",
+                  text: `Изберете бял или цветен комарник — цветният вариант е с ${NET_EXTRAS.coloredPercent}% по-скъп. Въведете желания брой.`,
                 },
                 {
                   n: "4",
@@ -917,7 +753,7 @@ ${servicesSection}
                 {
                   n: "5",
                   title: "Изберете допълнителни услуги",
-                  text: `При нужда включете монтаж (10 €/бр.), доставка (${SOFIA_DELIVERY_EUR} € еднократно) или вземане на размери (${VISIT_FEE_EUR} € еднократно). При включен монтаж доставката е задължителна.`,
+                  text: `При нужда включете монтаж (${NET_EXTRAS.install} €/бр.), доставка (${SOFIA_DELIVERY_EUR} € еднократно) или вземане на размери (${VISIT_FEE_EUR} € еднократно). При включен монтаж доставката е задължителна.`,
                 },
                 {
                   n: "6",

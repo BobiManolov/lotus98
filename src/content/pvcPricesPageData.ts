@@ -1,14 +1,19 @@
 /**
  * PVC цени — данни 1:1 от източника (април 2026, София).
  * Не променяйте стойностите без нова официална таблица.
+ * Изключение са комарниците: смятат се от src/content/dogramaPrices.ts, за да са като в калкулаторите.
  */
 
+import type { NetType } from "@/content/dogramaPrices";
 import { TRANSPORT } from "@/content/site";
+import { at50, NET_EXTRAS, quoteNet } from "@/lib/netPricing";
 
 export type PvcAccessoryRow = {
   label: string;
   /** Пълна стойност като в източника, напр. "44 €" или "няма" */
   value: string;
+  /** Втори ред под етикета, напр. цената при 50% аванс. */
+  note?: string;
 };
 
 /**
@@ -149,6 +154,17 @@ export const PVC_FIRST_CARD_LEFT_PANE_ONLY_DIAGRAM: PvcRectangleDiagram = {
   leftPaneOfTwoPaneTotalWidthMm: 1500,
 };
 
+/**
+ * Бял комарник с монтаж за крило с този размер (мм), при 100% аванс.
+ * Размерът на крилото се смята както в калкулатора за дограма.
+ */
+function netRow(label: string, type: NetType, wingWidth: number, wingHeight: number): PvcAccessoryRow {
+  const net = quoteNet({ type, width: wingWidth, height: wingHeight, colored: false, frame: false, springHinges: false });
+  if (net.err !== undefined) throw new Error(`${label} ${wingWidth} × ${wingHeight}: ${net.err}`);
+  const price = net.unit + NET_EXTRAS.install;
+  return { label: `${label} с монтаж`, value: `${price} €`, note: `${at50(price)} € при 50% аванс` };
+}
+
 /** Ред на картите: първо стандартни прозорци, после комбинации (както в източника — групи запазени). */
 export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   {
@@ -162,8 +178,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "23 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "30 €" },
-      { label: "комарник на панти", value: "35 €" },
-      { label: "ролетен комарник", value: "75 €" },
+      netRow("комарник на панти", "window", 692, 1324),
+      netRow("ролетен комарник", "roller", 692, 1324),
     ],
   },
   {
@@ -183,8 +199,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
-      { label: "комарник на панти", value: "34 €" },
-      { label: "ролетен комарник", value: "72 €" },
+      netRow("комарник на панти", "window", 645, 1274),
+      netRow("ролетен комарник", "roller", 645, 1274),
     ],
   },
   {
@@ -203,8 +219,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
-      { label: "комарник на панти", value: "34 €" },
-      { label: "ролетен комарник", value: "72 €" },
+      netRow("комарник на панти", "window", 631, 1274),
+      netRow("ролетен комарник", "roller", 631, 1274),
     ],
   },
   {
@@ -227,8 +243,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
-      { label: "комарник на панти", value: "34 €" },
-      { label: "ролетен комарник", value: "72 €" },
+      netRow("комарник на панти", "window", 631, 1274),
+      netRow("ролетен комарник", "roller", 631, 1274),
     ],
   },
   {
@@ -252,8 +268,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "52 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "67 €" },
-      { label: "комарник на панти", value: "39 €" },
-      { label: "ролетен комарник", value: "83 €" },
+      netRow("комарник на панти", "window", 776, 1524),
+      netRow("ролетен комарник", "roller", 776, 1524),
     ],
   },
   {
@@ -276,8 +292,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "44 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "57 €" },
-      { label: "комарник на панти", value: "38 €" },
-      { label: "ролетен комарник", value: "80 €" },
+      netRow("комарник на панти", "window", 881, 1624),
+      netRow("ролетен комарник", "roller", 881, 1624),
     ],
   },
   {
@@ -291,8 +307,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "22 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "28 €" },
-      { label: "комарник на панти", value: "69 €" },
-      { label: "комарник плисе", value: "197 €" },
+      netRow("комарник на панти", "door", 824, 2174),
+      netRow("комарник плисе", "plisse", 824, 2174),
     ],
   },
   {
@@ -307,8 +323,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
-      { label: "комарник на панти", value: "34 €" },
-      { label: "ролетен комарник", value: "72 €" },
+      netRow("комарник на панти", "window", 645, 1274),
+      netRow("ролетен комарник", "roller", 645, 1274),
     ],
   },
   {
@@ -322,8 +338,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "няма" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "няма" },
-      { label: "комарник на панти", value: "65 €" },
-      { label: "комарник плисе", value: "178 €" },
+      netRow("комарник на панти", "door", 624, 1924),
+      netRow("комарник плисе", "plisse", 624, 1924),
     ],
   },
   {
@@ -337,8 +353,8 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "8 €" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "10 €" },
-      { label: "комарник на панти", value: "19 €" },
-      { label: "ролетен комарник", value: "46 €" },
+      netRow("комарник на панти", "window", 424, 424),
+      netRow("ролетен комарник", "roller", 424, 424),
     ],
   },
 ];

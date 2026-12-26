@@ -201,6 +201,7 @@ export default function PvcPricesPage() {
             <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
               <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
+                <li>* Комарниците под прозорците са бели, с монтаж, за размера на отварящото се крило, при 100% аванс.</li>
                 {PVC_NOTES.map((note) => (
                   <li key={note}>* {note}</li>
                 ))}

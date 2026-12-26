@@ -85,6 +85,7 @@ export function PvcPricingCard({ card }: { card: PvcPricingCardData }) {
               >
                 <span className="min-w-0 flex-1 text-slate-600">
                   {isSingleDoorCard ? formatSingleDoorAccessoryLabel(row.label) : row.label}
+                  {row.note ? <span className="block text-xs text-slate-500">{row.note}</span> : null}
                 </span>
                 <span
                   className={`shrink-0 font-semibold tabular-nums text-slate-900 ${

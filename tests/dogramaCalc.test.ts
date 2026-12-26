@@ -1,5 +1,6 @@
 /**
  * Сравнява формулите с резултати, снети от стария калкулатор на 26.12.2026 (само вход и крайни числа).
+ * Сравнението е с изключени поправки (OFF); поправките от src/content/dogramaFixes.ts се проверяват отделно.
  * Ползва замразено копие на цените, затова промяна в src/content/dogramaPrices.ts не чупи теста.
  * Пускане: npm test
  */
@@ -37,6 +38,7 @@ const OFF: DogramaFixes = {
   tripleRailBlindsPerWing: false,
   noTripleInstallWithoutInstall: false,
 };
+const ON = Object.fromEntries(Object.keys(OFF).map((key) => [key, true])) as DogramaFixes;
 const full = (input: Partial<DogramaInput>) => ({ ...cases.dogramaDefaults, ...input }) as DogramaInput;
 
 function report(kind: string, total: number, differences: string[]) {
@@ -110,9 +112,54 @@ test("поправките променят само случаите, за ко
   }
 });
 
-test("бележка: включени поправки и сменени цени", () => {
-  const on = Object.entries(DOGRAMA_FIXES).filter(([, v]) => v).map(([k]) => k);
-  console.log(on.length ? `Включени поправки в сайта: ${on.join(", ")}` : "Всички поправки в сайта са изключени (1:1 със стария).");
+/** Сборът преди процентите за аванс, с избрани поправки. */
+const gross = (fixes: DogramaFixes, input: Partial<DogramaInput>) => calcDograma(prices, fixes, full(input))?.gross ?? 0;
+const near = (actual: number, expected: number, message?: string) =>
+  assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? ""} получено ${actual}, очаквано ${expected}`);
+const advance = (1 - prices.advance.at50 / 100) * (1 - prices.advance.at100 / 100);
+
+test("в сайта са включени и петте поправки", () => {
+  assert.deepEqual(DOGRAMA_FIXES, ON);
+});
+
+test("шнаперът се начислява на брой и на каса", () => {
+  const input = { product: "vivaplast", frameCount: 3 } as const;
+  near(gross(ON, { ...input, snappers: 2 }) - gross(ON, input), 2 * 3 * prices.hardware.pvcSnapper);
+});
+
+test("N еднакви изделия струват точно N пъти по едно", () => {
+  // Без поправките не важи за неправилна форма и за единична релса.
+  for (const { tag, input } of cases.dograma) {
+    const { frameCount } = full(input);
+    if (frameCount > 1) near(gross(ON, input), frameCount * gross(ON, { ...input, frameCount: 1 }), tag);
+  }
+});
+
+test("щорите при тройна релса се броят по крилата", () => {
+  const input = {
+    product: "alSlidingTriple",
+    width: 3000,
+    height: 2200,
+    dividers: [],
+    wings: [{ width: 975, height: 2124, count: 3, tilt: 0, net: null }],
+  } as const satisfies Partial<DogramaInput>;
+  const blinds = (product: "alSlidingTriple" | "alSlidingDouble") =>
+    gross(ON, { ...input, product, blinds: "white" }) - gross(ON, { ...input, product });
+  near(blinds("alSlidingTriple"), blinds("alSlidingDouble"));
+  // Три щори вместо една: с две монтирания повече.
+  near(
+    gross(ON, { ...input, blinds: "white" }) - gross(OFF, { ...input, blinds: "white" }),
+    (2 * prices.install.netOrBlind) / advance,
+  );
+});
+
+test("троен стъклопакет без монтаж няма добавка за монтаж", () => {
+  const input = { product: "aluplast", width: 2000, height: 1500, glass: "4s-bw-ka-32" } as const;
+  near(gross(OFF, { ...input, install: false }) - gross(ON, { ...input, install: false }), 3 * prices.install.tripleGlassPerSqm);
+  near(gross(OFF, { ...input, install: true }), gross(ON, { ...input, install: true }), "с монтаж не се променя:");
+});
+
+test("бележка: сменени ли са цените", () => {
   const samePrices = JSON.stringify(DOGRAMA_PRICES) === JSON.stringify(prices);
   console.log(samePrices ? "Цените в сайта са същите като при сравнението." : "Цените в сайта са сменени след сравнението.");
 });

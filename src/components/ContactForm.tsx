@@ -302,21 +302,36 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         <label htmlFor="interest" className={LABEL_CLASS}>
           Какво ви интересува (по желание)
         </label>
-        <select
-          id="interest"
-          name="interest"
-          defaultValue=""
-          aria-invalid={Boolean(fieldErrors.interest)}
-          aria-describedby={fieldErrors.interest ? "interest-error" : undefined}
-          className={`${FIELD_CLASS} h-[2.875rem] bg-white`}
-        >
-          <option value="">Изберете от списъка</option>
-          {INTERESTS.map((interest) => (
-            <option key={interest} value={interest}>
-              {interest}
+        <div className="relative mt-1">
+          {/* appearance-none маха сивия вид на Safari. Без избор текстът е блед като подсказките в другите полета. */}
+          <select
+            id="interest"
+            name="interest"
+            defaultValue=""
+            aria-invalid={Boolean(fieldErrors.interest)}
+            aria-describedby={fieldErrors.interest ? "interest-error" : undefined}
+            className={`${FIELD_CLASS} mt-0! cursor-pointer appearance-none truncate bg-transparent pr-10 has-[option[value='']:checked]:text-slate-900/50`}
+          >
+            <option value="" className="text-slate-900">
+              Изберете от списъка
             </option>
-          ))}
-        </select>
+            {INTERESTS.map((interest) => (
+              <option key={interest} value={interest} className="text-slate-900">
+                {interest}
+              </option>
+            ))}
+          </select>
+          <svg
+            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            aria-hidden
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="m4 6 4 4 4-4" />
+          </svg>
+        </div>
         <FieldError id="interest-error" text={fieldErrors.interest} />
       </div>
       <div>

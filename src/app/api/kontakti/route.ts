@@ -72,6 +72,7 @@ export async function POST(request: Request) {
   }
 
   // --- Изпращане на имейл ---
+  // През Gmail, защото ABV отказва връзки от Vercel (554). Писмото пристига в пощата на офиса в ABV.
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, CONTACT_TO_EMAIL } = process.env;
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
@@ -109,6 +110,7 @@ export async function POST(request: Request) {
     });
 
     await transporter.sendMail({
+      // Gmail приема за подател само собствения си адрес; отговорът отива до клиента чрез replyTo.
       from: `"Запитване от сайта" <${SMTP_USER}>`,
       to: CONTACT_TO_EMAIL || CONTACTS.officeLozenets.email,
       ...(email ? { replyTo: email } : {}),

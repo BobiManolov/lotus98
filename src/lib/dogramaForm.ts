@@ -2,6 +2,7 @@
  * Какво е въвел клиентът в калкулатора и как то става вход за сметките.
  * Числата се пазят като текст, за да може полето да е празно, докато се пише.
  */
+import { BIG_WING_NOTE, USUAL_WINGS } from "@/content/dogramaLimits";
 import type { DogramaColor, DogramaPrices, NetType } from "@/content/dogramaPrices";
 import {
   allowedNets,
@@ -9,6 +10,7 @@ import {
   calcExtras,
   GLASS_NONE,
   isDoor,
+  isPvc,
   isPvcWindow,
   isSliding,
   netBasePrice,
@@ -357,6 +359,14 @@ export function effectiveWings(form: WindowForm): { width: number; height: numbe
   ];
 }
 
+/** Има ли крило, което не се побира в нито едно от най-големите крила в готовите примери. */
+export function hasBigWing(form: WindowForm): boolean {
+  const usual = USUAL_WINGS[isPvc(form.product) ? "pvc" : "aluminium"];
+  return effectiveWings(form).some(
+    (w) => w.width && w.height && w.count && !usual.some((u) => w.width <= u.width && w.height <= u.height),
+  );
+}
+
 export function effectiveDividers(form: WindowForm): DividerInput[] {
   if (isManual(form)) {
     return form.dividers.map((d) => ({ length: num(d.length), count: whole(d.count) })).filter((d) => d.length && d.count);
@@ -620,6 +630,7 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
     const p = num(form.glassPercent);
     if (p < 1 || p > 99) put("glassPercent", { level: "error", text: "Въведете процент между 1 и 99." });
   }
+  if (!hasErrors(issues) && hasBigWing(form)) put("bigWing", { level: "warning", text: BIG_WING_NOTE });
   return issues;
 }
 

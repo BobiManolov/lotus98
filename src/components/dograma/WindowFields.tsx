@@ -237,6 +237,7 @@ export function WindowFields({
           />
         )}
         {issues.layout ? <IssueText issue={issues.layout} /> : null}
+        {issues.bigWing ? <IssueText issue={issues.bigWing} /> : null}
 
         {!manual && openCount > 0 && allowsTilt(form.product) ? (
           <Choice

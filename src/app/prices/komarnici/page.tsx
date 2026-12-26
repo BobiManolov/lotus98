@@ -6,7 +6,9 @@ import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
+import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
 import { SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
+import { netRange } from "@/lib/dogramaCalc";
 import { NET_EXTRAS } from "@/lib/netPricing";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -15,6 +17,12 @@ const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["komarnitsi"];
 const ROLLER_WIDTHS = [500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600];
 const UNDER_EUR = [28, 32, 35, 39, 42, 45, 49, 52, 56, 59, 62, 65];
 const OVER_EUR = [31, 35, 39, 43, 47, 51, 55, 59, 63, 67, 71, 75];
+
+/** Най-големият размер е последният от таблицата с цени – същият, до който смята калкулаторът. */
+function maxSize(type: NetType): string {
+  const { maxWidth, maxHeight } = netRange(DOGRAMA_PRICES, type);
+  return `Максимални размери: ${maxWidth} × ${maxHeight} мм.`;
+}
 
 const MOSQUITO_TYPES = [
   {
@@ -40,12 +48,12 @@ const MOSQUITO_TYPES = [
   {
     title: "Комарници едностранно плисе",
     img: "/images/komarnici/plise-edno.png",
-    desc: "Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. Максимални размери: 2400 × 2600 мм. Събира се хоризонтално в единия край.",
+    desc: `Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. ${maxSize("plisse")} Събира се хоризонтално в единия край.`,
   },
   {
     title: "Комарници двустранно плисе",
     img: "/images/komarnici/plise-dve.png",
-    desc: "Подходящ за врати с големи размери. Максимални размери: 3000 × 2900 мм. Събира се от двата края към средата. Заема много малко място в събрано положение.",
+    desc: `Подходящ за врати с големи размери. ${maxSize("plisse2")} Събира се от двата края към средата. Заема много малко място в събрано положение.`,
   },
 ];
 

@@ -438,6 +438,9 @@ function Calculator({ saved }: { saved: boolean }) {
                       <p className="mt-1 text-[15px] text-slate-700">
                         При 50% аванс: <strong className="font-semibold tabular-nums text-slate-900">{euro(price.price50)}</strong>
                       </p>
+                      {issues.bigWing ? (
+                        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-snug text-amber-900">{issues.bigWing.text}</p>
+                      ) : null}
                       {isWindow && num(windowForm.count) > 1 && !windowForm.withoutFrame ? (
                         <p className="mt-1 text-sm text-slate-600">Общо за {Math.floor(num(windowForm.count))} еднакви изделия.</p>
                       ) : null}

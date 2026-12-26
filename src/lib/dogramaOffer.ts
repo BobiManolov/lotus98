@@ -20,7 +20,8 @@ import {
   SILL_LABELS,
   THRESHOLD_LABELS,
 } from "@/content/dogramaTexts";
-import { LEAD_TIME, VISIT, WARRANTY } from "@/content/site";
+import { BIG_WING_NOTE } from "@/content/dogramaLimits";
+import { CONTACTS, LEAD_TIME, SERVICE_RADIUS_KM, VISIT, WARRANTY } from "@/content/site";
 import {
   calcDograma,
   calcExtras,
@@ -40,6 +41,7 @@ import {
 } from "@/lib/dogramaCalc";
 import {
   extrasToInput,
+  hasBigWing,
   num,
   windowToInput,
   type ExtrasForm,
@@ -51,6 +53,7 @@ export type OfferItem =
   | { id: string; kind: "window"; form: WindowForm }
   | { id: string; kind: "extras"; form: ExtrasForm };
 
+/** trips: празно = колкото курса са нужни, иначе броят, който клиентът е избрал. */
 export type TransportForm = { place: TransportPlace; city: string; km: string; trips: string };
 export type ClientForm = { name: string; contact: string; address: string };
 export type Offer = { number: string; items: OfferItem[]; client: ClientForm; transport: TransportForm };
@@ -59,7 +62,7 @@ export const emptyOffer = (): Offer => ({
   number: "",
   items: [],
   client: { name: "", contact: "", address: "" },
-  transport: { place: "free", city: "", km: "", trips: "2" },
+  transport: { place: "free", city: "", km: "", trips: "" },
 });
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -87,20 +90,39 @@ export function transportPlaces(items: OfferItem[]): TransportPlace[] {
   const extrasInstall = items.length > 0 && items.every((i) => i.kind === "extras") && items.some((i) => i.form.install);
   return extrasInstall ? ["measure", "delivery", "outside"] : ["none", "measure", "delivery", "outside"];
 }
-export const minTrips = (place: TransportPlace) => (place === "delivery" ? 1 : 2);
+/**
+ * С монтаж извън София са 2 курса: вземане на размери и монтаж. Без монтаж е 1 – само доставка;
+ * ако клиентът иска и вземане на размери, сам избира 2. В София двете услуги се избират отделно.
+ */
+export function minTrips(place: TransportPlace, items: OfferItem[]): number {
+  if (place === "delivery") return 1;
+  return place === "outside" && !items.some((i) => i.form.install) ? 1 : 2;
+}
 export const MAX_TRIPS = 5;
-/** Над толкова километра числото почти сигурно е сгрешено; транспортът не се смята, докато не се поправи. */
-export const MAX_KM = 1000;
+
+/** Какво се върши с курсовете извън София. */
+export function tripsPurpose(trips: number, items: OfferItem[]): string {
+  if (trips === 1) return "само доставка";
+  if (trips > 2) return "";
+  return items.some((i) => i.form.install) ? "вземане на размери и монтаж" : "вземане на размери и доставка";
+}
+
+/** По-далеч от SERVICE_RADIUS_KM няма обща цена – клиентът се обажда. */
+export const isTooFar = (t: TransportInput) => t.place === "outside" && t.km > SERVICE_RADIUS_KM;
+export const FAR = {
+  text: `Работим до ${SERVICE_RADIUS_KM} км от София. За по-далечен обект се обадете на`,
+  phone: CONTACTS.officeLozenets.phones[0],
+};
+export const FAR_NOTE = `${FAR.text} ${FAR.phone}.`;
 
 export function effectiveTransport(offer: Offer): TransportInput {
   const places = transportPlaces(offer.items);
   const place = places.includes(offer.transport.place) ? offer.transport.place : places[0];
-  const km = num(offer.transport.km);
   return {
     place,
     city: offer.transport.city.trim(),
-    km: km <= MAX_KM ? km : 0,
-    trips: Math.min(MAX_TRIPS, Math.max(minTrips(place), Math.floor(num(offer.transport.trips)))),
+    km: num(offer.transport.km),
+    trips: Math.min(MAX_TRIPS, Math.max(minTrips(place, offer.items), Math.floor(num(offer.transport.trips)))),
   };
 }
 
@@ -115,7 +137,7 @@ export const TRANSPORT_FINAL = {
 
 export const tripsText = (n: number) => (n === 1 ? "1 курс" : `${n} курса`);
 
-function transportLine(t: TransportInput, price100: number): { label: string; value: string } {
+function transportLine(t: TransportInput, price100: number, items: OfferItem[]): { label: string; value: string } {
   switch (t.place) {
     case "free":
       return { label: "Транспорт в София", value: "безплатно" };
@@ -125,13 +147,13 @@ function transportLine(t: TransportInput, price100: number): { label: string; va
       return { label: `Доставка в София, ${tripsText(t.trips)}`, value: euro(price100) };
     case "measure":
       return { label: `Вземане на размери и доставка в София, ${tripsText(t.trips)}`, value: euro(price100) };
-    case "outside":
-      return t.km
-        ? {
-            label: `Транспорт извън София${t.city ? `, ${t.city}` : ""}: ${short(t.km)} км × ${tripsText(t.trips)}`,
-            value: euro(price100),
-          }
-        : { label: `Транспорт извън София${t.city ? `, ${t.city}` : ""}`, value: "не е сметнат, няма километри" };
+    case "outside": {
+      const label = `Транспорт извън София${t.city ? `, ${t.city}` : ""}`;
+      if (!t.km) return { label, value: "не е сметнат, няма километри" };
+      if (isTooFar(t)) return { label: `${label}: ${short(t.km)} км`, value: "не е сметнат" };
+      const purpose = tripsPurpose(t.trips, items);
+      return { label: `${label}: ${short(t.km)} км × ${tripsText(t.trips)}${purpose ? ` (${purpose})` : ""}`, value: euro(price100) };
+    }
   }
 }
 
@@ -184,6 +206,7 @@ function describeWindow(form: WindowForm): Description {
   } else if (i.frameCount) {
     lines.push("Не се отваря");
   }
+  if (hasBigWing(form)) lines.push(BIG_WING_NOTE);
   if (i.dividers.length) {
     lines.push(`Делители: ${i.dividers.map((d) => `${mm(d.length)} мм, ${d.count} бр.`).join("; ")}`);
   }
@@ -302,8 +325,8 @@ export type OfferDoc = {
   items: OfferDocItem[];
   area: string | null;
   transport: { label: string; value: string };
-  price50: number;
-  price100: number;
+  /** null = обектът е твърде далеч и вместо сума се показва FAR_NOTE. */
+  total: { price50: number; price100: number } | null;
   conditions: { title: string; text: string }[];
 };
 
@@ -334,6 +357,7 @@ export function buildOfferDoc(offer: Offer, now: Date): OfferDoc {
 
   const transport = effectiveTransport(offer);
   const totals = calcOfferTotals(DOGRAMA_PRICES, priced, transport);
+  const tooFar = isTooFar(transport);
   const { name, contact, address } = offer.client;
   return {
     title: "Ориентировъчна оферта",
@@ -346,11 +370,10 @@ export function buildOfferDoc(offer: Offer, now: Date): OfferDoc {
     ].filter((c) => c.value),
     items,
     area: area > 0 ? `${decimal(area, 2)} м²` : null,
-    transport: transportLine(transport, totals.transport100),
-    price50: totals.price50,
-    price100: totals.price100,
+    transport: transportLine(transport, totals.transport100, offer.items),
+    total: tooFar ? null : { price50: totals.price50, price100: totals.price100 },
     conditions: [
-      { title: "Цени", text: `${DOGRAMA_DISCLAIMER} ${ROUNDING_NOTE}` },
+      { title: "Цени", text: tooFar ? DOGRAMA_DISCLAIMER : `${DOGRAMA_DISCLAIMER} ${ROUNDING_NOTE}` },
       { title: "Срок за изработка", text: LEAD_TIME.sentence.replace(/^Срок за изработка: /, "") },
       { title: "Оглед", text: `${VISIT.free} ${VISIT.fee}` },
       { title: "Гаранция", text: WARRANTY.full },
@@ -374,8 +397,12 @@ export function offerToText(doc: OfferDoc, { withClient }: { withClient: boolean
     lines.push(`   При 100% аванс: ${euro(item.price100)}, при 50% аванс: ${euro(item.price50)}`, "");
   });
   lines.push(`${doc.transport.label}: ${doc.transport.value}`);
-  lines.push(`Общо при 100% аванс: ${euro(doc.price100)}`);
-  lines.push(`Общо при 50% аванс: ${euro(doc.price50)}`);
+  if (doc.total) {
+    lines.push(`Общо при 100% аванс: ${euro(doc.total.price100)}`);
+    lines.push(`Общо при 50% аванс: ${euro(doc.total.price50)}`);
+  } else {
+    lines.push(FAR_NOTE);
+  }
   lines.push("", DOGRAMA_DISCLAIMER);
   return lines.join("\n").replace(/\u00a0/g, " ");
 }

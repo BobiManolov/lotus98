@@ -1,5 +1,6 @@
 import { CONTACTS, SITE } from "@/content/site";
-import { euro, type OfferDoc } from "@/lib/dogramaOffer";
+import { BIG_WING_NOTE } from "@/content/dogramaLimits";
+import { euro, FAR_NOTE, type OfferDoc } from "@/lib/dogramaOffer";
 
 /** Офертата за печат. На екрана не се вижда; при печат globals.css скрива всичко останало. */
 export function OfferPrint({ doc }: { doc: OfferDoc }) {
@@ -47,7 +48,7 @@ export function OfferPrint({ doc }: { doc: OfferDoc }) {
                   {i + 1}. {item.title}
                 </p>
                 {item.lines.map((l) => (
-                  <p key={l} className="wrap-anywhere text-[9.5pt]">
+                  <p key={l} className={`wrap-anywhere text-[9.5pt] ${l === BIG_WING_NOTE ? "font-bold" : ""}`}>
                     {l}
                   </p>
                 ))}
@@ -71,14 +72,20 @@ export function OfferPrint({ doc }: { doc: OfferDoc }) {
           <span className="wrap-anywhere">{doc.transport.label}</span>
           <span className="shrink-0">{doc.transport.value}</span>
         </p>
-        <p className="flex justify-between gap-4 border-t border-slate-400 py-1">
-          <span>Общо при 50% аванс</span>
-          <span className="shrink-0 font-bold">{euro(doc.price50)}</span>
-        </p>
-        <p className="flex items-baseline justify-between gap-4 border-y-2 border-black py-1.5 text-[13pt] font-bold">
-          <span>Общо при 100% аванс</span>
-          <span className="shrink-0">{euro(doc.price100)}</span>
-        </p>
+        {doc.total ? (
+          <>
+            <p className="flex justify-between gap-4 border-t border-slate-400 py-1">
+              <span>Общо при 50% аванс</span>
+              <span className="shrink-0 font-bold">{euro(doc.total.price50)}</span>
+            </p>
+            <p className="flex items-baseline justify-between gap-4 border-y-2 border-black py-1.5 text-[13pt] font-bold">
+              <span>Общо при 100% аванс</span>
+              <span className="shrink-0">{euro(doc.total.price100)}</span>
+            </p>
+          </>
+        ) : (
+          <p className="border-y-2 border-black py-1.5 text-[11pt] font-bold">{FAR_NOTE}</p>
+        )}
       </div>
 
       <div className="mt-5 space-y-1 text-[8.5pt]">

@@ -4,7 +4,7 @@ import { EuGuaranteeNotice } from "@/components/EuGuaranteeNotice";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { LEGAL_GUARANTEE } from "@/content/legal";
-import { JOINTS, LEAD_TIME, VISIT, WARRANTY } from "@/content/site";
+import { JOINTS, LEAD_TIME, SERVICE_RADIUS_KM, VISIT, WARRANTY } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const metadata = staticPageMetadata("/uslugi");
@@ -32,7 +32,7 @@ const PROCESS_STEPS = [
   },
   {
     title: "Доставка и монтаж",
-    description: `Доставяме и монтираме професионално с наш екип. ${JOINTS.sealing} ${JOINTS.plastering} Работим в радиус до 70 км от София, понеделник–петък, 09:30–17:00.`,
+    description: `Доставяме и монтираме професионално с наш екип. ${JOINTS.sealing} ${JOINTS.plastering} Работим в радиус до ${SERVICE_RADIUS_KM} км от София, понеделник–петък, 09:30–17:00.`,
   },
   {
     title: "Гаранционна поддръжка",

@@ -4,14 +4,14 @@ import { test } from "node:test";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { floorLabel } from "@/content/dogramaTexts";
 import { emptyExtras, emptyWindow, type WindowForm } from "@/lib/dogramaForm";
-import { TRANSPORT } from "@/content/site";
+import { SERVICE_RADIUS_KM, TRANSPORT } from "@/content/site";
 import {
   buildOfferDoc,
   effectiveTransport,
   emptyOffer,
   euro,
-  MAX_KM,
-  minTrips,
+  FAR_NOTE,
+  isTooFar,
   needsKilometers,
   offerToText,
   TRANSPORT_FINAL,
@@ -30,10 +30,11 @@ test("30 позиции: сборът в документа и в текста �
   const doc = buildOfferDoc(offer(items), NOW);
   assert.equal(doc.items.length, 30);
   const sum = doc.items.reduce((s, i) => s + i.price100, 0);
+  const price100 = doc.total?.price100 ?? 0;
   // Закръгляне до 10 € на общата сума и до 1 € на всяка позиция.
-  assert.ok(Math.abs(sum - doc.price100) <= 5 + 30, `${sum} и ${doc.price100}`);
+  assert.ok(Math.abs(sum - price100) <= 5 + 30, `${sum} и ${price100}`);
   const text = offerToText(doc, { withClient: false });
-  assert.ok(text.includes(`Общо при 100% аванс: ${euro(doc.price100).replace(/\u00a0/g, " ")}`));
+  assert.ok(text.includes(`Общо при 100% аванс: ${euro(price100).replace(/\u00a0/g, " ")}`));
   assert.ok(!/NaN|undefined|Infinity|null/.test(text));
 });
 
@@ -53,23 +54,64 @@ test("етажите са с правилно окончание", () => {
 test("процентите на двете стъкла и километрите са четими", () => {
   const doc = buildOfferDoc(offer([item("1", { twoGlasses: true, glassPercent: "64.1" })], { place: "outside", city: "Перник", km: "30,5" }), NOW);
   assert.ok(doc.items[0].lines.some((l) => l.includes("(64,1%)") && l.includes("(35,9%)")), doc.items[0].lines.join("\n"));
-  assert.equal(doc.transport.label, "Транспорт извън София, Перник: 30,5 км × 2 курса");
+  assert.equal(doc.transport.label, "Транспорт извън София, Перник: 30,5 км × 2 курса (вземане на размери и монтаж)");
+});
+
+const outside = (items: OfferItem[], km: string, trips = "") => buildOfferDoc(offer(items, { place: "outside", km, trips }), NOW);
+const value = (doc: { transport: { value: string } }) => doc.transport.value.replace(/\u00a0/g, " ");
+const net = (install: boolean): OfferItem => {
+  const form = emptyExtras();
+  return { id: "n", kind: "extras", form: { ...form, install, netOn: true, net: { ...form.net, width: "700", height: "1400" } } };
+};
+
+test("извън София: с монтаж 2 курса, без монтаж 1, а с вземане на размери пак 2", () => {
+  const withInstall = outside([item("1")], "30");
+  assert.deepEqual([withInstall.transport.label, value(withInstall)], ["Транспорт извън София: 30 км × 2 курса (вземане на размери и монтаж)", "42 €"]);
+  const without = outside([item("1", { install: false })], "30");
+  assert.deepEqual([without.transport.label, value(without)], ["Транспорт извън София: 30 км × 1 курс (само доставка)", "21 €"]);
+  const measured = outside([item("1", { install: false })], "30", "2");
+  assert.deepEqual([measured.transport.label, value(measured)], ["Транспорт извън София: 30 км × 2 курса (вземане на размери и доставка)", "42 €"]);
+  // С монтаж не може да са по-малко от 2; стига и едно изделие с монтаж, също и добавка.
+  assert.equal(value(outside([item("1")], "30", "1")), "42 €");
+  assert.equal(value(outside([item("1", { install: false }), item("2")], "30")), "42 €");
+  assert.deepEqual([value(outside([net(true)], "30")), value(outside([net(false)], "30"))], ["42 €", "21 €"]);
 });
 
 test("текстът за транспорта извън София казва същото, което смята калкулаторът", () => {
-  const doc = buildOfferDoc(offer([item("1")], { place: "outside", km: "30", trips: "1" }), NOW);
-  assert.match(doc.transport.label, /30 км × 2 курса$/, "най-малко 2 курса");
   const price = TRANSPORT_FINAL.perKm.replace(/\u00a0/g, " ");
-  assert.ok(TRANSPORT.outside.includes(`${price} за един курс и се смятат поне ${minTrips("outside")} курса`), TRANSPORT.outside);
-  assert.ok(TRANSPORT.outside.includes(`30 км × 2 курса × 0,70 € = ${doc.transport.value.replace(/\u00a0/g, " ")}`), doc.transport.value);
+  const { outside: text } = TRANSPORT;
+  assert.ok(text.includes(`${price} за един курс`), text);
+  assert.ok(text.includes(`С монтаж са 2 курса – един за вземане на размери и един за монтажа, например ${value(outside([item("1")], "30"))} за обект на 30 км`), text);
+  assert.ok(text.includes(`Без монтаж е 1 курс, тоест ${value(outside([item("1", { install: false })], "30"))} за същия обект`), text);
+  assert.ok(text.includes(`до ${SERVICE_RADIUS_KM} км`), text);
 });
 
-test("невъзможни километри не влизат в сумата", () => {
-  for (const km of ["99999999", String(MAX_KM + 1), "abc", "-30", ""]) {
+test("до 70 км включително има обща цена, над тях – телефон вместо сума", () => {
+  assert.equal(SERVICE_RADIUS_KM, 70);
+  assert.match(FAR_NOTE, /0894 724 164/);
+  for (const km of ["1", "69,9", "70", "70,0"]) assert.ok(outside([item("1")], km).total, km);
+  for (const km of ["70,1", "71", "200", "99999999"]) {
+    const doc = outside([item("1")], km);
+    assert.deepEqual([doc.total, doc.transport.value], [null, "не е сметнат"], km);
+    const text = offerToText(doc, { withClient: false });
+    assert.ok(text.includes(FAR_NOTE) && !text.includes("Общо при"), text);
+    const pdf = JSON.stringify(definition(doc, ""));
+    assert.ok(pdf.includes(FAR_NOTE) && !pdf.includes("Общо при"));
+    // Цената на самото изделие остава.
+    assert.ok(doc.items[0].price100 > 0);
+  }
+  // Километрите не пречат, когато обектът е в София.
+  assert.ok(buildOfferDoc(offer([item("1")], { place: "free", km: "200" }), NOW).total);
+});
+
+test("без разбираеми километри транспортът не влиза в сумата и това се казва", () => {
+  const free = buildOfferDoc(offer([item("1")]), NOW).total;
+  for (const km of ["abc", "-30", "0", ""]) {
     const o = offer([item("1")], { place: "outside", km });
-    assert.equal(effectiveTransport(o).km, 0, km);
-    assert.ok(needsKilometers(o), km);
-    assert.match(buildOfferDoc(o, NOW).transport.value, /не е сметнат/);
+    assert.ok(needsKilometers(o) && !isTooFar(effectiveTransport(o)), km);
+    const doc = buildOfferDoc(o, NOW);
+    assert.match(doc.transport.value, /не е сметнат/);
+    assert.deepEqual(doc.total, free);
   }
 });
 
@@ -117,7 +159,17 @@ test("повреден или стар запис не чупи страница
   assert.equal(state.window.glass, DOGRAMA_PRICES.glass[0].id);
   assert.equal(state.offer.items[0].kind === "window" && state.offer.items[0].form.wings.length, 1);
   assert.deepEqual(state.extras, emptyExtras());
-  assert.ok(buildOfferDoc(state.offer, NOW).price100 > 0);
+  assert.ok((buildOfferDoc(state.offer, NOW).total?.price100 ?? 0) > 0);
+});
+
+test("в стар запис двата курса извън София не са избор на клиента", () => {
+  const data = fakeStorage();
+  const saved = offer([item("1", { install: false })], { place: "outside", km: "30", trips: "2" });
+  const write = (version: number) => data.set(OFFER_STORAGE_KEY, JSON.stringify({ version, savedAt: Date.now(), state: { ...emptyState(), offer: saved } }));
+  write(1);
+  assert.equal(effectiveTransport(loadState().offer).trips, 1);
+  write(2);
+  assert.equal(effectiveTransport(loadState().offer).trips, 2);
 });
 
 test("забранена памет: страницата тръгва празна и казва, че не може да запази", () => {

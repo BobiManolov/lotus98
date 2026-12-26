@@ -76,7 +76,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "Работите ли извън София?",
-        a: `Да, работим в радиус до 70 км от София. ${TRANSPORT.outside}`,
+        a: `Да. ${TRANSPORT.outside}`,
       },
     ],
   },

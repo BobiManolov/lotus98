@@ -17,8 +17,8 @@ import { emptyOffer, type Offer, type OfferItem } from "@/lib/dogramaOffer";
 
 export const OFFER_STORAGE_KEY = "lotos98:dograma-offer";
 export const INQUIRY_STORAGE_KEY = "lotos98:inquiry";
-/** Сменя се, когато старите записи вече не могат да се прочетат. */
-const VERSION = 1;
+/** Сменя се, когато старите записи вече не могат да се прочетат без промяна. */
+const VERSION = 2;
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 export type CalculatorState = {
@@ -79,7 +79,7 @@ export function readSaved(): { state: CalculatorState; savedAt: number } | null 
     if (!raw) return null;
     const data = JSON.parse(raw) as { version?: number; savedAt?: number; state?: CalculatorState };
     const { state } = data;
-    if (data.version !== VERSION || !state || !data.savedAt || Date.now() - data.savedAt > MAX_AGE_MS) {
+    if (![1, VERSION].includes(data.version ?? 0) || !state || !data.savedAt || Date.now() - data.savedAt > MAX_AGE_MS) {
       window.localStorage.removeItem(OFFER_STORAGE_KEY);
       return null;
     }
@@ -90,6 +90,9 @@ export function readSaved(): { state: CalculatorState; savedAt: number } | null 
           ? { ...item, form: restoreWindow(item.form) }
           : { ...item, form: restoreExtras(item.form) },
     );
+    const transport = { ...fresh.offer.transport, ...state.offer.transport };
+    // Във версия 1 двата курса извън София се записваха сами, без клиентът да ги е избирал.
+    if (data.version === 1 && transport.trips === "2") transport.trips = "";
     const restored: CalculatorState = {
       tab: state.tab === "extras" ? "extras" : "window",
       window: restoreWindow(state.window),
@@ -98,7 +101,7 @@ export function readSaved(): { state: CalculatorState; savedAt: number } | null 
         number: state.offer.number ?? "",
         items,
         client: { ...fresh.offer.client, ...state.offer.client },
-        transport: { ...fresh.offer.transport, ...state.offer.transport },
+        transport,
       },
       editingId: items.some((i) => i.id === state.editingId) ? state.editingId : null,
     };

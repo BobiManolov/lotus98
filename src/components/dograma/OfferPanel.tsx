@@ -5,25 +5,28 @@ import { useState } from "react";
 import type { DogramaColor } from "@/content/dogramaPrices";
 import { COLOR_LABELS } from "@/content/dogramaTexts";
 import { LEGAL_ROUTES } from "@/content/legal";
+import { BIG_WING_NOTE } from "@/content/dogramaLimits";
 import { TRANSPORT } from "@/content/site";
 import type { GlassId, TransportPlace } from "@/lib/dogramaCalc";
 import {
   effectiveTransport,
   euro,
-  MAX_KM,
+  FAR,
+  FAR_NOTE,
+  isTooFar,
   MAX_TRIPS,
   minTrips,
   needsKilometers,
   ROUNDING_NOTE,
   TRANSPORT_FINAL,
   transportPlaces,
+  tripsPurpose,
   tripsText,
   type ClientForm,
   type Offer,
   type OfferDoc,
   type TransportForm,
 } from "@/lib/dogramaOffer";
-import { num } from "@/lib/dogramaForm";
 import { NumberField, SECONDARY_BUTTON, SelectField, TextField } from "./fields";
 import { GlassSelect } from "./GlassFields";
 
@@ -94,10 +97,14 @@ export function OfferPanel({
   }
 
   const transport = effectiveTransport(offer);
-  const trips = Array.from(
-    { length: MAX_TRIPS - minTrips(transport.place) + 1 },
-    (_, i) => i + minTrips(transport.place),
-  );
+  const fewest = minTrips(transport.place, offer.items);
+  const trips = Array.from({ length: MAX_TRIPS - fewest + 1 }, (_, i) => i + fewest);
+  const tooFar = isTooFar(transport);
+  /** Извън София до броя пише и за какво са курсовете. */
+  const tripsLabel = (n: number) => {
+    const purpose = transport.place === "outside" ? tripsPurpose(n, offer.items).replace("вземане на размери", "размери") : "";
+    return purpose ? `${tripsText(n)} – ${purpose}` : tripsText(n);
+  };
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
@@ -125,7 +132,7 @@ export function OfferPanel({
                 </div>
                 <div className="mt-1.5 space-y-0.5 text-sm leading-snug text-slate-600">
                   {item.lines.map((l) => (
-                    <p key={l} className="wrap-anywhere">
+                    <p key={l} className={l === BIG_WING_NOTE ? "rounded-lg bg-amber-50 px-2 py-1 font-semibold text-amber-900" : "wrap-anywhere"}>
                       {l}
                     </p>
                   ))}
@@ -166,7 +173,7 @@ export function OfferPanel({
               label="Къде е обектът?"
               value={transport.place}
               onChange={(place) =>
-                onTransport({ place: place as TransportPlace, trips: String(minTrips(place as TransportPlace)) })
+                onTransport({ place: place as TransportPlace, trips: "" })
               }
             >
               {transportPlaces(offer.items).map((p) => (
@@ -176,10 +183,10 @@ export function OfferPanel({
               ))}
             </SelectField>
             {transport.place === "free" || transport.place === "none" ? null : (
-              <SelectField label="Брой курсове" value={String(transport.trips)} onChange={(t) => onTransport({ trips: t })}>
+              <SelectField label="Брой курсове" value={String(transport.trips)} onChange={(t) => onTransport({ trips: t === String(fewest) ? "" : t })}>
                 {trips.map((t) => (
                   <option key={t} value={t}>
-                    {tripsText(t)}
+                    {tripsLabel(t)}
                   </option>
                 ))}
               </SelectField>
@@ -194,8 +201,8 @@ export function OfferPanel({
                   unit="км"
                   placeholder="30"
                   issue={
-                    num(offer.transport.km) > MAX_KM
-                      ? { level: "error", text: `Проверете километрите – най-много ${MAX_KM}. Транспортът не е сметнат.` }
+                    tooFar
+                      ? { level: "error", text: FAR_NOTE }
                       : needsKilometers(offer)
                         ? { level: "warning", text: "Въведете километрите, за да сметнем и транспорта." }
                         : undefined
@@ -252,16 +259,30 @@ export function OfferPanel({
             <dt className="wrap-anywhere">{doc.transport.label}</dt>
             <dd className="shrink-0 text-right tabular-nums">{doc.transport.value}</dd>
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/25 pt-3">
-            <dt>При 50% аванс</dt>
-            <dd className="shrink-0 text-xl font-bold tabular-nums">{euro(doc.price50)}</dd>
-          </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <dt className="font-semibold">При 100% аванс</dt>
-            <dd className="shrink-0 text-3xl font-bold tabular-nums">{euro(doc.price100)}</dd>
-          </div>
+          {doc.total ? (
+            <>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/25 pt-3">
+                <dt>При 50% аванс</dt>
+                <dd className="shrink-0 text-xl font-bold tabular-nums">{euro(doc.total.price50)}</dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <dt className="font-semibold">При 100% аванс</dt>
+                <dd className="shrink-0 text-3xl font-bold tabular-nums">{euro(doc.total.price100)}</dd>
+              </div>
+            </>
+          ) : null}
         </dl>
-        <p className="mt-3 text-sm leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
+        {doc.total ? (
+          <p className="mt-3 text-sm leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
+        ) : (
+          <p className="mt-3 border-t border-white/25 pt-3 text-base font-semibold leading-snug">
+            {FAR.text}{" "}
+            <a href={`tel:+359${FAR.phone.replace(/\s/g, "").slice(1)}`} className="whitespace-nowrap underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
+              {FAR.phone}
+            </a>
+            .
+          </p>
+        )}
         <div className="mt-5 grid gap-2.5">
           <button type="button" onClick={onInquiry} className={`${DARK_BUTTON} bg-white text-brand-900 hover:bg-slate-100`}>
             Изпратете запитване

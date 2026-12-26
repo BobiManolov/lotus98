@@ -1,6 +1,7 @@
 /** PDF файлът с офертата. Библиотеката и шрифтът се зареждат от самия сайт, чак когато клиентът натисне бутона. */
 import { CONTACTS, SITE } from "@/content/site";
-import { euro, type OfferDoc } from "@/lib/dogramaOffer";
+import { BIG_WING_NOTE } from "@/content/dogramaLimits";
+import { euro, FAR_NOTE, type OfferDoc } from "@/lib/dogramaOffer";
 import type { Content, TableCell, TDocumentDefinitions } from "pdfmake/interfaces";
 
 async function logoDataUrl(): Promise<string> {
@@ -38,7 +39,7 @@ export function definition(doc: OfferDoc, logo: string): TDocumentDefinitions {
     {
       stack: [
         { text: `${i + 1}. ${item.title}`, bold: true },
-        ...item.lines.map((line): Content => ({ text: wrap(line), fontSize: 9 })),
+        ...item.lines.map((line): Content => ({ text: wrap(line), fontSize: 9, bold: line === BIG_WING_NOTE })),
         ...(item.parts ? [{ text: `При 100% аванс: ${item.parts}`, fontSize: 8, color: GRAY, margin: [0, 2, 0, 0] } as Content] : []),
       ],
     },
@@ -49,11 +50,15 @@ export function definition(doc: OfferDoc, logo: string): TDocumentDefinitions {
   const totals: TableCell[][] = [
     ...(doc.area ? [["Обща площ на дограмата", { text: doc.area, alignment: "right" }] as TableCell[]] : []),
     [{ text: wrap(doc.transport.label) }, { text: doc.transport.value, alignment: "right" }],
-    ["Общо при 50% аванс", { text: euro(doc.price50), alignment: "right", bold: true }],
-    [
-      { text: "Общо при 100% аванс", bold: true, fontSize: 13, color: BRAND },
-      { text: euro(doc.price100), alignment: "right", bold: true, fontSize: 13, color: BRAND },
-    ],
+    ...(doc.total
+      ? ([
+          ["Общо при 50% аванс", { text: euro(doc.total.price50), alignment: "right", bold: true }],
+          [
+            { text: "Общо при 100% аванс", bold: true, fontSize: 13, color: BRAND },
+            { text: euro(doc.total.price100), alignment: "right", bold: true, fontSize: 13, color: BRAND },
+          ],
+        ] as TableCell[][])
+      : ([[{ text: FAR_NOTE, bold: true, fontSize: 11, color: BRAND, colSpan: 2 }, ""]] as TableCell[][])),
   ];
 
   return {

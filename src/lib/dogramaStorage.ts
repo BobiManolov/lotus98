@@ -2,7 +2,17 @@
  * Недовършената оферта се пази само в браузъра на клиента (localStorage), до 30 дни след последната
  * промяна. Описано е в „Политика за бисквитки“ – виж COOKIE_ROWS в src/content/legal.ts.
  */
-import { emptyExtras, emptyWindow, type ExtrasForm, type WindowForm } from "@/lib/dogramaForm";
+import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
+import { GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR, type GlassId } from "@/lib/dogramaCalc";
+import {
+  emptyExtras,
+  emptyNet,
+  emptyWindow,
+  emptyWing,
+  type ExtrasForm,
+  type WindowForm,
+  type WingForm,
+} from "@/lib/dogramaForm";
 import { emptyOffer, type Offer, type OfferItem } from "@/lib/dogramaOffer";
 
 export const OFFER_STORAGE_KEY = "lotos98:dograma-offer";
@@ -16,6 +26,8 @@ export type CalculatorState = {
   window: WindowForm;
   extras: ExtrasForm;
   offer: Offer;
+  /** Коя позиция от офертата се редактира. Без това след презареждане „Добави“ би я дублирало. */
+  editingId: string | null;
 };
 
 export const emptyState = (): CalculatorState => ({
@@ -23,40 +35,77 @@ export const emptyState = (): CalculatorState => ({
   window: emptyWindow(),
   extras: emptyExtras(),
   offer: emptyOffer(),
+  editingId: null,
 });
 
-export function loadState(): CalculatorState {
+/** Стъкло, което вече го няма в цените, иначе би се сметнало за 0 €. */
+const knownGlass = (id: GlassId, fallback: GlassId): GlassId =>
+  [GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR].includes(id) || DOGRAMA_PRICES.glass.some((g) => g.id === id) ? id : fallback;
+
+/** Допълва липсващите полета: записът може да е от по-стара версия на страницата. */
+export function restoreWindow(saved: Partial<WindowForm> | undefined): WindowForm {
+  const fresh = emptyWindow();
+  const form = { ...fresh, ...saved };
+  const wings = (form.wings ?? []).map((w: Partial<WingForm>) => ({ ...emptyWing(), ...w, net: { ...emptyNet(), ...w.net } }));
+  return {
+    ...form,
+    wings: wings.length || form.manual || form.withoutFrame ? wings : fresh.wings,
+    dividers: form.dividers ?? [],
+    glass: knownGlass(form.glass, fresh.glass),
+    glass2: knownGlass(form.glass2, fresh.glass2),
+    sills: { ...fresh.sills, ...form.sills },
+    adapters: { ...fresh.adapters, ...form.adapters },
+  };
+}
+function restoreExtras(saved: Partial<ExtrasForm> | undefined): ExtrasForm {
+  const fresh = emptyExtras();
+  const form = { ...fresh, ...saved };
+  return {
+    ...form,
+    sills: { ...fresh.sills, ...form.sills },
+    adapter: { ...fresh.adapter, ...form.adapter },
+    net: { ...fresh.net, ...form.net },
+    glass: { ...fresh.glass, ...form.glass, id: knownGlass(form.glass?.id ?? "", fresh.glass.id) },
+  };
+}
+
+export const loadState = (): CalculatorState => readSaved()?.state ?? emptyState();
+
+/** Записаното в браузъра и кога е записано. null = няма запис или не може да се прочете. */
+export function readSaved(): { state: CalculatorState; savedAt: number } | null {
   const fresh = emptyState();
   try {
     const raw = window.localStorage.getItem(OFFER_STORAGE_KEY);
-    if (!raw) return fresh;
+    if (!raw) return null;
     const data = JSON.parse(raw) as { version?: number; savedAt?: number; state?: CalculatorState };
     const { state } = data;
     if (data.version !== VERSION || !state || !data.savedAt || Date.now() - data.savedAt > MAX_AGE_MS) {
       window.localStorage.removeItem(OFFER_STORAGE_KEY);
-      return fresh;
+      return null;
     }
     // Полета, добавени след записа, идват от празните форми.
     const items = (state.offer.items ?? []).map(
       (item): OfferItem =>
         item.kind === "window"
-          ? { ...item, form: { ...emptyWindow(), ...item.form } }
-          : { ...item, form: { ...emptyExtras(), ...item.form } },
+          ? { ...item, form: restoreWindow(item.form) }
+          : { ...item, form: restoreExtras(item.form) },
     );
-    return {
+    const restored: CalculatorState = {
       tab: state.tab === "extras" ? "extras" : "window",
-      window: { ...fresh.window, ...state.window },
-      extras: { ...fresh.extras, ...state.extras },
+      window: restoreWindow(state.window),
+      extras: restoreExtras(state.extras),
       offer: {
         number: state.offer.number ?? "",
         items,
         client: { ...fresh.offer.client, ...state.offer.client },
         transport: { ...fresh.offer.transport, ...state.offer.transport },
       },
+      editingId: items.some((i) => i.id === state.editingId) ? state.editingId : null,
     };
+    return { state: restored, savedAt: data.savedAt };
   } catch {
     // Блокирана памет (частен режим) или повреден запис.
-    return fresh;
+    return null;
   }
 }
 

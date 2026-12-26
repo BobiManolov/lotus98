@@ -27,14 +27,18 @@ export async function downloadOfferPdf(doc: OfferDoc): Promise<void> {
 const BRAND = "#143e4a";
 const GRAY = "#475569";
 
-function definition(doc: OfferDoc, logo: string): TDocumentDefinitions {
+/** Дълга дума без интервали (например линк в бележката) се пренася – иначе избутва цените извън листа. */
+const wrap = (text: string): Content[] =>
+  text.split(/(\S{40,})/).map((part) => (/^\S{40,}$/.test(part) ? { text: part, wordBreak: "break-all" } : { text: part }));
+
+export function definition(doc: OfferDoc, logo: string): TDocumentDefinitions {
   const { officeLozenets: office, production } = CONTACTS;
 
   const rows: TableCell[][] = doc.items.map((item, i) => [
     {
       stack: [
         { text: `${i + 1}. ${item.title}`, bold: true },
-        ...item.lines.map((text): Content => ({ text, fontSize: 9 })),
+        ...item.lines.map((line): Content => ({ text: wrap(line), fontSize: 9 })),
         ...(item.parts ? [{ text: `При 100% аванс: ${item.parts}`, fontSize: 8, color: GRAY, margin: [0, 2, 0, 0] } as Content] : []),
       ],
     },
@@ -44,7 +48,7 @@ function definition(doc: OfferDoc, logo: string): TDocumentDefinitions {
 
   const totals: TableCell[][] = [
     ...(doc.area ? [["Обща площ на дограмата", { text: doc.area, alignment: "right" }] as TableCell[]] : []),
-    [doc.transport.label, { text: doc.transport.value, alignment: "right" }],
+    [{ text: wrap(doc.transport.label) }, { text: doc.transport.value, alignment: "right" }],
     ["Общо при 50% аванс", { text: euro(doc.price50), alignment: "right", bold: true }],
     [
       { text: "Общо при 100% аванс", bold: true, fontSize: 13, color: BRAND },
@@ -88,7 +92,7 @@ function definition(doc: OfferDoc, logo: string): TDocumentDefinitions {
             stack: [
               { text: doc.title, fontSize: 16, bold: true, color: BRAND },
               `№ ${doc.number} · ${doc.date}`,
-              ...doc.client.map((c) => ({ text: `${c.label}: ${c.value}`, fontSize: 9 })),
+              ...doc.client.map((c) => ({ text: wrap(`${c.label}: ${c.value}`), fontSize: 9 })),
             ],
           },
         ],

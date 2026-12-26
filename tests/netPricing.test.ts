@@ -9,7 +9,7 @@ import { PVC_PRICING_CARDS } from "@/content/pvcPricesPageData";
 import { calcExtras, type ExtrasInput } from "@/lib/dogramaCalc";
 import { emptyWindow, type WindowForm } from "@/lib/dogramaForm";
 import { priceWindow } from "@/lib/dogramaOffer";
-import { at50, NET_EXTRAS, quoteNet, type NetChoice } from "@/lib/netPricing";
+import { at50, NET_EXTRAS, netLine, quoteNet, type NetChoice, type NetFields } from "@/lib/netPricing";
 
 /** Както смята калкулаторът за комарници: единична цена по брой, плюс монтаж. */
 function inNetCalculator(choice: NetChoice, count: number, install: boolean) {
@@ -114,4 +114,23 @@ test("картите в „PVC дограма“ показват колкото
     const row = PVC_PRICING_CARDS.find((c) => c.id === id)?.accessories.find((a) => a.label.startsWith(label));
     assert.equal(row?.value, `${added} €`, `${id}: ${label}`);
   }
+});
+
+const fields = (patch: Partial<NetFields>): NetFields => ({ type: "static", width: "700", height: "1400", count: "1", colored: false, frame: false, springHinges: false, ...patch });
+
+test("калкулаторът за комарници не дава цена за невъзможен размер или брой", () => {
+  assert.equal(netLine(fields({})).quote?.unit, 35);
+  for (const width of ["", "0", "-700", "abc", "70", "0,7", "1e3", "99999", "1201"]) assert.equal(netLine(fields({ width })).quote, null, `ширина ${width}`);
+  for (const count of ["0", "-5", "2.5", "abc", "1001"]) assert.equal(netLine(fields({ count })).quote, null, `брой ${count}`);
+  assert.equal(netLine(fields({ width: "70" })).issues.width?.fix, "700");
+  assert.match(netLine(fields({ height: "2401" })).issues.height?.text ?? "", /най-много до 1200 × 2400 мм/);
+  assert.deepEqual([netLine(fields({ count: "" })).count, netLine(fields({ count: "1000" })).count], [1, 1000]);
+});
+
+test("дробен размер: показаната стъпка и цената са от една и съща колона", () => {
+  for (const [width, step, price] of [["700,4", 700, 35], ["700.6", 800, 36]] as const) {
+    const { quote } = netLine(fields({ width }));
+    assert.deepEqual([quote?.tableWidth, quote?.unit], [step, price]);
+  }
+  for (const width of [-700, 0, NaN]) assert.ok(quoteNet({ ...fields({}), width, height: 1400 }).err);
 });

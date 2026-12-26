@@ -7,6 +7,9 @@ export const DOGRAMA_TITLE = "Калкулатор за PVC и алуминие�
 export const DOGRAMA_DISCLAIMER =
   "Цените са в евро с ДДС и са ориентировъчни. Важи писмената оферта, която изпращаме след проверка на размерите.";
 
+/** Какво значат двете цени. */
+export const ADVANCE_HINT = "100% аванс значи, че плащате всичко предварително, затова цената е по-ниска. При 50% плащате предварително половината.";
+
 export const PRODUCT_LABELS: Record<ProductId, string> = {
   vivaplast: "PVC прозорец Вива пласт",
   aluplast: "PVC прозорец Алупласт",
@@ -50,6 +53,16 @@ export const NET_LABELS: Record<NetType, string> = {
   plisse2: "Плисе, двустранно",
 };
 
+/** За клиент, който вижда видовете за първи път. Подробните описания са в „Комарници – Цени“. */
+export const NET_HINTS: Record<NetType, string> = {
+  static: "Стои неподвижно, закрепен отвън.",
+  window: "Закрепен е отвън на панти и се отваря като врата.",
+  door: "Закрепен е отвън на панти, за балконска врата.",
+  roller: "Мрежата се навива в кутия.",
+  plisse: "Мрежата се сгъва и се събира в единия край.",
+  plisse2: "Мрежата се сгъва и се събира от двата края към средата.",
+};
+
 export const DEMOLITION_LABELS: Record<Demolition, string> = {
   none: "Няма какво да се сваля",
   wood: "Дървена – свалянето е безплатно",
@@ -76,3 +89,10 @@ export const DOOR_TRIM_LABELS = { none: "Без перваз", "28": "Перва
 export const THRESHOLD_LABELS = { open: "Без праг", closed: "С праг" } as const;
 export const CYLINDER_LABELS = { key: "Патрон с ключ", wc: "WC патрон" } as const;
 export const FRAME_PROFILE_LABELS = { high: "Висока каса", low: "Ниска каса" } as const;
+
+/** „2-ри етаж“, „7-ми етаж“, „21-ви етаж“. */
+export function floorLabel(n: number): string {
+  const teen = n % 100 > 10 && n % 100 < 20;
+  const suffix = teen ? "ти" : ({ 1: "ви", 2: "ри", 7: "ми", 8: "ми" }[n % 10] ?? "ти");
+  return `${n}-${suffix} етаж`;
+}

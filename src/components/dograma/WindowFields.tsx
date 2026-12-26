@@ -22,6 +22,7 @@ import {
 } from "@/lib/dogramaCalc";
 import {
   effectiveWings,
+  emptyNet,
   emptyWing,
   hasErrors,
   isManual,
@@ -31,6 +32,7 @@ import {
   MAX_WING_KINDS,
   num,
   samePanes,
+  toLayout,
   toManual,
   withProduct,
   type Issues,
@@ -39,7 +41,7 @@ import {
   type WingForm,
 } from "@/lib/dogramaForm";
 import { euro, priceWindow } from "@/lib/dogramaOffer";
-import { Check, Choice, IssueText, NumberField, SECONDARY_BUTTON, SelectField, Step, TEXT_BUTTON, TextField } from "./fields";
+import { Check, Choice, FIELD_GRID, IssueText, NumberField, SECONDARY_BUTTON, SelectField, Step, TEXT_BUTTON, TextField } from "./fields";
 import { GlassChoice, GlassSelect } from "./GlassFields";
 import { NetFields } from "./NetFields";
 import { LayoutIcon, WindowDrawing } from "./WindowDrawing";
@@ -103,13 +105,13 @@ export function WindowFields({
           onChange={(m) => pickProduct(m, kind)}
           options={[
             { value: "pvc", title: "PVC", text: "5-камерен профил." },
-            { value: "al", title: "Алуминий", text: "Студен алуминий: за врати, тераси и вътрешни прегради." },
+            { value: "al", title: "Алуминий", text: "Студен алуминий, тоест без топлоизолация: за врати, тераси и вътрешни прегради." },
           ]}
         />
         <Choice<Kind>
           legend="Вид изделие"
           value={kind}
-          columns={pvc ? "sm:grid-cols-2" : "sm:grid-cols-3"}
+          columns={pvc ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-3"}
           onChange={(k) => pickProduct(pvc ? "pvc" : "al", k)}
           options={[
             { value: "window", title: "Прозорец или балконска врата", text: "Крила на панти и неподвижни части." },
@@ -149,7 +151,7 @@ export function WindowFields({
         {kind === "sliding" ? (
           <Choice<ProductId>
             legend="Релса"
-            columns="sm:grid-cols-3"
+            columns="grid-cols-1 sm:grid-cols-3"
             value={form.product}
             onChange={(p) => onChange(withProduct(form, p))}
             options={[
@@ -173,7 +175,7 @@ export function WindowFields({
 
       <Step n={2} title="Размери и разделяне">
         {framed ? (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[1fr_1fr_8rem]">
+          <div className={`${FIELD_GRID} gap-y-4 sm:grid-cols-[1fr_1fr_8rem]`}>
             <NumberField
               label={form.product === "alSlidingSingle" ? "Ширина на релсата" : "Ширина"}
               value={form.width}
@@ -194,6 +196,7 @@ export function WindowFields({
               onChange={(count) => set({ count })}
               issue={issues.count}
               unit="бр."
+              placeholder="1"
             />
             <p className="col-span-full text-sm leading-snug text-slate-600">
               Мерете в милиметри: 1 метър е 1000 мм, 120 см са 1200 мм.{" "}
@@ -210,10 +213,10 @@ export function WindowFields({
           <Choice
             legend="Как е разделено?"
             value={layoutIndex >= 0 ? String(layoutIndex) : manual ? "manual" : null}
-            columns="grid-cols-2 sm:grid-cols-3 xl:grid-cols-4"
+            columns="grid-cols-[repeat(auto-fill,minmax(min(100%,8rem),1fr))] sm:grid-cols-3 xl:grid-cols-4"
             onChange={(v) => {
               if (v === "manual") onChange(toManual(form));
-              else set({ panes: layouts[Number(v)].panes, manual: false, wingWidth: "", tilt: "0" });
+              else onChange(toLayout(form, layouts[Number(v)].panes));
             }}
             options={[
               ...layouts.map((l, i) => ({
@@ -239,7 +242,7 @@ export function WindowFields({
           <Choice
             legend="Как се отваря?"
             value={form.tilt}
-            columns={openCount > 1 ? "sm:grid-cols-3" : "sm:grid-cols-2"}
+            columns={openCount > 1 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}
             onChange={(tilt) => set({ tilt })}
             options={Array.from({ length: openCount + 1 }, (_, n) => String(n))
               .filter((n) => openCount < 3 || n === "0" || n === "1" || n === String(openCount))
@@ -293,7 +296,7 @@ export function WindowFields({
           onChange={(glass) => set({ glass })}
           priceOf={(glass) => change({ glass })}
         />
-        <div className="grid gap-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           <Check
             checked={form.argon}
             onChange={(argon) => set({ argon })}
@@ -318,8 +321,7 @@ export function WindowFields({
               <p className="text-sm text-slate-600">Комарник може да се добави само към част, която се отваря.</p>
             ) : (
               wings.map((w, i) => {
-                const net = form.wings[i]?.net;
-                if (!net) return null;
+                const net = form.wings[i]?.net ?? emptyNet();
                 const many = wings.length > 1;
                 return (
                   <div key={i} className="space-y-3">
@@ -338,6 +340,7 @@ export function WindowFields({
                           placeholder={String(w.count)}
                           unit="бр."
                           onChange={(count) => setWing(i, { net: { ...net, count } })}
+                          issue={issues[`net.${i}.count`]}
                           hint={`Най-много ${w.count}, колкото са крилата.`}
                         />
                       </div>
@@ -357,7 +360,7 @@ export function WindowFields({
               <option value="white">Бели щори</option>
               <option value="colored">Цветни щори</option>
             </SelectField>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {SILL_KEYS.map((key) => (
                 <SelectField
                   key={key}
@@ -431,7 +434,7 @@ export function WindowFields({
         </summary>
         <div className="space-y-6 border-t border-slate-100 p-4 sm:p-6">
           {form.product === "alDoor" ? (
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <SelectField
                 label="Праг"
                 value={form.threshold}
@@ -441,7 +444,12 @@ export function WindowFields({
                 <option value="open">{THRESHOLD_LABELS.open}</option>
                 <option value="closed">{THRESHOLD_LABELS.closed}</option>
               </SelectField>
-              <SelectField label="Патрон" value={form.cylinder} onChange={(v) => set({ cylinder: v as WindowForm["cylinder"] })}>
+              <SelectField
+                label="Патрон"
+                value={form.cylinder}
+                onChange={(v) => set({ cylinder: v as WindowForm["cylinder"] })}
+                hint={form.cylinder === "wc" ? "Заключва се отвътре със завъртане, без ключ." : undefined}
+              >
                 <option value="key">{CYLINDER_LABELS.key}</option>
                 <option value="wc">{CYLINDER_LABELS.wc}</option>
               </SelectField>
@@ -474,7 +482,7 @@ export function WindowFields({
             title="Два вида стъкло в едно изделие"
             text="Например долу плътен панел, а горе стъклопакет."
           >
-            <div className="grid gap-4 sm:grid-cols-[1fr_10rem]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_10rem]">
               <GlassSelect label="Второ стъкло" value={form.glass2} onChange={(glass2) => set({ glass2 })} allowNone />
               <NumberField
                 label="Дял на първото"
@@ -494,16 +502,20 @@ export function WindowFields({
                     label="Шнапер с дръжка"
                     value={form.snappers}
                     onChange={(snappers) => set({ snappers })}
+                    issue={issues.snappers}
+                    placeholder="0"
                     unit="бр."
                     hint="За балконска врата: държи я затворена, докато сте на терасата."
                   />
                 </div>
               ) : null}
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <NumberField
                   label="Ъгли, различни от 90°"
                   value={form.angles}
                   onChange={(angles) => set({ angles })}
+                  issue={issues.angles}
+                  placeholder="0"
                   unit="бр."
                   hint="Общо за рамката, делителите и крилата на едно изделие, например при скосен прозорец."
                 />
@@ -512,6 +524,8 @@ export function WindowFields({
                     label="Стъкла с неправилна форма"
                     value={form.irregularPanes}
                     onChange={(irregularPanes) => set({ irregularPanes })}
+                    issue={issues.irregularPanes}
+                    placeholder="1"
                     unit="бр."
                     hint="Колко стъкла не са правоъгълни."
                   />
@@ -521,13 +535,14 @@ export function WindowFields({
               {SILL_KEYS.some((key) => form.sills[key].id) ? (
                 <fieldset>
                   <legend className="mb-1.5 text-sm font-semibold text-slate-800">Удължаване или скъсяване</legend>
-                  <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     {SILL_KEYS.filter((key) => form.sills[key].id).map((key) => (
                       <NumberField
                         key={key}
                         label={SILL_LABELS[key]}
                         value={form.sills[key].offset}
                         onChange={(offset) => setSill(key, { offset })}
+                        issue={issues[`sills.${key}`]}
                         placeholder="0"
                         allowMinus
                       />
@@ -544,9 +559,9 @@ export function WindowFields({
                 <p className="mb-3 text-sm text-slate-600">
                   Нужни са, когато рамките се срещат под ъгъл, например на ъглова тераса. Оставете празно, ако нямате такава.
                 </p>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {(["straight", "free"] as const).map((key) => (
-                    <div key={key} className="grid grid-cols-[1fr_6.5rem] gap-3">
+                    <div key={key} className={FIELD_GRID}>
                       <NumberField
                         label={key === "straight" ? "За прав ъгъл" : "За друг ъгъл"}
                         value={form.adapters[key].length}
@@ -562,7 +577,9 @@ export function WindowFields({
                         onChange={(count) =>
                           set({ adapters: { ...form.adapters, [key]: { ...form.adapters[key], count } } })
                         }
+                        issue={issues[`adapters.${key}.count`]}
                         unit="бр."
+                        placeholder="1"
                         disabled={!num(form.adapters[key].length)}
                       />
                     </div>
@@ -610,7 +627,12 @@ function ManualSizes({
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        <p className="text-sm font-semibold text-slate-800">Крила, които се отварят</p>
+        <p className="text-sm font-semibold text-slate-800">
+          Крила, които се отварят
+          <span className="block font-normal text-slate-600">
+            Рисунката е за ориентир: показва крилата, но не и точното им място и делителите.
+          </span>
+        </p>
         {form.wings.map((w, i) => (
           <div key={i} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
             <div className="mb-2 flex items-center justify-between gap-2">
@@ -624,7 +646,7 @@ function ManualSizes({
                 Махни
               </button>
             </div>
-            <div className={`grid grid-cols-2 gap-3 ${tilt ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+            <div className={FIELD_GRID}>
               <NumberField label="Ширина" value={w.width} onChange={(width) => setWing(i, { width })} issue={issues[`wings.${i}.width`]} />
               <NumberField label="Височина" value={w.height} onChange={(height) => setWing(i, { height })} issue={issues[`wings.${i}.height`]} />
               <NumberField label="Брой" value={w.count} onChange={(count) => setWing(i, { count })} issue={issues[`wings.${i}.count`]} unit="бр." />
@@ -646,12 +668,16 @@ function ManualSizes({
           <span className="block font-normal text-slate-600">Профилите, които разделят рамката на части.</span>
         </p>
         {form.dividers.map((d, i) => (
-          <div key={i} className="grid grid-cols-[1fr_6.5rem_auto] items-end gap-3">
-            <NumberField label={`Дължина на делител ${i + 1}`} value={d.length} onChange={(length) => setDivider(i, { length })} issue={issues[`dividers.${i}.length`]} />
-            <NumberField label="Брой" value={d.count} onChange={(count) => setDivider(i, { count })} issue={issues[`dividers.${i}.count`]} unit="бр." />
+          <div key={i} className="flex flex-wrap items-start gap-3">
+            <div className="min-w-32 flex-1">
+              <NumberField label={`Дължина на делител ${i + 1}`} value={d.length} onChange={(length) => setDivider(i, { length })} issue={issues[`dividers.${i}.length`]} />
+            </div>
+            <div className="w-26">
+              <NumberField label="Брой" value={d.count} onChange={(count) => setDivider(i, { count })} issue={issues[`dividers.${i}.count`]} unit="бр." />
+            </div>
             <button
               type="button"
-              className={TEXT_BUTTON}
+              className={`${TEXT_BUTTON} mt-7`}
               onClick={() => onChange({ ...form, dividers: form.dividers.filter((_, n) => n !== i) })}
               aria-label={`Махни делител ${i + 1}`}
             >

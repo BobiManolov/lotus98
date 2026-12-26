@@ -1,7 +1,7 @@
 "use client";
 
 import { DOGRAMA_PRICES, type DogramaColor, type NetType } from "@/content/dogramaPrices";
-import { ADAPTER_LABELS, COLOR_LABELS, NET_LABELS, SILL_LABELS } from "@/content/dogramaTexts";
+import { ADAPTER_LABELS, COLOR_LABELS, floorLabel, NET_LABELS, SILL_LABELS } from "@/content/dogramaTexts";
 import type { ExtraAdapterType } from "@/lib/dogramaCalc";
 import {
   emptyRow,
@@ -12,7 +12,7 @@ import {
   type SillKey,
   type SizeRowForm,
 } from "@/lib/dogramaForm";
-import { Check, Choice, NumberField, SECONDARY_BUTTON, SelectField, Step, TEXT_BUTTON, TextField } from "./fields";
+import { Check, Choice, FIELD_GRID, NumberField, SECONDARY_BUTTON, SelectField, Step, TEXT_BUTTON, TextField } from "./fields";
 import { GlassSelect } from "./GlassFields";
 import { NetFields } from "./NetFields";
 
@@ -36,15 +36,15 @@ export function ExtrasFields({
           title="Комарник"
         >
           <NetFields net={form.net} types={Object.keys(NET_LABELS) as NetType[]} onChange={(net) => set({ net })} />
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className={FIELD_GRID}>
             <NumberField label="Ширина" value={form.net.width} onChange={(width) => set({ net: { ...form.net, width } })} issue={issues["net.width"]} placeholder="700" />
             <NumberField label="Височина" value={form.net.height} onChange={(height) => set({ net: { ...form.net, height } })} issue={issues["net.height"]} placeholder="1300" />
-            <NumberField label="Брой" value={form.net.count} onChange={(count) => set({ net: { ...form.net, count } })} unit="бр." />
+            <NumberField label="Брой" value={form.net.count} onChange={(count) => set({ net: { ...form.net, count } })} issue={issues["net.count"]} unit="бр." placeholder="1" />
           </div>
         </Check>
         <Check checked={form.sillsOn} onChange={(sillsOn) => set({ sillsOn })} title="Первази и козирки">
           {(Object.keys(SILL_LABELS) as SillKey[]).map((key) => (
-            <div key={key} className="grid gap-3 sm:grid-cols-[1fr_10rem]">
+            <div key={key} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_10rem]">
               <SelectField
                 label={SILL_LABELS[key]}
                 value={form.sills[key].id}
@@ -89,7 +89,7 @@ export function ExtrasFields({
           text="Когато сменяте само стъклото."
         >
           <GlassSelect label="Вид стъкло" value={form.glass.id} onChange={(id) => set({ glass: { ...form.glass, id } })} />
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <Check checked={form.glass.argon} onChange={(argon) => set({ glass: { ...form.glass, argon } })} title="С аргон" />
             <Check
               checked={form.glass.pvcSpacer}
@@ -115,7 +115,7 @@ export function ExtrasFields({
               <option value="1">Първи етаж или има асансьор</option>
               {Array.from({ length: MAX_FLOOR - 1 }, (_, i) => (
                 <option key={i + 2} value={String(i + 2)}>
-                  {i + 2}-ти етаж без асансьор
+                  {floorLabel(i + 2)} без асансьор
                 </option>
               ))}
             </SelectField>
@@ -138,14 +138,14 @@ export function ExtrasFields({
               </option>
             ))}
           </SelectField>
-          <div className="grid grid-cols-2 gap-3">
+          <div className={FIELD_GRID}>
             <NumberField
               label="Дължина"
               value={form.adapter.length}
               onChange={(length) => set({ adapter: { ...form.adapter, length } })}
               issue={issues["adapter.length"]}
             />
-            <NumberField label="Брой" value={form.adapter.count} onChange={(count) => set({ adapter: { ...form.adapter, count } })} unit="бр." />
+            <NumberField label="Брой" value={form.adapter.count} onChange={(count) => set({ adapter: { ...form.adapter, count } })} issue={issues["adapter.count"]} unit="бр." placeholder="1" />
           </div>
         </Check>
       </Step>
@@ -217,7 +217,7 @@ function SizeRows({
               </button>
             </div>
           ) : null}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className={FIELD_GRID}>
             <NumberField label="Ширина" value={r.width} onChange={(width) => setRow(i, { width })} issue={issues[`${prefix}.${i}.width`]} />
             <NumberField label="Височина" value={r.height} onChange={(height) => setRow(i, { height })} issue={issues[`${prefix}.${i}.height`]} />
             <NumberField label="Брой" value={r.count} onChange={(count) => setRow(i, { count })} issue={issues[`${prefix}.${i}.count`]} unit="бр." />

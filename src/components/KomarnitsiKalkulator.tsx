@@ -1,10 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FIELD_GRID, IssueText } from "@/components/dograma/fields";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ADVANCE_HINT } from "@/content/dogramaTexts";
+import { useHideContactButtons } from "@/components/useHideContactButtons";
 import type { NetType } from "@/content/dogramaPrices";
 import { CONTACTS, LEAD_TIME, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
-import { at50, NET_EXTRAS, quoteNet } from "@/lib/netPricing";
+import type { Issue } from "@/lib/dogramaForm";
+import { euro } from "@/lib/dogramaOffer";
+import { at50, NET_EXTRAS, netLine } from "@/lib/netPricing";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -56,7 +61,8 @@ function Toggle({
       disabled={disabled}
       onClick={() => !disabled && onChange(!checked)}
       className={[
-        "relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+        // Полето за натискане е по-голямо от самия превключвател (before), за да се улучва с пръст.
+        "relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 before:absolute before:-inset-x-2 before:-inset-y-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-dark focus-visible:ring-offset-2",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
         checked ? "bg-accent" : "bg-slate-200",
       ].join(" ")}
@@ -85,9 +91,11 @@ function CheckboxOption({
   return (
     <button
       type="button"
+      role="checkbox"
+      aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={[
-        "flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors duration-150",
+        "flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark",
         checked
           ? "border-accent/40 bg-accent/[0.07]"
           : "border-slate-200 bg-slate-50/60 hover:border-slate-300 hover:bg-slate-50",
@@ -122,15 +130,48 @@ const INPUT_CLASS =
 
 let idCounter = 0;
 
-const quote = (form: { tp: NetType; isColor: boolean; hasFrame: boolean; hasHinges: boolean }, width: number, height: number) =>
-  quoteNet({
-    type: form.tp,
-    width,
-    height,
-    colored: form.isColor,
-    frame: form.hasFrame,
-    springHinges: form.hasHinges,
-  });
+/** Поле за размер или брой. Докато се пише, грешка не се показва: „7“ по пътя към „700“ не е грешка. */
+function NumberInput({
+  id,
+  label,
+  value,
+  placeholder,
+  issue,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  placeholder: string;
+  issue?: Issue;
+  onChange: (value: string) => void;
+}) {
+  const [typing, setTyping] = useState(false);
+  const shown = typing ? undefined : issue;
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className={FIELD_LABEL}>{label}</label>
+      <input
+        id={id}
+        type="text"
+        inputMode="decimal"
+        autoComplete="off"
+        maxLength={12}
+        placeholder={placeholder}
+        value={value}
+        aria-invalid={shown?.level === "error" || undefined}
+        aria-describedby={shown ? `${id}-issue` : undefined}
+        onChange={(e) => {
+          setTyping(true);
+          onChange(e.target.value);
+        }}
+        onBlur={() => setTyping(false)}
+        className={`${INPUT_CLASS} ${shown?.level === "error" ? "border-red-500!" : ""}`}
+      />
+      {shown ? <IssueText id={`${id}-issue`} issue={shown} onFix={onChange} /> : null}
+    </div>
+  );
+}
 
 export function KomarnitsiKalkulator() {
   const [form, setForm] = useState({
@@ -145,39 +186,76 @@ export function KomarnitsiKalkulator() {
   const [basket, setBasket] = useState<BasketItem[]>([]);
   const [services, setServices] = useState({ montage: false, delivery: false, measurement: false });
   const [showHelp, setShowHelp] = useState(false);
+  const [message, setMessage] = useState("");
+  const sectionRef = useRef<HTMLElement>(null);
+  const helpButtonRef = useRef<HTMLButtonElement>(null);
+  const closeHelpRef = useRef<HTMLButtonElement>(null);
+  useHideContactButtons(sectionRef);
+
+  useEffect(() => {
+    if (!showHelp) return;
+    const opener = helpButtonRef.current;
+    closeHelpRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowHelp(false);
+      // Единственият бутон в прозореца е „Затвори“: с Tab да не се излиза зад него.
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeHelpRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
+  }, [showHelp]);
 
   const isDoor = form.tp === "door";
 
   // ── Live preview ──────────────────────────────────────────────────────────
-  const preview = useMemo(() => {
-    const wv = parseInt(form.w);
-    const hv = parseInt(form.h);
-    if (!form.w || !form.h || isNaN(wv) || isNaN(hv)) return null;
-    const res = quote(form, wv, hv);
-    if (res.err !== undefined) return { err: res.err };
-    const qty = Math.max(1, parseInt(form.qty) || 1);
-    const { unit, frameAdd, hingesAdd } = res;
-    return { ok: true, unit, total: unit * qty, qty, rw: res.tableWidth, rh: res.tableHeight, wv, hv, frameAdd, hingesAdd };
-  }, [form]);
+  const line = useMemo(
+    () =>
+      netLine({
+        type: form.tp,
+        width: form.w,
+        height: form.h,
+        count: form.qty,
+        colored: form.isColor,
+        frame: form.hasFrame,
+        springHinges: form.hasHinges,
+      }),
+    [form],
+  );
+  const preview = line.quote && {
+    unit: line.quote.unit,
+    total: line.quote.unit * line.count,
+    qty: line.count,
+    rw: line.quote.tableWidth,
+    rh: line.quote.tableHeight,
+    wv: line.width,
+    hv: line.height,
+    frameAdd: line.quote.frameAdd,
+  };
+  /** При монтаж доставката е задължителна; като се махне монтажът, важи пак изборът на клиента. */
+  const delivery = services.delivery || services.montage;
 
   // ── Totals ────────────────────────────────────────────────────────────────
   const totals = useMemo(() => {
     const sumItems = basket.reduce((s, i) => s + i.price, 0);
     const pieces = basket.reduce((s, i) => s + i.qty, 0);
     const montage = services.montage ? pieces * NET_EXTRAS.install : 0;
-    const delivery = services.delivery ? SOFIA_DELIVERY_EUR : 0;
+    const deliveryFee = delivery ? SOFIA_DELIVERY_EUR : 0;
     const measurement = services.measurement ? VISIT_FEE_EUR : 0;
     return {
       sumItems,
       pieces,
       montage,
-      delivery,
-      measurement,
-      grand: sumItems + montage + delivery + measurement,
+      grand: sumItems + montage + deliveryFee + measurement,
       // Доставката и огледът са с една цена, независимо от аванса.
-      grand50: at50(sumItems + montage) + delivery + measurement,
+      grand50: at50(sumItems + montage) + deliveryFee + measurement,
     };
-  }, [basket, services]);
+  }, [basket, services, delivery]);
 
   // ── Handlers ──────────────────────────────────────────────────────────────
   function handleTypeChange(tp: NetType) {
@@ -185,24 +263,20 @@ export function KomarnitsiKalkulator() {
   }
 
   function addToBasket() {
-    const wv = parseInt(form.w);
-    const hv = parseInt(form.h);
-    if (!form.w || !form.h || isNaN(wv) || isNaN(hv)) {
-      alert("Моля, въведете широчина и височина.");
+    if (!preview) {
+      setMessage(line.filled ? "Поправете отбелязаното поле и опитайте отново." : "Въведете широчина и височина.");
+      const { width, height } = line.issues;
+      document.getElementById(!form.w.trim() || width?.level === "error" ? "kk-w" : !form.h.trim() || height?.level === "error" ? "kk-h" : "kk-qty")?.focus();
       return;
     }
-    const res = quote(form, wv, hv);
-    if (res.err !== undefined) { alert(res.err); return; }
-
-    const qty = Math.max(1, parseInt(form.qty) || 1);
-    const { unit: unitPrice, frameAdd } = res;
+    const { qty, unit: unitPrice, frameAdd } = preview;
 
     const item: BasketItem = {
       id: ++idCounter,
       tp: form.tp,
       label: TYPE_LABELS[form.tp],
-      wInput: wv, hInput: hv,
-      rw: res.tableWidth, rh: res.tableHeight,
+      wInput: preview.wv, hInput: preview.hv,
+      rw: preview.rw, rh: preview.rh,
       isColor: form.isColor,
       qty,
       unitPrice,
@@ -211,6 +285,7 @@ export function KomarnitsiKalkulator() {
       hasHinges: form.hasHinges,
     };
 
+    setMessage("");
     setBasket((b) => [...b, item]);
     setForm((f) => ({ ...f, w: "", h: "", qty: "1", hasFrame: false, hasHinges: false }));
   }
@@ -220,21 +295,17 @@ export function KomarnitsiKalkulator() {
   }
 
   function handleMontageChange(v: boolean) {
-    setServices((s) => ({
-      ...s,
-      montage: v,
-      delivery: v ? true : s.delivery,
-    }));
+    setServices((s) => ({ ...s, montage: v }));
   }
 
   function handlePrint() {
     if (basket.length === 0) {
-      alert("Моля, добавете поне един комарник, преди да генерирате оферта.");
+      setMessage("Първо добавете поне един комарник към поръчката.");
       return;
     }
     const { pieces, montage, grand, grand50 } = totals;
     const hasMont = services.montage;
-    const hasDeliv = services.delivery;
+    const hasDeliv = delivery;
     const hasMeas = services.measurement;
 
     const d = new Date();
@@ -259,8 +330,8 @@ export function KomarnitsiKalkulator() {
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.wInput}${wRound}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.hInput}${hRound}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.qty}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;">${item.unitPrice} €</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${item.price} €</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;">${euro(item.unitPrice)}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${euro(item.price)}</td>
         </tr>`;
       })
       .join("");
@@ -268,7 +339,7 @@ export function KomarnitsiKalkulator() {
     let servicesSection = "";
     if (hasMont || hasDeliv || hasMeas) {
       let rows = "";
-      if (hasMont) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Монтаж (${pieces} бр. × ${NET_EXTRAS.install} €)</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${montage} €</td></tr>`;
+      if (hasMont) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Монтаж (${pieces} бр. × ${NET_EXTRAS.install} €)</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${euro(montage)}</td></tr>`;
       if (hasDeliv) rows += `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;">Доставка в гр. София</td><td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${SOFIA_DELIVERY_EUR} €</td></tr>`;
       if (hasMeas) rows += `<tr><td style="padding:6px 10px;font-size:12px;">Вземане на размери и консултация в гр. София</td><td style="padding:6px 10px;font-size:12px;text-align:right;font-weight:600;">${VISIT_FEE_EUR} €</td></tr>`;
       servicesSection = `<p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:20px 0 8px;">Допълнителни услуги</p><table style="width:100%;border-collapse:collapse;border:1px solid #eee;"><tbody>${rows}</tbody></table>`;
@@ -298,8 +369,8 @@ export function KomarnitsiKalkulator() {
 ${servicesSection}
 <div style="margin-top:20px;border-top:2px solid #143e4a;padding-top:14px;text-align:right;">
   <div style="font-size:12px;color:#555;margin-bottom:4px;">Обща сума при 100% аванс (${pieces} бр. комарници)</div>
-  <div style="font-size:32px;font-weight:700;color:#143e4a;line-height:1;">${grand} €</div>
-  <div style="font-size:13px;color:#555;margin-top:6px;">При 50% аванс: <strong>${grand50} €</strong></div>
+  <div style="font-size:32px;font-weight:700;color:#143e4a;line-height:1;">${euro(grand)}</div>
+  <div style="font-size:13px;color:#555;margin-top:6px;">При 50% аванс: <strong>${euro(grand50)}</strong></div>
 </div>
 <div style="margin-top:24px;font-size:11px;color:#777;line-height:1.6;border-top:1px solid #eee;padding-top:12px;">
   Срок за изработка на комарници: ${LEAD_TIME.nets}.<br>
@@ -311,7 +382,11 @@ ${servicesSection}
 </body></html>`;
 
     const w = window.open("", "_blank", "width=794,height=1123");
-    if (!w) return;
+    if (!w) {
+      setMessage("Браузърът спря новия прозорец. Разрешете изскачащите прозорци за този сайт и опитайте отново.");
+      return;
+    }
+    setMessage("");
     w.document.write(html);
     w.document.close();
     w.focus();
@@ -323,7 +398,7 @@ ${servicesSection}
   const frameHintPrice = NET_EXTRAS.frame[form.isColor ? "colored" : "white"];
 
   return (
-    <section id="kalkulator" className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
+    <section ref={sectionRef} id="kalkulator" className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
 
         {/* Heading row */}
@@ -332,6 +407,7 @@ ${servicesSection}
             Калкулатор за комарници
           </SectionHeading>
           <button
+            ref={helpButtonRef}
             type="button"
             onClick={() => setShowHelp(true)}
             className="mb-1 flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-200/90 bg-transparent px-5 py-3 text-[14px] font-semibold text-[#444] transition-colors hover:border-slate-300 hover:bg-slate-50"
@@ -344,9 +420,10 @@ ${servicesSection}
           Цените са с ДДС и са <strong className="font-semibold text-slate-900">при 100% аванс</strong>. Цената при 50%
           аванс е показана до тях. Валидни от {NET_EXTRAS.pricesFrom}
         </p>
+        <p className="mt-1 text-sm text-slate-600">{ADVANCE_HINT}</p>
 
         {/* Main grid */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
 
           {/* ── LEFT: Add form ── */}
           <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
@@ -379,35 +456,16 @@ ${servicesSection}
               </div>
 
               {/* Width + Height */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="kk-w" className={FIELD_LABEL}>Широчина (мм)</label>
-                  <input
-                    id="kk-w"
-                    type="number"
-                    min="1"
-                    placeholder="напр. 700"
-                    value={form.w}
-                    onChange={(e) => setForm((f) => ({ ...f, w: e.target.value }))}
-                    className={INPUT_CLASS}
-                  />
+              <div>
+                <div className={FIELD_GRID}>
+                  <NumberInput id="kk-w" label="Широчина (мм)" placeholder="напр. 700" value={form.w} issue={line.issues.width} onChange={(w) => setForm((f) => ({ ...f, w }))} />
+                  <NumberInput id="kk-h" label="Височина (мм)" placeholder="напр. 1400" value={form.h} issue={line.issues.height} onChange={(h) => setForm((f) => ({ ...f, h }))} />
                 </div>
-                <div>
-                  <label htmlFor="kk-h" className={FIELD_LABEL}>Височина (мм)</label>
-                  <input
-                    id="kk-h"
-                    type="number"
-                    min="1"
-                    placeholder="напр. 1400"
-                    value={form.h}
-                    onChange={(e) => setForm((f) => ({ ...f, h: e.target.value }))}
-                    className={INPUT_CLASS}
-                  />
-                </div>
+                <p className="mt-1.5 text-xs leading-snug text-slate-600">Мерете в милиметри: 70 см са 700 мм.</p>
               </div>
 
               {/* Color + Qty */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className={FIELD_GRID}>
                 <div>
                   <label htmlFor="kk-color" className={FIELD_LABEL}>Цвят</label>
                   <div className="relative">
@@ -425,18 +483,7 @@ ${servicesSection}
                     </svg>
                   </div>
                 </div>
-                <div>
-                  <label htmlFor="kk-qty" className={FIELD_LABEL}>Брой (бр.)</label>
-                  <input
-                    id="kk-qty"
-                    type="number"
-                    min="1"
-                    max="999"
-                    value={form.qty}
-                    onChange={(e) => setForm((f) => ({ ...f, qty: e.target.value }))}
-                    className={INPUT_CLASS}
-                  />
-                </div>
+                <NumberInput id="kk-qty" label="Брой (бр.)" placeholder="1" value={form.qty} issue={line.issues.count} onChange={(qty) => setForm((f) => ({ ...f, qty }))} />
               </div>
 
               {/* Door-only extras */}
@@ -461,14 +508,9 @@ ${servicesSection}
               )}
 
               {/* Preview */}
-              {preview && (
-                <div>
-                  {preview.err ? (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                      {preview.err}
-                    </div>
-                  ) : (
-                    <div className="flex items-center gap-3 rounded-xl border border-accent/25 bg-accent/[0.07] px-4 py-3">
+              <div aria-live="polite">
+                  {preview ? (
+                    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-accent/25 bg-accent/[0.07] px-4 py-3">
                       <div className="min-w-0 flex-1">
                         <p className="text-xs text-slate-500">
                           {preview.wv}
@@ -487,25 +529,27 @@ ${servicesSection}
                           {" мм"}
                           {form.isColor && " · цветен"}
                         </p>
-                        {((preview.frameAdd ?? 0) > 0 || form.hasHinges) && (
+                        {preview.wv !== preview.rw || preview.hv !== preview.rh ? (
+                          <p className="mt-0.5 text-xs text-slate-600">↑ Цената е за следващия по-голям размер от таблицата.</p>
+                        ) : null}
+                        {(preview.frameAdd > 0 || form.hasHinges) && (
                           <p className="mt-0.5 text-xs text-accent-dark">
-                            {(preview.frameAdd ?? 0) > 0 && `+ каса ${preview.frameAdd} €`}
-                            {(preview.frameAdd ?? 0) > 0 && form.hasHinges && " · "}
+                            {preview.frameAdd > 0 && `+ каса ${preview.frameAdd} €`}
+                            {preview.frameAdd > 0 && form.hasHinges && " · "}
                             {form.hasHinges && `+ напрегнати панти ${NET_EXTRAS.springHinges} €`}
                           </p>
                         )}
-                        {(preview.qty ?? 0) > 1 && (
-                          <p className="mt-0.5 text-xs text-slate-500">{preview.qty} бр. × {preview.unit} €</p>
+                        {preview.qty > 1 && (
+                          <p className="mt-0.5 text-xs text-slate-500">{preview.qty} бр. × {euro(preview.unit)}</p>
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="text-2xl font-bold tabular-nums text-accent-dark">{preview.total} €</p>
-                        <p className="text-xs tabular-nums text-slate-600">{at50(preview.total!)} € при 50% аванс</p>
+                        <p className="text-2xl font-bold tabular-nums text-accent-dark">{euro(preview.total)}</p>
+                        <p className="text-xs tabular-nums text-slate-600">{euro(at50(preview.total))} при 50% аванс</p>
                       </div>
                     </div>
-                  )}
-                </div>
-              )}
+                  ) : null}
+              </div>
             </div>
 
             <button
@@ -515,6 +559,7 @@ ${servicesSection}
             >
               + Добави към поръчката
             </button>
+            <p role="status" className="mt-2 text-sm font-semibold text-red-800 empty:hidden">{message}</p>
           </div>
 
           {/* ── RIGHT: Basket + Services + Total ── */}
@@ -530,11 +575,11 @@ ${servicesSection}
               ) : (
                 <ul className="space-y-0 divide-y divide-slate-100">
                   {basket.map((item, i) => (
-                    <li key={item.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                    <li key={item.id} className="flex flex-wrap items-start gap-3 py-3 first:pt-0 last:pb-0">
                       <span className="mt-0.5 flex h-6 w-6 min-w-6 items-center justify-center rounded-full bg-accent-dark text-xs font-semibold text-white">
                         {i + 1}
                       </span>
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-32 flex-1">
                         <p className="text-sm font-medium text-slate-800">{item.label}</p>
                         <p className="mt-0.5 text-xs text-slate-500">
                           {item.qty > 1 && <strong className="text-slate-700">{item.qty} бр. · </strong>}
@@ -558,18 +603,18 @@ ${servicesSection}
                           </p>
                         )}
                         {item.qty > 1 && (
-                          <p className="mt-0.5 text-xs text-slate-400">{item.qty} × {item.unitPrice} €</p>
+                          <p className="mt-0.5 text-xs text-slate-400">{item.qty} × {euro(item.unitPrice)}</p>
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-bold tabular-nums text-accent-dark">{item.price} €</p>
-                        <p className="text-xs tabular-nums text-slate-600">{at50(item.price)} € при 50%</p>
+                        <p className="text-lg font-bold tabular-nums text-accent-dark">{euro(item.price)}</p>
+                        <p className="text-xs tabular-nums text-slate-600">{euro(at50(item.price))} при 50%</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeFromBasket(item.id)}
-                        aria-label="Премахни"
-                        className="mt-0.5 rounded px-1 py-0.5 text-slate-300 transition-colors hover:text-red-400"
+                        aria-label={`Премахни комарник ${i + 1}`}
+                        className="-mr-2 -mt-2 flex h-11 w-9 shrink-0 items-center justify-center rounded-lg text-xl text-slate-500 transition-colors hover:text-red-700 focus-visible:outline-2 focus-visible:outline-accent-dark"
                       >
                         ×
                       </button>
@@ -586,16 +631,16 @@ ${servicesSection}
               </h3>
               <div className="space-y-0 divide-y divide-slate-100">
                 {/* Montage */}
-                <div className="flex items-center justify-between py-3 first:pt-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0">
                   <div>
                     <p className="text-sm text-slate-800">Монтаж</p>
                     <p className="text-xs text-slate-500">
-                      {basket.length > 0 ? `${totals.pieces} × ${NET_EXTRAS.install} € = ${totals.pieces * NET_EXTRAS.install} €` : `+${NET_EXTRAS.install} € за всеки комарник`}
+                      {basket.length > 0 ? `${totals.pieces} × ${NET_EXTRAS.install} € = ${euro(totals.pieces * NET_EXTRAS.install)}` : `+${NET_EXTRAS.install} € за всеки комарник`}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm tabular-nums text-slate-500">
-                      {services.montage && basket.length > 0 ? `${totals.montage} €` : "—"}
+                      {services.montage && basket.length > 0 ? euro(totals.montage) : "—"}
                     </span>
                     <Toggle
                       checked={services.montage}
@@ -605,7 +650,7 @@ ${servicesSection}
                   </div>
                 </div>
                 {/* Delivery */}
-                <div className="flex items-center justify-between py-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3">
                   <div>
                     <p className="text-sm text-slate-800">Доставка в гр. София</p>
                     <p className="text-xs text-slate-500">+{SOFIA_DELIVERY_EUR} € еднократно</p>
@@ -617,10 +662,10 @@ ${servicesSection}
                       </span>
                     )}
                     <span className="text-sm tabular-nums text-slate-500">
-                      {services.delivery ? `${SOFIA_DELIVERY_EUR} €` : "—"}
+                      {delivery ? `${SOFIA_DELIVERY_EUR} €` : "—"}
                     </span>
                     <Toggle
-                      checked={services.delivery}
+                      checked={delivery}
                       disabled={services.montage}
                       onChange={(v) => setServices((s) => ({ ...s, delivery: v }))}
                       ariaLabel="Доставка"
@@ -628,7 +673,7 @@ ${servicesSection}
                   </div>
                 </div>
                 {/* Measurement */}
-                <div className="flex items-center justify-between py-3 last:pb-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3 last:pb-0">
                   <div>
                     <p className="text-sm text-slate-800">Вземане на размери и консултация</p>
                     <p className="text-xs text-slate-500">+{VISIT_FEE_EUR} € еднократно · гр. София</p>
@@ -651,24 +696,24 @@ ${servicesSection}
             {basket.length > 0 && (
               <div className="rounded-2xl bg-brand-900 px-6 py-5 shadow-md">
                 <div className="mb-3 space-y-1.5">
-                  <div className="flex justify-between text-sm text-white/75">
+                  <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
                     <span>Комарници ({totals.pieces} бр.)</span>
-                    <span className="text-white/90 font-medium">{totals.sumItems} €</span>
+                    <span className="text-white/90 font-medium">{euro(totals.sumItems)}</span>
                   </div>
                   {services.montage && (
-                    <div className="flex justify-between text-sm text-white/75">
+                    <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
                       <span>Монтаж ({totals.pieces} × {NET_EXTRAS.install} €)</span>
-                      <span className="text-white/90 font-medium">{totals.montage} €</span>
+                      <span className="text-white/90 font-medium">{euro(totals.montage)}</span>
                     </div>
                   )}
-                  {services.delivery && (
-                    <div className="flex justify-between text-sm text-white/75">
+                  {delivery && (
+                    <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
                       <span>Доставка</span>
                       <span className="text-white/90 font-medium">{SOFIA_DELIVERY_EUR} €</span>
                     </div>
                   )}
                   {services.measurement && (
-                    <div className="flex justify-between text-sm text-white/75">
+                    <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
                       <span>Вземане на размери</span>
                       <span className="text-white/90 font-medium">{VISIT_FEE_EUR} €</span>
                     </div>
@@ -676,11 +721,11 @@ ${servicesSection}
                 </div>
                 <hr className="border-white/20" />
                 <div className="mt-3 flex items-baseline gap-3 flex-wrap">
-                  <span className="text-4xl font-bold tabular-nums text-white">{totals.grand} €</span>
+                  <span className="text-4xl font-bold tabular-nums text-white">{euro(totals.grand)}</span>
                   <span className="text-sm text-white/85">при 100% аванс</span>
                 </div>
                 <p className="mt-2 text-sm text-white/85">
-                  При 50% аванс: <strong className="font-semibold tabular-nums text-white">{totals.grand50} €</strong>
+                  При 50% аванс: <strong className="font-semibold tabular-nums text-white">{euro(totals.grand50)}</strong>
                 </p>
               </div>
             )}
@@ -718,10 +763,11 @@ ${servicesSection}
             <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
               <h3 id="kk-modal-title" className="text-lg font-semibold text-slate-900">Инструкция за работа</h3>
               <button
+                ref={closeHelpRef}
                 type="button"
                 onClick={() => setShowHelp(false)}
                 aria-label="Затвори"
-                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5" aria-hidden>
                   <path d="M18 6L6 18M6 6l12 12" />

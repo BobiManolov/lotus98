@@ -1,7 +1,7 @@
 "use client";
 
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
-import { NET_LABELS } from "@/content/dogramaTexts";
+import { NET_HINTS, NET_LABELS } from "@/content/dogramaTexts";
 import { netRange, NETS_WITH_FRAME_40 } from "@/lib/dogramaCalc";
 import type { NetForm } from "@/lib/dogramaForm";
 import { Check, SelectField } from "./fields";
@@ -30,7 +30,7 @@ export function NetFields<T extends NetForm>({
         onChange={(type) =>
           onChange({ ...net, type: type as NetType | "", springHinges: false, frame25: false, frame40: false })
         }
-        hint={range ? `Прави се до ${range.maxWidth} × ${range.maxHeight} мм.` : undefined}
+        hint={net.type && range ? `${NET_HINTS[net.type]} Прави се до ${range.maxWidth} × ${range.maxHeight} мм.` : undefined}
       >
         {optional ? <option value="">Без комарник</option> : null}
         {types.map((t) => (

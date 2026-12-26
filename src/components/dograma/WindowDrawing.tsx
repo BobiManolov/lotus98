@@ -1,66 +1,8 @@
 import { useId } from "react";
 import type { WindowForm } from "@/lib/dogramaForm";
-import { effectiveWings, isManual, layoutSizes, num, type Pane } from "@/lib/dogramaForm";
+import { effectiveWings, isManual, num, type Pane } from "@/lib/dogramaForm";
+import { drawingParts, MAX_DRAWN } from "@/lib/dogramaDrawing";
 import { GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR, isDoor, isSliding } from "@/lib/dogramaCalc";
-
-/** Една част от прозореца в милиметри, спрямо горния ляв ъгъл на рамката. */
-type Part = { x: number; y: number; w: number; h: number; kind: Pane; tilt: boolean; net: boolean };
-
-function parts(form: WindowForm, W: number, H: number): Part[] {
-  const wings = effectiveWings(form).filter((w) => w.width && w.height && w.count);
-  if (!isManual(form)) {
-    const s = layoutSizes(form);
-    if (!s) return [];
-    let x = form.product === "alSlidingSingle" ? 0 : 38;
-    let opened = 0;
-    const tilt = wings[0]?.tilt ?? 0;
-    const nets = wings[0]?.net.type ? (wings[0].net.count.trim() ? num(wings[0].net.count) : wings[0].count) : 0;
-    return form.panes.map((kind, i) => {
-      const w = Math.max(20, s.paneWidths[i]);
-      const part: Part = {
-        x,
-        y: form.product === "alSlidingSingle" ? 0 : 38,
-        w,
-        h: Math.max(20, s.paneHeight),
-        kind,
-        tilt: kind === "open" && opened < tilt,
-        net: kind === "open" && opened < nets,
-      };
-      if (kind === "open") opened++;
-      const joined = isSliding(form.product) || (isDoor(form.product) && kind === "open" && form.panes[i + 1] === "open");
-      x += w + (joined ? 0 : 40);
-      return part;
-    });
-  }
-  // Въведени на ръка: редим крилата отляво надясно, после на нов ред. Само за ориентир.
-  const result: Part[] = [];
-  let x = 38;
-  let y = 38;
-  let rowHeight = 0;
-  for (const wing of wings) {
-    for (let n = 0; n < Math.min(wing.count, 8); n++) {
-      if (x + wing.width > W + 1 && x > 38) {
-        x = 38;
-        y += rowHeight + 40;
-        rowHeight = 0;
-      }
-      if (y + wing.height > H + 40) break;
-      const nets = wing.net.type ? (wing.net.count.trim() ? num(wing.net.count) : wing.count) : 0;
-      result.push({
-        x,
-        y,
-        w: Math.min(wing.width, W - x),
-        h: Math.min(wing.height, H - y),
-        kind: "open",
-        tilt: n < wing.tilt,
-        net: n < nets,
-      });
-      x += wing.width + 40;
-      rowHeight = Math.max(rowHeight, wing.height);
-    }
-  }
-  return result;
-}
 
 const LINE = "#64748b";
 const LABEL = "#475569";
@@ -70,14 +12,17 @@ export function WindowDrawing({ form, className }: { form: WindowForm; className
   const uid = useId();
   const framed = !form.withoutFrame;
   const wings = effectiveWings(form).filter((w) => w.width && w.height && w.count);
-  const total = wings.reduce((sum, w) => sum + (w.width + 40) * w.count, 0);
+  const total = Math.max(0, wings.reduce((sum, w) => sum + (w.width + 40) * Math.min(w.count, MAX_DRAWN), 0) - 40);
   const width = framed ? num(form.width) : total;
   const height = framed ? num(form.height) : Math.max(0, ...wings.map((w) => w.height));
   const known = width >= 200 && height >= 200;
   // Без размери рисуваме примерен прозорец с избраното разделяне.
   const W = known ? width : 1400;
   const H = known ? height : isDoor(form.product) ? 2100 : 1300;
-  const shown = parts(known ? form : { ...form, manual: false, withoutFrame: false, width: String(W), height: String(H), wingWidth: "" }, W, H);
+  const drawn = known ? form : { ...form, manual: false, withoutFrame: false, width: String(W), height: String(H), wingWidth: "" };
+  const shown = drawingParts(drawn, W, H);
+  /** Няколко крила без рамка нямат общ размер, който да се надпише. */
+  const measured = known && (framed || shown.length === 1);
 
   const colored = form.color === "colored";
   const frameFill = colored ? "#8b5e3c" : "#ffffff";
@@ -99,7 +44,7 @@ export function WindowDrawing({ form, className }: { form: WindowForm; className
 
   const opening = shown.filter((p) => p.kind === "open").length;
   const description = [
-    known ? `Схема: ${Math.round(width)} на ${Math.round(height)} милиметра` : "Примерна схема",
+    measured ? `Схема: ${Math.round(width)} на ${Math.round(height)} милиметра` : known ? "Схема" : "Примерна схема",
     `${shown.length || 1} ${shown.length > 1 ? "части" : "част"}`,
     opening ? `отварящи се: ${opening}` : "не се отваря",
   ].join(", ");
@@ -181,7 +126,7 @@ export function WindowDrawing({ form, className }: { form: WindowForm; className
               {p.kind === "open" && !sliding ? (
                 <rect x={hx - 1.4} y={y + ph / 2 - 6} width={2.8} height={12} rx={1.4} fill={colored ? "#f8fafc" : "#334155"} />
               ) : null}
-              {!isManual(form) && next && !sliding && next.x > p.x + p.w + 1 ? (
+              {!isManual(drawn) && next && !sliding && next.x > p.x + p.w + 1 ? (
                 <rect x={x + pw} y={y} width={Math.max(2, px(next.x - p.x - p.w))} height={ph} fill={frameFill} stroke={stroke} strokeWidth={0.8} />
               ) : null}
             </g>
@@ -193,7 +138,7 @@ export function WindowDrawing({ form, className }: { form: WindowForm; className
         <rect x={left - 7} y={top + h + 2} width={w + 14} height={5} rx={1} fill="#94a3b8" stroke={LINE} strokeWidth={0.8} />
       ) : null}
 
-      {known ? (
+      {measured ? (
         <g fill={LABEL} fontSize="13" fontWeight="600" textAnchor="middle">
           <path d={`M${left} ${top + h + 13}v8M${left + w} ${top + h + 13}v8M${left} ${top + h + 17}H${left + w}`} stroke="#94a3b8" fill="none" />
           <text x={left + w / 2} y={Math.min(297, top + h + 32)}>

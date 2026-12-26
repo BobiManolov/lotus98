@@ -75,6 +75,8 @@ export const priceItem = (item: OfferItem) => (item.kind === "window" ? priceWin
 
 export const euro = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0")}\u00a0€`;
 const decimal = (n: number, digits: number) => n.toFixed(digits).replace(".", ",");
+/** До един знак след запетаята и без излишна нула: 30, 30,5. */
+const short = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
 const mm = (n: number) => String(Math.round(n));
 
 // ── Транспорт ────────────────────────────────────────────────────────────────
@@ -87,14 +89,17 @@ export function transportPlaces(items: OfferItem[]): TransportPlace[] {
 }
 export const minTrips = (place: TransportPlace) => (place === "delivery" ? 1 : 2);
 export const MAX_TRIPS = 5;
+/** Над толкова километра числото почти сигурно е сгрешено; транспортът не се смята, докато не се поправи. */
+export const MAX_KM = 1000;
 
 export function effectiveTransport(offer: Offer): TransportInput {
   const places = transportPlaces(offer.items);
   const place = places.includes(offer.transport.place) ? offer.transport.place : places[0];
+  const km = num(offer.transport.km);
   return {
     place,
     city: offer.transport.city.trim(),
-    km: num(offer.transport.km),
+    km: km <= MAX_KM ? km : 0,
     trips: Math.min(MAX_TRIPS, Math.max(minTrips(place), Math.floor(num(offer.transport.trips)))),
   };
 }
@@ -123,7 +128,7 @@ function transportLine(t: TransportInput, price100: number): { label: string; va
     case "outside":
       return t.km
         ? {
-            label: `Транспорт извън София${t.city ? `, ${t.city}` : ""}: ${decimal(t.km, 0)} км × ${tripsText(t.trips)}`,
+            label: `Транспорт извън София${t.city ? `, ${t.city}` : ""}: ${short(t.km)} км × ${tripsText(t.trips)}`,
             value: euro(price100),
           }
         : { label: `Транспорт извън София${t.city ? `, ${t.city}` : ""}`, value: "не е сметнат, няма километри" };
@@ -162,10 +167,11 @@ function describeWindow(form: WindowForm): Description {
   const lines: string[] = [];
   const size = i.frameCount ? `${mm(i.width)} × ${mm(i.height)} мм, ${i.frameCount} бр.` : "Само крило, без рамка";
   lines.push(`${size} · Цвят: ${lower(COLOR_LABELS[i.color])}`);
+  if (i.frameCount > 1) lines.push(`Описанието е за едно изделие, цената е за всички ${i.frameCount}.`);
 
   const glass =
     i.glassPercent < 100
-      ? `${glassLabel(i.glass)} (${i.glassPercent}%) + ${glassLabel(i.glass2)} (${100 - i.glassPercent}%)`
+      ? `${glassLabel(i.glass)} (${short(i.glassPercent)}%) + ${glassLabel(i.glass2)} (${short(100 - i.glassPercent)}%)`
       : glassLabel(i.glass);
   lines.push(`Стъкло: ${[glass, i.argon && "с аргон", i.pvcSpacer && "с PVC дистанционер"].filter(Boolean).join(", ")}`);
 
@@ -345,7 +351,7 @@ export function buildOfferDoc(offer: Offer, now: Date): OfferDoc {
     price100: totals.price100,
     conditions: [
       { title: "Цени", text: `${DOGRAMA_DISCLAIMER} ${ROUNDING_NOTE}` },
-      { title: "Срок", text: LEAD_TIME.sentence },
+      { title: "Срок за изработка", text: LEAD_TIME.sentence.replace(/^Срок за изработка: /, "") },
       { title: "Оглед", text: `${VISIT.free} ${VISIT.fee}` },
       { title: "Гаранция", text: WARRANTY.full },
     ],

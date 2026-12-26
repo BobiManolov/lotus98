@@ -5,6 +5,7 @@
  */
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
 import { netRange, netUnitPrice, readyPrice } from "@/lib/dogramaCalc";
+import { countIssue, num, sizeIssue, type Issue } from "@/lib/dogramaForm";
 
 const { nets, install } = DOGRAMA_PRICES;
 
@@ -42,7 +43,11 @@ export type NetQuote =
       hingesAdd: number;
     };
 
-export function quoteNet({ type, width, height, colored, frame, springHinges }: NetChoice): NetQuote {
+export function quoteNet({ type, colored, frame, springHinges, ...size }: NetChoice): NetQuote {
+  // Закръгля се до милиметър, както в netBasePrice – иначе показаният размер и цената може да са от различни колони.
+  const width = Math.round(size.width);
+  const height = Math.round(size.height);
+  if (!(width > 0) || !(height > 0)) return { err: "Въведете широчина и височина." };
   const range = netRange(DOGRAMA_PRICES, type);
   const table = nets.tables[type];
   const tableWidth = table.widths.find((step) => width <= step);
@@ -50,8 +55,9 @@ export function quoteNet({ type, width, height, colored, frame, springHinges }: 
     .map(Number)
     .sort((a, b) => a - b)
     .find((step) => height <= step);
-  if (!tableWidth) return { err: `Широчината трябва да е между ${range.minWidth} и ${range.maxWidth} мм.` };
-  if (!tableHeight) return { err: `Височината трябва да е между ${range.minHeight} и ${range.maxHeight} мм.` };
+  if (!tableWidth || !tableHeight) {
+    return { err: `Този комарник се прави най-много до ${range.maxWidth} × ${range.maxHeight} мм.` };
+  }
 
   const color = colored ? "colored" : "white";
   const unit = netUnitPrice(
@@ -69,4 +75,34 @@ export function quoteNet({ type, width, height, colored, frame, springHinges }: 
     frameAdd: type === "door" && frame ? nets.frame25[color] : 0,
     hingesAdd: type === "door" && springHinges ? nets.springHinges : 0,
   };
+}
+
+/** Полетата на калкулатора за комарници, както са написани от клиента. */
+export type NetFields = Omit<NetChoice, "width" | "height"> & { width: string; height: string; count: string };
+export type NetLine = {
+  issues: { width?: Issue; height?: Issue; count?: Issue };
+  /** Попълнени ли са и двата размера. */
+  filled: boolean;
+  width: number;
+  height: number;
+  count: number;
+  /** null, докато има празно или грешно поле. */
+  quote: Extract<NetQuote, { err?: undefined }> | null;
+};
+
+/** Проверява въведеното и смята цената. Грешно поле никога не дава цена. */
+export function netLine({ width, height, count, ...choice }: NetFields): NetLine {
+  const issues: NetLine["issues"] = {
+    width: sizeIssue(width) ?? undefined,
+    height: sizeIssue(height) ?? undefined,
+    count: countIssue(count) ?? undefined,
+  };
+  const filled = width.trim() !== "" && height.trim() !== "";
+  const size = { width: Math.round(num(width)), height: Math.round(num(height)) };
+  const line = { issues, filled, ...size, count: num(count) || 1 };
+  if (!filled || Object.values(issues).some((i) => i?.level === "error")) return { ...line, quote: null };
+  const quote = quoteNet({ ...choice, ...size });
+  if (quote.err === undefined) return { ...line, quote };
+  const tooWide = size.width > netRange(DOGRAMA_PRICES, choice.type).maxWidth;
+  return { ...line, issues: { ...issues, [tooWide ? "width" : "height"]: { level: "error", text: quote.err } }, quote: null };
 }

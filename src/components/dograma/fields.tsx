@@ -8,6 +8,9 @@ export const INPUT_CLASS =
 const LABEL_CLASS = "mb-1.5 block text-sm font-semibold text-slate-800";
 const HINT_CLASS = "mt-1.5 text-sm leading-snug text-slate-600";
 
+/** Полета едно до друго; минават едно под друго, когато няма място – например при увеличен шрифт. */
+export const FIELD_GRID = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3";
+
 export const PRIMARY_BUTTON =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-800 px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600";
 export const SECONDARY_BUTTON =
@@ -76,6 +79,7 @@ export function NumberField({
           autoComplete="off"
           value={value}
           placeholder={placeholder}
+          maxLength={12}
           disabled={disabled}
           data-issue={issue?.level}
           aria-invalid={shown?.level === "error" || undefined}
@@ -206,7 +210,7 @@ export function Choice<T extends string>({
   value,
   options,
   onChange,
-  columns = "sm:grid-cols-2",
+  columns = "grid-cols-1 sm:grid-cols-2",
   hint,
 }: {
   legend: string;
@@ -244,7 +248,7 @@ export function Choice<T extends string>({
                   {checked ? <span className="h-2.5 w-2.5 rounded-full bg-accent-dark" /> : null}
                 </span>
               )}
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 max-w-full flex-1 wrap-break-word">
                 <span className={`block font-semibold leading-snug text-slate-900 ${o.picture ? "text-sm" : "text-[15px]"}`}>
                   {o.title}
                 </span>
@@ -279,7 +283,7 @@ export function Check({
 }) {
   return (
     <div className={`rounded-xl border ${checked ? CARD_ON : `bg-white ${CARD_OFF}`}`}>
-      <label className="relative flex cursor-pointer items-start gap-3 rounded-xl p-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-dark">
+      <label className="relative flex cursor-pointer flex-wrap items-start gap-3 rounded-xl p-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-dark">
         <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="sr-only" />
         <span
           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border-2 ${checked ? "border-accent-dark bg-accent-dark" : "border-slate-400 bg-white"}`}
@@ -291,7 +295,7 @@ export function Check({
             </svg>
           ) : null}
         </span>
-        <span className="min-w-0 flex-1">
+        <span className="min-w-32 flex-1 wrap-break-word">
           <span className="block text-[15px] font-semibold leading-snug text-slate-900">{title}</span>
           {text ? <span className="mt-0.5 block text-sm leading-snug text-slate-600">{text}</span> : null}
         </span>

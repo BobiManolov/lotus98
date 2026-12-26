@@ -6,6 +6,7 @@ import type { DogramaColor, DogramaPrices, NetType } from "@/content/dogramaPric
 import {
   allowedNets,
   allowsTilt,
+  calcExtras,
   GLASS_NONE,
   isDoor,
   isPvcWindow,
@@ -33,6 +34,10 @@ export const MAX_WING_KINDS = 5;
 export const MAX_DIVIDER_KINDS = 6;
 export const MAX_SIZE_ROWS = 5;
 export const MAX_FLOOR = 24;
+/** Над толкова бройки или милиметри числото почти сигурно е сгрешено при писане. */
+export const MAX_COUNT = 1000;
+const MAX_LENGTH_MM = 100_000;
+const MAX_SILL_OFFSET_MM = 2000;
 
 export type Pane = "fixed" | "open";
 export type SillKey = "internal" | "external" | "canopy";
@@ -99,7 +104,7 @@ export type ExtrasForm = {
   notes: string;
 };
 
-const emptyNet = (): NetForm => ({ type: "", count: "", springHinges: false, frame25: false, frame40: false });
+export const emptyNet = (): NetForm => ({ type: "", count: "", springHinges: false, frame25: false, frame40: false });
 export const emptyWing = (): WingForm => ({ width: "", height: "", count: "1", tilt: "0", net: emptyNet() });
 export const emptyRow = (): SizeRowForm => ({ width: "", height: "", count: "1" });
 
@@ -162,16 +167,17 @@ export function emptyExtras(): ExtrasForm {
   };
 }
 
-/** „1 200“, „1200,5“ → число. Празно или неразбираемо → 0. */
-export function num(value: string): number {
-  const n = Number(value.replace(/\s/g, "").replace(",", "."));
-  return Number.isFinite(n) && n > 0 ? n : 0;
-}
-/** За отстояния: може и с минус. */
+const clean = (value: string) => value.replace(/\s/g, "").replace(",", ".").replace(/^[–−]/, "-");
+/** Само цифри с десетична запетая или точка – без „1e3“ и „0x7D0“, които JavaScript също приема за числа. */
+const DECIMAL = /^-?(\d+\.?\d*|\.\d+)$/;
+
+/** За отстояния: може и с минус. Празно или неразбираемо → 0. */
 function signed(value: string): number {
-  const n = Number(value.replace(/\s/g, "").replace(",", ".").replace("–", "-").replace("−", "-"));
-  return Number.isFinite(n) ? n : 0;
+  const text = clean(value);
+  return DECIMAL.test(text) ? Number(text) : 0;
 }
+/** „1 200“, „1200,5“ → число. Празно, неразбираемо или отрицателно → 0. */
+export const num = (value: string): number => Math.max(0, signed(value));
 const whole = (value: string) => Math.floor(num(value));
 
 // ── Разделяне на прозореца ───────────────────────────────────────────────────
@@ -298,6 +304,14 @@ export function withProduct(form: WindowForm, product: ProductId): WindowForm {
   };
 }
 
+/**
+ * Избира готово разделяне. Първото крило винаги остава, защото в него се пази комарникът:
+ * при ръчно въвеждане клиентът може да е махнал всички крила.
+ */
+export function toLayout(form: WindowForm, panes: Pane[]): WindowForm {
+  return { ...form, panes, manual: false, wingWidth: "", tilt: "0", wings: form.wings.length ? form.wings : [emptyWing()] };
+}
+
 /** Преминава към ръчно въвеждане, като попълва вече сметнатите размери. */
 export function toManual(form: WindowForm): WindowForm {
   const sizes = layoutSizes(form);
@@ -308,7 +322,7 @@ export function toManual(form: WindowForm): WindowForm {
     wings: sizes.wingCount
       ? [
           {
-            ...form.wings[0],
+            ...(form.wings[0] ?? emptyWing()),
             width: String(sizes.wingWidth),
             height: String(sizes.wingHeight),
             count: String(sizes.wingCount),
@@ -350,10 +364,11 @@ export function effectiveDividers(form: WindowForm): DividerInput[] {
   return layoutSizes(form)?.dividers ?? [];
 }
 
-function toNet(net: NetForm, product: ProductId | null, max: number): NetInput | null {
+/** Празен брой: към дограма – колкото са крилата (`max`), при „Само добавки“ – един. */
+function toNet(net: NetForm, product: ProductId | null, max: number | null): NetInput | null {
   if (!net.type || (product && !allowedNets(product).includes(net.type))) return null;
-  const asked = net.count.trim() === "" ? max : whole(net.count);
-  const count = Math.min(asked, max);
+  const asked = net.count.trim() === "" ? (max ?? 1) : whole(net.count);
+  const count = max === null ? asked : Math.min(asked, max);
   if (!count) return null;
   return {
     type: net.type,
@@ -412,7 +427,7 @@ export function extrasToInput(form: ExtrasForm): ExtrasInput {
     form.sillsOn && form.sills[key].id && num(form.sills[key].length)
       ? { id: form.sills[key].id, length: num(form.sills[key].length) }
       : null;
-  const net = form.netOn ? toNet(form.net, null, Infinity) : null;
+  const net = form.netOn ? toNet(form.net, null, null) : null;
   return {
     color: form.color,
     install: form.install,
@@ -451,7 +466,7 @@ export type Issues = Record<string, Issue>;
 export const hasErrors = (issues: Issues) => Object.values(issues).some((i) => i.level === "error");
 
 /** Проверява дали размерът не е в сантиметри или метри. Празно поле не е грешка. */
-function sizeIssue(value: string, max = Infinity): Issue | null {
+export function sizeIssue(value: string, max = Infinity): Issue | null {
   if (value.trim() === "") return null;
   const v = num(value);
   if (!v) return { level: "error", text: "Въведете число в милиметри, например 1200." };
@@ -465,6 +480,29 @@ function sizeIssue(value: string, max = Infinity): Issue | null {
     };
   }
   if (v > max) return { level: "error", text: `Най-големият размер е ${max} мм.` };
+  return null;
+}
+
+/** Празно поле не е грешка: тогава важи стойността по подразбиране (0 или 1). */
+export function countIssue(value: string, min: 0 | 1 = 1, max = MAX_COUNT): Issue | null {
+  if (value.trim() === "") return null;
+  const n = signed(value);
+  if (!DECIMAL.test(clean(value)) || !Number.isInteger(n) || n < min) {
+    return { level: "error", text: min ? "Въведете цяло число, поне 1." : "Въведете цяло число: 0, 1, 2…" };
+  }
+  if (n > max) return { level: "error", text: `Най-много ${max} бр.` };
+  return null;
+}
+/** За размер, който е започнат, но не е довършен: без него това не влиза в цената. */
+const notCounted = (text: string): Issue => ({ level: "warning", text });
+
+function offsetIssue(value: string, frameWidth: number): Issue | null {
+  const text = clean(value);
+  if (text === "" || text === "-") return null;
+  if (!DECIMAL.test(text)) return { level: "error", text: "Въведете число в милиметри, например 50 или −50." };
+  const offset = signed(value);
+  if (Math.abs(offset) > MAX_SILL_OFFSET_MM) return { level: "error", text: `Най-много ${MAX_SILL_OFFSET_MM} мм.` };
+  if (frameWidth && frameWidth + offset <= 0) return { level: "error", text: `Не може да се скъси с повече от ширината (${frameWidth} мм).` };
   return null;
 }
 
@@ -489,7 +527,7 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
   if (framed) {
     put("width", sizeIssue(form.width, MAX_FRAME_MM));
     put("height", sizeIssue(form.height, MAX_FRAME_MM));
-    if (form.count.trim() !== "" && !whole(form.count)) put("count", { level: "error", text: "Броят трябва да е поне 1." });
+    put("count", countIssue(form.count));
   }
 
   if (isManual(form)) {
@@ -508,7 +546,12 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
       if ((ww && !wh) || (!ww && wh)) {
         put(`wings.${i}.${ww ? "height" : "width"}`, { level: "error", text: "Попълнете и този размер." });
       }
-      if (ww && wh && !whole(w.count)) put(`wings.${i}.count`, { level: "error", text: "Въведете брой." });
+      if (ww && wh && w.count.trim() === "") put(`wings.${i}.count`, { level: "error", text: "Въведете брой." });
+      if (!w.width.trim() && !w.height.trim() && (framed ? width && height : form.wings.length > 1)) {
+        put(`wings.${i}.width`, notCounted("Без размери това крило не влиза в цената."));
+      }
+      put(`wings.${i}.count`, countIssue(w.count));
+      put(`wings.${i}.tilt`, countIssue(w.tilt, 0));
       if (whole(w.tilt) > whole(w.count)) {
         put(`wings.${i}.tilt`, { level: "error", text: "Не може да са повече от крилата." });
       }
@@ -520,10 +563,26 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
       if (framed && max && num(d.length) > max) {
         put(`dividers.${i}.length`, { level: "error", text: `Делителят не може да е по-дълъг от рамката (${max} мм).` });
       }
-      if (num(d.length) && !whole(d.count)) put(`dividers.${i}.count`, { level: "error", text: "Въведете брой." });
+      if (num(d.length) && d.count.trim() === "") put(`dividers.${i}.count`, { level: "error", text: "Въведете брой." });
+      if (!d.length.trim()) put(`dividers.${i}.length`, notCounted("Без дължина този делител не влиза в цената."));
+      put(`dividers.${i}.count`, countIssue(d.count));
+      area += num(d.length) * DIVIDER_MM * whole(d.count);
     });
-    if (framed && !isSliding(form.product) && width && height && area > width * height) {
-      put("layout", { level: "warning", text: "Крилата са с по-голяма площ от рамката. Проверете размерите и броя им." });
+    if (framed && width && height && !hasErrors(issues)) {
+      const sliding = isSliding(form.product);
+      if ((sliding || isDoor(form.product)) && !effectiveWings(form).some((w) => w.width && w.height && w.count)) {
+        put("layout", {
+          level: "error",
+          text: sliding ? "Добавете поне едно плъзгащо крило с размери." : "Добавете поне едно крило на вратата с размери.",
+        });
+      }
+      // Плъзгащите крила се застъпват малко, другите – не.
+      if (area > width * height * (sliding ? 1.2 : 1)) {
+        put("layout", {
+          level: "error",
+          text: `Крилата и делителите не се побират в рамка ${width} × ${height} мм. Проверете размерите и броя им.`,
+        });
+      }
     }
   } else {
     const s = layoutSizes(form);
@@ -542,14 +601,24 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
 
   if (framed) {
     effectiveWings(form).forEach((w, i) => {
+      if (w.net.type) put(`net.${i}.count`, countIssue(w.net.count, 0));
       const net = toNet(w.net, form.product, w.count);
       if (net) put(`net.${i}`, netIssue(prices, net.type, w.width, w.height));
     });
-    for (const key of ["straight", "free"] as const) put(`adapters.${key}`, sizeIssue(form.adapters[key].length));
-    if (form.twoGlasses) {
-      const p = num(form.glassPercent);
-      if (p < 1 || p > 99) put("glassPercent", { level: "error", text: "Въведете процент между 1 и 99." });
+    for (const key of ["straight", "free"] as const) {
+      put(`adapters.${key}`, sizeIssue(form.adapters[key].length, MAX_LENGTH_MM));
+      if (num(form.adapters[key].length)) put(`adapters.${key}.count`, countIssue(form.adapters[key].count));
     }
+    for (const key of ["internal", "external", "canopy"] as const) {
+      if (form.sills[key].id) put(`sills.${key}`, offsetIssue(form.sills[key].offset, width));
+    }
+    if (isPvcWindow(form.product)) put("snappers", countIssue(form.snappers, 0));
+    put("angles", countIssue(form.angles, 0));
+    if (whole(form.angles)) put("irregularPanes", countIssue(form.irregularPanes));
+  }
+  if (form.twoGlasses) {
+    const p = num(form.glassPercent);
+    if (p < 1 || p > 99) put("glassPercent", { level: "error", text: "Въведете процент между 1 и 99." });
   }
   return issues;
 }
@@ -560,24 +629,40 @@ export function extrasIssues(prices: DogramaPrices, form: ExtrasForm): Issues {
     if (issue && !issues[key]) issues[key] = issue;
   };
   const missing: Issue = { level: "error", text: "Попълнете и този размер." };
+  // Напомняме за празните размери чак когато вече има цена – иначе клиентът тепърва попълва.
+  const priced = calcExtras(prices, extrasToInput(form)) !== null;
   const rows = (prefix: string, list: SizeRowForm[]) =>
     list.forEach((r, i) => {
       put(`${prefix}.${i}.width`, sizeIssue(r.width, MAX_FRAME_MM));
       put(`${prefix}.${i}.height`, sizeIssue(r.height, MAX_FRAME_MM));
       if (num(r.width) && !num(r.height)) put(`${prefix}.${i}.height`, missing);
       if (!num(r.width) && num(r.height)) put(`${prefix}.${i}.width`, missing);
-      if (num(r.width) && num(r.height) && !whole(r.count)) put(`${prefix}.${i}.count`, { level: "error", text: "Въведете брой." });
+      if (num(r.width) && num(r.height) && r.count.trim() === "") put(`${prefix}.${i}.count`, { level: "error", text: "Въведете брой." });
+      if (priced && !r.width.trim() && !r.height.trim()) put(`${prefix}.${i}.width`, notCounted("Без размери това не влиза в цената."));
+      put(`${prefix}.${i}.count`, countIssue(r.count));
     });
 
   if (form.sillsOn) {
     for (const key of ["internal", "external", "canopy"] as const) {
-      if (form.sills[key].id) put(`sills.${key}`, sizeIssue(form.sills[key].length));
+      if (!form.sills[key].id) continue;
+      put(`sills.${key}`, sizeIssue(form.sills[key].length, MAX_LENGTH_MM));
+      if (priced && !form.sills[key].length.trim()) put(`sills.${key}`, notCounted("Без дължина не влиза в цената."));
     }
   }
-  if (form.adapterOn) put("adapter.length", sizeIssue(form.adapter.length));
+  if (form.adapterOn) {
+    put("adapter.length", sizeIssue(form.adapter.length, MAX_LENGTH_MM));
+    if (priced && !form.adapter.length.trim()) put("adapter.length", notCounted("Без дължина адапторът не влиза в цената."));
+    put("adapter.count", countIssue(form.adapter.count));
+  }
   if (form.netOn) {
     put("net.width", sizeIssue(form.net.width));
     put("net.height", sizeIssue(form.net.height));
+    if (num(form.net.width) && !form.net.height.trim()) put("net.height", missing);
+    if (!form.net.width.trim() && num(form.net.height)) put("net.width", missing);
+    if (priced && !form.net.width.trim() && !form.net.height.trim()) {
+      put("net.width", notCounted("Без размери комарникът не влиза в цената."));
+    }
+    put("net.count", countIssue(form.net.count));
     if (form.net.type) {
       const width = num(form.net.width);
       const height = num(form.net.height);

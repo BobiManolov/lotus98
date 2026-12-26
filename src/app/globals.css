@@ -103,11 +103,23 @@ body {
 }
 
 /* Калкулатор за дограма: на телефон долу стои лентата с цената. Плаващите бутони се скриват, а футърът остава над нея. */
-@media screen and (max-width: 1023px) {
+@media screen and (width < 64rem) {
   body:has([data-bottom-bar]) {
     padding-bottom: 5.5rem;
   }
   body:has([data-bottom-bar]) .site-fab {
+    display: none;
+  }
+  /* Полето, до което се стига с клавиатурата, да не остава под лентата с цената. */
+  html:has([data-bottom-bar]) {
+    scroll-padding-bottom: 7rem;
+  }
+}
+
+/* Докато се вижда калкулатор, бутоните за телефон и Viber не бива да закриват цена, поле или бутон.
+   От 1440 px (90rem) нагоре стоят встрани от съдържанието. Атрибутът идва от useHideContactButtons. */
+@media screen and (width < 90rem) {
+  body[data-calculator-visible] .site-fab {
     display: none;
   }
 }

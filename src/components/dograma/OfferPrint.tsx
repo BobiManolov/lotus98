@@ -18,13 +18,13 @@ export function OfferPrint({ doc }: { doc: OfferDoc }) {
             {[...office.phones, ...production.phones].join(" · ")} · {office.email}
           </p>
         </div>
-        <div className="shrink-0 text-right">
+        <div className="max-w-[60%] shrink-0 text-right">
           <p className="whitespace-nowrap text-[15pt] font-bold">{doc.title}</p>
           <p>
             № {doc.number} · {doc.date}
           </p>
           {doc.client.map((c) => (
-            <p key={c.label}>
+            <p key={c.label} className="wrap-anywhere">
               {c.label}: {c.value}
             </p>
           ))}
@@ -47,7 +47,7 @@ export function OfferPrint({ doc }: { doc: OfferDoc }) {
                   {i + 1}. {item.title}
                 </p>
                 {item.lines.map((l) => (
-                  <p key={l} className="text-[9.5pt]">
+                  <p key={l} className="wrap-anywhere text-[9.5pt]">
                     {l}
                   </p>
                 ))}
@@ -68,7 +68,7 @@ export function OfferPrint({ doc }: { doc: OfferDoc }) {
           </p>
         ) : null}
         <p className="flex justify-between gap-4 py-0.5">
-          <span>{doc.transport.label}</span>
+          <span className="wrap-anywhere">{doc.transport.label}</span>
           <span className="shrink-0">{doc.transport.value}</span>
         </p>
         <p className="flex justify-between gap-4 border-t border-slate-400 py-1">

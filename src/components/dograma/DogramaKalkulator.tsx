@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
-import { DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
+import { ADVANCE_HINT, DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
 import { useIsHydrated } from "@/components/useConsent";
+import { useHideContactButtons } from "@/components/useHideContactButtons";
 import {
   emptyExtras,
   emptyWindow,
@@ -28,7 +29,16 @@ import {
   type Offer,
   type OfferItem,
 } from "@/lib/dogramaOffer";
-import { emptyState, loadState, saveInquiry, saveState, type CalculatorState } from "@/lib/dogramaStorage";
+import {
+  clearInquiry,
+  emptyState,
+  loadState,
+  OFFER_STORAGE_KEY,
+  readSaved,
+  saveInquiry,
+  saveState,
+  type CalculatorState,
+} from "@/lib/dogramaStorage";
 import { ExtrasFields } from "./ExtrasFields";
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from "./fields";
 import { OfferPanel, type BulkChange } from "./OfferPanel";
@@ -65,6 +75,9 @@ function nextWindow(form: WindowForm): WindowForm {
   };
 }
 
+const sameState = (a: CalculatorState, b: CalculatorState) =>
+  a.tab === b.tab && a.window === b.window && a.extras === b.extras && a.offer === b.offer && a.editingId === b.editingId;
+
 function Calculator({ saved }: { saved: boolean }) {
   const router = useRouter();
   const [initial] = useState<CalculatorState>(() => (saved ? loadState() : emptyState()));
@@ -73,7 +86,9 @@ function Calculator({ saved }: { saved: boolean }) {
   const [windowForm, setWindowForm] = useState(initial.window);
   const [extrasForm, setExtrasForm] = useState(initial.extras);
   const [offer, setOffer] = useState<Offer>(initial.offer);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<string | null>(initial.editingId);
+  /** Започнатото изделие отпреди „Редактирай“ – връща се, когато редакцията свърши. */
+  const [draft, setDraft] = useState<Pick<CalculatorState, "window" | "extras"> | null>(null);
   /** Предишната оферта – за „Върни“ след изтриване. */
   const [undo, setUndo] = useState<Offer | null>(null);
   const [notice, setNotice] = useState<NoticeData | null>(null);
@@ -81,23 +96,71 @@ function Calculator({ saved }: { saved: boolean }) {
   const [busy, setBusy] = useState(false);
   const [canSave, setCanSave] = useState(true);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLDivElement>(null);
   const offerRef = useRef<HTMLDivElement>(null);
 
+  useHideContactButtons(rootRef);
+
+  /** Позицията, която се редактира; null и когато е изтрита междувременно, например в друг раздел. */
+  const editingAt = offer.items.findIndex((i) => i.id === editing);
+  const editingId = editingAt >= 0 ? editing : null;
+
+  const state = useMemo<CalculatorState>(
+    () => ({ tab, window: windowForm, extras: extrasForm, offer, editingId }),
+    [tab, windowForm, extrasForm, offer, editingId],
+  );
+  const latest = useRef(state);
+  /** Последното, което е записано или прочетено. Нищо не се записва, преди клиентът да е въвел нещо. */
+  const stored = useRef({ state: initial, at: 0 });
+
   useEffect(() => {
-    // Нищо не се записва, преди клиентът да е въвел нещо.
-    if (
-      tab === initial.tab &&
-      windowForm === initial.window &&
-      extrasForm === initial.extras &&
-      offer === initial.offer
-    ) {
-      return;
-    }
-    const timer = setTimeout(() => setCanSave(saveState({ tab, window: windowForm, extras: extrasForm, offer })), 300);
+    latest.current = state;
+    if (sameState(state, stored.current.state)) return;
+    const timer = setTimeout(() => {
+      stored.current = { state, at: Date.now() };
+      setCanSave(saveState(state));
+    }, 300);
     return () => clearTimeout(timer);
-  }, [initial, tab, windowForm, extrasForm, offer]);
+  }, [state]);
+
+  useEffect(() => {
+    /** Ако страницата се напусне веднага след промяна, да не се загуби последното въведено. */
+    function flush() {
+      if (sameState(latest.current, stored.current.state)) return;
+      stored.current = { state: latest.current, at: Date.now() };
+      saveState(latest.current);
+    }
+    /** Два отворени раздела показват една и съща оферта, вместо вторият да изтрие добавеното в първия. */
+    function adopt() {
+      const other = readSaved();
+      if (!other || other.savedAt <= stored.current.at || latest.current.offer !== stored.current.state.offer) return;
+      stored.current = { state: { ...stored.current.state, offer: other.state.offer }, at: other.savedAt };
+      setOffer(other.state.offer);
+      setUndo(null);
+    }
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === OFFER_STORAGE_KEY) adopt();
+    };
+    // Телефонът спира скритите раздели и те пропускат събитието „storage“.
+    const onVisible = () => (document.visibilityState === "visible" ? adopt() : flush());
+    stored.current.at ||= Date.now();
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      flush();
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, []);
+
+  useEffect(() => {
+    // След промяна подготвеното запитване вече е със стара цена: „Контакти“ не бива да го показва.
+    if (offer !== initial.offer) clearInquiry();
+  }, [offer, initial]);
 
   useEffect(() => {
     if (!notice) return;
@@ -161,17 +224,33 @@ function Calculator({ saved }: { saved: boolean }) {
       items: editingId ? o.items.map((old) => (old.id === editingId ? item : old)) : [...o.items, item],
     }));
     setNotice({ text: editingId ? "Промяната е запазена в офертата." : "Добавено в офертата.", toOffer: true });
-    setEditingId(null);
     setUndo(null);
     setOfferMessage("");
-    if (isWindow) setWindowForm(nextWindow(windowForm));
+    if (editingId) finishEdit();
+    else if (isWindow) setWindowForm(nextWindow(windowForm));
     else setExtrasForm({ ...emptyExtras(), color: extrasForm.color, install: extrasForm.install });
+  }
+
+  /** Връща формата, каквато беше преди „Редактирай“. */
+  function finishEdit() {
+    setEditing(null);
+    setDraft(null);
+    setWindowForm(draft?.window ?? (isWindow ? nextWindow(windowForm) : windowForm));
+    setExtrasForm(draft?.extras ?? (isWindow ? extrasForm : emptyExtras()));
+  }
+
+  function openTab(key: CalculatorState["tab"]) {
+    if (key === tab) return;
+    if (editingId) finishEdit();
+    setTab(key);
+    setNotice(null);
   }
 
   function edit(id: string) {
     const item = offer.items.find((i) => i.id === id);
     if (!item) return;
-    setEditingId(id);
+    if (!editingId) setDraft({ window: windowForm, extras: extrasForm });
+    setEditing(id);
     setTab(item.kind);
     if (item.kind === "window") setWindowForm(item.form);
     else setExtrasForm(item.form);
@@ -180,9 +259,7 @@ function Calculator({ saved }: { saved: boolean }) {
   }
 
   function cancelEdit() {
-    setEditingId(null);
-    if (isWindow) setWindowForm(nextWindow(windowForm));
-    else setExtrasForm(emptyExtras());
+    finishEdit();
     setNotice(null);
   }
 
@@ -193,6 +270,7 @@ function Calculator({ saved }: { saved: boolean }) {
       items.splice(at + 1, 0, { ...structuredClone(items[at]), id: newItemId() });
       return { ...o, items };
     });
+    setUndo(null);
     setOfferMessage("Изделието е копирано.");
   }
 
@@ -204,19 +282,28 @@ function Calculator({ saved }: { saved: boolean }) {
       items.splice(at + by, 0, item);
       return { ...o, items };
     });
+    setUndo(null);
   }
 
   function remove(id: string) {
     setUndo(offer);
     setOffer({ ...offer, items: offer.items.filter((i) => i.id !== id) });
-    if (editingId === id) setEditingId(null);
+    if (editingId === id) finishEdit();
     setOfferMessage("");
   }
 
   function clearAll() {
     setUndo(offer);
     setOffer(emptyOffer());
-    setEditingId(null);
+    if (editingId) finishEdit();
+    setOfferMessage("");
+  }
+
+  function undoChange() {
+    if (!undo) return;
+    // Име, адрес и транспорт, въведени след изтриването, остават; само „Изчисти всичко“ връща и тях.
+    setOffer(offer.items.length || offer.number ? { ...offer, number: undo.number, items: undo.items } : undo);
+    setUndo(null);
     setOfferMessage("");
   }
 
@@ -285,7 +372,7 @@ function Calculator({ saved }: { saved: boolean }) {
 
   return (
     <>
-      <div className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
+      <div ref={rootRef} className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div ref={topRef} className="scroll-mt-24">
             <div role="tablist" aria-label="Какво смятате" className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-200/80 p-1 sm:inline-grid sm:min-w-[26rem]">
@@ -303,20 +390,15 @@ function Calculator({ saved }: { saved: boolean }) {
                   aria-selected={tab === key}
                   aria-controls="dk-panel"
                   tabIndex={tab === key ? 0 : -1}
-                  onClick={() => {
-                    if (tab !== key && editingId) setEditingId(null);
-                    setTab(key);
-                    setNotice(null);
-                  }}
+                  onClick={() => openTab(key)}
                   onKeyDown={(e) => {
                     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
                     const other = key === "window" ? "extras" : "window";
-                    if (editingId) setEditingId(null);
-                    setTab(other);
+                    openTab(other);
                     document.getElementById(`dk-tab-${other}`)?.focus();
                   }}
                   className={[
-                    "min-h-12 rounded-xl px-4 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark",
+                    "min-h-12 rounded-xl px-2 text-base sm:px-4 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark",
                     tab === key ? "bg-white text-brand-900 shadow-sm" : "text-slate-700 hover:text-slate-900",
                   ].join(" ")}
                 >
@@ -331,12 +413,12 @@ function Calculator({ saved }: { saved: boolean }) {
             </p>
             {editingId ? (
               <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-[15px] font-semibold text-amber-900">
-                Редактирате изделие {offer.items.findIndex((i) => i.id === editingId) + 1} от офертата.
+                Редактирате изделие {editingAt + 1} от офертата.
               </p>
             ) : null}
           </div>
 
-          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
             <div ref={formRef} id="dk-panel" role="tabpanel" aria-labelledby={`dk-tab-${tab}`}>
               {isWindow ? (
                 <WindowFields form={windowForm} issues={issues} onChange={changeWindow} />
@@ -398,7 +480,8 @@ function Calculator({ saved }: { saved: boolean }) {
                     Откажи промяната
                   </button>
                 ) : null}
-                <p className="mt-3 text-sm leading-snug text-slate-600">
+                <p className="mt-3 text-sm leading-snug text-slate-600">{ADVANCE_HINT}</p>
+                <p className="mt-2 text-sm leading-snug text-slate-600">
                   {DOGRAMA_DISCLAIMER} Цени от {DOGRAMA_PRICES.updated}
                 </p>
               </div>
@@ -413,11 +496,7 @@ function Calculator({ saved }: { saved: boolean }) {
                   <button
                     type="button"
                     className="min-h-11 rounded-lg bg-white px-4 text-sm font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    onClick={() => {
-                      setOffer(undo);
-                      setUndo(null);
-                      setOfferMessage("");
-                    }}
+                    onClick={undoChange}
                   >
                     Върни както беше
                   </button>
@@ -459,8 +538,8 @@ function Calculator({ saved }: { saved: boolean }) {
       <div data-bottom-bar className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-300 bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(15,23,42,0.12)] lg:hidden">
         <div className="mx-auto max-w-6xl">
           <Notice notice={notice} onClose={() => setNotice(null)} onOffer={showOffer} />
-          <div className="flex items-center justify-between gap-3">
-            <div className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-32 flex-1">
               {price ? (
                 <>
                   <p className="text-2xl font-bold leading-none tabular-nums text-accent-dark">{euro(price.price100)}</p>

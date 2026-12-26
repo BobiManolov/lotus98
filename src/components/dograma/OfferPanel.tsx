@@ -10,6 +10,7 @@ import type { GlassId, TransportPlace } from "@/lib/dogramaCalc";
 import {
   effectiveTransport,
   euro,
+  MAX_KM,
   MAX_TRIPS,
   minTrips,
   needsKilometers,
@@ -22,6 +23,7 @@ import {
   type OfferDoc,
   type TransportForm,
 } from "@/lib/dogramaOffer";
+import { num } from "@/lib/dogramaForm";
 import { NumberField, SECONDARY_BUTTON, SelectField, TextField } from "./fields";
 import { GlassSelect } from "./GlassFields";
 
@@ -98,7 +100,7 @@ export function OfferPanel({
   );
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
       <div className="space-y-5">
         <section aria-labelledby="offer-items" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -112,8 +114,8 @@ export function OfferPanel({
           <ol className="mt-4 divide-y divide-slate-200">
             {doc.items.map((item, i) => (
               <li key={item.id} className={`py-5 first:pt-0 last:pb-0 ${item.id === editingId ? "opacity-60" : ""}`}>
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="min-w-0 text-base font-bold text-slate-900">
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                  <h3 className="min-w-32 flex-1 text-base font-bold text-slate-900">
                     {i + 1}. {item.title}
                   </h3>
                   <p className="shrink-0 text-right">
@@ -123,7 +125,7 @@ export function OfferPanel({
                 </div>
                 <div className="mt-1.5 space-y-0.5 text-sm leading-snug text-slate-600">
                   {item.lines.map((l) => (
-                    <p key={l} className="break-words">
+                    <p key={l} className="wrap-anywhere">
                       {l}
                     </p>
                   ))}
@@ -191,7 +193,13 @@ export function OfferPanel({
                   onChange={(km) => onTransport({ km })}
                   unit="км"
                   placeholder="30"
-                  issue={needsKilometers(offer) ? { level: "warning", text: "Въведете километрите, за да сметнем и транспорта." } : undefined}
+                  issue={
+                    num(offer.transport.km) > MAX_KM
+                      ? { level: "error", text: `Проверете километрите – най-много ${MAX_KM}. Транспортът не е сметнат.` }
+                      : needsKilometers(offer)
+                        ? { level: "warning", text: "Въведете километрите, за да сметнем и транспорта." }
+                        : undefined
+                  }
                 />
               </>
             ) : null}
@@ -246,14 +254,14 @@ export function OfferPanel({
             </div>
           ) : null}
           <div className="flex justify-between gap-4 text-white/85">
-            <dt>{doc.transport.label}</dt>
+            <dt className="wrap-anywhere">{doc.transport.label}</dt>
             <dd className="shrink-0 text-right tabular-nums">{doc.transport.value}</dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4 border-t border-white/25 pt-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/25 pt-3">
             <dt>При 50% аванс</dt>
             <dd className="shrink-0 text-xl font-bold tabular-nums">{euro(doc.price50)}</dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
             <dt className="font-semibold">При 100% аванс</dt>
             <dd className="shrink-0 text-3xl font-bold tabular-nums">{euro(doc.price100)}</dd>
           </div>
@@ -266,7 +274,7 @@ export function OfferPanel({
           <button type="button" onClick={onPdf} disabled={busy} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
             {busy ? "Подготвяме файла…" : "Изтегли PDF"}
           </button>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2.5">
             <button type="button" onClick={onPrint} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
               Печат
             </button>

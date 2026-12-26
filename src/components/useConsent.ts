@@ -43,5 +43,6 @@ export function useConsent() {
     hasDecision: consent !== null,
     analytics: consent?.analytics ?? false,
     marketing: consent?.marketing ?? false,
+    maps: consent?.maps ?? false,
   };
 }

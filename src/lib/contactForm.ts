@@ -15,7 +15,9 @@ export const INTERESTS = [
 
 /** Събитие в браузъра след успешно изпратено запитване. Не съдържа лични данни. */
 export const CONTACT_FORM_SUBMIT_EVENT = "contact_form_submit";
-export type ContactFormSubmitDetail = { interest: string | null };
+/** Откъде идва запитването: написано направо във формата или с оферта от калкулатора. */
+export type InquirySource = "contact_form" | "calculator";
+export type ContactFormSubmitDetail = { interest: string | null; source: InquirySource };
 
 // ── Защита от ботове ─────────────────────────────────────────────────────────
 

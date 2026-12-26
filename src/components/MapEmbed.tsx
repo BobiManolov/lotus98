@@ -5,10 +5,10 @@ import { useConsent } from "@/components/useConsent";
 
 /**
  * Вградена Google карта, която се зарежда САМО при дадено съгласие
- * за маркетингови бисквитки. Без съгласие не се прави заявка към Google.
+ * за картите на Google. Без съгласие не се прави заявка към Google.
  */
 export function MapEmbed({ query, label }: { query: string; label: string }) {
-  const { marketing, hydrated } = useConsent();
+  const { maps, hydrated } = useConsent();
   const src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
   const externalHref = `https://maps.google.com/maps?q=${encodeURIComponent(query)}`;
 
@@ -21,17 +21,17 @@ export function MapEmbed({ query, label }: { query: string; label: string }) {
     return <div className={`${shellClass} bg-slate-100`} aria-hidden />;
   }
 
-  if (!marketing) {
+  if (!maps) {
     return (
       <div className={`${shellClass} items-center justify-center bg-slate-50 px-5 py-6 text-center`}>
         <p className="text-sm font-semibold text-brand-900">Картата е блокирана</p>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">
-          За да покажем картата на Google, е нужно съгласие за бисквитки от трети страни.
+          За да я покажем, е нужно Вашето съгласие за карти на Google.
         </p>
         <div className="mt-4 flex flex-col items-center gap-2.5 sm:flex-row">
           <button
             type="button"
-            onClick={reopenConsentBanner}
+            onClick={() => reopenConsentBanner("maps")}
             className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
           >
             Разреши картата

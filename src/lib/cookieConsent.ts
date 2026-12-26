@@ -4,7 +4,11 @@
  */
 
 export const CONSENT_STORAGE_KEY = "lotos98:cookie-consent";
-export const CONSENT_VERSION = 1;
+/**
+ * Вдига се, когато се добави нова цел. Тогава всички посетители биват попитани отново.
+ * 2: добавени са Google Analytics и Google Ads, а картите са отделен избор.
+ */
+export const CONSENT_VERSION = 2;
 /** 12 месеца. */
 export const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -13,11 +17,18 @@ export const CONSENT_CHANGED_EVENT = "lotos98:consent-changed";
 /** Събитие за повторно отваряне на банера (линк „Настройки на бисквитките“). */
 export const CONSENT_REOPEN_EVENT = "lotos98:consent-reopen";
 
+/** Изборите, които посетителят може да включва и изключва. */
+export type OptionalCategory = "analytics" | "marketing" | "maps";
+
 export type ConsentCategories = {
   /** Винаги true — сайтът не работи без тях. */
   necessary: true;
+  /** Google Analytics. */
   analytics: boolean;
+  /** Google Ads. */
   marketing: boolean;
+  /** Вградените карти на Google. */
+  maps: boolean;
 };
 
 export type StoredConsent = ConsentCategories & {
@@ -30,36 +41,18 @@ export const CONSENT_ALL: ConsentCategories = {
   necessary: true,
   analytics: true,
   marketing: true,
+  maps: true,
 };
 
 export const CONSENT_NECESSARY_ONLY: ConsentCategories = {
   necessary: true,
   analytics: false,
   marketing: false,
+  maps: false,
 };
 
-/** Прочита запазеното съгласие. Връща null, ако липсва, изтекло е или е невалидно. */
-export function readConsent(): StoredConsent | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<StoredConsent>;
-    if (parsed.version !== CONSENT_VERSION) return null;
-    if (typeof parsed.timestamp !== "number") return null;
-    if (Date.now() - parsed.timestamp > CONSENT_MAX_AGE_MS) return null;
-    return {
-      necessary: true,
-      analytics: Boolean(parsed.analytics),
-      marketing: Boolean(parsed.marketing),
-      version: CONSENT_VERSION,
-      timestamp: parsed.timestamp,
-    };
-  } catch {
-    // Например при блокиран localStorage (частен режим).
-    return null;
-  }
-}
+/** Изборът, когато браузърът не позволява запис. Важи до затварянето на страницата. */
+let unsavedConsent: string | null = null;
 
 /** Записва избора и уведомява всички слушатели в страницата. */
 export function writeConsent(categories: ConsentCategories): void {
@@ -69,18 +62,23 @@ export function writeConsent(categories: ConsentCategories): void {
     version: CONSENT_VERSION,
     timestamp: Date.now(),
   };
+  const raw = JSON.stringify(value);
   try {
-    window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(value));
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, raw);
+    unsavedConsent = null;
   } catch {
-    // Ако не можем да запишем, съгласието важи само за текущата сесия.
+    unsavedConsent = raw;
   }
   window.dispatchEvent(new CustomEvent<StoredConsent>(CONSENT_CHANGED_EVENT, { detail: value }));
 }
 
-/** Отваря отново банера (използва се от линка във футъра). */
-export function reopenConsentBanner(): void {
+/**
+ * Отваря настройките отново. `preselect` отбелязва избора, за който посетителят току-що е натиснал
+ * бутон (например „Разреши картата“). Записва се чак когато потвърди.
+ */
+export function reopenConsentBanner(preselect?: OptionalCategory): void {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new Event(CONSENT_REOPEN_EVENT));
+  window.dispatchEvent(new CustomEvent<OptionalCategory | undefined>(CONSENT_REOPEN_EVENT, { detail: preselect }));
 }
 
 /* ------------------------------------------------------------------ *
@@ -98,6 +96,7 @@ export function subscribeToConsent(onChange: () => void): () => void {
 }
 
 export function getConsentSnapshot(): string | null {
+  if (unsavedConsent) return unsavedConsent;
   try {
     return window.localStorage.getItem(CONSENT_STORAGE_KEY);
   } catch {
@@ -122,6 +121,7 @@ export function parseConsent(raw: string | null): StoredConsent | null {
       necessary: true,
       analytics: Boolean(parsed.analytics),
       marketing: Boolean(parsed.marketing),
+      maps: Boolean(parsed.maps),
       version: CONSENT_VERSION,
       timestamp: parsed.timestamp,
     };

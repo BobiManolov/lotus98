@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { CookieConsent } from "@/components/CookieConsent";
 import { FloatingPhoneButton } from "@/components/FloatingPhoneButton";
 import { SiteShell } from "@/components/SiteShell";
@@ -57,6 +58,7 @@ export default function RootLayout({
         <SiteShell>{children}</SiteShell>
         <FloatingPhoneButton />
         <CookieConsent />
+        <Analytics />
       </body>
     </html>
   );

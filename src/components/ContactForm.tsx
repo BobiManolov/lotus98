@@ -197,7 +197,9 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
 
       setStatus("sent");
       window.dispatchEvent(
-        new CustomEvent<ContactFormSubmitDetail>(CONTACT_FORM_SUBMIT_EVENT, { detail: { interest: fields.interest || null } }),
+        new CustomEvent<ContactFormSubmitDetail>(CONTACT_FORM_SUBMIT_EVENT, {
+          detail: { interest: fields.interest || null, source: inquiry ? "calculator" : "contact_form" },
+        }),
       );
       clearInquiry();
       setInquiry(null);

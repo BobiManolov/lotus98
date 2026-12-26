@@ -1,19 +1,22 @@
 import {
   LegalPageLayout,
   LegalHeading,
+  LegalLink,
+  LegalList,
   LegalParagraph,
 } from "@/components/LegalPageLayout";
 import { CookieSettingsButton } from "@/components/CookieSettingsButton";
-import { COOKIE_ROWS, LEGAL_UPDATED } from "@/content/legal";
+import { CONSENT_OPTIONS, COOKIE_ROWS, LEGAL_LABELS, LEGAL_ROUTES, LEGAL_UPDATED, type CookieRow } from "@/content/legal";
 import { CONTACTS } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const metadata = staticPageMetadata("/politika-za-biskvitki");
 
-const CATEGORY_STYLES: Record<string, string> = {
+const CATEGORY_STYLES: Record<CookieRow["category"], string> = {
   Необходими: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-  Аналитични: "bg-sky-50 text-sky-800 ring-sky-200",
-  Маркетингови: "bg-amber-50 text-amber-900 ring-amber-200",
+  Статистика: "bg-sky-50 text-sky-800 ring-sky-200",
+  Реклама: "bg-amber-50 text-amber-900 ring-amber-200",
+  "Карти на Google": "bg-violet-50 text-violet-800 ring-violet-200",
 };
 
 export default function CookiePolicyPage() {
@@ -32,10 +35,16 @@ export default function CookiePolicyPage() {
         трети страни.
       </LegalParagraph>
       <LegalParagraph>
-        Този сайт е направен така, че да използва възможно най-малко бисквитки. Не използваме
-        аналитични системи и рекламни пиксели. Единственото съдържание от трета страна е вградената
-        карта на Google в страница „Контакти“ — тя се зарежда само след Вашето изрично съгласие.
+        Без Вашето съгласие използваме само необходимото, за да работи сайтът. Останалото е от Google и
+        се зарежда само ако го разрешите. Можете да изберете всяко поотделно:
       </LegalParagraph>
+      <LegalList
+        items={CONSENT_OPTIONS.map(({ id, title, text }) => (
+          <span key={id}>
+            <strong className="font-semibold text-slate-900">{title}</strong> – {text}
+          </span>
+        ))}
+      />
       <LegalParagraph>
         Можете да промените избора си по всяко време чрез линка{" "}
         <span className="font-semibold text-slate-900">„Настройки на бисквитките“</span> във футъра
@@ -49,10 +58,9 @@ export default function CookiePolicyPage() {
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="bg-brand-900 text-white">
-              <th className="px-4 py-3 font-semibold">Име</th>
+              <th className="px-4 py-3 font-semibold">Име и вид</th>
               <th className="px-4 py-3 font-semibold">Доставчик</th>
               <th className="px-4 py-3 font-semibold">Предназначение</th>
-              <th className="px-4 py-3 font-semibold">Вид</th>
               <th className="px-4 py-3 font-semibold">Срок</th>
             </tr>
           </thead>
@@ -61,16 +69,14 @@ export default function CookiePolicyPage() {
               <tr key={row.name} className="odd:bg-white even:bg-slate-50">
                 <td className="border-b border-slate-100 px-4 py-3 font-semibold text-slate-900">
                   {row.name}
-                </td>
-                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.provider}</td>
-                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.purpose}</td>
-                <td className="border-b border-slate-100 px-4 py-3">
                   <span
-                    className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${CATEGORY_STYLES[row.category]}`}
+                    className={`mt-1.5 flex w-fit whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${CATEGORY_STYLES[row.category]}`}
                   >
                     {row.category}
                   </span>
                 </td>
+                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.provider}</td>
+                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.purpose}</td>
                 <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.duration}</td>
               </tr>
             ))}
@@ -110,9 +116,21 @@ export default function CookiePolicyPage() {
 
       <LegalHeading>Управление на съгласието</LegalHeading>
       <LegalParagraph>
-        Ако изберете „Само необходими“, вградената карта на Google не се зарежда и към Google не се
-        изпращат данни. Вместо картата показваме връзка, с която можете да отворите адреса директно в
+        Докато не изберете, а и ако изберете „Само необходими“, не зареждаме нищо от Google и не му
+        изпращаме данни. Вместо картата показваме връзка, с която можете да отворите адреса направо в
         Google Карти, ако сами решите.
+      </LegalParagraph>
+      <LegalParagraph>
+        Ако оттеглите съгласието си за статистика или реклама, изтриваме съответните бисквитки на
+        Google, записани от нашия сайт, и презареждаме страницата, за да спрем услугата. Бисквитките,
+        които Google пази на своите сайтове (например google.com и doubleclick.net), не можем да
+        изтрием. Можете да го направите от браузъра си или от{" "}
+        <LegalLink href="https://myadcenter.google.com/">настройките за реклами на Google</LegalLink>.
+      </LegalParagraph>
+      <LegalParagraph>
+        Помним избора Ви 12 месеца. Ще Ви попитаме отново и ако започнем да използваме нещо ново. Повече
+        за данните, които Google получава, има в{" "}
+        <LegalLink href={LEGAL_ROUTES.privacy}>{LEGAL_LABELS.privacy}</LegalLink>.
       </LegalParagraph>
       <div className="mt-5">
         <CookieSettingsButton />

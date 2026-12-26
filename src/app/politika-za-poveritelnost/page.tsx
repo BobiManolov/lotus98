@@ -114,6 +114,21 @@ export default function PrivacyPolicyPage() {
         запазва във Вашия браузър, е описано в{" "}
         <LegalLink href={LEGAL_ROUTES.cookies}>{LEGAL_LABELS.cookies}</LegalLink>.
       </LegalParagraph>
+      <LegalSubheading>2.4 Статистика и реклама – само с Ваше съгласие</LegalSubheading>
+      <LegalParagraph>
+        Ако разрешите „Статистика“, Google Analytics получава кои страници отваряте, от какъв сайт
+        идвате, вида на устройството и браузъра Ви, приблизителното Ви местоположение и случайно число,
+        по което различава посетителите. Отбелязваме и дали сте натиснали телефона ни или Viber, дали сте
+        разгледали „Контакти“ и дали сте изпратили запитване – от формата или от калкулатора.
+      </LegalParagraph>
+      <LegalParagraph>
+        Ако разрешите „Реклама“, Google Ads получава данни за посещението и от коя наша реклама идвате.
+        Google може да ги използва, за да Ви показва реклами според интересите Ви.
+      </LegalParagraph>
+      <LegalParagraph>
+        Не изпращаме към Analytics и Ads името, телефона, имейла и адреса Ви, текста на запитването или
+        сумата на офертата.
+      </LegalParagraph>
 
       <LegalHeading>3. Защо ги обработваме и на какво основание</LegalHeading>
       <LegalList
@@ -131,6 +146,11 @@ export default function PrivacyPolicyPage() {
         Пазим запитванията и прикачените към тях файлове 1 година. Копието, което остава в Gmail, също
         изтриваме до 1 година. Ако направите поръчка, документите по нея се пазят толкова, колкото изисква
         законът.
+      </LegalParagraph>
+      <LegalParagraph>
+        Данните за отделните посещения в Google Analytics се пазят най-много 14 месеца. Обобщените
+        отчети, например броят посещения за месец, остават и след това. Сроковете на бисквитките са в{" "}
+        <LegalLink href={LEGAL_ROUTES.cookies}>{LEGAL_LABELS.cookies}</LegalLink>.
       </LegalParagraph>
 
       <LegalHeading>5. Принципи при обработката на лични данни</LegalHeading>
@@ -154,8 +174,8 @@ export default function PrivacyPolicyPage() {
           <>
             <strong className="font-semibold text-slate-900">Google</strong> – през Gmail изпращаме
             запитванията от формата заедно с файловете и там остава копие. Освен това, само ако разрешите
-            картата в страница „Контакти“, Google получава Вашия IP адрес и данни за браузъра Ви. Google
-            може да обработва данните и в САЩ. Google LLC също е сертифицирано по Рамката за защита на
+            картата, статистиката или рекламата, Google получава Вашия IP адрес, данни за браузъра Ви и
+            описаното в точка 2.4. Google може да обработва данните и в САЩ. Google LLC също е сертифицирано по Рамката за защита на
             личните данни между ЕС и САЩ.{" "}
             <LegalLink href="https://policies.google.com/privacy?hl=bg">Политика на Google</LegalLink>
           </>,

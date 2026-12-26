@@ -22,7 +22,7 @@ export const LEGAL_GUARANTEE = {
 
 /** Дата „Последна промяна“ – сменя се при всяка промяна в текста на съответната страница. */
 export const LEGAL_UPDATED = {
-  privacy: "22.12.2026 г.",
+  privacy: "26.12.2026 г.",
   terms: "22.12.2026 г.",
   cookies: "26.12.2026 г.",
 } as const;

@@ -53,6 +53,24 @@ Then open http://localhost:3000.
 
 Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`.
 
+## Contact form
+
+The form on `/kontakti` posts to `src/app/api/kontakti/route.ts`, which sends an email over SMTP with nodemailer. Nothing is stored in a database. Copy `.env.example` to `.env.local` and fill in `SMTP_PASSWORD` to send from your machine.
+
+Two things live in the hosting settings, not in the code:
+
+- **SMTP settings** — `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and `CONTACT_TO_EMAIL` as environment variables.
+- **Rate limit** — a Vercel Firewall rule: path equals `/api/kontakti`, 5 requests per 10 minutes per IP, then respond with 429.
+
+### Moving away from Vercel
+
+1. **Add the environment variables again** on the new host, then redeploy. Type the password in the host's settings, never in the code. Remove it from Vercel afterwards.
+2. **Recreate the rate limit.** The Vercel rule does not move with the code, so without this step the form has no limit per visitor. Use the new host's firewall, Cloudflare, or nginx `limit_req`. Answer with status `429`; the form already shows the right message for it. The hidden field and the minimum fill time are in the code and keep working.
+3. **Check that the host allows outgoing connections on port 465** and that ABV accepts mail from it. Send a real test inquiry.
+4. **Check the request size limit.** The form sends up to 4 MB of files, so the host must accept at least 4.5 MB (nginx allows only 1 MB by default: set `client_max_body_size 5m`).
+5. **Node.js is required** (`npm run build`, `npm start`). A static-only host cannot run the form.
+6. **Update the privacy policy** (`src/app/politika-za-poveritelnost/page.tsx`, sections 2.1 and 6), which names Vercel, and the date in `LEGAL_UPDATED`.
+
 ## Project structure
 
 ```

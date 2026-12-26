@@ -1,23 +1,79 @@
 "use client";
 
-import { useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { useIsHydrated } from "@/components/useConsent";
+import { LEGAL_ROUTES } from "@/content/legal";
 import { CONTACTS } from "@/content/site";
+import {
+  CONTACT_FORM_SUBMIT_EVENT,
+  ELAPSED_FIELD,
+  INTERESTS,
+  MIN_FILL_MS,
+  TRAP_FIELD,
+  readContactFields,
+  validateContact,
+  type ContactFieldErrors,
+  type ContactFields,
+  type ContactFormSubmitDetail,
+} from "@/lib/contactForm";
 import {
   ACCEPT_ATTRIBUTE,
   MAX_FILES,
-  MAX_FILE_SIZE,
+  MAX_TOTAL_SIZE,
+  UPLOAD_ERRORS,
   formatFileSize,
-  validateFiles,
+  prepareFiles,
 } from "@/lib/contactUpload";
 import { clearInquiry, readInquiry, type Inquiry } from "@/lib/dogramaStorage";
+import { shrinkImage } from "@/lib/shrinkImage";
 
 const FIELD_CLASS =
-  "mt-1 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-slate-900 outline-none ring-accent/30 transition focus:border-accent focus:ring-2";
+  "mt-1 w-full scroll-mt-32 rounded-lg border border-slate-200 px-3 py-2.5 text-slate-900 outline-none ring-accent/30 transition focus:border-accent focus:ring-2 aria-invalid:border-red-500";
 
 const LABEL_CLASS = "block text-sm font-medium text-slate-700";
 
+const PHONE = CONTACTS.officeLozenets.phones[0];
+const PHONE_HREF = `tel:+359${PHONE.replace(/\D/g, "").replace(/^0/, "")}`;
+
+/** Подредени както във формата – при грешка фокусът отива на първото сгрешено поле. */
+const FIELD_ORDER = ["name", "phone", "email", "interest", "message"] as const satisfies readonly (keyof ContactFields)[];
+
+/** По-дълго от това сървърът не чака пощата. */
+const SEND_TIMEOUT_MS = 70_000;
+
 type Status = "idle" | "sending" | "sent" | "error";
+
+/** `source` е избраният файл преди смаляването – по него познаваме, ако се избере пак. */
+type PickedFile = { file: File; source: File };
+
+function serverErrorText(status: number, error: unknown): string {
+  if (error === "not_configured") return "Изпращането от сайта все още не е активирано. Моля, свържете се с нас директно.";
+  if (typeof error === "string" && error) return error;
+  // Тези два отговора идват от Vercel, преди заявката да стигне до нашия код.
+  if (status === 429) return "Изпратени са твърде много запитвания за кратко време. Моля, опитайте отново след 10 минути.";
+  if (status === 413) return UPLOAD_ERRORS.totalServer;
+  return "Възникна грешка. Моля, опитайте отново.";
+}
+
+/**
+ * Връща от колко време е отворена формата. Който идва с готова оферта от калкулатора,
+ * може да натисне „Изпрати“ веднага – изчакваме вместо него, за да не го вземем за бот.
+ */
+async function waitMinFillTime(openedAt: number): Promise<number> {
+  const early = MIN_FILL_MS + 100 - (Date.now() - openedAt);
+  if (early > 0) await new Promise((resolve) => setTimeout(resolve, early));
+  return Date.now() - openedAt;
+}
+
+function FieldError({ id, text }: { id: string; text?: string }) {
+  if (!text) return null;
+  return (
+    <p id={id} className="mt-1 text-sm leading-relaxed text-red-600">
+      {text}
+    </p>
+  );
+}
 
 function PaperclipIcon({ className }: { className?: string }) {
   return (
@@ -41,69 +97,136 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
   const [inquiry, setInquiry] = useState<Inquiry | null>(() => (canPrefill ? readInquiry() : null));
   const [status, setStatus] = useState<Status>("idle");
   const [errorText, setErrorText] = useState<string | null>(null);
-  const [files, setFiles] = useState<File[]>([]);
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
+  const [files, setFiles] = useState<PickedFile[]>([]);
   const [fileErrors, setFileErrors] = useState<string[]>([]);
+  const [preparing, setPreparing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Актуалният списък за асинхронното смаляване, докато се избират или махат файлове.
+  const filesRef = useRef<PickedFile[]>([]);
+  const queueRef = useRef<Promise<void>>(Promise.resolve());
+  const queuedRef = useRef(0);
+  // Спира втория клик веднага, преди React да е изключил бутона.
+  const sendingRef = useRef(false);
+  const openedAtRef = useRef(0);
 
-  function addFiles(incoming: FileList | File[] | null) {
-    if (!incoming) return;
-    const { accepted, errors } = validateFiles(Array.from(incoming), files);
-    if (accepted.length) setFiles((prev) => [...prev, ...accepted]);
-    setFileErrors(errors);
+  useEffect(() => {
+    openedAtRef.current = Date.now();
+  }, []);
+
+  function updateFiles(next: PickedFile[]) {
+    filesRef.current = next;
+    setFiles(next);
+  }
+
+  function addFiles(incoming: FileList | null) {
+    const list = Array.from(incoming ?? []);
+    if (!list.length) return;
+    setFileErrors([]);
+    setPreparing(true);
+    queuedRef.current += 1;
+    queueRef.current = queueRef.current.then(async () => {
+      try {
+        const { accepted, originals, errors } = await prepareFiles(
+          list,
+          filesRef.current.map((f) => f.file),
+          shrinkImage,
+          (file) => filesRef.current.some((f) => f.source.name === file.name && f.source.size === file.size),
+        );
+        updateFiles([...filesRef.current, ...accepted.map((file, i) => ({ file, source: originals[i] }))]);
+        if (errors.length) setFileErrors((prev) => [...new Set([...prev, ...errors])]);
+      } finally {
+        queuedRef.current -= 1;
+        if (queuedRef.current === 0) setPreparing(false);
+      }
+    });
   }
 
   function removeFile(index: number) {
-    setFiles((prev) => prev.filter((_, i) => i !== index));
+    updateFiles(filesRef.current.filter((_, i) => i !== index));
     setFileErrors([]);
+  }
+
+  function clearFieldError(e: React.FormEvent<HTMLFormElement>) {
+    const { name } = e.target as HTMLInputElement;
+    // „Поне едно от двете“ стои при телефона, но се оправя и с имейл.
+    const cleared = name === "email" ? ["email", "phone"] : [name];
+    setFieldErrors((prev) =>
+      cleared.some((key) => key in prev)
+        ? Object.fromEntries(Object.entries(prev).filter(([key]) => !cleared.includes(key)))
+        : prev,
+    );
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sendingRef.current || preparing) return;
+
     const formEl = e.currentTarget;
     const fd = new FormData(formEl);
-    // Файловете идват от state, а не от input-а (потребителят може да е махнал някои).
-    fd.delete("files");
-    for (const file of files) fd.append("files", file);
+    const fields = readContactFields(fd);
+    const errors = validateContact(fields);
+    setFieldErrors(errors);
+    const firstInvalid = FIELD_ORDER.find((key) => errors[key]);
+    if (firstInvalid) {
+      setStatus("idle");
+      formEl.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
 
+    sendingRef.current = true;
     setStatus("sending");
     setErrorText(null);
 
     try {
-      const res = await fetch("/api/kontakti", { method: "POST", body: fd });
+      // Файловете идват от state, а не от input-а (потребителят може да е махнал някои).
+      fd.delete("files");
+      for (const { file } of filesRef.current) fd.append("files", file);
+
+      fd.set(ELAPSED_FIELD, String(await waitMinFillTime(openedAtRef.current)));
+
+      const res = await fetch("/api/kontakti", { method: "POST", body: fd, signal: AbortSignal.timeout(SEND_TIMEOUT_MS) });
       const data = await res.json().catch(() => ({}));
 
-      if (res.ok && data.ok) {
-        setStatus("sent");
-        clearInquiry();
-        setInquiry(null);
-        formEl.reset();
-        setFiles([]);
-        setFileErrors([]);
+      if (!res.ok || !data.ok) {
+        setStatus("error");
+        setErrorText(serverErrorText(res.status, data?.error));
         return;
       }
 
-      setStatus("error");
-      setErrorText(
-        data?.error === "not_configured"
-          ? "Изпращането от сайта все още не е активирано. Моля, пишете ни директно на имейл."
-          : data?.error || "Възникна грешка. Моля, опитайте отново.",
+      setStatus("sent");
+      window.dispatchEvent(
+        new CustomEvent<ContactFormSubmitDetail>(CONTACT_FORM_SUBMIT_EVENT, { detail: { interest: fields.interest || null } }),
       );
+      clearInquiry();
+      setInquiry(null);
+      formEl.reset();
+      updateFiles([]);
+      setFileErrors([]);
     } catch {
       setStatus("error");
-      setErrorText("Няма връзка със сървъра. Моля, опитайте отново или ни пишете директно.");
+      setErrorText(
+        "Няма връзка със сървъра и нямаме потвърждение, че запитването е изпратено. Написаното остава във формата. Проверете интернета и опитайте отново.",
+      );
+    } finally {
+      sendingRef.current = false;
     }
   }
+
+  const sending = status === "sending";
 
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-4 rounded-2xl border border-slate-200 bg-card p-6 shadow-sm"
+      onInput={clearFieldError}
+      noValidate
+      className="relative space-y-4 rounded-2xl border border-slate-200 bg-card p-6 shadow-sm"
     >
       {inquiry ? (
         <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-sm leading-relaxed text-slate-800">
           <p>
-            Попълнихме съобщението с офертата ви от калкулатора. Проверете го, допълнете името и имейла и натиснете
+            Попълнихме съобщението с офертата ви от калкулатора. Проверете го, допълнете името и телефона или имейла и натиснете
             „Изпрати“.
           </p>
           <button
@@ -130,24 +253,11 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
           required
           autoComplete="name"
           placeholder="Вашето име"
+          aria-invalid={Boolean(fieldErrors.name)}
+          aria-describedby={fieldErrors.name ? "name-error" : undefined}
           className={FIELD_CLASS}
         />
-      </div>
-      <div>
-        <label htmlFor="email" className={LABEL_CLASS}>
-          Имейл
-        </label>
-        <input
-          key={inquiry ? "filled" : "empty"}
-          id="email"
-          name="email"
-          defaultValue={inquiry?.email}
-          type="email"
-          required
-          autoComplete="email"
-          placeholder="Вашият имейл"
-          className={FIELD_CLASS}
-        />
+        <FieldError id="name-error" text={fieldErrors.name} />
       </div>
       <div>
         <label htmlFor="phone" className={LABEL_CLASS}>
@@ -161,8 +271,53 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
           type="tel"
           autoComplete="tel"
           placeholder="Вашият телефон"
+          aria-invalid={Boolean(fieldErrors.phone)}
+          aria-describedby={fieldErrors.phone ? "phone-error phone-hint" : "phone-hint"}
           className={FIELD_CLASS}
         />
+        <FieldError id="phone-error" text={fieldErrors.phone} />
+        <p id="phone-hint" className="mt-1.5 text-xs leading-relaxed text-slate-500">
+          Попълнете поне едно: телефон или имейл.
+        </p>
+      </div>
+      <div>
+        <label htmlFor="email" className={LABEL_CLASS}>
+          Имейл
+        </label>
+        <input
+          key={inquiry ? "filled" : "empty"}
+          id="email"
+          name="email"
+          defaultValue={inquiry?.email}
+          type="email"
+          autoComplete="email"
+          placeholder="Вашият имейл"
+          aria-invalid={Boolean(fieldErrors.email)}
+          aria-describedby={fieldErrors.email ? "email-error" : undefined}
+          className={FIELD_CLASS}
+        />
+        <FieldError id="email-error" text={fieldErrors.email} />
+      </div>
+      <div>
+        <label htmlFor="interest" className={LABEL_CLASS}>
+          Какво ви интересува (по желание)
+        </label>
+        <select
+          id="interest"
+          name="interest"
+          defaultValue=""
+          aria-invalid={Boolean(fieldErrors.interest)}
+          aria-describedby={fieldErrors.interest ? "interest-error" : undefined}
+          className={`${FIELD_CLASS} h-[2.875rem] bg-white`}
+        >
+          <option value="">Изберете от списъка</option>
+          {INTERESTS.map((interest) => (
+            <option key={interest} value={interest}>
+              {interest}
+            </option>
+          ))}
+        </select>
+        <FieldError id="interest-error" text={fieldErrors.interest} />
       </div>
       <div>
         <label htmlFor="message" className={LABEL_CLASS}>
@@ -175,8 +330,11 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
           required
           rows={inquiry ? 14 : 5}
           defaultValue={inquiry?.message}
+          aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? "message-error" : undefined}
           className={FIELD_CLASS}
         />
+        <FieldError id="message-error" text={fieldErrors.message} />
       </div>
 
       {/* Прикачване на файлове */}
@@ -230,12 +388,16 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         </div>
 
         <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          JPG, PNG, WEBP или PDF · до {MAX_FILES} файла · максимум{" "}
-          {formatFileSize(MAX_FILE_SIZE)} на файл
+          JPG, PNG, WEBP или PDF · до {MAX_FILES} файла · общо до {formatFileSize(MAX_TOTAL_SIZE)}. Големите снимки се
+          смаляват автоматично.
+        </p>
+
+        <p role="status" className="text-sm text-slate-600 not-empty:mt-2">
+          {preparing ? "Подготвяме файловете…" : null}
         </p>
 
         {fileErrors.length > 0 ? (
-          <ul className="mt-2 space-y-1">
+          <ul role="alert" className="mt-2 space-y-1">
             {fileErrors.map((err) => (
               <li key={err} className="text-sm leading-relaxed text-red-600">
                 {err}
@@ -246,7 +408,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
 
         {files.length > 0 ? (
           <ul className="mt-3 space-y-2">
-            {files.map((file, i) => (
+            {files.map(({ file }, i) => (
               <li
                 key={`${file.name}-${file.size}-${i}`}
                 className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2.5"
@@ -267,27 +429,49 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         ) : null}
       </div>
 
+      {/* Капан за ботове: извън екрана, без фокус и скрит за екранните четци. */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={TRAP_FIELD}>Не попълвайте това поле</label>
+        <input id={TRAP_FIELD} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <button
         type="submit"
-        disabled={status === "sending"}
+        // Преди страницата да е заредила докрай, браузърът би пратил данните в адреса.
+        disabled={!canPrefill || sending || preparing}
         className="w-full rounded-xl bg-brand-800 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "sending" ? "Изпращане…" : "Изпрати"}
+        {sending ? "Изпращане…" : "Изпрати"}
       </button>
 
+      <p className="text-center text-xs leading-relaxed text-slate-500">
+        Използваме данните ви, за да отговорим на запитването. Вижте{" "}
+        <Link href={LEGAL_ROUTES.privacy} className="text-accent-dark underline underline-offset-2">
+          Политиката за поверителност
+        </Link>
+        .
+      </p>
+
       {status === "sent" ? (
-        <p className="text-center text-sm text-muted">
+        <p role="status" className="text-center text-sm text-muted">
           Благодарим! Получихме вашето запитване и ще се свържем с вас възможно най-скоро.
         </p>
       ) : null}
 
       {status === "error" ? (
-        <p className="text-center text-sm text-red-600">
-          {errorText}{" "}
-          <a className="text-accent-dark underline" href={`mailto:${CONTACTS.officeLozenets.email}`}>
-            {CONTACTS.officeLozenets.email}
-          </a>
-        </p>
+        <div role="alert" className="text-center text-sm leading-relaxed text-red-600">
+          <p>{errorText}</p>
+          <p className="mt-1">
+            Телефон:{" "}
+            <a className="whitespace-nowrap font-semibold text-accent-dark underline" href={PHONE_HREF}>
+              {PHONE}
+            </a>
+            , имейл:{" "}
+            <a className="text-accent-dark underline" href={`mailto:${CONTACTS.officeLozenets.email}`}>
+              {CONTACTS.officeLozenets.email}
+            </a>
+          </p>
+        </div>
       ) : null}
     </form>
   );

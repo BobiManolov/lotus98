@@ -4,8 +4,18 @@
  * за да не се разминават ограниченията.
  */
 
+const MB = 1024 * 1024;
+
 export const MAX_FILES = 5;
-export const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+/** Общо за всички файлове. Vercel не приема заявки над 4,5 MB, а в тях влиза и текстът. */
+export const MAX_TOTAL_SIZE = 4 * MB;
+
+/** До толкова смаляваме всяка снимка, за да се съберат и петте в общия размер. */
+export const IMAGE_TARGET_SIZE = Math.floor(MAX_TOTAL_SIZE / MAX_FILES);
+
+/** По-голяма снимка може да блокира браузъра на телефона, докато я смалява. */
+export const MAX_ORIGINAL_IMAGE_SIZE = 40 * MB;
 
 /** Позволени MIME типове: снимки (JPG, PNG, WEBP) и PDF. */
 export const ACCEPTED_MIME_TYPES = [
@@ -27,18 +37,30 @@ export function isAcceptedType(fileName: string, mimeType: string): boolean {
   return ACCEPTED_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
-/** Човешки четим размер — 1.4 MB, 640 KB и т.н. */
+export const isPdf = (file: File) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+
+export const totalSize = (files: readonly File[]) => files.reduce((sum, file) => sum + file.size, 0);
+
+/** Човешки четим размер — 1,4 MB, 640 KB и т.н. */
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < MB) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / MB).toFixed(1).replace(/\.0$/, "").replace(".", ",")} MB`;
 }
+
+const LIMIT = formatFileSize(MAX_TOTAL_SIZE);
 
 export const UPLOAD_ERRORS = {
   type: (name: string) =>
     `„${name}“ не е позволен файл. Приемаме само снимки (JPG, PNG, WEBP) и PDF.`,
-  size: (name: string) =>
-    `„${name}“ е твърде голям. Максималният размер за един файл е ${formatFileSize(MAX_FILE_SIZE)}.`,
+  empty: (name: string) => `„${name}“ е празен файл.`,
+  pdfSize: (name: string, size: number) =>
+    `„${name}“ не е добавен, защото е ${formatFileSize(size)}. Всички файлове общо може да са до ${LIMIT}, а PDF не можем да смалим.`,
+  imageSize: (name: string) =>
+    `„${name}“ не е добавена, защото е твърде голяма и не успяхме да я смалим. Опитайте с друга снимка.`,
+  total: (name: string) =>
+    `„${name}“ не е добавен. С него файловете стават над ${LIMIT} общо. Махнете някой от другите или ни го изпратете отделно.`,
+  totalServer: `Файловете са твърде големи. Общо може да са до ${LIMIT}.`,
   count: `Можете да прикачите най-много ${MAX_FILES} файла.`,
 } as const;
 
@@ -50,33 +72,56 @@ export type FileValidationResult = {
 };
 
 /**
- * Проверява нови файлове спрямо вече избраните (тип, размер, общ брой).
- * Дубликати (същото име и размер) се пропускат мълчаливо.
+ * Добавя нови файлове към вече избраните: проверява типа и броя, смалява снимките
+ * с подадената функция и накрая проверява общия размер.
+ * `isDuplicate` казва дали файлът вече е избран – след смаляване размерът му е друг.
  */
-export function validateFiles(incoming: File[], existing: File[] = []): FileValidationResult {
+export async function prepareFiles(
+  incoming: readonly File[],
+  existing: readonly File[],
+  shrink: (file: File) => Promise<File>,
+  isDuplicate: (file: File) => boolean = () => false,
+): Promise<FileValidationResult & { originals: File[] }> {
   const accepted: File[] = [];
+  const originals: File[] = [];
   const errors: string[] = [];
 
   for (const file of incoming) {
-    const isDuplicate = [...existing, ...accepted].some(
-      (f) => f.name === file.name && f.size === file.size,
-    );
-    if (isDuplicate) continue;
+    if (isDuplicate(file) || originals.some((f) => f.name === file.name && f.size === file.size)) continue;
 
     if (!isAcceptedType(file.name, file.type)) {
       errors.push(UPLOAD_ERRORS.type(file.name));
       continue;
     }
-    if (file.size > MAX_FILE_SIZE) {
-      errors.push(UPLOAD_ERRORS.size(file.name));
+    if (file.size === 0) {
+      errors.push(UPLOAD_ERRORS.empty(file.name));
       continue;
     }
     if (existing.length + accepted.length >= MAX_FILES) {
       if (!errors.includes(UPLOAD_ERRORS.count)) errors.push(UPLOAD_ERRORS.count);
       continue;
     }
-    accepted.push(file);
+
+    let ready = file;
+    if (isPdf(file)) {
+      if (file.size > MAX_TOTAL_SIZE) {
+        errors.push(UPLOAD_ERRORS.pdfSize(file.name, file.size));
+        continue;
+      }
+    } else {
+      if (file.size <= MAX_ORIGINAL_IMAGE_SIZE) ready = await shrink(file);
+      if (ready.size > MAX_TOTAL_SIZE) {
+        errors.push(UPLOAD_ERRORS.imageSize(file.name));
+        continue;
+      }
+    }
+    if (totalSize(existing) + totalSize(accepted) + ready.size > MAX_TOTAL_SIZE) {
+      errors.push(UPLOAD_ERRORS.total(file.name));
+      continue;
+    }
+    accepted.push(ready);
+    originals.push(file);
   }
 
-  return { accepted, errors };
+  return { accepted, errors, originals };
 }

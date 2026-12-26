@@ -1,7 +1,7 @@
 /**
  * Сметките на калкулатора за дограма. Само чисти функции, без React и без достъп до страницата.
  *
- * Редът на събиране и закръгляването са като в стария калкулатор на фирмата, с пет потвърдени
+ * Редът на събиране и закръгляването са като в стария калкулатор на фирмата, с шест потвърдени
  * поправки, и се пазят от tests/dogramaCalc.test.ts. Не ги „подреждайте“, без да пуснете `npm test`.
  * Цените идват от src/content/dogramaPrices.ts, поправките – от src/content/dogramaFixes.ts.
  */
@@ -206,6 +206,10 @@ function withAdvance(prices: DogramaPrices, gross: number): PriceResult {
     price100: Number(price100.toFixed(0)),
   };
 }
+
+/** Крайната сума при 100% аванс, без закръгляне. */
+export const finalAmount = (prices: DogramaPrices, gross: number) =>
+  gross * (1 - prices.advance.at50 / 100) * (1 - prices.advance.at100 / 100);
 
 /** Цена „на готово“: при 100% аванс е точно `amount`, при 50% аванс – малко повече. */
 export function readyPrice(prices: DogramaPrices, amount: number): PriceResult {
@@ -574,7 +578,7 @@ function disposalPerSqm(prices: DogramaPrices, input: DogramaInput): number {
   return input.install && input.disposal ? prices.disposalPerSqm : 0;
 }
 
-type SillKey = "internal" | "external" | "canopy";
+export type SillKey = "internal" | "external" | "canopy";
 export const SILL_KEYS: SillKey[] = ["internal", "external", "canopy"];
 type AdapterKey = "straight" | "free";
 
@@ -633,9 +637,14 @@ function netsCost(prices: DogramaPrices, input: DogramaInput): number {
 export type SizeRow = { width: number; height: number; count: number };
 export type ExtraAdapterType = "pvcStraight" | "pvcFree" | "aluminiumStraight" | "aluminiumFree";
 
+/** Добавки, които може да останат без монтаж, докато другите са с монтаж. */
+export type NotInstalled = SillKey | "glass";
+
 export type ExtrasInput = {
   color: DogramaColor;
   install: boolean;
+  /** Кои добавки не монтираме, макар че `install` е избрано (INSTALL_LIMITS в src/content/site.ts). */
+  notInstalled?: NotInstalled[];
   sills: Record<SillKey, { id: string; length: number } | null>;
   adapter: { type: ExtraAdapterType; length: number; count: number } | null;
   net: (NetInput & { width: number; height: number }) | null;
@@ -657,8 +666,9 @@ export function chargedArea(prices: DogramaPrices, rows: SizeRow[]): number {
   return area;
 }
 
-export function calcExtras(prices: DogramaPrices, input: ExtrasInput): ExtrasResult | null {
+export function calcExtras(prices: DogramaPrices, fixes: DogramaFixes, input: ExtrasInput): ExtrasResult | null {
   const { color, install } = input;
+  const installs = (part: NotInstalled) => install && !input.notInstalled?.includes(part);
   let standard = 0;
   let standardInstall = 0;
   /** „На готово“: клиентът плаща точно толкова при 100% аванс. */
@@ -667,9 +677,9 @@ export function calcExtras(prices: DogramaPrices, input: ExtrasInput): ExtrasRes
 
   for (const key of SILL_KEYS) {
     const length = m(input.sills[key]?.length ?? 0);
-    const cost = sillLineCost(prices, input, key, length);
+    const cost = sillLineCost(prices, { ...input, install: installs(key) }, key, length);
     standard += cost;
-    if (cost > 0 && install) standardInstall += prices.install.sillPerMeter * length;
+    if (cost > 0 && installs(key)) standardInstall += prices.install.sillPerMeter * length;
   }
 
   if (input.adapter && input.adapter.length > 0) {
@@ -709,7 +719,7 @@ export function calcExtras(prices: DogramaPrices, input: ExtrasInput): ExtrasRes
     if (input.glass.argon) unit += prices.glassExtras.argon;
     if (input.glass.pvcSpacer) unit += prices.glassExtras.pvcSpacer;
     if (area > 0 && unit > 0) standard += area * unit;
-    if (install) {
+    if (installs("glass")) {
       let service = 0;
       for (const r of rows) {
         if (!isRow(r)) continue;
@@ -717,7 +727,9 @@ export function calcExtras(prices: DogramaPrices, input: ExtrasInput): ExtrasRes
       }
       if (floor > 1) {
         service +=
-          area * (isTripleGlass(prices, id) ? prices.install.liftTriple : prices.install.liftDouble) * (floor - 1);
+          area *
+          (isTripleGlass(prices, id) ? prices.install.liftTriple : prices.install.liftDouble) *
+          (fixes.liftByFloorNumber ? floor : floor - 1);
       }
       net += service;
       netInstall += service;

@@ -18,25 +18,15 @@ import {
   DOUBLE_SLIDING_PRICE_CARDS,
   FOUR_PANEL_SLIDING_PRICE_CARDS,
   SINGLE_SLIDING_PRICE_CARDS,
+  type SplitPriceCard,
 } from "@/content/aluminumPricesPageData";
-import { TRANSPORT } from "@/content/site";
+import { PRICES_VALID_NOTE, TRANSPORT } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const PRICING_CARD_ARTICLE_CLASS =
   "flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] transition-shadow duration-300 hover:shadow-md";
 
 export const metadata = staticPageMetadata("/prices/al-dograma");
-
-type DoorPriceEntry = {
-  label: string;
-  withInstall: string;
-  withoutInstall: string;
-};
-
-type SlidingPriceEntry = {
-  label: string;
-  price: string;
-};
 
 function SlidingSystemDiagram({ variant, size }: { variant: "single" | "double" | "four"; size: string }) {
   const [widthLabel = "", heightLabel = ""] = size.split(" x ");
@@ -202,25 +192,8 @@ function SlidingSystemDiagram({ variant, size }: { variant: "single" | "double" 
   );
 }
 
-function AluminumDoorPriceCell({ entry }: { entry: DoorPriceEntry }) {
-  const rowClass = "min-w-0 text-[13px] leading-snug text-slate-800 sm:text-[14px]";
-  const labelClass = "font-normal text-slate-500";
-
-  return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <p className={rowClass}>
-        <span className={labelClass}>с монтаж: </span>
-        <span className="whitespace-nowrap font-semibold tabular-nums text-slate-800">{entry.withInstall}</span>
-      </p>
-      <p className={rowClass}>
-        <span className={labelClass}>без монтаж: </span>
-        <span className="whitespace-nowrap font-semibold tabular-nums text-slate-800">{entry.withoutInstall}</span>
-      </p>
-    </div>
-  );
-}
-
-function AluminumDoorPriceComparisonTable({ white, color }: { white: DoorPriceEntry[]; color: DoorPriceEntry[] }) {
+function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colorLabel: string }) {
+  const { white, color } = card;
   const headCell =
     "px-2.5 py-2.5 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-600 sm:text-[13px]";
   const bodyPad = "px-2.5 py-2 align-middle";
@@ -242,60 +215,7 @@ function AluminumDoorPriceComparisonTable({ white, color }: { white: DoorPriceEn
               Бял цвят
             </th>
             <th scope="col" className={`${headCell} border-l border-slate-200/80`}>
-              Цветен
-            </th>
-          </tr>
-        </thead>
-        <tbody className="[&>tr:nth-child(even)]:bg-slate-50/55">
-          {white.map((w, index) => {
-            const c = color.find((row) => row.label === w.label) ?? color[index];
-            if (!c) return null;
-            return (
-              <tr key={w.label} className="border-b border-slate-100/90 last:border-b-0">
-                <th
-                  scope="row"
-                  className={`${bodyPad} min-w-0 whitespace-normal break-words text-center text-[13px] font-medium leading-snug text-slate-900 sm:text-[14px]`}
-                >
-                  {w.label}
-                </th>
-                <td className={`${bodyPad} border-l border-slate-100`}>
-                  <AluminumDoorPriceCell entry={w} />
-                </td>
-                <td className={`${bodyPad} border-l border-slate-100`}>
-                  <AluminumDoorPriceCell entry={c} />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function SlidingPriceComparisonTable({ white, color }: { white: SlidingPriceEntry[]; color: SlidingPriceEntry[] }) {
-  const headCell =
-    "px-2.5 py-2.5 text-center text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-600 sm:text-[13px]";
-  const bodyPad = "px-2.5 py-2 align-middle";
-
-  return (
-    <div className="min-w-0">
-      <table className="w-full table-fixed border-collapse text-left">
-        <colgroup>
-          <col className="w-[38%]" />
-          <col className="w-[31%]" />
-          <col className="w-[31%]" />
-        </colgroup>
-        <thead>
-          <tr className="border-b border-slate-200/90 bg-slate-100">
-            <th scope="col" className={headCell}>
-              Пълнеж
-            </th>
-            <th scope="col" className={`${headCell} border-l border-slate-200/80`}>
-              Бял цвят
-            </th>
-            <th scope="col" className={`${headCell} border-l border-slate-200/80`}>
-              Цвят дървесен декор
+              {colorLabel}
             </th>
           </tr>
         </thead>
@@ -329,7 +249,7 @@ function SlidingPriceComparisonTable({ white, color }: { white: SlidingPriceEntr
 export default function AluminumPricesPage() {
   return (
     <>
-      <InnerPageHero title={ALUMINUM_PRICES_TITLE} subtitle={ALUMINUM_PRICES_SUBTITLE} imageSrc={ALUMINUM_HERO_IMAGE} />
+      <InnerPageHero title={ALUMINUM_PRICES_TITLE} subtitle={`${ALUMINUM_PRICES_SUBTITLE} ${PRICES_VALID_NOTE}`} imageSrc={ALUMINUM_HERO_IMAGE} />
 
       <section id="aluminum-doors" className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -344,7 +264,7 @@ export default function AluminumPricesPage() {
                   <AluminumDoorDiagram widthMm={Number(card.size.split(" x ")[0])} heightMm={Number(card.size.split(" x ")[1])} />
                 </div>
                 <div className="flex flex-1 flex-col gap-1 p-4 sm:p-5">
-                  <AluminumDoorPriceComparisonTable white={card.white as DoorPriceEntry[]} color={card.color as DoorPriceEntry[]} />
+                  <PriceComparisonTable card={card} colorLabel="Цветен" />
                 </div>
               </article>
             ))}
@@ -437,7 +357,7 @@ export default function AluminumPricesPage() {
                       <SlidingSystemDiagram variant="single" size={card.size} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-                      <SlidingPriceComparisonTable white={card.white as SlidingPriceEntry[]} color={card.color as SlidingPriceEntry[]} />
+                      <PriceComparisonTable card={card} colorLabel="Цвят дървесен декор" />
                     </div>
                   </article>
                 ))}
@@ -453,7 +373,7 @@ export default function AluminumPricesPage() {
                       <SlidingSystemDiagram variant="double" size={card.size} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-                      <SlidingPriceComparisonTable white={card.white as SlidingPriceEntry[]} color={card.color as SlidingPriceEntry[]} />
+                      <PriceComparisonTable card={card} colorLabel="Цвят дървесен декор" />
                     </div>
                   </article>
                 ))}
@@ -469,7 +389,7 @@ export default function AluminumPricesPage() {
                       <SlidingSystemDiagram variant="four" size={card.size} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-                      <SlidingPriceComparisonTable white={card.white as SlidingPriceEntry[]} color={card.color as SlidingPriceEntry[]} />
+                      <PriceComparisonTable card={card} colorLabel="Цвят дървесен декор" />
                     </div>
                   </article>
                 ))}
@@ -526,13 +446,7 @@ export default function AluminumPricesPage() {
             <div className="rounded-2xl border border-blue-200/80 bg-blue-50/50 px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
               <h3 className="text-base font-semibold text-blue-900/90">{ALUMINUM_DOORS_EXTRA_PRICING.title}</h3>
               <ul className="mt-4 space-y-2 text-sm">
-                {[
-                  { label: "перваз (перо) 28 мм – бял цвят", value: "30 €" },
-                  { label: "перваз (перо) 28 мм – цветен", value: "40 €" },
-                  { label: "перваз 50 мм – бял цвят", value: "50 €" },
-                  { label: "перваз 50 мм – цветен", value: "60 €" },
-                  { label: "WC патрон", value: "+ 10 €" },
-                ].map((row) => (
+                {ALUMINUM_DOORS_EXTRA_PRICING.rows.map((row) => (
                   <li key={row.label} className="flex flex-col gap-0.5 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <span className="text-[#4b5563]">{row.label}</span>
                     <span className="shrink-0 tabular-nums text-[#4b5563]">{row.value}</span>
@@ -581,7 +495,7 @@ export default function AluminumPricesPage() {
               <h3 className="text-base font-semibold text-amber-900/90">Монтаж и транспорт</h3>
               <div className="mt-4 space-y-2 text-[14px] leading-[1.7] text-[#4b5563]">
                 <p>
-                  Цената с монтаж включва: ДДС, снемане на размери, монтаж, демонтаж на старата дървена дограма, алуминиеви профили,
+                  Всички цени са с монтаж, при 100% аванс. Цената включва: ДДС, снемане на размери, монтаж, демонтаж на старата дървена дограма, алуминиеви профили,
                   различни видове пълнежи, обков, отстъпки – 7% + 5% за авансово плащане на цялата сума.
                 </p>
                 <p>{TRANSPORT.sofia}</p>

@@ -16,6 +16,12 @@ export const DOGRAMA_FIXES = {
   tripleRailBlindsPerWing: true,
   /** Троен стъклопакет без монтаж: няма добавка за монтаж на троен. Старият я начисляваше и без монтаж. */
   noTripleInstallWithoutInstall: true,
+  /**
+   * Качване на стъклопакет без асансьор: м² × цена × номера на етажа, както е примерът на lotos98.eu
+   * (1,5 м² до 4-ти етаж = 1,5 × 3 × 4 = 18 €). Старият калкулатор броеше само етажите над първия (13,50 €).
+   * Потвърдено отделно на 26.12.2026.
+   */
+  liftByFloorNumber: true,
 };
 
 export type DogramaFixes = typeof DOGRAMA_FIXES;

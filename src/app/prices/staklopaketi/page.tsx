@@ -5,11 +5,13 @@ import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { StaklopaketiPriceTable } from "@/components/StaklopaketiPriceTable";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { EXTRA_FEES, EXTRA_FEE_NOTES } from "@/content/staklopaketi";
-import { SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
+import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
+import { EXTRA_FEES, EXTRA_FEE_NOTES, GLASS_LIST_VALID_FROM } from "@/content/staklopaketi";
+import { INSTALL_LIMITS, PRICES_VALID_FROM, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["staklopaketi"];
+const { install } = DOGRAMA_PRICES;
 
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
@@ -22,7 +24,7 @@ export default function StaklopaketiPricesPage() {
     <>
       <InnerPageHero
         title="Стъклопакети и стъкла — Цени"
-        subtitle="Ценова листа валидна от 06.04.2026 г. · Цени с ДДС · Лотос 98 ООД"
+        subtitle={`Ценова листа валидна от ${GLASS_LIST_VALID_FROM} · Цени с ДДС · Лотос 98 ООД`}
         imageSrc={HERO_IMAGE}
       />
 
@@ -96,7 +98,7 @@ export default function StaklopaketiPricesPage() {
                 </svg>
               </span>
               <p className="text-sm font-bold uppercase tracking-wide text-red-700">
-                В МОМЕНТА НЕ ПРЕДЛАГАМЕ СМЯНА НА СТЪКЛОПАКЕТИ НА ДОГРАМА, КОЯТО НЕ Е МОНТИРАНА ОТ НАС!
+                {INSTALL_LIMITS.glass}
               </p>
             </div>
           </div>
@@ -112,27 +114,31 @@ export default function StaklopaketiPricesPage() {
           >
             Монтаж, транспорт и условия
           </SectionHeading>
+          <p className="mt-3 text-sm text-slate-600">Цените на услугите са с ДДС и са валидни от {PRICES_VALID_FROM}</p>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Смяна на стъклопакет" tone="teal">
               <p>
                 До 1,5 м²:{" "}
-                <span className="font-semibold">20 €/бр.</span>
+                <span className="font-semibold">{install.glassSmall} €/бр.</span>
               </p>
               <p className="mt-2">
                 Над 1,5 м²:{" "}
-                <span className="font-semibold">40 €/бр.</span>
+                <span className="font-semibold">{install.glassLarge} €/бр.</span>
               </p>
             </PvcInfoBox>
 
             <PvcInfoBox title="Качване по стълби (без асансьор)" tone="amber">
               <p>
-                <span className="font-semibold">3 €/м² на етаж</span>
+                Две стъкла: <span className="font-semibold">{install.liftDouble} €/м² на етаж</span>
+              </p>
+              <p className="mt-2">
+                Три стъкла: <span className="font-semibold">{install.liftTriple} €/м² на етаж</span>
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Пример: стъклопакет 1,5 м² до 4-ти етаж
-                = 1,5 × 3 × 4 ={" "}
-                <span className="font-semibold text-slate-700">18 €</span>
+                Пример: стъклопакет с две стъкла, 1,5 м², до 4-ти етаж
+                = 1,5 × {install.liftDouble} × 4 ={" "}
+                <span className="font-semibold text-slate-700">{1.5 * install.liftDouble * 4} €</span>
               </p>
             </PvcInfoBox>
 

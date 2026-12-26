@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
-import { SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
+import { PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
 import { netRange } from "@/lib/dogramaCalc";
 import { NET_EXTRAS } from "@/lib/netPricing";
 import { staticPageMetadata } from "@/lib/seo";
@@ -64,7 +64,7 @@ export default function KomahniciPricesPage() {
     <>
       <InnerPageHero
         title="Комарници – Цени"
-        subtitle="Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, вид и конфигурация."
+        subtitle={`Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, вид и конфигурация. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
 

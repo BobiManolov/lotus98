@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { floorLabel } from "@/content/dogramaTexts";
-import { emptyExtras, emptyWindow, type WindowForm } from "@/lib/dogramaForm";
+import { emptyExtras, emptyWindow, type ExtrasForm, type SillKey, type WindowForm } from "@/lib/dogramaForm";
 import { SERVICE_RADIUS_KM, TRANSPORT } from "@/content/site";
 import {
   buildOfferDoc,
@@ -75,6 +75,35 @@ test("извън София: с монтаж 2 курса, без монтаж 1
   assert.equal(value(outside([item("1")], "30", "1")), "42 €");
   assert.equal(value(outside([item("1", { install: false }), item("2")], "30")), "42 €");
   assert.deepEqual([value(outside([net(true)], "30")), value(outside([net(false)], "30"))], ["42 €", "21 €"]);
+});
+
+test("добавки: не се предлага монтаж, който фирмата не прави върху вече монтирана дограма", () => {
+  const base = emptyExtras();
+  const extras = (patch: Partial<ExtrasForm>): OfferItem => ({ id: "e", kind: "extras", form: { ...base, ...patch } });
+  const price = (patch: Partial<ExtrasForm>) => buildOfferDoc(offer([extras(patch)]), NOW).items[0];
+  const glass = { glassOn: true, glass: { ...base.glass, floor: "4", rows: [{ width: "1000", height: "1500", count: "1" }] } };
+  const sill = (key: SillKey) => ({ sillsOn: true, sills: { ...base.sills, [key]: { id: "200", length: "2000" } } });
+
+  // Стъклопакет и външен перваз: с монтаж само ако дограмата е монтирана от нас.
+  for (const part of [glass, sill("external")]) {
+    const theirs = price({ ...part, install: true });
+    assert.equal(theirs.price100, price({ ...part, install: false }).price100);
+    assert.ok(theirs.lines.some((l) => l.endsWith("Без монтаж")), theirs.lines.join("\n"));
+    assert.ok(price({ ...part, install: true, ourFrames: true }).price100 > theirs.price100);
+  }
+  const ours = price({ ...glass, install: true, ourFrames: true });
+  assert.equal(ours.price100 - price({ ...glass, install: false }).price100, DOGRAMA_PRICES.install.glassSmall + 18);
+  assert.ok(ours.lines.includes("Качване до етаж 4 без асансьор"));
+
+  // Вътрешен перваз и козирка: никога.
+  for (const key of ["internal", "canopy"] as const) {
+    assert.equal(price({ ...sill(key), install: true, ourFrames: true }).price100, price({ ...sill(key), install: false }).price100, key);
+  }
+
+  // Заедно с нещо, което монтираме, се казва кое остава без монтаж. Транспортът е според това какво наистина се монтира.
+  const net = { netOn: true, net: { ...base.net, width: "700", height: "1400" } };
+  assert.ok(price({ ...glass, ...sill("internal"), ...net }).lines.includes("Без монтаж остават: вътрешен перваз, стъклопакет"));
+  assert.deepEqual([value(outside([extras(glass)], "30")), value(outside([extras({ ...glass, ...net })], "30"))], ["21 €", "42 €"]);
 });
 
 test("текстът за транспорта извън София казва същото, което смята калкулаторът", () => {

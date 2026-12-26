@@ -3,6 +3,7 @@
  *
  * Тук са ВСИЧКИ числа, които се сменят при ново ценообразуване. Формулите са в src/lib/dogramaCalc.ts.
  * От сбора се вадят двата процента в `advance` и така излизат крайните цени, които вижда клиентът.
+ * От кога са валидни пише в PRICES_VALID_FROM (src/content/site.ts).
  * След промяна пуснете `npm test`: проверява, че формулите работят както преди.
  */
 
@@ -19,9 +20,6 @@ export type GlassOption = { id: string; group: GlassGroup; label: string; /** �
 export type SillOption = { id: string; label: string } & ByColor;
 
 export const DOGRAMA_PRICES = {
-  /** Дата на последната промяна на цените. */
-  updated: "16.10.2026 г.",
-
   /** Колко процента се вадят: първо при 50% аванс, после още при 100% аванс. */
   advance: { at50: 7, at100: 5 },
 
@@ -92,7 +90,7 @@ export const DOGRAMA_PRICES = {
     /** Само стъклопакет: до 1,5 м² и над 1,5 м², €/бр. */
     glassSmall: 21,
     glassLarge: 42,
-    /** Качване на стъклопакет, €/м² за всеки етаж над първия. */
+    /** Качване на стъклопакет, €/м² по номера на етажа: до 4-ти етаж × 4 (виж liftByFloorNumber в dogramaFixes.ts). */
     liftDouble: 3,
     liftTriple: 6,
   },

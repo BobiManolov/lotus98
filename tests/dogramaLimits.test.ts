@@ -9,7 +9,7 @@ import {
 } from "@/content/aluminumPricesPageData";
 import { BIG_WING_NOTE, USUAL_WINGS, type WingSize } from "@/content/dogramaLimits";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
-import { PVC_PRICING_CARDS } from "@/content/pvcPricesPageData";
+import { PVC_DOOR_CARDS, PVC_PRICING_CARDS } from "@/content/pvcPricesPageData";
 import { netRange, type ProductId } from "@/lib/dogramaCalc";
 import { emptyWindow, emptyWing, hasBigWing, hasErrors, layoutSizes, windowIssues, type Pane, type WindowForm } from "@/lib/dogramaForm";
 import { buildOfferDoc, emptyOffer, offerToText, priceWindow } from "@/lib/dogramaOffer";
@@ -22,7 +22,8 @@ function wing(product: ProductId, width: number, height: number, panes: Pane[]):
   return { width: s.wingWidth, height: s.wingHeight };
 }
 
-const pvcExamples = PVC_PRICING_CARDS.flatMap(({ diagram: d }): WingSize[] => {
+const pvcDoors = PVC_DOOR_CARDS.map((d) => wing("vivaplastDoor", d.widthMm, d.heightMm, ["open"]));
+const pvcWindows = PVC_PRICING_CARDS.flatMap(({ diagram: d }): WingSize[] => {
   if (d.shape === "l-shape") {
     const door = wing("vivaplast", d.doorWidthMm, d.heightMm, ["open"]);
     return d.rightNarrowWidthMm ? [door, wing("vivaplast", d.rightNarrowWidthMm, d.transomHeightMm, ["open"])] : [door];
@@ -32,6 +33,7 @@ const pvcExamples = PVC_PRICING_CARDS.flatMap(({ diagram: d }): WingSize[] => {
   const parts: Pane[] = d.mergeAfterFirst ? [...panes, "fixed"] : panes;
   return [wing("vivaplast", d.diagramDimWidthMm ?? d.widthMm, d.diagramDimHeightMm ?? d.heightMm, parts)];
 });
+const pvcExamples = [...pvcWindows, ...pvcDoors];
 const sizes = (cards: { size: string }[]) => cards.map((c) => c.size.split(" x ").map(Number));
 const aluminiumExamples = [
   ...sizes(ALUMINUM_DOOR_PRICE_CARDS).map(([w, h]) => wing("alDoor", w, h, ["open"])),
@@ -61,16 +63,17 @@ const form = (product: ProductId, width: string, height: string, panes: Pane[] =
 
 test("точно на границата няма бележка, над нея има, а цената остава", () => {
   const cases: [WindowForm, boolean][] = [
-    [form("vivaplast", "900", "2250"), false],
-    [form("vivaplast", "901", "2250"), true],
-    [form("vivaplast", "900", "2251"), true],
-    [form("aluplastDoor", "900", "2251"), true],
+    [form("vivaplast", "700", "2250"), false],
+    [form("vivaplast", "701", "2250"), true],
+    [form("vivaplast", "700", "2251"), true],
+    [form("aluplastDoor", "1000", "2000"), false],
+    [form("aluplastDoor", "1000", "2001"), true],
     [form("vivaplast", "2800", "1700", ["open", "fixed", "open"]), false],
     [form("vivaplast", "6000", "2700", ["fixed"]), false],
-    [form("alSlidingSingle", "2000", "2200"), false],
-    [form("alSlidingSingle", "2002", "2200"), true],
-    [form("alWindow", "1076", "2276"), false],
-    [form("alWindow", "1077", "2276"), true],
+    [form("alSlidingSingle", "2000", "2000"), false],
+    [form("alSlidingSingle", "2002", "2000"), true],
+    [form("alWindow", "1038", "2200"), false],
+    [form("alWindow", "1039", "2200"), true],
     [form("vivaplast", "3000", "2500", ["open"], { manual: true, wings: [{ ...emptyWing(), width: "600", height: "600" }, { ...emptyWing(), width: "1000", height: "2300" }] }), true],
     [form("vivaplast", "", "", ["open"], { withoutFrame: true, wings: [{ ...emptyWing(), width: "1000", height: "2300" }] }), true],
   ];
@@ -86,7 +89,7 @@ test("точно на границата няма бележка, над нея 
 test("бележката за голямо крило е в офертата, в PDF файла и в запитването", () => {
   assert.equal(BIG_WING_NOTE, "Крилото е по-голямо от обичайното. Ще потвърдим дали може да се изработи.");
   const doc = (f: WindowForm) => buildOfferDoc({ ...emptyOffer(), number: "1", items: [{ id: "1", kind: "window", form: f }] }, new Date(2026, 11, 26));
-  for (const [f, big] of [[form("vivaplast", "1500", "2400"), true], [form("vivaplast", "900", "2250"), false]] as const) {
+  for (const [f, big] of [[form("vivaplast", "1500", "2400"), true], [form("vivaplast", "700", "2250"), false]] as const) {
     const d = doc(f);
     assert.equal(d.items[0].lines.includes(BIG_WING_NOTE), big);
     assert.equal(offerToText(d, { withClient: false }).includes(BIG_WING_NOTE), big);

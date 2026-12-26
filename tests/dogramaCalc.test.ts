@@ -37,6 +37,7 @@ const OFF: DogramaFixes = {
   singleRailInstallOnce: false,
   tripleRailBlindsPerWing: false,
   noTripleInstallWithoutInstall: false,
+  liftByFloorNumber: false,
 };
 const ON = Object.fromEntries(Object.keys(OFF).map((key) => [key, true])) as DogramaFixes;
 const full = (input: Partial<DogramaInput>) => ({ ...cases.dogramaDefaults, ...input }) as DogramaInput;
@@ -65,7 +66,7 @@ test("дограма: цени и разбивка като в стария ка
 test("добавки: цени и монтаж като в стария калкулатор", () => {
   const differences: string[] = [];
   cases.extras.forEach(({ input, expected }, i) => {
-    const r = calcExtras(prices, { ...cases.extrasDefaults, ...input });
+    const r = calcExtras(prices, OFF, { ...cases.extrasDefaults, ...input });
     const same =
       expected === null || r === null
         ? expected === r
@@ -91,14 +92,14 @@ test("оферта: сбор, транспорт и закръгляне до 10
 });
 
 test("поправките променят само случаите, за които са", () => {
-  const applies: Record<keyof DogramaFixes, (i: DogramaInput) => boolean> = {
+  const applies: Record<Exclude<keyof DogramaFixes, "liftByFloorNumber">, (i: DogramaInput) => boolean> = {
     chargeSnapper: (i) => i.snappers > 0 && i.frameCount > 0,
     irregularGlassOnce: (i) => i.angles > 0 && i.frameCount > 1,
     singleRailInstallOnce: (i) => i.product === "alSlidingSingle" && i.frameCount > 1,
     tripleRailBlindsPerWing: (i) => i.product === "alSlidingTriple" && i.blinds !== "none",
     noTripleInstallWithoutInstall: (i) => !i.install,
   };
-  for (const key of Object.keys(OFF) as (keyof DogramaFixes)[]) {
+  for (const key of Object.keys(applies) as (keyof typeof applies)[]) {
     let changed = 0;
     for (const { input } of cases.dograma) {
       const i = full(input);
@@ -118,7 +119,7 @@ const near = (actual: number, expected: number, message?: string) =>
   assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? ""} получено ${actual}, очаквано ${expected}`);
 const advance = (1 - prices.advance.at50 / 100) * (1 - prices.advance.at100 / 100);
 
-test("в сайта са включени и петте поправки", () => {
+test("в сайта са включени и шестте поправки", () => {
   assert.deepEqual(DOGRAMA_FIXES, ON);
 });
 
@@ -159,7 +160,34 @@ test("троен стъклопакет без монтаж няма добав�
   near(gross(OFF, { ...input, install: true }), gross(ON, { ...input, install: true }), "с монтаж не се променя:");
 });
 
+test("качване по етажи: номерът на етажа, както в примера на lotos98.eu", () => {
+  const glass = { id: "bw-bw-24", argon: false, pvcSpacer: false, floor: 1, rows: [{ width: 1000, height: 1500, count: 1 }] };
+  /** Колко от крайната цена е качването до този етаж. */
+  const lift = (fixes: DogramaFixes, id: string, floor: number) => {
+    const at = (f: number) => calcExtras(prices, fixes, { ...cases.extrasDefaults, install: true, glass: { ...glass, id, floor: f } })?.gross ?? 0;
+    return (at(floor) - at(1)) * advance;
+  };
+  // Примерът: 1,5 м² до 4-ти етаж = 1,5 × 3 × 4 = 18 €. Старият калкулатор даваше 13,50 €.
+  near(lift(ON, "bw-bw-24", 4), 18);
+  near(lift(OFF, "bw-bw-24", 4), 13.5);
+  near(lift(ON, "bw-bw-24", 2), 1.5 * 3 * 2);
+  near(lift(ON, "4s-bw-ka-32", 4), 1.5 * 6 * 4);
+});
+
+test("качването по етажи променя само стъклата с монтаж над първия етаж", () => {
+  let changed = 0;
+  for (const { input } of cases.extras) {
+    const i = { ...cases.extrasDefaults, ...input };
+    const before = calcExtras(prices, OFF, i);
+    const after = calcExtras(prices, { ...OFF, liftByFloorNumber: true }, i);
+    if (before?.gross === after?.gross) continue;
+    changed++;
+    assert.ok(i.install && i.glass && i.glass.floor > 1, JSON.stringify(input));
+  }
+  assert.ok(changed > 0);
+});
+
 test("бележка: сменени ли са цените", () => {
-  const samePrices = JSON.stringify(DOGRAMA_PRICES) === JSON.stringify(prices);
+  const samePrices = JSON.stringify(DOGRAMA_PRICES) === JSON.stringify({ ...prices, updated: undefined });
   console.log(samePrices ? "Цените в сайта са същите като при сравнението." : "Цените в сайта са сменени след сравнението.");
 });

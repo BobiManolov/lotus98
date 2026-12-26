@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { PVC_CALCULATOR_PATH } from "@/content/site";
+import { INSTALL_LIMITS, PVC_CALCULATOR_PATH } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 type ProductDetailPageProps = {
@@ -538,6 +538,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
               </div>
             </article>
+
+            <aside className="rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 text-sm font-medium leading-relaxed text-rose-900 sm:text-base">
+              {INSTALL_LIMITS.glass}
+            </aside>
 
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
@@ -1136,7 +1140,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
               </div>
               <aside className="mt-6 rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 text-sm font-medium leading-relaxed text-rose-900 sm:text-base">
-                Не можем да монтираме вътрешни PVC первази на вече монтирана дограма.
+                {INSTALL_LIMITS.internalSill}
               </aside>
             </article>
 
@@ -1185,8 +1189,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     по-изнесен към външната част на стената.
                   </p>
                   <p>
-                    Важно е да се планират навреме. Монтажът им на по-късен етап често е неудачен и в някои случаи може
-                    да изисква по-сложно изпълнение.
+                    Важно е да се планират навреме и да се поръчат заедно с дограмата.
                   </p>
                   <ul className="space-y-2 text-sm leading-relaxed sm:text-base">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за външни отвори</li>
@@ -1206,7 +1209,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
               </div>
               <aside className="mt-6 rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 text-sm font-medium leading-relaxed text-rose-900 sm:text-base">
-                Не можем да монтираме козирки на вече монтирана дограма.
+                {INSTALL_LIMITS.canopy}
               </aside>
             </article>
 

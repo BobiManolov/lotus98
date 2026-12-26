@@ -5,10 +5,15 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
+import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
+import { PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["shtori"];
+/** Същите числа, с които смята калкулаторът за дограма. */
+const { blinds, install, minGlassArea } = DOGRAMA_PRICES;
+const MIN_AREA = String(minGlassArea).replace(".", ",");
+
 // ── Metadata ──────────────────────────────────────────────────────────────────
 
 export const metadata = staticPageMetadata("/prices/shtori");
@@ -20,7 +25,7 @@ export default function ShtoriPricesPage() {
     <>
       <InnerPageHero
         title="Вътрешни щори — Цени"
-        subtitle="Ориентировъчни цени за вътрешни хоризонтални щори за PVC дограма."
+        subtitle={`Ориентировъчни цени за вътрешни хоризонтални щори за PVC дограма. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
 
@@ -77,7 +82,7 @@ export default function ShtoriPricesPage() {
                           Бял цвят
                         </td>
                         <td className="px-4 py-2.5 text-center tabular-nums">
-                          <span className="block font-semibold text-slate-900">45 €/м²</span>
+                          <span className="block font-semibold text-slate-900">{blinds.white} €/м²</span>
                         </td>
                       </tr>
                       <tr>
@@ -85,7 +90,7 @@ export default function ShtoriPricesPage() {
                           Дървесен цвят
                         </td>
                         <td className="px-4 py-2.5 text-center tabular-nums">
-                          <span className="block font-semibold text-slate-900">70 €/м²</span>
+                          <span className="block font-semibold text-slate-900">{blinds.colored} €/м²</span>
                         </td>
                       </tr>
                     </tbody>
@@ -109,7 +114,7 @@ export default function ShtoriPricesPage() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <PvcInfoBox title="Монтаж" tone="teal">
-              <p>Монтаж: <span className="font-semibold">10 €/бр.</span></p>
+              <p>Монтаж: <span className="font-semibold">{install.netOrBlind} €/бр.</span></p>
               <p className="mt-2">Вземане на размери в София: <span className="font-semibold">{VISIT_FEE_EUR} € за цялата поръчка</span></p>
               <p className="mt-2">Доставка в София: <span className="font-semibold">{SOFIA_DELIVERY_EUR} € за цялата поръчка</span></p>
             </PvcInfoBox>
@@ -130,7 +135,7 @@ export default function ShtoriPricesPage() {
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
             <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
-              <li>* Щори под 0,5 м² се смятат за 0,5 м².</li>
+              <li>* Щори под {MIN_AREA} м² се смятат за {MIN_AREA} м².</li>
               <li>* Щорите са с водачи от корда.</li>
               <li>* {TRANSPORT.sofia}</li>
               <li>* {TRANSPORT.outside}</li>

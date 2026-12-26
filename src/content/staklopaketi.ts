@@ -1,3 +1,6 @@
+/** Листата има своя дата: на lotos98.eu я няма и не се обновява с другите цени. */
+export const GLASS_LIST_VALID_FROM = "06.04.2026 г.";
+
 export type GlassRow = {
   name: string;
   eur: number;

@@ -15,7 +15,6 @@ export const NET_EXTRAS = {
   springHinges: nets.springHinges,
   frame: nets.frame25,
   coloredPercent: Math.round((nets.coloredFactor - 1) * 100),
-  pricesFrom: DOGRAMA_PRICES.updated,
 } as const;
 
 /** Цената при 50% аванс за сума, която при 100% аванс е `price100`. */

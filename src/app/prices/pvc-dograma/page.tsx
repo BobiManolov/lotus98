@@ -3,10 +3,11 @@ import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcCalculatorPlaceholder } from "@/components/prices/PvcCalculatorPlaceholder";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
-import { PvcPricingCard } from "@/components/prices/PvcPricingCard";
+import { PvcBrandPriceList, PvcPricingCard } from "@/components/prices/PvcPricingCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   PVC_COLOR_SWATCHES,
+  PVC_DOOR_CARDS,
   PVC_GLAZING_SURCHARGES,
   PVC_NOTES,
   PVC_PRICE_INCLUDES,
@@ -16,21 +17,14 @@ import {
 } from "@/content/pvcPricesPageData";
 import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
+import { PRICES_VALID_NOTE } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pvc-dograma"];
 
-// ── Exterior PVC door cards ───────────────────────────────────────────────────
-
-const EXT_DOOR_CARDS = [
-  { id: "ext-door-700",  widthMm: 700,  diagramRefTotal: 1500, vivaEur: 330,  aluplastEur: 390  },
-  { id: "ext-door-800",  widthMm: 800,  diagramRefTotal: 1647, vivaEur: 350,  aluplastEur: 410  },
-  { id: "ext-door-900",  widthMm: 900,  diagramRefTotal: 1789, vivaEur: 370,  aluplastEur: 430  },
-  { id: "ext-door-1000", widthMm: 1000, diagramRefTotal: 1935, vivaEur: 390,  aluplastEur: 450  },
-] as const;
-
 const HERO_SUBTITLE =
-  "Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, конфигурация, цвят, стъклопакет и монтаж.";
+  "Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, конфигурация, цвят, стъклопакет и монтаж. " +
+  PRICES_VALID_NOTE;
 
 export const metadata = staticPageMetadata("/prices/pvc-dograma");
 
@@ -59,19 +53,19 @@ export default function PvcPricesPage() {
           </SectionHeading>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {EXT_DOOR_CARDS.map((door) => {
+            {PVC_DOOR_CARDS.map((door) => {
               const diagram: PvcRectangleDiagram = {
                 shape: "rectangle",
                 widthMm: door.widthMm,
                 heightMm: 1400,
                 diagramDimWidthMm: door.widthMm,
-                diagramDimHeightMm: 2000,
+                diagramDimHeightMm: door.heightMm,
                 panels: [{ type: "opening", openingStyle: "tilt-turn" }],
                 leftPaneOfTwoPaneTotalWidthMm: door.diagramRefTotal,
               };
               return (
                 <article
-                  key={door.id}
+                  key={door.widthMm}
                   className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] transition-shadow duration-300 hover:shadow-md"
                 >
                   <div className="border-b border-slate-100 bg-slate-50/50 p-4">
@@ -79,34 +73,7 @@ export default function PvcPricesPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
-                    <div className="space-y-3">
-                      <div>
-                        <p className="text-[13px] font-bold uppercase tracking-wide text-slate-900">
-                          VIVA PLAST бял
-                        </p>
-                        <dl className="mt-2 text-sm">
-                          <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                            <dt className="text-slate-600">с монтаж</dt>
-                            <dd className="font-semibold text-slate-900">
-                              {door.vivaEur} €
-                            </dd>
-                          </div>
-                        </dl>
-                      </div>
-                      <div className="border-t border-slate-100 pt-3">
-                        <p className="text-[13px] font-bold uppercase tracking-wide text-slate-900">
-                          ALUPLAST бял
-                        </p>
-                        <dl className="mt-2 text-sm">
-                          <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
-                            <dt className="text-slate-600">с монтаж</dt>
-                            <dd className="font-semibold text-slate-900">
-                              {door.aluplastEur} €
-                            </dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </div>
+                    <PvcBrandPriceList prices={door.prices} />
                   </div>
                 </article>
               );
@@ -148,7 +115,7 @@ export default function PvcPricesPage() {
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Допълнителни условия, оскъпявания и информация
           </SectionHeading>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
             <PvcInfoBox title="Оскъпяване за стъклопакет" tone="teal">
               <ul className="space-y-2">
                 {PVC_GLAZING_SURCHARGES.map((row) => (
@@ -158,36 +125,6 @@ export default function PvcPricesPage() {
                   </li>
                 ))}
               </ul>
-            </PvcInfoBox>
-            <PvcInfoBox title="Оскъпяване за цвят" tone="amber">
-              <div className="space-y-4">
-                <div>
-                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">Външни PVC прозорци</p>
-                  <ul className="space-y-1.5">
-                    <li className="flex justify-between gap-2">
-                      <span className="font-medium text-slate-800">VIVA PLAST</span>
-                      <span className="font-semibold text-slate-900">+25%</span>
-                    </li>
-                    <li className="flex justify-between gap-2">
-                      <span className="font-medium text-slate-800">ALUPLAST</span>
-                      <span className="font-semibold text-slate-900">+30%</span>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">Външни PVC врати</p>
-                  <ul className="space-y-1.5">
-                    <li className="flex justify-between gap-2">
-                      <span className="font-medium text-slate-800">VIVA PLAST</span>
-                      <span className="font-semibold text-slate-900">+21%</span>
-                    </li>
-                    <li className="flex justify-between gap-2">
-                      <span className="font-medium text-slate-800">ALUPLAST</span>
-                      <span className="font-semibold text-slate-900">+21%</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
             </PvcInfoBox>
             <PvcInfoBox title="Двуосов механизъм" tone="slate">
               <p className="text-base font-semibold tabular-nums text-slate-900">{PVC_TWO_WAY_MECHANISM}</p>
@@ -201,7 +138,8 @@ export default function PvcPricesPage() {
             <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
               <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
-                <li>* Комарниците под прозорците са бели, с монтаж, за размера на отварящото се крило, при 100% аванс.</li>
+                <li>* Всички цени са с монтаж, при 100% аванс. Декорът е дървесен цвят или антрацитно сиво.</li>
+                <li>* Комарниците и первазите под чертежите са бели, с монтаж. Комарникът е за размера на отварящото се крило.</li>
                 {PVC_NOTES.map((note) => (
                   <li key={note}>* {note}</li>
                 ))}

@@ -1297,7 +1297,7 @@ function LDoorWindow2050PairContent({
         opacity={0.92}
       >
         <text x={ox + doorW / 2} y={pairDimDoorBottomY} textAnchor="middle">
-          {doorWidthMm === 900 ? 700 : doorWidthMm}
+          {doorWidthMm}
         </text>
         <text
           x={leftLabelX}
@@ -1527,7 +1527,7 @@ function LDoorWindow2050TripleContent({
         opacity={0.92}
       >
         <text x={ox + doorW / 2} y={pairDimDoorBottomY} textAnchor="middle">
-          {doorWidthMm === 900 ? 700 : doorWidthMm}
+          {doorWidthMm}
         </text>
         <text
           x={leftLabelX}
@@ -1584,7 +1584,7 @@ function LShapeDiagram({ spec }: { spec: PvcLShapeDiagram }) {
   const ox = padL;
   const oy = padT;
 
-  /** Врата + квадрат + тясно крило вдясно — същите door/квадрат като двойката (`fit 2250×2250`), разширен контейнер само надясно. */
+  /** Врата + квадрат + тясно крило вдясно — същите door/квадрат като двойката (`fit` на врата + квадрат), разширен контейнер само надясно. */
   if (
     heightMm === 2250 &&
     transomHeightMm === 1350 &&
@@ -1595,7 +1595,7 @@ function LShapeDiagram({ spec }: { spec: PvcLShapeDiagram }) {
     transomPanels[1]?.type === "opening" &&
     transomPanels[1]?.openingStyle === "tilt-turn"
   ) {
-    const { cw: cwPairOuter, ch: chPair } = fitContentSize(2250, 2250, maxCW, maxCH);
+    const { cw: cwPairOuter, ch: chPair } = fitContentSize(doorWidthMm + transomHeightMm, heightMm, maxCW, maxCH);
     const outerPairRef: Box = { x: ox, y: oy, w: cwPairOuter, h: chPair };
     const liPair = innerOpeningFromOuter(outerPairRef);
     const widthTotalPair = doorWidthMm + transomHeightMm;

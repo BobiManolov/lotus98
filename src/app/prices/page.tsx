@@ -4,7 +4,7 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { ProductCategoryCard } from "@/components/ProductCategoryCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getPricesCategoriesForCards, PRICES_OVERVIEW_SUBTITLE } from "@/content/pricesPage";
-import { PVC_CALCULATOR_PATH } from "@/content/site";
+import { PRICES_VALID_NOTE, PVC_CALCULATOR_PATH } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const metadata = staticPageMetadata("/prices");
@@ -14,7 +14,7 @@ export default function PricesOverviewPage() {
 
   return (
     <>
-      <InnerPageHero title="Цени" subtitle={PRICES_OVERVIEW_SUBTITLE} />
+      <InnerPageHero title="Цени" subtitle={`${PRICES_OVERVIEW_SUBTITLE}. ${PRICES_VALID_NOTE}`} />
 
       <section className="relative z-10 overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 py-16 sm:py-20">
         <div

@@ -5,23 +5,32 @@ import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
+import { DOGRAMA_PRICES, type DogramaColor } from "@/content/dogramaPrices";
+import { INSTALL_LIMITS, PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
+import type { SillKey } from "@/lib/dogramaCalc";
+import { SILL_INSTALL_PER_METER, sillPerMeter } from "@/lib/pagePrices";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pervazi"];
 // ── Price data ────────────────────────────────────────────────────────────────
 
-const PVC_WIDTHS = ["до 190 мм", "200 мм", "250 мм", "300 мм"];
-const PVC_ROWS = [
-  { label: "Бял цвят", eurs: [13, 13, 15, 19] },
-  { label: "Дървесен цвят", eurs: [20, 20, 24, 28] },
+/** Цените на метър са от калкулатора за дограма. Перваз до 190 мм се реже от перваз 200 мм. */
+const row = (label: string, key: SillKey, ids: string[], color: DogramaColor) => ({
+  label,
+  eurs: ids.map((id) => sillPerMeter(key, id, color)),
+});
+const priceTable = (key: SillKey, ids: string[]) => [
+  row("Бял цвят", key, ids, "white"),
+  row("Дървесен цвят", key, ids, "colored"),
 ];
 
-const AL_WIDTHS = ["100 мм", "150 мм", "200 мм", "250 мм"];
-const AL_ROWS = [
-  { label: "Бял цвят", eurs: [9, 13, 16, 23] },
-  { label: "Дървесен цвят", eurs: [12, 17, 22, 30] },
-];
+const PVC_WIDTHS = ["до 190 мм", "200 мм", "250 мм", "300 мм"];
+const PVC_ROWS = priceTable("internal", ["200", "200", "250", "300"]);
+
+const AL_IDS = ["100", "150", "200", "250"];
+const AL_WIDTHS = AL_IDS.map((id) => `${id} мм`);
+const AL_ROWS = priceTable("external", AL_IDS);
+const CANOPY_ROWS = priceTable("canopy", AL_IDS);
 
 // ── Shared sub-components ─────────────────────────────────────────────────────
 
@@ -78,7 +87,7 @@ export default function PervaziKozirkiPricesPage() {
     <>
       <InnerPageHero
         title="Первази и козирки — Цени"
-        subtitle="Ориентировъчни стандартни цени за София. Крайната оферта зависи от ширина, материал и монтаж."
+        subtitle={`Ориентировъчни стандартни цени за София. Крайната оферта зависи от ширина, материал и монтаж. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
 
@@ -123,7 +132,7 @@ export default function PervaziKozirkiPricesPage() {
                     При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете с нас при запитване.
                   </p>
                   <p className="mt-4 text-[13px] font-bold uppercase tracking-wide text-red-600">
-                    НЕ МОЖЕМ ДА МОНТИРАМЕ ВЪТРЕШНИ PVC ПОЛИ НА МОНТИРАНА ДОГРАМА.
+                    {INSTALL_LIMITS.internalSill}
                   </p>
                 </div>
               </div>
@@ -202,24 +211,17 @@ export default function PervaziKozirkiPricesPage() {
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
                   <p className="text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
-                    Алуминиеви козирки с ширини <span className="font-semibold text-slate-900">110, 160, 220 и 250 мм.</span> Подходящи за тераси или когато прозорецът е монтиран във външната страна на стената. Монтажът на по-късен етап изисква алпинисти и не е препоръчително.
+                    Алуминиеви козирки с ширини <span className="font-semibold text-slate-900">100, 150, 200 и 250 мм.</span> Подходящи за тераси или когато прозорецът е монтиран във външната страна на стената. Най-добре е да се поръчат заедно с дограмата.
                   </p>
                   <p className="mt-4 text-[13px] font-bold uppercase tracking-wide text-red-600">
-                    НЕ МОЖЕМ ДА МОНТИРАМЕ КОЗИРКИ НА МОНТИРАНА ДОГРАМА.
+                    {INSTALL_LIMITS.canopy}
                   </p>
-                  <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
-                    <p className="text-[13px] text-slate-600">
-                      За цени на козирки —{" "}
-                      <Link href="/kontakti" className="font-semibold text-accent-dark hover:underline">
-                        свържете се с нас
-                      </Link>
-                      .
-                    </p>
-                  </div>
                 </div>
               </div>
             </div>
           </article>
+
+          <PriceTable widths={AL_WIDTHS} rows={CANOPY_ROWS} />
         </div>
       </section>
 
@@ -238,12 +240,12 @@ export default function PervaziKozirkiPricesPage() {
               <p>Снемане на размери: <span className="font-semibold">{VISIT_FEE_EUR} €</span></p>
               <p className="mt-2">Транспорт в София:</p>
               <p className="mt-1 font-semibold">{SOFIA_DELIVERY_EUR} € за цялата поръчка</p>
-              <p className="mt-2">Монтаж: <span className="font-semibold">10 €/л.м.</span></p>
+              <p className="mt-2">Монтаж: <span className="font-semibold">{SILL_INSTALL_PER_METER} €/л.м.</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Допълнителни услуги" tone="amber">
               <p>Рязане под 45°: <span className="font-semibold">30 €</span></p>
-              <p className="mt-2">Сваляне и монтаж на стъклопакет до 1,5 м²: <span className="font-semibold">20 €/бр.</span></p>
-              <p className="mt-2">Сваляне и монтаж на стъклопакет над 1,5 м²: <span className="font-semibold">40 €/бр.</span></p>
+              <p className="mt-2">Сваляне и монтаж на стъклопакет до 1,5 м²: <span className="font-semibold">{DOGRAMA_PRICES.install.glassSmall} €/бр.</span></p>
+              <p className="mt-2">Сваляне и монтаж на стъклопакет над 1,5 м²: <span className="font-semibold">{DOGRAMA_PRICES.install.glassLarge} €/бр.</span></p>
             </PvcInfoBox>
             <PvcInfoBox title="Поръчки без монтаж" tone="slate">
               <p>
@@ -257,7 +259,7 @@ export default function PervaziKozirkiPricesPage() {
                 </a>
               </p>
               <p className="mt-2 text-sm text-slate-700">
-                Козирки на монтирана дограма се поставят от алпинисти.
+                {INSTALL_LIMITS.canopy}
               </p>
             </PvcInfoBox>
           </div>
@@ -278,7 +280,7 @@ export default function PervaziKozirkiPricesPage() {
               </span>
               <div>
                 <p className="text-sm font-bold uppercase tracking-wide text-red-700">
-                  В МОМЕНТА НЕ ПРЕДЛАГАМЕ МОНТИРАНЕ НА ПОДПРОЗОРЕЧНИ ПОЛИ НА ДОГРАМА, КОЯТО НЕ Е МОНТИРАНА ОТ НАС!
+                  {INSTALL_LIMITS.sills}
                 </p>
               </div>
             </div>

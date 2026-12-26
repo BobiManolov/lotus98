@@ -3,6 +3,7 @@
  * Числата се пазят като текст, за да може полето да е празно, докато се пише.
  */
 import { BIG_WING_NOTE, USUAL_WINGS } from "@/content/dogramaLimits";
+import { DOGRAMA_FIXES } from "@/content/dogramaFixes";
 import type { DogramaColor, DogramaPrices, NetType } from "@/content/dogramaPrices";
 import {
   allowedNets,
@@ -23,7 +24,9 @@ import {
   type ExtrasInput,
   type GlassId,
   type NetInput,
+  type NotInstalled,
   type ProductId,
+  type SillKey,
   type SizeRow,
   type WingInput,
 } from "@/lib/dogramaCalc";
@@ -42,7 +45,7 @@ const MAX_LENGTH_MM = 100_000;
 const MAX_SILL_OFFSET_MM = 2000;
 
 export type Pane = "fixed" | "open";
-export type SillKey = "internal" | "external" | "canopy";
+export type { SillKey };
 
 export type NetForm = { type: NetType | ""; count: string; springHinges: boolean; frame25: boolean; frame40: boolean };
 export type WingForm = { width: string; height: string; count: string; tilt: string; net: NetForm };
@@ -93,6 +96,8 @@ export type SizeRowForm = { width: string; height: string; count: string };
 export type ExtrasForm = {
   color: DogramaColor;
   install: boolean;
+  /** Дограмата, за която са добавките, е монтирана от нас. Само тогава сменяме стъкла и монтираме первази. */
+  ourFrames: boolean;
   sillsOn: boolean;
   sills: Record<SillKey, { id: string; length: string }>;
   adapterOn: boolean;
@@ -155,6 +160,7 @@ export function emptyExtras(): ExtrasForm {
   return {
     color: "white",
     install: true,
+    ourFrames: false,
     sillsOn: false,
     sills: { internal: { id: "", length: "" }, external: { id: "", length: "" }, canopy: { id: "", length: "" } },
     adapterOn: false,
@@ -432,13 +438,20 @@ const toRows = (rows: SizeRowForm[]): SizeRow[] =>
     .map((r) => ({ width: num(r.width), height: num(r.height), count: whole(r.count) }))
     .filter((r) => r.width && r.height && r.count);
 
+/**
+ * Какво не монтираме върху вече монтирана дограма (INSTALL_LIMITS в src/content/site.ts):
+ * вътрешен перваз и козирка – никога, външен перваз и стъклопакет – ако дограмата не е монтирана от нас.
+ */
+export const notInstalledParts = (form: Pick<ExtrasForm, "ourFrames">): NotInstalled[] =>
+  form.ourFrames ? ["internal", "canopy"] : ["internal", "canopy", "external", "glass"];
+
 export function extrasToInput(form: ExtrasForm): ExtrasInput {
   const sill = (key: SillKey) =>
     form.sillsOn && form.sills[key].id && num(form.sills[key].length)
       ? { id: form.sills[key].id, length: num(form.sills[key].length) }
       : null;
   const net = form.netOn ? toNet(form.net, null, null) : null;
-  return {
+  const input: ExtrasInput = {
     color: form.color,
     install: form.install,
     sills: { internal: sill("internal"), external: sill("external"), canopy: sill("canopy") },
@@ -461,6 +474,11 @@ export function extrasToInput(form: ExtrasForm): ExtrasInput {
           }
         : null,
   };
+  if (!form.install) return input;
+  const notInstalled = notInstalledParts(form).filter((part) => (part === "glass" ? input.glass : input.sills[part]));
+  // Ако нищо от избраното не се монтира, цялата позиция е без монтаж.
+  const parts = [...Object.values(input.sills), input.adapter, input.net, input.blinds, input.glass].filter(Boolean).length;
+  return { ...input, notInstalled, install: parts === 0 || notInstalled.length < parts };
 }
 
 // ── Проверки ─────────────────────────────────────────────────────────────────
@@ -641,7 +659,7 @@ export function extrasIssues(prices: DogramaPrices, form: ExtrasForm): Issues {
   };
   const missing: Issue = { level: "error", text: "Попълнете и този размер." };
   // Напомняме за празните размери чак когато вече има цена – иначе клиентът тепърва попълва.
-  const priced = calcExtras(prices, extrasToInput(form)) !== null;
+  const priced = calcExtras(prices, DOGRAMA_FIXES, extrasToInput(form)) !== null;
   const rows = (prefix: string, list: SizeRowForm[]) =>
     list.forEach((r, i) => {
       put(`${prefix}.${i}.width`, sizeIssue(r.width, MAX_FRAME_MM));

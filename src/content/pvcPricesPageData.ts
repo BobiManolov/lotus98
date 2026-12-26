@@ -1,12 +1,13 @@
 /**
- * PVC цени — данни 1:1 от източника (април 2026, София).
- * Не променяйте стойностите без нова официална таблица.
- * Изключение са комарниците: смятат се от src/content/dogramaPrices.ts, за да са като в калкулаторите.
+ * Цени на PVC прозорци и врати: с ДДС и монтаж, при 100% аванс, както са на lotos98.eu.
+ * От кога са валидни пише в PRICES_VALID_FROM (src/content/site.ts). tests/pagePrices.test.ts пази всяка цена.
+ * Комарниците и первазите се смятат от src/content/dogramaPrices.ts, за да са като в калкулаторите.
  */
 
-import type { NetType } from "@/content/dogramaPrices";
+import type { ByColor, NetType } from "@/content/dogramaPrices";
 import { TRANSPORT } from "@/content/site";
 import { at50, NET_EXTRAS, quoteNet } from "@/lib/netPricing";
+import { sillWithInstall } from "@/lib/pagePrices";
 
 export type PvcAccessoryRow = {
   label: string;
@@ -76,38 +77,38 @@ export type PvcLShapeDiagram = {
 
 export type PvcWindowDiagramSpec = PvcRectangleDiagram | PvcLShapeDiagram;
 
+/** Цена с монтаж в евро: white = бял, colored = декор. */
+export type PvcBrandPrices = { viva: ByColor; aluplast: ByColor };
+
 export type PvcPricingCardData = {
   id: string;
   diagram: PvcWindowDiagramSpec;
   /** Показване на размерите — точните числа от източника */
   dimensionsDisplay: string;
-  vivaWithInstall: string;
-  vivaWithoutInstall: string;
-  aluplastWithInstall: string;
-  aluplastWithoutInstall: string;
+  prices: PvcBrandPrices;
   accessories: PvcAccessoryRow[];
 };
 
 /** Еднаква L-двойка (врата + фиксиран квадратен транзом) за две отделни ценови реда — същият SVG като при `l-door-window`. */
 export const PVC_L_DOOR_PAIR_DIAGRAM: PvcLShapeDiagram = {
   shape: "l-shape",
-  widthMm: 2250,
+  widthMm: 2050,
   heightMm: 2250,
-  doorWidthMm: 900,
+  doorWidthMm: 700,
   doorOpening: true,
   transomHeightMm: 1350,
   transomPanels: [{ type: "fixed" }],
 };
 
 export const PVC_L_DOOR_PAIR_DIMENSIONS_DISPLAY =
-  "Вертикална част (врата): 900×2250 mm. Хоризонтална част (прозорец): 1350×1350 mm. Обща ширина: 2250 mm.";
+  "Вертикална част (врата): 700×2250 mm. Хоризонтална част (прозорец): 1350×1350 mm. Обща ширина: 2050 mm.";
 
 /** Врата + квадрат + тесно отваряемо крило (картка `l-door-double`) — същите пропорции като `PVC_L_DOOR_PAIR_DIAGRAM` плюс тясно крило вдясно. */
 export const PVC_L_DOOR_TRIPLE_DIAGRAM: PvcLShapeDiagram = {
   shape: "l-shape",
   widthMm: 2750,
   heightMm: 2250,
-  doorWidthMm: 900,
+  doorWidthMm: 700,
   doorOpening: true,
   transomHeightMm: 1350,
   transomPanels: [{ type: "fixed" }, { type: "opening", openingStyle: "tilt-turn" }],
@@ -165,19 +166,21 @@ function netRow(label: string, type: NetType, wingWidth: number, wingHeight: num
   return { label: `${label} с монтаж`, value: `${price} €`, note: `${at50(price)} € при 50% аванс` };
 }
 
+/** Бели первази 200 мм с монтаж за прозорец с тази ширина (мм), при 100% аванс. */
+const sillRows = (widthMm: number): PvcAccessoryRow[] => [
+  { label: "вътрешен PVC перваз 200 мм", value: `${sillWithInstall("internal", "200", widthMm)} €` },
+  { label: "външен ал. перваз (козирка) 200 мм", value: `${sillWithInstall("external", "200", widthMm)} €` },
+];
+
 /** Ред на картите: първо стандартни прозорци, после комбинации (както в източника — групи запазени). */
 export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   {
     id: "std-2pane-1500-1400",
     diagram: PVC_FIRST_CARD_1500_1400_DIAGRAM,
     dimensionsDisplay: "1500 mm × 1400 mm",
-    vivaWithInstall: "260 €",
-    vivaWithoutInstall: "190 €",
-    aluplastWithInstall: "280 €",
-    aluplastWithoutInstall: "220 €",
+    prices: { viva: { white: 314, colored: 365 }, aluplast: { white: 347, colored: 455 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "23 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "30 €" },
+      ...sillRows(1500),
       netRow("комарник на панти", "window", 692, 1324),
       netRow("ролетен комарник", "roller", 692, 1324),
     ],
@@ -192,13 +195,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       panels: [{ type: "opening", openingStyle: "tilt-turn" }, { type: "fixed" }],
     },
     dimensionsDisplay: "2050 mm × 1350 mm",
-    vivaWithInstall: "310 €",
-    vivaWithoutInstall: "220 €",
-    aluplastWithInstall: "340 €",
-    aluplastWithoutInstall: "250 €",
+    prices: { viva: { white: 379, colored: 434 }, aluplast: { white: 415, colored: 529 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
+      ...sillRows(2050),
       netRow("комарник на панти", "window", 645, 1274),
       netRow("ролетен комарник", "roller", 645, 1274),
     ],
@@ -212,13 +211,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       panels: [{ type: "fixed" }, { type: "opening", openingStyle: "tilt-turn" }, { type: "fixed" }],
     },
     dimensionsDisplay: "2050 mm × 1350 mm",
-    vivaWithInstall: "320 €",
-    vivaWithoutInstall: "240 €",
-    aluplastWithInstall: "360 €",
-    aluplastWithoutInstall: "270 €",
+    prices: { viva: { white: 398, colored: 459 }, aluplast: { white: 438, colored: 565 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
+      ...sillRows(2050),
       netRow("комарник на панти", "window", 631, 1274),
       netRow("ролетен комарник", "roller", 631, 1274),
     ],
@@ -236,13 +231,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       ],
     },
     dimensionsDisplay: "2050 mm × 1350 mm",
-    vivaWithInstall: "370 €",
-    vivaWithoutInstall: "280 €",
-    aluplastWithInstall: "420 €",
-    aluplastWithoutInstall: "330 €",
+    prices: { viva: { white: 460, colored: 539 }, aluplast: { white: 511, colored: 676 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
+      ...sillRows(2050),
       netRow("комарник на панти", "window", 631, 1274),
       netRow("ролетен комарник", "roller", 631, 1274),
     ],
@@ -261,13 +252,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       ],
     },
     dimensionsDisplay: "3300 mm × 1600 mm",
-    vivaWithInstall: "610 €",
-    vivaWithoutInstall: "440 €",
-    aluplastWithInstall: "670 €",
-    aluplastWithoutInstall: "500 €",
+    prices: { viva: { white: 741, colored: 850 }, aluplast: { white: 811, colored: 1039 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "52 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "67 €" },
+      ...sillRows(3300),
       netRow("комарник на панти", "window", 776, 1524),
       netRow("ролетен комарник", "roller", 776, 1524),
     ],
@@ -285,13 +272,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       ],
     },
     dimensionsDisplay: "2800 mm × 1700 mm",
-    vivaWithInstall: "550 €",
-    vivaWithoutInstall: "400 €",
-    aluplastWithInstall: "610 €",
-    aluplastWithoutInstall: "460 €",
+    prices: { viva: { white: 672, colored: 771 }, aluplast: { white: 736, colored: 946 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "44 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "57 €" },
+      ...sillRows(2800),
       netRow("комарник на панти", "window", 881, 1624),
       netRow("ролетен комарник", "roller", 881, 1624),
     ],
@@ -300,15 +283,11 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     id: "l-door-window",
     diagram: PVC_L_DOOR_PAIR_DIAGRAM,
     dimensionsDisplay: PVC_L_DOOR_PAIR_DIMENSIONS_DISPLAY,
-    vivaWithInstall: "390 €",
-    vivaWithoutInstall: "290 €",
-    aluplastWithInstall: "440 €",
-    aluplastWithoutInstall: "330 €",
+    prices: { viva: { white: 482, colored: 562 }, aluplast: { white: 534, colored: 701 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "22 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "28 €" },
-      netRow("комарник на панти", "door", 824, 2174),
-      netRow("комарник плисе", "plisse", 824, 2174),
+      ...sillRows(1350),
+      netRow("комарник на панти", "door", 624, 2174),
+      netRow("комарник плисе", "plisse", 624, 2174),
     ],
   },
   {
@@ -316,13 +295,9 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     diagram: PVC_L_DOOR_TRIPLE_DIAGRAM,
     dimensionsDisplay:
       "Вертикална част (врата): 700×2250 mm. Хоризонтална част (двоен прозорец): 2050×1350 mm. Обща ширина: 2750 mm.",
-    vivaWithInstall: "540 €",
-    vivaWithoutInstall: "400 €",
-    aluplastWithInstall: "600 €",
-    aluplastWithoutInstall: "460 €",
+    prices: { viva: { white: 658, colored: 768 }, aluplast: { white: 729, colored: 960 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "32 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "42 €" },
+      ...sillRows(2050),
       netRow("комарник на панти", "window", 645, 1274),
       netRow("ролетен комарник", "roller", 645, 1274),
     ],
@@ -331,10 +306,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     id: "single-door-700-2000",
     diagram: PVC_FIRST_CARD_LEFT_PANE_ONLY_DIAGRAM,
     dimensionsDisplay: "700 mm × 2000 mm",
-    vivaWithInstall: "210 €",
-    vivaWithoutInstall: "170 €",
-    aluplastWithInstall: "240 €",
-    aluplastWithoutInstall: "190 €",
+    prices: { viva: { white: 266, colored: 317 }, aluplast: { white: 299, colored: 406 } },
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "няма" },
       { label: "външен ал. перваз (козирка) 200 мм", value: "няма" },
@@ -346,34 +318,34 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     id: "square-500-500",
     diagram: PVC_STD_2PANE_1500_1400_DIAGRAM,
     dimensionsDisplay: "500 mm × 500 mm",
-    vivaWithInstall: "130 €",
-    vivaWithoutInstall: "80 €",
-    aluplastWithInstall: "140 €",
-    aluplastWithoutInstall: "90 €",
+    prices: { viva: { white: 155, colored: 173 }, aluplast: { white: 167, colored: 204 } },
     accessories: [
-      { label: "вътрешен PVC перваз 200 мм", value: "8 €" },
-      { label: "външен ал. перваз (козирка) 200 мм", value: "10 €" },
+      ...sillRows(500),
       netRow("комарник на панти", "window", 424, 424),
       netRow("ролетен комарник", "roller", 424, 424),
     ],
   },
 ];
 
+/** Външни PVC врати с брава. `diagramRefTotal` е само за пропорциите на чертежа. */
+export const PVC_DOOR_CARDS: { widthMm: number; heightMm: number; diagramRefTotal: number; prices: PvcBrandPrices }[] = [
+  { widthMm: 700, heightMm: 2000, diagramRefTotal: 1500, prices: { viva: { white: 390, colored: 451 }, aluplast: { white: 478, colored: 600 } } },
+  { widthMm: 800, heightMm: 2000, diagramRefTotal: 1647, prices: { viva: { white: 408, colored: 472 }, aluplast: { white: 500, colored: 627 } } },
+  { widthMm: 900, heightMm: 2000, diagramRefTotal: 1789, prices: { viva: { white: 430, colored: 496 }, aluplast: { white: 525, colored: 657 } } },
+  { widthMm: 1000, heightMm: 2000, diagramRefTotal: 1935, prices: { viva: { white: 453, colored: 521 }, aluplast: { white: 551, colored: 687 } } },
+];
+
 export const PVC_GLAZING_SURCHARGES = [
-  { label: "бяло/Ка 24 мм", value: "+ 5 €/м²" },
-  { label: "4 сезона/бяло 24 мм", value: "+ 7 €/м²" },
-  { label: "4 сезона/бяло/Ка 32 мм", value: "+ 42 €/м²" },
+  { label: "бяло/Ка 24 мм", value: "+ 6 €/м²" },
+  { label: "4 сезона/бяло 24 мм", value: "+ 8 €/м²" },
+  { label: "4 сезона/бяло/Ка 32 мм", value: "+ 47 €/м²" },
 ] as const;
 
-export const PVC_COLOR_SURCHARGES = [
-  { brand: "VIVA PLAST", value: "+25%" },
-  { brand: "ALUPLAST", value: "+30%" },
-] as const;
-
-export const PVC_TWO_WAY_MECHANISM = "20 €";
+/** Една цена за всички крила, както е на lotos98.eu. Калкулаторът смята крилата над 900 мм по-евтино – така е решено. */
+export const PVC_TWO_WAY_MECHANISM = "21 €";
 
 export const PVC_PRICE_INCLUDES =
-  "ДДС, вземане на размери, монтаж, демонтаж на старата дървена дограма, бял PVC профил, стъклопакет Бяло/Бяло – 24 мм, обков Siegenia, отстъпки – 7% + 5% за авансово плащане на цялата сума.";
+  "ДДС, вземане на размери, монтаж, демонтаж на старата дървена дограма, PVC профил (бял или декор), стъклопакет Бяло/Бяло – 24 мм, обков Siegenia, отстъпки – 7% + 5% за авансово плащане на цялата сума.";
 
 export const PVC_NOTES = [
   TRANSPORT.sofia,

@@ -53,6 +53,29 @@ Then open http://localhost:3000.
 
 Other scripts: `npm run build` (production build), `npm start` (serve the build), `npm run lint`, `npm test`.
 
+## Prices
+
+Every price is in euro with VAT, at 100% advance payment. The company updates the price pages of the old site (lotos98.eu) every month and that is where the numbers come from.
+
+| What | Where |
+| --- | --- |
+| PVC windows and doors | `src/content/pvcPricesPageData.ts` |
+| Aluminium doors and sliding systems | `src/content/aluminumPricesPageData.ts` |
+| Calculators, mosquito nets, sills, blinds, glass replacement | `src/content/dogramaPrices.ts` (the price pages read these numbers from here) |
+| Glass price list per m² | `src/content/staklopaketi.ts`, with its own date in `GLASS_LIST_VALID_FROM` |
+| "Valid from" date for everything else | `PRICES_VALID_FROM` in `src/content/site.ts` |
+
+**Monthly update:** change the numbers and `PRICES_VALID_FROM`, then the approved table in `tests/fixtures/approvedPrices.json`, and run `npm test`. It fails if any price on the site differs from the table.
+
+### To be confirmed („за потвърждение“)
+
+Two prices look like typing mistakes on the old site. They are published exactly as they are there, by decision of the owner (26.12.2026), until the company confirms them:
+
+| Product | Price | Why it looks wrong | Calculator |
+| --- | --- | --- | --- |
+| Aluminium door 1000 × 2000, coloured, frosted glass | 313 € | cheaper than the same door at 900 mm (388 €) | 408 € |
+| Sliding, four panels, 3000 × 2000, wood colour, thermo panel | 1174 € | cheaper than frosted glass (1197 €), while in every other size the panel costs more than frosted glass | 1261 € |
+
 ## Contact form
 
 The form on `/kontakti` posts to `src/app/api/kontakti/route.ts`, which sends an email over SMTP with nodemailer. Nothing is stored in a database. Copy `.env.example` to `.env.local` and fill in `SMTP_PASSWORD` to send from your machine.

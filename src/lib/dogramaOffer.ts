@@ -26,6 +26,7 @@ import {
   calcDograma,
   calcExtras,
   calcOfferTotals,
+  finalAmount,
   GLASS_NONE,
   GLASS_PANEL,
   GLASS_PANEL_MIRROR,
@@ -73,7 +74,8 @@ export const newItemId = () => `${Date.now().toString(36)}-${Math.random().toStr
 
 export const priceWindow = (form: WindowForm): DogramaResult | null =>
   calcDograma(DOGRAMA_PRICES, DOGRAMA_FIXES, windowToInput(form));
-export const priceExtras = (form: ExtrasForm): ExtrasResult | null => calcExtras(DOGRAMA_PRICES, extrasToInput(form));
+export const priceExtras = (form: ExtrasForm): ExtrasResult | null => 
+  calcExtras(DOGRAMA_PRICES, DOGRAMA_FIXES, extrasToInput(form));
 export const priceItem = (item: OfferItem) => (item.kind === "window" ? priceWindow(item.form) : priceExtras(item.form));
 
 export const euro = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0")}\u00a0€`;
@@ -84,10 +86,13 @@ const mm = (n: number) => String(Math.round(n));
 
 // ── Транспорт ────────────────────────────────────────────────────────────────
 
+/** Има ли в позицията нещо, което наистина монтираме. */
+const hasInstall = (item: OfferItem) => (item.kind === "window" ? item.form.install : extrasToInput(item.form).install);
+
 /** Безплатно в София е само при дограма с монтаж; щом има монтаж на добавки, доставката е задължителна. */
 export function transportPlaces(items: OfferItem[]): TransportPlace[] {
   if (items.some((i) => i.kind === "window" && i.form.install)) return ["free", "outside"];
-  const extrasInstall = items.length > 0 && items.every((i) => i.kind === "extras") && items.some((i) => i.form.install);
+  const extrasInstall = items.length > 0 && items.every((i) => i.kind === "extras") && items.some(hasInstall);
   return extrasInstall ? ["measure", "delivery", "outside"] : ["none", "measure", "delivery", "outside"];
 }
 /**
@@ -96,7 +101,7 @@ export function transportPlaces(items: OfferItem[]): TransportPlace[] {
  */
 export function minTrips(place: TransportPlace, items: OfferItem[]): number {
   if (place === "delivery") return 1;
-  return place === "outside" && !items.some((i) => i.form.install) ? 1 : 2;
+  return place === "outside" && !items.some(hasInstall) ? 1 : 2;
 }
 export const MAX_TRIPS = 5;
 
@@ -104,7 +109,7 @@ export const MAX_TRIPS = 5;
 export function tripsPurpose(trips: number, items: OfferItem[]): string {
   if (trips === 1) return "само доставка";
   if (trips > 2) return "";
-  return items.some((i) => i.form.install) ? "вземане на размери и монтаж" : "вземане на размери и доставка";
+  return items.some(hasInstall) ? "вземане на размери и монтаж" : "вземане на размери и доставка";
 }
 
 /** По-далеч от SERVICE_RADIUS_KM няма обща цена – клиентът се обажда. */
@@ -127,8 +132,7 @@ export function effectiveTransport(offer: Offer): TransportInput {
 }
 
 /** Цена на един курс или километър, каквато я плаща клиентът при 100% аванс. */
-const { at50, at100 } = DOGRAMA_PRICES.advance;
-const finalPrice = (gross: number) => gross * (1 - at50 / 100) * (1 - at100 / 100);
+const finalPrice = (gross: number) => finalAmount(DOGRAMA_PRICES, gross);
 export const TRANSPORT_FINAL = {
   perKm: `${decimal(finalPrice(DOGRAMA_PRICES.transport.perKm), 2)}\u00a0€/км`,
   delivery: euro(Math.round(finalPrice(DOGRAMA_PRICES.transport.sofiaDelivery))),
@@ -278,9 +282,12 @@ function describeExtras(form: ExtrasForm): Description {
         .filter(Boolean)
         .join(", ")}: ${rowsText(i.glass.rows)}`,
     );
-    if (i.install) lines.push(i.glass.floor > 1 ? `Качване до етаж ${i.glass.floor} без асансьор` : "Първи етаж или с асансьор");
+    if (i.install && !i.notInstalled?.includes("glass")) lines.push(i.glass.floor > 1 ? `Качване до етаж ${i.glass.floor} без асансьор` : "Първи етаж или с асансьор");
   }
   lines.push(`Цвят: ${lower(COLOR_LABELS[i.color])} · ${i.install ? "С монтаж" : "Без монтаж"}`);
+  if (i.install && i.notInstalled?.length) {
+    lines.push(`Без монтаж остават: ${i.notInstalled.map((part) => (part === "glass" ? "стъклопакет" : lower(SILL_LABELS[part]))).join(", ")}`);
+  }
   if (form.notes.trim()) lines.push(`Бележка: ${form.notes.trim()}`);
   const title = names.join(", ");
   return { title: title ? title.charAt(0).toUpperCase() + title.slice(1) : "Добавки", lines };

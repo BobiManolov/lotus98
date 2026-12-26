@@ -1,18 +1,18 @@
-export type DoorPriceEntry = {
-  label: string;
-  withInstall: string;
-  withoutInstall: string;
-};
+/**
+ * Цени на алуминиеви врати и плъзгаща дограма: с ДДС и монтаж, при 100% аванс, както са на lotos98.eu.
+ * От кога са валидни пише в PRICES_VALID_FROM (src/content/site.ts). tests/pagePrices.test.ts пази всяка цена.
+ */
+import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 
-export type SlidingPriceEntry = {
+export type PriceEntry = {
   label: string;
   price: string;
 };
 
 export type SplitPriceCard = {
   size: string;
-  white: DoorPriceEntry[] | SlidingPriceEntry[];
-  color: DoorPriceEntry[] | SlidingPriceEntry[];
+  white: PriceEntry[];
+  color: PriceEntry[];
 };
 
 export const ALUMINUM_PRICES_TITLE = "Алуминиева дограма - Цени";
@@ -67,132 +67,137 @@ export const ALUMINUM_DOOR_PRICE_CARDS: SplitPriceCard[] = [
   {
     size: "700 x 2000",
     white: [
-      { label: "с термопанел", withInstall: "220 €", withoutInstall: "160 €" },
-      { label: "с огледало / термопанел", withInstall: "250 €", withoutInstall: "190 €" },
-      { label: "с огледало / огледало", withInstall: "270 €", withoutInstall: "200 €" },
-      { label: "с матирано стъкло", withInstall: "250 €", withoutInstall: "190 €" },
-      { label: "с Делта 2 стъкло", withInstall: "240 €", withoutInstall: "170 €" },
+      { label: "с термопанел", price: "265 €" },
+      { label: "с огледало / термопанел", price: "301 €" },
+      { label: "с огледало / огледало", price: "319 €" },
+      { label: "с матирано стъкло", price: "296 €" },
+      { label: "с Делта 2 стъкло", price: "281 €" },
     ],
     color: [
-      { label: "с термопанел", withInstall: "280 €", withoutInstall: "230 €" },
-      { label: "с огледало / термопанел", withInstall: "310 €", withoutInstall: "260 €" },
-      { label: "с огледало / огледало", withInstall: "290 €", withoutInstall: "240 €" },
-      { label: "с матирано стъкло", withInstall: "270 €", withoutInstall: "210 €" },
-      { label: "с Делта 2 стъкло", withInstall: "250 €", withoutInstall: "240 €" },
+      { label: "с термопанел", price: "359 €" },
+      { label: "с огледало / термопанел", price: "395 €" },
+      { label: "с огледало / огледало", price: "366 €" },
+      { label: "с матирано стъкло", price: "343 €" },
+      { label: "с Делта 2 стъкло", price: "329 €" },
     ],
   },
   {
     size: "800 x 2000",
     white: [
-      { label: "с термопанел", withInstall: "230 €", withoutInstall: "170 €" },
-      { label: "с огледало / термопанел", withInstall: "270 €", withoutInstall: "200 €" },
-      { label: "с огледало / огледало", withInstall: "290 €", withoutInstall: "220 €" },
-      { label: "с матирано стъкло", withInstall: "270 €", withoutInstall: "200 €" },
-      { label: "с Делта 2 стъкло", withInstall: "250 €", withoutInstall: "180 €" },
+      { label: "с термопанел", price: "277 €" },
+      { label: "с огледало / термопанел", price: "321 €" },
+      { label: "с огледало / огледало", price: "342 €" },
+      { label: "с матирано стъкло", price: "315 €" },
+      { label: "с Делта 2 стъкло", price: "297 €" },
     ],
     color: [
-      { label: "с термопанел", withInstall: "300 €", withoutInstall: "250 €" },
-      { label: "с огледало / термопанел", withInstall: "340 €", withoutInstall: "280 €" },
-      { label: "с огледало / огледало", withInstall: "310 €", withoutInstall: "260 €" },
-      { label: "с матирано стъкло", withInstall: "280 €", withoutInstall: "230 €" },
-      { label: "с Делта 2 стъкло", withInstall: "270 €", withoutInstall: "220 €" },
+      { label: "с термопанел", price: "383 €" },
+      { label: "с огледало / термопанел", price: "427 €" },
+      { label: "с огледало / огледало", price: "391 €" },
+      { label: "с матирано стъкло", price: "364 €" },
+      { label: "с Делта 2 стъкло", price: "346 €" },
     ],
   },
   {
     size: "900 x 2000",
     white: [
-      { label: "с термопанел", withInstall: "250 €", withoutInstall: "180 €" },
-      { label: "с огледало / термопанел", withInstall: "280 €", withoutInstall: "210 €" },
-      { label: "с огледало / огледало", withInstall: "310 €", withoutInstall: "240 €" },
-      { label: "с матирано стъкло", withInstall: "280 €", withoutInstall: "210 €" },
-      { label: "с Делта 2 стъкло", withInstall: "270 €", withoutInstall: "190 €" },
+      { label: "с термопанел", price: "294 €" },
+      { label: "с огледало / термопанел", price: "345 €" },
+      { label: "с огледало / огледало", price: "370 €" },
+      { label: "с матирано стъкло", price: "337 €" },
+      { label: "с Делта 2 стъкло", price: "317 €" },
     ],
     color: [
-      { label: "с термопанел", withInstall: "320 €", withoutInstall: "270 €" },
-      { label: "с огледало / термопанел", withInstall: "370 €", withoutInstall: "310 €" },
-      { label: "с огледало / огледало", withInstall: "330 €", withoutInstall: "280 €" },
-      { label: "с матирано стъкло", withInstall: "300 €", withoutInstall: "250 €" },
-      { label: "с Делта 2 стъкло", withInstall: "290 €", withoutInstall: "230 €" },
+      { label: "с термопанел", price: "411 €" },
+      { label: "с огледало / термопанел", price: "462 €" },
+      { label: "с огледало / огледало", price: "421 €" },
+      { label: "с матирано стъкло", price: "388 €" },
+      { label: "с Делта 2 стъкло", price: "368 €" },
     ],
   },
   {
     size: "1000 x 2000",
     white: [
-      { label: "с термопанел", withInstall: "260 €", withoutInstall: "180 €" },
-      { label: "с огледало / термопанел", withInstall: "300 €", withoutInstall: "220 €" },
-      { label: "с огледало / огледало", withInstall: "340 €", withoutInstall: "250 €" },
-      { label: "с матирано стъкло", withInstall: "300 €", withoutInstall: "220 €" },
-      { label: "с Делта 2 стъкло", withInstall: "280 €", withoutInstall: "200 €" },
+      { label: "с термопанел", price: "310 €" },
+      { label: "с огледало / термопанел", price: "369 €" },
+      { label: "с огледало / огледало", price: "397 €" },
+      { label: "с матирано стъкло", price: "360 €" },
+      { label: "с Делта 2 стъкло", price: "337 €" },
     ],
     color: [
-      { label: "с термопанел", withInstall: "350 €", withoutInstall: "280 €" },
-      { label: "с огледало / термопанел", withInstall: "390 €", withoutInstall: "330 €" },
-      { label: "с огледало / огледало", withInstall: "360 €", withoutInstall: "290 €" },
-      { label: "с матирано стъкло", withInstall: "320 €", withoutInstall: "260 €" },
-      { label: "с Делта 2 стъкло", withInstall: "300 €", withoutInstall: "240 €" },
+      { label: "с термопанел", price: "438 €" },
+      { label: "с огледало / термопанел", price: "497 €" },
+      { label: "с огледало / огледало", price: "450 €" },
+      { label: "с матирано стъкло", price: "313 €" },
+      { label: "с Делта 2 стъкло", price: "389 €" },
     ],
   },
 ];
 
+const { doorTrim, hardware } = DOGRAMA_PRICES;
+const euro = (price: number) => `${Math.round(price)} €`;
+/** Числата са от калкулатора за дограма. */
 export const ALUMINUM_DOORS_EXTRA_PRICING = {
   title: "Перваз и WC патрон",
   rows: [
-    "Цена на перваз (перо) с ширина 28 мм за една врата: бял цвят – 30 €; цветен – 40 €.",
-    "Цена на перваз с ширина 50 мм: бял цвят – 50 €; цветен – 60 €.",
-    "Увеличението на цената за WC патрон е 10 €.",
+    { label: "перваз (перо) 28 мм – бял цвят", value: euro(doorTrim["28"].white) },
+    { label: "перваз (перо) 28 мм – цветен", value: euro(doorTrim["28"].colored) },
+    { label: "перваз 50 мм – бял цвят", value: euro(doorTrim["50"].white) },
+    { label: "перваз 50 мм – цветен", value: euro(doorTrim["50"].colored) },
+    { label: "WC патрон", value: `+ ${euro(hardware.wcCylinder)}` },
   ],
-} as const;
+};
 
 export const SINGLE_SLIDING_PRICE_CARDS: SplitPriceCard[] = [
   {
     size: "700 x 2000",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "210 €" },
-      { label: "с огледало / огледало 18 мм", price: "270 €" },
-      { label: "с делта 2 стъкло", price: "230 €" },
-      { label: "с матирано стъкло", price: "240 €" },
-      { label: "с термопанел", price: "210 €" },
+      { label: "с бяло стъкло 4 мм", price: "290 €" },
+      { label: "с огледало / огледало 18 мм", price: "351 €" },
+      { label: "с Делта 2 стъкло", price: "305 €" },
+      { label: "с матирано стъкло", price: "323 €" },
+      { label: "с термопанел", price: "285 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "220 €" },
-      { label: "с огледало / огледало 18 мм", price: "280 €" },
-      { label: "с делта 2 стъкло", price: "230 €" },
-      { label: "с матирано стъкло", price: "250 €" },
-      { label: "с термопанел", price: "270 €" },
+      { label: "с бяло стъкло 4 мм", price: "306 €" },
+      { label: "с огледало / огледало 18 мм", price: "366 €" },
+      { label: "с Делта 2 стъкло", price: "320 €" },
+      { label: "с матирано стъкло", price: "338 €" },
+      { label: "с термопанел", price: "358 €" },
+    ],
+  },
+  {
+    size: "800 x 2000",
+    white: [
+      { label: "с бяло стъкло 4 мм", price: "312 €" },
+      { label: "с огледало / огледало 18 мм", price: "383 €" },
+      { label: "с Делта 2 стъкло", price: "329 €" },
+      { label: "с матирано стъкло", price: "350 €" },
+      { label: "с термопанел", price: "305 €" },
+    ],
+    color: [
+      { label: "с бяло стъкло 4 мм", price: "328 €" },
+      { label: "с огледало / огледало 18 мм", price: "399 €" },
+      { label: "с Делта 2 стъкло", price: "345 €" },
+      { label: "с матирано стъкло", price: "366 €" },
+      { label: "с термопанел", price: "389 €" },
     ],
   },
   {
     size: "1000 x 2000",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "260 €" },
-      { label: "с огледало / огледало 18 мм", price: "340 €" },
-      { label: "с делта 2 стъкло", price: "280 €" },
-      { label: "с матирано стъкло", price: "300 €" },
-      { label: "с термопанел", price: "250 €" },
+      { label: "с бяло стъкло 4 мм", price: "354 €" },
+      { label: "с огледало / огледало 18 мм", price: "446 €" },
+      { label: "с Делта 2 стъкло", price: "376 €" },
+      { label: "с матирано стъкло", price: "404 €" },
+      { label: "с термопанел", price: "345 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "270 €" },
-      { label: "с огледало / огледало 18 мм", price: "350 €" },
-      { label: "с делта 2 стъкло", price: "290 €" },
-      { label: "с матирано стъкло", price: "310 €" },
-      { label: "с термопанел", price: "340 €" },
-    ],
-  },
-  {
-    size: "1000 x 2200",
-    white: [
-      { label: "с бяло стъкло 4 мм", price: "280 €" },
-      { label: "с огледало / огледало 18 мм", price: "370 €" },
-      { label: "с делта 2 стъкло", price: "300 €" },
-      { label: "с матирано стъкло", price: "330 €" },
-      { label: "с термопанел", price: "270 €" },
-    ],
-    color: [
-      { label: "с бяло стъкло 4 мм", price: "290 €" },
-      { label: "с огледало / огледало 18 мм", price: "380 €" },
-      { label: "с делта 2 стъкло", price: "310 €" },
-      { label: "с матирано стъкло", price: "340 €" },
-      { label: "с термопанел", price: "370 €" },
+      { label: "с бяло стъкло 4 мм", price: "372 €" },
+      { label: "с огледало / огледало 18 мм", price: "464 €" },
+      { label: "с Делта 2 стъкло", price: "394 €" },
+      { label: "с матирано стъкло", price: "421 €" },
+      { label: "с термопанел", price: "450 €" },
     ],
   },
 ];
@@ -201,44 +206,44 @@ export const DOUBLE_SLIDING_PRICE_CARDS: SplitPriceCard[] = [
   {
     size: "2000 x 1350",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "370 €" },
-      { label: "с бяло / бяло 18 мм", price: "410 €" },
-      { label: "с 4 сезона / бяло 18 мм", price: "420 €" },
+      { label: "с бяло стъкло 4 мм", price: "474 €" },
+      { label: "с бяло / бяло 18 мм", price: "521 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "541 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "400 €" },
-      { label: "с бяло / бяло 18 мм", price: "450 €" },
-      { label: "с 4 сезона / бяло 18 мм", price: "470 €" },
+      { label: "с бяло стъкло 4 мм", price: "509 €" },
+      { label: "с бяло / бяло 18 мм", price: "556 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "577 €" },
     ],
   },
   {
     size: "2000 x 1500",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "390 €" },
-      { label: "с бяло / бяло 18 мм", price: "440 €" },
-      { label: "с 4 сезона / бяло 18 мм", price: "460 €" },
+      { label: "с бяло стъкло 4 мм", price: "508 €" },
+      { label: "с бяло / бяло 18 мм", price: "561 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "584 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "430 €" },
-      { label: "с бяло / бяло 18 мм", price: "480 €" },
-      { label: "с 4 сезона / бяло 18 мм", price: "510 €" },
+      { label: "с бяло стъкло 4 мм", price: "545 €" },
+      { label: "с бяло / бяло 18 мм", price: "598 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "621 €" },
     ],
   },
   {
-    size: "2000 x 2000",
+    size: "2000 x 2200",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "480 €" },
-      { label: "с бяло / бяло 18 мм", price: "540 €" },
-      { label: "с 4 сезона / бяло 18 мм", price: "570 €" },
-      { label: "с матирано стъкло 4 мм", price: "560 €" },
-      { label: "с термопанел", price: "470 €" },
+      { label: "с бяло стъкло 4 мм", price: "666 €" },
+      { label: "с бяло / бяло 18 мм", price: "749 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "785 €" },
+      { label: "с матирано стъкло 4 мм", price: "766 €" },
+      { label: "с термопанел", price: "648 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "530 €" },
-      { label: "с бяло / бяло 18 мм", price: "590 €" },
-      { label: "с 4 сезона / бяло 18 мм", price: "630 €" },
-      { label: "с матирано стъкло 4 мм", price: "610 €" },
-      { label: "с термопанел", price: "670 €" },
+      { label: "с бяло стъкло 4 мм", price: "712 €" },
+      { label: "с бяло / бяло 18 мм", price: "795 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "831 €" },
+      { label: "с матирано стъкло 4 мм", price: "812 €" },
+      { label: "с термопанел", price: "871 €" },
     ],
   },
 ];
@@ -247,44 +252,44 @@ export const FOUR_PANEL_SLIDING_PRICE_CARDS: SplitPriceCard[] = [
   {
     size: "3000 x 1500",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "660 €" },
-      { label: "с бяло/бяло 18 мм", price: "740 €" },
-      { label: "с 4 сезона/бяло 18 мм", price: "770 €" },
+      { label: "с бяло стъкло 4 мм", price: "816 €" },
+      { label: "с бяло / бяло 18 мм", price: "892 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "927 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "690 €" },
-      { label: "с бяло/бяло 18 мм", price: "770 €" },
-      { label: "с 4 сезона/бяло 18 мм", price: "810 €" },
+      { label: "с бяло стъкло 4 мм", price: "875 €" },
+      { label: "с бяло / бяло 18 мм", price: "952 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "986 €" },
     ],
   },
   {
     size: "3000 x 1800",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "750 €" },
-      { label: "с бяло/бяло 18 мм", price: "840 €" },
-      { label: "с 4 сезона/бяло 18 мм", price: "880 €" },
+      { label: "с бяло стъкло 4 мм", price: "924 €" },
+      { label: "с бяло / бяло 18 мм", price: "1019 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "1061 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "790 €" },
-      { label: "с бяло/бяло 18 мм", price: "880 €" },
-      { label: "с 4 сезона/бяло 18 мм", price: "920 €" },
+      { label: "с бяло стъкло 4 мм", price: "991 €" },
+      { label: "с бяло / бяло 18 мм", price: "1086 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "1128 €" },
     ],
   },
   {
     size: "3000 x 2000",
     white: [
-      { label: "с бяло стъкло 4 мм", price: "800 €" },
-      { label: "с бяло/бяло 18 мм", price: "910 €" },
-      { label: "с 4 сезона/бяло 18 мм", price: "950 €" },
-      { label: "с матирано стъкло 4 мм", price: "930 €" },
-      { label: "с термопанел", price: "780 €" },
+      { label: "с бяло стъкло 4 мм", price: "996 €" },
+      { label: "с бяло / бяло 18 мм", price: "1104 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "1151 €" },
+      { label: "с матирано стъкло 4 мм", price: "1126 €" },
+      { label: "с термопанел", price: "973 €" },
     ],
     color: [
-      { label: "с бяло стъкло 4 мм", price: "850 €" },
-      { label: "с бяло/бяло 18 мм", price: "950 €" },
-      { label: "с 4 сезона/бяло 18 мм", price: "1000 €" },
-      { label: "с матирано стъкло 4 мм", price: "970 €" },
-      { label: "с термопанел", price: "1060 €" },
+      { label: "с бяло стъкло 4 мм", price: "1067 €" },
+      { label: "с бяло / бяло 18 мм", price: "1175 €" },
+      { label: "с 4 сезона / бяло 18 мм", price: "1222 €" },
+      { label: "с матирано стъкло 4 мм", price: "1197 €" },
+      { label: "с термопанел", price: "1174 €" },
     ],
   },
 ];

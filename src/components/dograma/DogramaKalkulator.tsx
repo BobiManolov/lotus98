@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { ADVANCE_HINT, DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
+import { PRICES_VALID_FROM } from "@/content/site";
 import { useIsHydrated } from "@/components/useConsent";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
 import {
@@ -228,7 +229,7 @@ function Calculator({ saved }: { saved: boolean }) {
     setOfferMessage("");
     if (editingId) finishEdit();
     else if (isWindow) setWindowForm(nextWindow(windowForm));
-    else setExtrasForm({ ...emptyExtras(), color: extrasForm.color, install: extrasForm.install });
+    else setExtrasForm({ ...emptyExtras(), color: extrasForm.color, install: extrasForm.install, ourFrames: extrasForm.ourFrames });
   }
 
   /** Връща формата, каквато беше преди „Редактирай“. */
@@ -485,7 +486,7 @@ function Calculator({ saved }: { saved: boolean }) {
                 ) : null}
                 <p className="mt-3 text-sm leading-snug text-slate-600">{ADVANCE_HINT}</p>
                 <p className="mt-2 text-sm leading-snug text-slate-600">
-                  {DOGRAMA_DISCLAIMER} Цени от {DOGRAMA_PRICES.updated}
+                  {DOGRAMA_DISCLAIMER} Валидни от {PRICES_VALID_FROM}
                 </p>
               </div>
             </aside>

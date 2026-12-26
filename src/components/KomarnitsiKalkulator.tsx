@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ADVANCE_HINT } from "@/content/dogramaTexts";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
 import type { NetType } from "@/content/dogramaPrices";
-import { CONTACTS, LEAD_TIME, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
+import { CONTACTS, LEAD_TIME, PRICES_VALID_FROM, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
 import type { Issue } from "@/lib/dogramaForm";
 import { euro } from "@/lib/dogramaOffer";
 import { at50, NET_EXTRAS, netLine } from "@/lib/netPricing";
@@ -351,7 +351,7 @@ export function KomarnitsiKalkulator() {
 <table style="width:100%;border-collapse:collapse;border-bottom:2px solid #143e4a;padding-bottom:14px;margin-bottom:20px;">
   <tr>
     <td style="vertical-align:top;padding-bottom:14px;"><div style="font-size:22px;font-weight:700;color:#143e4a;letter-spacing:0.05em;margin-bottom:5px;">${SITE.name}</div><div style="font-size:11px;color:#555;line-height:1.7;">${CONTACTS.officeLozenets.addressLines.join(", ")} (${CONTACTS.officeLozenets.hoursShort})<br>${CONTACTS.production.addressLines.join(", ")} (${CONTACTS.production.hoursShort})<br>GSM: ${CONTACTS.officeLozenets.phones[0]} · ${CONTACTS.production.phones[0]}<br>${CONTACTS.officeLozenets.email}</div></td>
-    <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ценова оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС, при 100% аванс · Валидни от ${NET_EXTRAS.pricesFrom}</div></td>
+    <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ценова оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС, при 100% аванс · Валидни от ${PRICES_VALID_FROM}</div></td>
   </tr>
 </table>
 <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:0 0 8px;">Комарници</p>
@@ -418,7 +418,7 @@ ${servicesSection}
         </div>
         <p className="mt-1 text-sm text-slate-600">
           Цените са с ДДС и са <strong className="font-semibold text-slate-900">при 100% аванс</strong>. Цената при 50%
-          аванс е показана до тях. Валидни от {NET_EXTRAS.pricesFrom}
+          аванс е показана до тях. Валидни от {PRICES_VALID_FROM}
         </p>
         <p className="mt-1 text-sm text-slate-600">{ADVANCE_HINT}</p>
 

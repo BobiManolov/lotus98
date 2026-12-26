@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { DOGRAMA_FIXES } from "@/content/dogramaFixes";
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
 import { PVC_PRICING_CARDS } from "@/content/pvcPricesPageData";
 import { calcExtras, type ExtrasInput } from "@/lib/dogramaCalc";
@@ -29,7 +30,7 @@ function inDogramaCalculator(c: NetChoice, count: number, install: boolean) {
     blinds: null,
     glass: null,
   };
-  const r = calcExtras(DOGRAMA_PRICES, input);
+  const r = calcExtras(DOGRAMA_PRICES, DOGRAMA_FIXES, input);
   return r && { price100: r.price100, price50: r.price50 };
 }
 
@@ -106,7 +107,7 @@ test("картите в „PVC дограма“ показват колкото
     ["std-4pane-center-3300-1600", 3300, 1600, ["fixed", "open", "open", "fixed"], "roller", "ролетен комарник"],
     ["wide-three-2800-1700", 2800, 1700, ["open", "fixed", "open"], "roller", "ролетен комарник"],
     ["single-door-700-2000", 700, 2000, ["open"], "door", "комарник на панти"],
-    ["l-door-window", 900, 2250, ["open"], "plisse", "комарник плисе"],
+    ["l-door-window", 700, 2250, ["open"], "plisse", "комарник плисе"],
     ["square-500-500", 500, 500, ["open"], "window", "комарник на панти"],
   ];
   for (const [id, w, h, panes, type, label] of cases) {

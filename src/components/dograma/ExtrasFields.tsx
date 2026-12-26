@@ -2,6 +2,7 @@
 
 import { DOGRAMA_PRICES, type DogramaColor, type NetType } from "@/content/dogramaPrices";
 import { ADAPTER_LABELS, COLOR_LABELS, floorLabel, NET_LABELS, SILL_LABELS } from "@/content/dogramaTexts";
+import { INSTALL_LIMITS } from "@/content/site";
 import type { ExtraAdapterType } from "@/lib/dogramaCalc";
 import {
   emptyRow,
@@ -64,8 +65,10 @@ export function ExtrasFields({
                 issue={issues[`sills.${key}`]}
                 disabled={!form.sills[key].id}
               />
+              {form.install && form.sills[key].id && SILL_LIMITS[key] ? <LimitNote>{SILL_LIMITS[key]}</LimitNote> : null}
             </div>
           ))}
+          {form.install && form.sills.external.id ? <OurFrames form={form} limit={INSTALL_LIMITS.sills} set={set} /> : null}
         </Check>
         <Check
           checked={form.blindsOn}
@@ -105,12 +108,13 @@ export function ExtrasFields({
             onChange={(rows) => set({ glass: { ...form.glass, rows } })}
             hint="Стъкло под 0,5 м² се смята като 0,5 м²."
           />
-          {form.install ? (
+          {form.install ? <OurFrames form={form} limit={INSTALL_LIMITS.glass} set={set} /> : null}
+          {form.install && form.ourFrames ? (
             <SelectField
               label="На кой етаж е обектът?"
               value={form.glass.floor}
               onChange={(floor) => set({ glass: { ...form.glass, floor } })}
-              hint="Качването без асансьор се заплаща за всеки етаж над първия."
+              hint="Качването без асансьор се заплаща на м² за всеки етаж: до 4-ти етаж са 4 етажа."
             >
               <option value="1">Първи етаж или има асансьор</option>
               {Array.from({ length: MAX_FLOOR - 1 }, (_, i) => (
@@ -178,6 +182,30 @@ export function ExtrasFields({
         />
       </Step>
     </div>
+  );
+}
+
+/** Какво не се монтира върху вече монтирана дограма, чиято и да е тя. */
+const SILL_LIMITS: Partial<Record<SillKey, string>> = {
+  internal: `${INSTALL_LIMITS.internalSill} Цената му е без монтаж.`,
+  canopy: `${INSTALL_LIMITS.canopy} Цената ѝ е без монтаж.`,
+};
+
+function LimitNote({ children }: { children: string }) {
+  return <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm leading-snug text-amber-900 sm:col-span-2">{children}</p>;
+}
+
+/** Стъкла и външни первази монтираме само на дограма, монтирана от нас – затова питаме. */
+function OurFrames({ form, limit, set }: { form: ExtrasForm; limit: string; set: (patch: Partial<ExtrasForm>) => void }) {
+  return (
+    <>
+      <Check
+        checked={form.ourFrames}
+        onChange={(ourFrames) => set({ ourFrames })}
+        title="Дограмата е монтирана от Лотос 98"
+      />
+      {form.ourFrames ? null : <LimitNote>{`${limit} Затова цената е без монтаж.`}</LimitNote>}
+    </>
   );
 }
 

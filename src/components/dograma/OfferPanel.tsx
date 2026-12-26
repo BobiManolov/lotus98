@@ -206,12 +206,7 @@ export function OfferPanel({
           </div>
           <p className="mt-3 text-sm leading-snug text-slate-600">
             {transport.place === "outside" ? (
-              <>
-                <strong className="font-semibold text-slate-800">
-                  Смятат се поне 2 курса, по около {TRANSPORT_FINAL.perKm} за всеки (при 100% аванс).
-                </strong>{" "}
-                Например 30 км са 30 × 2 = 60 км за плащане. Разстоянието се мери от метростанция Сердика в едната посока.
-              </>
+              `${TRANSPORT.outside} Цената е при 100% аванс.`
             ) : transport.place === "free" ? (
               "Доставката в София е безплатна при поръчка на дограма с монтаж."
             ) : (

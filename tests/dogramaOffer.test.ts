@@ -4,7 +4,20 @@ import { test } from "node:test";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { floorLabel } from "@/content/dogramaTexts";
 import { emptyExtras, emptyWindow, type WindowForm } from "@/lib/dogramaForm";
-import { buildOfferDoc, effectiveTransport, emptyOffer, euro, MAX_KM, needsKilometers, offerToText, type Offer, type OfferItem } from "@/lib/dogramaOffer";
+import { TRANSPORT } from "@/content/site";
+import {
+  buildOfferDoc,
+  effectiveTransport,
+  emptyOffer,
+  euro,
+  MAX_KM,
+  minTrips,
+  needsKilometers,
+  offerToText,
+  TRANSPORT_FINAL,
+  type Offer,
+  type OfferItem,
+} from "@/lib/dogramaOffer";
 import { definition } from "@/lib/dogramaOfferPdf";
 import { emptyState, loadState, OFFER_STORAGE_KEY, readSaved, saveState } from "@/lib/dogramaStorage";
 
@@ -41,6 +54,14 @@ test("процентите на двете стъкла и километрит�
   const doc = buildOfferDoc(offer([item("1", { twoGlasses: true, glassPercent: "64.1" })], { place: "outside", city: "Перник", km: "30,5" }), NOW);
   assert.ok(doc.items[0].lines.some((l) => l.includes("(64,1%)") && l.includes("(35,9%)")), doc.items[0].lines.join("\n"));
   assert.equal(doc.transport.label, "Транспорт извън София, Перник: 30,5 км × 2 курса");
+});
+
+test("текстът за транспорта извън София казва същото, което смята калкулаторът", () => {
+  const doc = buildOfferDoc(offer([item("1")], { place: "outside", km: "30", trips: "1" }), NOW);
+  assert.match(doc.transport.label, /30 км × 2 курса$/, "най-малко 2 курса");
+  const price = TRANSPORT_FINAL.perKm.replace(/\u00a0/g, " ");
+  assert.ok(TRANSPORT.outside.includes(`${price} за един курс и се смятат поне ${minTrips("outside")} курса`), TRANSPORT.outside);
+  assert.ok(TRANSPORT.outside.includes(`30 км × 2 курса × 0,70 € = ${doc.transport.value.replace(/\u00a0/g, " ")}`), doc.transport.value);
 });
 
 test("невъзможни километри не влизат в сумата", () => {

@@ -5,7 +5,7 @@
  *
  * Всеки адрес тук влиза и в sitemap.xml, затова нова страница се добавя и тук.
  */
-import { VISIT } from "@/content/site";
+import { VISIT, WARRANTY } from "@/content/site";
 
 /**
  * Картинката при споделяне – файлът е src/app/opengraph-image.png.
@@ -78,6 +78,11 @@ export const PAGE_SEO = {
     title: "Услуги – оглед, изработка, монтаж и гаранция",
     description:
       "Как протича поръчката: оферта, оглед, договор и плащане, изработка, доставка, монтаж и гаранция. Вижте и какво не извършваме.",
+  },
+  "/dopalnitelna-garantsiya": {
+    title: `Допълнителна гаранция от ${WARRANTY.extra.period}`,
+    description:
+      `Попълнете формуляра за оценка ${WARRANTY.extra.deadline} и получавате допълнителна гаранция от ${WARRANTY.extra.period} от Лотос 98.`,
   },
   "/galeriya": {
     title: "Проекти",

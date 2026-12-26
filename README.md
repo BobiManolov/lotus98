@@ -76,6 +76,18 @@ Two prices look like typing mistakes on the old site. They are published exactly
 | Aluminium door 1000 × 2000, coloured, frosted glass | 313 € | cheaper than the same door at 900 mm (388 €) | 408 € |
 | Sliding, four panels, 3000 × 2000, wood colour, thermo panel | 1174 € | cheaper than frosted glass (1197 €), while in every other size the panel costs more than frosted glass | 1261 € |
 
+## Redirects from the old site
+
+The old lotos98.eu addresses are redirected in `src/content/redirects.ts` (used by `next.config.ts`). The gallery address is the single constant `GALLERY_PATH` there. `scripts/check-redirects.mjs` checks every old address, including query parameters such as `gclid`:
+
+```bash
+npm run build && npm start
+npm run check:redirects
+npm run check:redirects -- https://lotus98.vercel.app
+```
+
+New addresses from Search Console go in both files.
+
 ## Contact form
 
 The form on `/kontakti` posts to `src/app/api/kontakti/route.ts`, which sends an email over SMTP with nodemailer. Nothing is stored in a database. Copy `.env.example` to `.env.local` and fill in `SMTP_PASSWORD` to send from your machine.

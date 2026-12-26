@@ -1,13 +1,9 @@
 import type { NextConfig } from "next";
+import { REDIRECTS } from "./src/content/redirects";
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return [
-      { source: "/tseni", destination: "/prices", permanent: true },
-      { source: "/spetsialni-oferti", destination: "/prices", permanent: true },
-      { source: "/prices/komarnitsi", destination: "/prices/komarnici", permanent: true },
-      { source: "/prices/komarnici-kalkulator", destination: "/prices/komarnici", permanent: true },
-    ];
+    return REDIRECTS;
   },
   async headers() {
     return [

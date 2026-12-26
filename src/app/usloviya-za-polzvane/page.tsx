@@ -109,7 +109,10 @@ export default function TermsOfUsePage() {
       </LegalParagraph>
 
       <LegalSubheading>5.3 Търговска гаранция от Лотос 98</LegalSubheading>
-      <LegalParagraph>{WARRANTY.commercial}</LegalParagraph>
+      <LegalParagraph>
+        {WARRANTY.commercial} Анкетната карта и какво да направите ще намерите в страница{" "}
+        <LegalLink href={WARRANTY.extra.href}>„Допълнителна гаранция“</LegalLink>.
+      </LegalParagraph>
       <LegalParagraph>
         Тази гаранция е отделна от законовата и не намалява правата Ви по закон (чл. 39 и 40). Можете
         да подадете рекламация по закона и когато търговската гаранция е изтекла, стига да не са минали

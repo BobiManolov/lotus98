@@ -140,12 +140,20 @@ export default function ServicesPage() {
                 Гаранция и Вашите права
               </SectionHeading>
               <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">{WARRANTY.full}</p>
-              <Link
-                href={LEGAL_GUARANTEE.href}
-                className="mt-4 inline-block text-sm font-semibold text-accent-dark underline hover:text-brand-800 sm:text-base"
-              >
-                Как се подава рекламация
-              </Link>
+              <div className="mt-4 flex flex-col items-start gap-3">
+                <Link
+                  href={WARRANTY.extra.href}
+                  className="text-sm font-semibold text-accent-dark underline hover:text-brand-800 sm:text-base"
+                >
+                  Как да получите допълнителна гаранция
+                </Link>
+                <Link
+                  href={LEGAL_GUARANTEE.href}
+                  className="text-sm font-semibold text-accent-dark underline hover:text-brand-800 sm:text-base"
+                >
+                  Как се подава рекламация
+                </Link>
+              </div>
             </div>
             <EuGuaranteeNotice />
           </div>

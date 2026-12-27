@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { RelatedArticles } from "@/components/RelatedArticles";
-import { VISIT } from "@/content/site";
+import { INQUIRY_PATH, VISIT } from "@/content/site";
 import { ARTICLES, getArticleBySlug, type ArticleBlock } from "@/data/articles";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
@@ -171,7 +171,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     Свържете се с нас за консултация. {VISIT.free}
                   </p>
                   <Link
-                    href="/kontakti"
+                    href={INQUIRY_PATH}
                     className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
                   >
                     Запитване за оферта

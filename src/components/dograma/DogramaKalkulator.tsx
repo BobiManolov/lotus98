@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { ADVANCE_HINT, DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
-import { PRICES_VALID_FROM } from "@/content/site";
+import { INQUIRY_PATH, PRICES_VALID_FROM } from "@/content/site";
 import { useIsHydrated } from "@/components/useConsent";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
 import {
@@ -364,7 +364,7 @@ function Calculator({ saved }: { saved: boolean }) {
       phone: isEmail ? "" : contact.trim(),
       message,
     });
-    if (ok) router.push("/kontakti#zapitvane");
+    if (ok) router.push(INQUIRY_PATH);
     else setOfferMessage("Браузърът не позволи прехвърляне. Използвайте „Копирай“ и поставете офертата в „Контакти“.");
   }
 

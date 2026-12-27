@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AboutSectionNav } from "@/components/AboutSectionNav";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcCalculatorPlaceholder } from "@/components/prices/PvcCalculatorPlaceholder";
@@ -17,7 +18,7 @@ import {
 } from "@/content/pvcPricesPageData";
 import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { PRICES_VALID_NOTE } from "@/content/site";
+import { PRICES_VALID_NOTE, PVC_CALCULATOR_PATH } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["pvc-dograma"];
@@ -26,14 +27,22 @@ const HERO_SUBTITLE =
   "Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, конфигурация, цвят, стъклопакет и монтаж. " +
   PRICES_VALID_NOTE;
 
+const SUBNAV = [
+  { href: "#prozortsi", label: "Прозорци" },
+  { href: "#vrati", label: "Врати" },
+  { href: "#tsvetove", label: "Цветове" },
+  { href: "#usloviya", label: "Условия" },
+] as const;
+
 export const metadata = staticPageMetadata("/prices/pvc-dograma");
 
 export default function PvcPricesPage() {
   return (
     <>
       <InnerPageHero title="PVC дограма – Цени" subtitle={HERO_SUBTITLE} imageSrc={HERO_IMAGE} />
+      <AboutSectionNav items={SUBNAV} action={{ href: PVC_CALCULATOR_PATH, label: "Калкулатор" }} />
 
-      <section id="prozortsi" className="scroll-mt-24 border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
+      <section id="prozortsi" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Външни PVC прозорци
@@ -46,7 +55,7 @@ export default function PvcPricesPage() {
         </div>
       </section>
 
-      <section id="vrati" className="scroll-mt-24 border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="vrati" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Външни PVC врати
@@ -82,7 +91,7 @@ export default function PvcPricesPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
+      <section id="tsvetove" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:items-center lg:gap-8">
             <div className="lg:self-start">
@@ -110,7 +119,7 @@ export default function PvcPricesPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Допълнителни условия, оскъпявания и информация

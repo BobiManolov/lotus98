@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type AboutSectionNavItem = { readonly href: string; readonly label: string };
@@ -7,7 +8,13 @@ export type AboutSectionNavItem = { readonly href: string; readonly label: strin
 const pillBase =
   "inline-flex rounded-full border font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
-export function AboutSectionNav({ items }: { items: readonly AboutSectionNavItem[] }) {
+type Props = {
+  items: readonly AboutSectionNavItem[];
+  /** Бутон към друга страница, накрая на реда. С бял фон, за да не прилича на избраната част. */
+  action?: { readonly href: string; readonly label: string };
+};
+
+export function AboutSectionNav({ items, action }: Props) {
   const navRef = useRef<HTMLElement>(null);
   const ids = useMemo(() => items.map((i) => i.href.replace(/^#/, "")), [items]);
   const [activeId, setActiveId] = useState<string | null>(() => ids[0] ?? null);
@@ -48,7 +55,7 @@ export function AboutSectionNav({ items }: { items: readonly AboutSectionNavItem
       aria-label="Секции на страницата"
     >
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-3.5">
-        <ul className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
+        <ul className="flex flex-wrap justify-center gap-2.5 max-[389px]:gap-2 sm:gap-3">
           {items.map((item) => {
             const id = item.href.replace(/^#/, "");
             const active = activeId === id;
@@ -59,12 +66,10 @@ export function AboutSectionNav({ items }: { items: readonly AboutSectionNavItem
                   href={item.href}
                   className={[
                     pillBase,
-                    "px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm",
-                    "border-slate-200/65 bg-white/90 text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.06)]",
-                    "motion-safe:hover:scale-[1.03] motion-reduce:hover:scale-100 hover:border-slate-200/45 hover:bg-slate-100 hover:text-accent-dark motion-safe:active:scale-[0.99]",
+                    "px-4 py-2 text-xs max-[389px]:px-3 sm:px-5 sm:py-2.5 sm:text-sm",
                     active
-                      ? "border-accent/35 bg-accent/[0.11] text-accent-dark shadow-[0_2px_8px_-2px_rgba(14,162,201,0.22)] motion-safe:hover:scale-100 hover:border-accent/40 hover:bg-accent/[0.14] hover:text-accent-dark"
-                      : "",
+                      ? "border-brand-800 bg-brand-800 text-white shadow-[0_2px_8px_-2px_rgba(30,85,102,0.4)] hover:bg-brand-700"
+                      : "border-slate-200/65 bg-white/90 text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.06)] motion-safe:hover:scale-[1.03] motion-reduce:hover:scale-100 hover:border-slate-200/45 hover:bg-slate-100 hover:text-accent-dark motion-safe:active:scale-[0.99]",
                   ].join(" ")}
                 >
                   {item.label}
@@ -72,6 +77,16 @@ export function AboutSectionNav({ items }: { items: readonly AboutSectionNavItem
               </li>
             );
           })}
+          {action ? (
+            <li>
+              <Link
+                href={action.href}
+                className={`${pillBase} border-brand-800 bg-white px-4 py-2 text-xs max-[389px]:px-3 text-brand-800 hover:bg-slate-100 sm:px-5 sm:py-2.5 sm:text-sm`}
+              >
+                {action.label}
+              </Link>
+            </li>
+          ) : null}
         </ul>
       </div>
     </nav>

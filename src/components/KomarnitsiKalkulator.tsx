@@ -631,15 +631,15 @@ ${servicesSection}
               </h3>
               <div className="space-y-0 divide-y divide-slate-100">
                 {/* Montage */}
-                <div className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-3 first:pt-0">
+                  <div className="min-w-0">
                     <p className="text-sm text-slate-800">Монтаж</p>
                     <p className="text-xs text-slate-500">
                       {basket.length > 0 ? `${totals.pieces} × ${NET_EXTRAS.install} € = ${euro(totals.pieces * NET_EXTRAS.install)}` : `+${NET_EXTRAS.install} € за всеки комарник`}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm tabular-nums text-slate-500">
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="whitespace-nowrap text-sm tabular-nums text-slate-500">
                       {services.montage && basket.length > 0 ? euro(totals.montage) : "—"}
                     </span>
                     <Toggle
@@ -650,18 +650,18 @@ ${servicesSection}
                   </div>
                 </div>
                 {/* Delivery */}
-                <div className="flex flex-wrap items-center justify-between gap-2 py-3">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-3">
+                  <div className="min-w-0">
                     <p className="text-sm text-slate-800">Доставка в гр. София</p>
                     <p className="text-xs text-slate-500">+{SOFIA_DELIVERY_EUR} € еднократно</p>
-                  </div>
-                  <div className="flex items-center gap-2">
                     {services.montage && (
-                      <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[13px] font-medium text-accent-dark">
+                      <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-[13px] font-medium text-accent-dark">
                         задължителна
                       </span>
                     )}
-                    <span className="text-sm tabular-nums text-slate-500">
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="whitespace-nowrap text-sm tabular-nums text-slate-500">
                       {delivery ? `${SOFIA_DELIVERY_EUR} €` : "—"}
                     </span>
                     <Toggle
@@ -673,13 +673,13 @@ ${servicesSection}
                   </div>
                 </div>
                 {/* Measurement */}
-                <div className="flex flex-wrap items-center justify-between gap-2 py-3 last:pb-0">
-                  <div>
+                <div className="flex items-center justify-between gap-3 py-3 last:pb-0">
+                  <div className="min-w-0">
                     <p className="text-sm text-slate-800">Вземане на размери и консултация</p>
                     <p className="text-xs text-slate-500">+{VISIT_FEE_EUR} € еднократно · гр. София</p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm tabular-nums text-slate-500">
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="whitespace-nowrap text-sm tabular-nums text-slate-500">
                       {services.measurement ? `${VISIT_FEE_EUR} €` : "—"}
                     </span>
                     <Toggle

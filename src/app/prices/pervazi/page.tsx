@@ -86,7 +86,7 @@ export default function PervaziKozirkiPricesPage() {
   return (
     <>
       <InnerPageHero
-        title="Первази и козирки — Цени"
+        title="Первази и козирки – Цени"
         subtitle={`Ориентировъчни стандартни цени за София. Крайната оферта зависи от ширина, материал и монтаж. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
@@ -131,7 +131,7 @@ export default function PervaziKozirkiPricesPage() {
                   <p className="mt-3 text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете с нас при запитване.
                   </p>
-                  <p className="mt-4 text-[15px] font-bold uppercase tracking-wide text-red-600">
+                  <p className="mt-4 text-sm font-semibold leading-relaxed text-red-800">
                     {INSTALL_LIMITS.internalSill}
                   </p>
                 </div>
@@ -213,7 +213,7 @@ export default function PervaziKozirkiPricesPage() {
                   <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Алуминиеви козирки с ширини <span className="font-semibold text-slate-900">100, 150, 200 и 250 мм.</span> Подходящи за тераси или когато прозорецът е монтиран във външната страна на стената. Най-добре е да се поръчат заедно с дограмата.
                   </p>
-                  <p className="mt-4 text-[15px] font-bold uppercase tracking-wide text-red-600">
+                  <p className="mt-4 text-sm font-semibold leading-relaxed text-red-800">
                     {INSTALL_LIMITS.canopy}
                   </p>
                 </div>
@@ -279,7 +279,7 @@ export default function PervaziKozirkiPricesPage() {
                 </svg>
               </span>
               <div>
-                <p className="text-sm font-bold uppercase tracking-wide text-red-700">
+                <p className="text-sm font-semibold leading-relaxed text-red-800 sm:text-base">
                   {INSTALL_LIMITS.sills}
                 </p>
               </div>

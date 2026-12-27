@@ -24,7 +24,7 @@ export default function ShtoriPricesPage() {
   return (
     <>
       <InnerPageHero
-        title="Вътрешни щори — Цени"
+        title="Вътрешни щори – Цени"
         subtitle={`Ориентировъчни цени за вътрешни хоризонтални щори за PVC и алуминиева дограма. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />

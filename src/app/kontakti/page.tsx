@@ -2,6 +2,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { MapEmbed } from "@/components/MapEmbed";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ViberIcon } from "@/components/ViberIcon";
 import { CONTACTS, RESPONSE_TIME } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -45,7 +46,7 @@ export default function ContactPage() {
               href="tel:+359894724164"
               className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm md:max-lg:px-4 ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff1ec] text-[#c2410c]">
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f4fd] text-[#1e4d5e]">
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <path
                     d="M4 5.5a2 2 0 0 1 2-2h2.7a1 1 0 0 1 .94.67l1.35 3.9a1 1 0 0 1-.5 1.2l-1.9.9a11 11 0 0 0 5.3 5.3l.9-1.9a1 1 0 0 1 1.2-.5l3.9 1.35a1 1 0 0 1 .67.94V18a2 2 0 0 1-2 2h-1C10 20 4 14 4 6.5v-1Z"
@@ -67,7 +68,7 @@ export default function ContactPage() {
               href="mailto:office@lotos98.eu"
               className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm md:max-lg:px-4 ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff1ec] text-[#c2410c]">
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f4fd] text-[#1e4d5e]">
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
                   <rect x="3.5" y="6" width="17" height="12" rx="2" stroke="currentColor" strokeWidth="1.6" />
                   <path d="m5 8 7 5 7-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -84,17 +85,8 @@ export default function ContactPage() {
               href="viber://chat?number=%2B359894724164"
               className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm md:max-lg:px-4 ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path
-                    d="M12 4c4.4 0 8 2.9 8 6.6 0 2.2-1.2 4.1-3.1 5.3V20l-3.4-2c-.5.1-1 .1-1.5.1-4.4 0-8-2.9-8-6.5S7.6 4 12 4Z"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path d="M9.5 10.2h5M9.5 13h3.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#7360F2] text-white">
+                <ViberIcon className="h-6 w-6" />
               </div>
               <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Viber</h2>
               <p className="mt-2">
@@ -103,8 +95,23 @@ export default function ContactPage() {
               <p className="mt-2 text-sm text-slate-600">Бърз и удобен начин за връзка</p>
             </a>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 flex flex-col gap-6 sm:mt-10 lg:gap-8">
+      <section id="zapitvane" className="scroll-mt-20 bg-[#f8f9fa] py-8 sm:py-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading align="center" titleClassName="text-2xl font-bold tracking-tight text-[#1e2a3a] sm:text-3xl">
+            Изпратете ни вашето запитване
+          </SectionHeading>
+          <div className="mx-auto mt-6 w-full max-w-4xl">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200/80 bg-white py-8 sm:py-10">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col gap-6 lg:gap-8">
             <article className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
               <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
                 <div className="flex min-w-0 flex-col">
@@ -213,17 +220,6 @@ export default function ContactPage() {
                 </ol>
               </div>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="zapitvane" className="scroll-mt-20 bg-[#f8f9fa] py-8 sm:py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="center" titleClassName="text-2xl font-bold tracking-tight text-[#1e2a3a] sm:text-3xl">
-            Изпратете ни вашето запитване
-          </SectionHeading>
-          <div className="mx-auto mt-6 w-full max-w-4xl">
-            <ContactForm />
           </div>
         </div>
       </section>

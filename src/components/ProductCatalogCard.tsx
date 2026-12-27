@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PRODUCT_CATEGORY_IMAGE_FALLBACK, PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
-import { PVC_CALCULATOR_PATH } from "@/content/site";
+import { INQUIRY_PATH, PVC_CALCULATOR_PATH } from "@/content/site";
 
 export type ProductCatalogCardData = {
   slug: string;
@@ -114,7 +114,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
                   Цени
                 </Link>
                 <Link
-                  href="/kontakti"
+                  href={INQUIRY_PATH}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-brand-800 hover:text-brand-800"
                 >
                   Запитване
@@ -142,7 +142,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
                   Цени
                 </Link>
                 <Link
-                  href="/kontakti"
+                  href={INQUIRY_PATH}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-brand-800 hover:text-brand-800"
                 >
                   Запитване

@@ -74,7 +74,7 @@ export function writeConsent(categories: ConsentCategories): void {
 
 /**
  * Отваря настройките отново. `preselect` отбелязва избора, за който посетителят току-що е натиснал
- * бутон (например „Разреши картата“). Записва се чак когато потвърди.
+ * бутон (например „Покажи картата“). Записва се чак когато потвърди.
  */
 export function reopenConsentBanner(preselect?: OptionalCategory): void {
   if (typeof window === "undefined") return;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AboutSectionNav } from "@/components/AboutSectionNav";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { AluminumDoorDiagram } from "@/components/prices/AluminumDoorDiagram";
@@ -20,11 +21,18 @@ import {
   SINGLE_SLIDING_PRICE_CARDS,
   type SplitPriceCard,
 } from "@/content/aluminumPricesPageData";
-import { PRICES_VALID_NOTE, TRANSPORT } from "@/content/site";
+import { PRICES_VALID_NOTE, PVC_CALCULATOR_PATH, TRANSPORT } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
 const PRICING_CARD_ARTICLE_CLASS =
   "flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03] transition-shadow duration-300 hover:shadow-md";
+
+const SUBNAV = [
+  { href: "#aluminum-doors", label: "Врати" },
+  { href: "#sliding-aluminum", label: "Плъзгаща дограма" },
+  { href: "#informatsiya", label: "Информация" },
+  { href: "#usloviya", label: "Условия" },
+] as const;
 
 export const metadata = staticPageMetadata("/prices/al-dograma");
 
@@ -195,7 +203,7 @@ function SlidingSystemDiagram({ variant, size }: { variant: "single" | "double" 
 function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colorLabel: string }) {
   const { white, color } = card;
   const headCell =
-    "px-1 py-2.5 text-center text-[14px] font-semibold uppercase text-slate-600 sm:text-[15px] lg:px-2.5 lg:tracking-[0.06em]";
+    "px-0.5 py-2.5 text-center text-[13px] font-semibold uppercase tracking-tight text-slate-600 md:px-1 md:text-[14px] md:tracking-normal lg:px-2.5 lg:text-[15px] lg:tracking-[0.06em]";
   const bodyPad = "px-1.5 py-2 align-middle lg:px-2.5";
 
   return (
@@ -203,8 +211,8 @@ function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colo
       <table className="w-full table-fixed border-collapse text-left">
         <colgroup>
           <col className="w-[40%]" />
-          <col className="w-[24%]" />
-          <col className="w-[36%]" />
+          <col className="w-[30%]" />
+          <col className="w-[30%]" />
         </colgroup>
         <thead>
           <tr className="border-b border-slate-200/90 bg-slate-100">
@@ -231,10 +239,10 @@ function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colo
                 >
                   {w.label}
                 </th>
-                <td className={`${bodyPad} border-l border-slate-100 whitespace-nowrap text-[15px] font-semibold tabular-nums text-slate-900 sm:text-[16px]`}>
+                <td className={`${bodyPad} border-l border-slate-100 whitespace-nowrap text-center text-[15px] font-semibold tabular-nums text-slate-900 sm:text-[16px]`}>
                   {w.price}
                 </td>
-                <td className={`${bodyPad} border-l border-slate-100 whitespace-nowrap text-[15px] font-semibold tabular-nums text-slate-900 sm:text-[16px]`}>
+                <td className={`${bodyPad} border-l border-slate-100 whitespace-nowrap text-center text-[15px] font-semibold tabular-nums text-slate-900 sm:text-[16px]`}>
                   {c.price}
                 </td>
               </tr>
@@ -250,8 +258,9 @@ export default function AluminumPricesPage() {
   return (
     <>
       <InnerPageHero title={ALUMINUM_PRICES_TITLE} subtitle={`${ALUMINUM_PRICES_SUBTITLE} ${PRICES_VALID_NOTE}`} imageSrc={ALUMINUM_HERO_IMAGE} />
+      <AboutSectionNav items={SUBNAV} action={{ href: PVC_CALCULATOR_PATH, label: "Калкулатор" }} />
 
-      <section id="aluminum-doors" className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="aluminum-doors" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Алуминиеви врати
@@ -270,13 +279,12 @@ export default function AluminumPricesPage() {
             ))}
           </div>
 
-          <section className="relative left-1/2 right-1/2 mt-10 w-screen -translate-x-1/2 bg-white py-5 sm:py-6">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6">
-              <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Допълнителна информация
-              </SectionHeading>
+          <section className="mt-10 py-5 sm:py-6">
+            <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Допълнителна информация
+            </SectionHeading>
 
-              <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <article className="rounded-2xl border border-slate-200/70 border-l-4 border-l-sky-500 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.02]">
                 <h3 className="text-xl font-bold tracking-tight text-slate-900">За алуминиевите врати</h3>
                 <div className="mt-3 space-y-2.5 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
@@ -335,13 +343,12 @@ export default function AluminumPricesPage() {
                   </div>
                 </div>
               </article>
-              </div>
             </div>
           </section>
         </div>
       </section>
 
-      <section id="sliding-aluminum" className="scroll-mt-24 border-t border-slate-200/80 bg-[var(--background)] py-12 sm:scroll-mt-28 sm:py-16">
+      <section id="sliding-aluminum" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Плъзгаща се алуминиева дограма
@@ -399,7 +406,7 @@ export default function AluminumPricesPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="informatsiya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Допълнителна информация
@@ -435,7 +442,7 @@ export default function AluminumPricesPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
+      <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div>
             <h2 className="text-[28px] font-bold tracking-tight text-[#1e2a3a]">Бележки и условия</h2>

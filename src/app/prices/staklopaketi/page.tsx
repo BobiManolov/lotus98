@@ -23,7 +23,7 @@ export default function StaklopaketiPricesPage() {
   return (
     <>
       <InnerPageHero
-        title="Стъклопакети и стъкла — Цени"
+        title="Стъклопакети и стъкла – Цени"
         subtitle="Ценова листа · Цени с ДДС · Лотос 98 ООД"
         imageSrc={HERO_IMAGE}
       />
@@ -62,7 +62,7 @@ export default function StaklopaketiPricesPage() {
                     <td className="border-r border-slate-200 px-5 py-3 text-[15px] text-slate-800">
                       {fee.description}
                     </td>
-                    <td className="px-4 py-3 text-center text-[15px] tabular-nums font-semibold text-slate-900">
+                    <td className="whitespace-nowrap px-4 py-3 text-center text-[15px] tabular-nums font-semibold text-slate-900">
                       {fee.eur}
                     </td>
                   </tr>
@@ -97,7 +97,7 @@ export default function StaklopaketiPricesPage() {
                   />
                 </svg>
               </span>
-              <p className="text-sm font-bold uppercase tracking-wide text-red-700">
+              <p className="text-sm font-semibold leading-relaxed text-red-800 sm:text-base">
                 {INSTALL_LIMITS.glass}
               </p>
             </div>
@@ -138,7 +138,7 @@ export default function StaklopaketiPricesPage() {
               <p className="mt-2 text-xs text-slate-500">
                 Пример: стъклопакет с две стъкла, 1,5 м², до 4-ти етаж
                 = 1,5 × {install.liftDouble} × 4 ={" "}
-                <span className="font-semibold text-slate-700">{1.5 * install.liftDouble * 4} €</span>
+                <span className="whitespace-nowrap font-semibold text-slate-700">{1.5 * install.liftDouble * 4} €</span>
               </p>
             </PvcInfoBox>
 

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HOME_SERVICES_PROCESS_STEPS } from "@/content/homeServicesProcess";
-import { CONTACTS, VISIT } from "@/content/site";
+import { CONTACTS, INQUIRY_PATH, VISIT } from "@/content/site";
 import { SectionHeadingAccentRule } from "@/components/SectionHeading";
 
 function PhoneIcon({ className }: { className?: string }) {
@@ -126,7 +126,7 @@ export function HomeServicesProcess() {
                 Свържете се с нас за консултация. {VISIT.free}
               </p>
               <Link
-                href="/kontakti"
+                href={INQUIRY_PATH}
                 className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
               >
                 Запитване за оферта

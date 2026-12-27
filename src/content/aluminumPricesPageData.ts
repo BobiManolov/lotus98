@@ -15,7 +15,7 @@ export type SplitPriceCard = {
   color: PriceEntry[];
 };
 
-export const ALUMINUM_PRICES_TITLE = "Алуминиева дограма - Цени";
+export const ALUMINUM_PRICES_TITLE = "Алуминиева дограма – Цени";
 
 export const ALUMINUM_PRICES_SUBTITLE =
   "Ориентировъчни цени за София за алуминиеви врати и плъзгаща се алуминиева дограма. Крайната цена зависи от размери, конфигурация, пълнеж, цвят и монтаж.";

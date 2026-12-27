@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { JOINTS, LEAD_TIME, PROFILES, TRANSPORT, VISIT, WARRANTY } from "@/content/site";
@@ -11,7 +11,7 @@ type FaqGroup = { id: string; label: string; items: FaqItem[] };
 const FAQ_GROUPS: FaqGroup[] = [
   {
     id: "produkti",
-    label: "ЗА ПРОДУКТИТЕ",
+    label: "За продуктите",
     items: [
       {
         q: "Каква дограма да изберете — PVC или алуминиева?",
@@ -47,7 +47,7 @@ const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "montazh",
-    label: "ЗА МОНТАЖА И ПРОЦЕСА",
+    label: "За монтажа и процеса",
     items: [
       {
         q: "Как да направя поръчка и какъв е срокът на изпълнение?",
@@ -82,7 +82,7 @@ const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     id: "firma",
-    label: "ЗА ФИРМАТА",
+    label: "За фирмата",
     items: [
       {
         q: "Защо да изберем Лотос 98?",
@@ -108,7 +108,7 @@ function ArrowIcon({ isOpen }: { isOpen: boolean }) {
   return (
     <svg
       className={[
-        "h-5 w-5 shrink-0 text-white transition-transform duration-300 ease-in-out",
+        "h-5 w-5 shrink-0 text-accent-dark transition-transform duration-300 ease-in-out",
         isOpen ? "rotate-0" : "-rotate-90",
       ].join(" ")}
       viewBox="0 0 12 12"
@@ -128,50 +128,58 @@ function ArrowIcon({ isOpen }: { isOpen: boolean }) {
 
 function AccordionGroup({ group }: { group: FaqGroup }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const baseId = useId();
 
   return (
     <div>
-      <SectionHeading
-        align="start"
-        titleClassName="text-xl font-bold uppercase tracking-[0.07em] text-slate-900 sm:text-2xl"
-      >
+      <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
         {group.label}
       </SectionHeading>
 
-      <div className="mt-6 space-y-1.5">
+      <div className="mt-6 space-y-3">
         {group.items.map((item, i) => {
           const isOpen = openIndex === i;
+          const buttonId = `${baseId}-q${i}`;
+          const answerId = `${baseId}-a${i}`;
           return (
-            <div key={i} className="overflow-hidden rounded-lg">
-              <button
-                type="button"
-                className={[
-                  "flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200",
-                  isOpen
-                    ? "bg-brand-900"
-                    : "bg-[#3a3a3a] hover:bg-[#2e2e2e]",
-                ].join(" ")}
-                onClick={() => setOpenIndex(isOpen ? null : i)}
-                aria-expanded={isOpen}
-              >
-                <span className="text-sm font-bold uppercase tracking-wide text-white sm:text-[16px]">
-                  {item.q}
-                </span>
-                <ArrowIcon isOpen={isOpen} />
-              </button>
+            <div
+              key={item.q}
+              className={[
+                "overflow-hidden rounded-2xl border shadow-sm transition-colors duration-200",
+                isOpen ? "border-accent/35 bg-[#eef8fb]" : "border-slate-200/90 bg-white hover:border-accent/35",
+              ].join(" ")}
+            >
+              <h3>
+                <button
+                  type="button"
+                  id={buttonId}
+                  className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-dark"
+                  onClick={() => setOpenIndex(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
+                >
+                  <span className="text-base font-semibold leading-snug text-slate-900">{item.q}</span>
+                  <ArrowIcon isOpen={isOpen} />
+                </button>
+              </h3>
 
+              {/* inert: докато отговорът е скрит, линкът в него не се стига с клавиатура. */}
               <div
+                id={answerId}
+                role="region"
+                aria-labelledby={buttonId}
+                inert={!isOpen}
                 className={[
-                  "grid transition-[grid-template-rows] duration-300 ease-in-out",
+                  "grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none",
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                 ].join(" ")}
               >
                 <div className="overflow-hidden">
-                  <div className="border border-t-0 border-slate-200 bg-white px-5 py-5 text-[16px] leading-relaxed text-slate-700">
+                  <div className="px-5 pb-5 text-[16px] leading-relaxed text-slate-700">
                     {item.a}
                     {item.link ? (
-                      <div className="flex justify-end mt-3">
-                        <Link href={item.link} className="text-brand-600 underline mt-2 inline-block text-sm">
+                      <div className="mt-3 flex justify-end">
+                        <Link href={item.link} className="mt-2 inline-block text-sm text-accent-dark underline">
                           Прочетете повече →
                         </Link>
                       </div>

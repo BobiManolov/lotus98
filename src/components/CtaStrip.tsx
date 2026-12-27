@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CTA_STRIP } from "@/content/site";
+import { CTA_STRIP, INQUIRY_PATH } from "@/content/site";
 
 type CtaStripProps = {
   variant?: "default" | "services";
@@ -43,7 +43,7 @@ export function CtaStrip({ variant = "default", sectionClassName }: CtaStripProp
               <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">{CTA_STRIP.sub}</p>
             </div>
             <Link
-              href="/kontakti"
+              href={INQUIRY_PATH}
               className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
             >
               За запитване

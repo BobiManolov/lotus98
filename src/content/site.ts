@@ -107,6 +107,9 @@ const PRODUCTION_STREET = "ул. Райовец №13";
 /** Калкулаторът за PVC и алуминиева дограма – страница в сайта. */
 export const PVC_CALCULATOR_PATH = "/pvc-kalkulator";
 
+/** Формата за запитване в „Контакти“. Всички бутони „Запитване“ и „Поискайте оферта“ водят тук. */
+export const INQUIRY_PATH = "/kontakti#zapitvane";
+
 export const NAV = {
   main: [
     { href: "/", label: "Начало" },
@@ -130,7 +133,7 @@ export const NAV = {
 export const HERO = {
   title: "Врати, прозорци, комарници, вътрешни щори и подпрозоречни поли от производител",
   subtitle: "Алуминиева и PVC дограма с оферта още днес",
-  primaryCta: { href: "/kontakti", label: "Поискайте оферта" },
+  primaryCta: { href: INQUIRY_PATH, label: "Поискайте оферта" },
   secondaryCta: { href: "/prices", label: "Цени и калкулатор" },
 };
 

@@ -81,25 +81,24 @@ export default function KomahniciPricesPage() {
             {MOSQUITO_TYPES.map((t) => (
               <article
                 key={t.title}
-                className="overflow-hidden rounded-xl border border-slate-200/80 shadow-sm"
-                style={{ minHeight: "400px" }}
+                className="flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm"
               >
                 <div className="border-b border-slate-200/80 px-6 py-3">
                   <h3 className="text-center text-[19px] font-bold leading-snug text-slate-900">{t.title}</h3>
                 </div>
-                <div className="grid grid-cols-[2fr_3fr]">
-                  <div className="flex items-center justify-center bg-white" style={{ minHeight: "340px", width: "100%" }}>
+                <div className="grid flex-1 sm:grid-cols-[2fr_3fr]">
+                  <div className="flex items-center justify-center bg-white py-4 sm:min-h-[340px] sm:py-0">
                     <Image
                       src={t.img}
                       alt={t.title}
                       width={400}
                       height={400}
                       loading="lazy"
-                      style={{ width: "95%", height: "320px", objectFit: "contain" }}
-                      sizes="(max-width: 640px) 50vw, 300px"
+                      className="h-64 w-[95%] object-contain sm:h-80"
+                      sizes="(max-width: 640px) 90vw, 300px"
                     />
                   </div>
-                  <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6">
+                  <div className="flex flex-col justify-center border-[#e5e7eb] bg-white p-6 max-sm:border-t sm:border-l">
                     <div className="border-l-[3px] border-l-accent pl-4">
                       <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>{t.desc}</p>
                     </div>
@@ -208,7 +207,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.upTo1600.map((eur, i) => (
                     <td
                       key={i}
-                      className="border-b border-r border-slate-200 px-3 py-2.5 text-center tabular-nums last:border-r-0"
+                      className="border-b border-r border-slate-200 whitespace-nowrap px-3 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
                     </td>
@@ -221,7 +220,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.over1600.map((eur, i) => (
                     <td
                       key={i}
-                      className="border-r border-slate-200 px-3 py-2.5 text-center tabular-nums last:border-r-0"
+                      className="border-r border-slate-200 whitespace-nowrap px-3 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
                     </td>
@@ -236,15 +235,15 @@ export default function KomahniciPricesPage() {
             <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Вземане на комарници от адрес в София</span>
-                <span className="font-semibold tabular-nums text-slate-900">20 € за цялата поръчка</span>
+                <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-slate-900">20 € за цялата поръчка</span>
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Доставка на комарници в София</span>
-                <span className="font-semibold tabular-nums text-slate-900">{SOFIA_DELIVERY_EUR} € за цялата поръчка</span>
+                <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-slate-900">{SOFIA_DELIVERY_EUR} € за цялата поръчка</span>
               </li>
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Монтаж (при 100% аванс)</span>
-                <span className="font-semibold tabular-nums text-slate-900">{NET_EXTRAS.install} €/бр.</span>
+                <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-slate-900">{NET_EXTRAS.install} €/бр.</span>
               </li>
             </ul>
           </div>

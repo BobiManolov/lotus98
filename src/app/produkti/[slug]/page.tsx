@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { INSTALL_LIMITS, PROFILES, PVC_CALCULATOR_PATH } from "@/content/site";
+import { INQUIRY_PATH, INSTALL_LIMITS, PROFILES, PVC_CALCULATOR_PATH } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 type ProductDetailPageProps = {
@@ -86,7 +86,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Цени
                 </Link>
                 <Link
-                  href="/kontakti"
+                  href={INQUIRY_PATH}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
                 >
                   Запитване за оферта
@@ -198,9 +198,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="space-y-3 text-base leading-relaxed text-slate-700">
                   <p>При избора на алуминиева дограма е важно да се обърне внимание на:</p>
                   <ul className="space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-                    <li>- дали помещението се отоплява</li>
-                    <li>- дебелината на профила</li>
-                    <li>- качеството на обкова</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />дали помещението се отоплява</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />дебелината на профила</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />качеството на обкова</li>
                   </ul>
                   <p>
                     По-евтините решения често правят компромис с качеството, което може да доведе до деформации или
@@ -281,11 +281,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Цени на алуминиева дограма</h2>
               <ul className="mt-5 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-                <li>- Размери и конфигурация</li>
-                <li>- Остъкляване</li>
-                <li>- Цвят</li>
-                <li>- Обков</li>
-                <li>- Монтаж</li>
+                <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Размери и конфигурация</li>
+                <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Остъкляване</li>
+                <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Цвят</li>
+                <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Обков</li>
+                <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Монтаж</li>
               </ul>
               <p className="mt-4 text-base leading-relaxed text-slate-700">
                 Цените ни са за студен алуминиев профил. За външна дограма на отопляеми помещения вижте цените на PVC
@@ -318,7 +318,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/kontakti"
+                    href={INQUIRY_PATH}
                     className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                   >
                     Запитване за оферта
@@ -395,7 +395,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Цени
                 </Link>
                 <Link
-                  href="/kontakti"
+                  href={INQUIRY_PATH}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
                 >
                   Запитване за оферта
@@ -582,7 +582,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/kontakti"
+                    href={INQUIRY_PATH}
                     className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                   >
                     Запитване за оферта
@@ -659,7 +659,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Калкулатор за комарници
                 </Link>
               </div>
-              <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
+              <Link href={INQUIRY_PATH} className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
                 Запитване за оферта →
               </Link>
             </div>
@@ -844,7 +844,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/kontakti"
+                    href={INQUIRY_PATH}
                     className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                   >
                     Запитване за оферта
@@ -900,7 +900,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Цени
                 </Link>
                 <Link
-                  href="/kontakti"
+                  href={INQUIRY_PATH}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
                 >
                   Запитване за оферта
@@ -1034,7 +1034,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/kontakti"
+                    href={INQUIRY_PATH}
                     className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                   >
                     Запитване за оферта
@@ -1081,7 +1081,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Цени
                 </Link>
                 <Link
-                  href="/kontakti"
+                  href={INQUIRY_PATH}
                   className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
                 >
                   Запитване за оферта
@@ -1281,7 +1281,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/kontakti"
+                    href={INQUIRY_PATH}
                     className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
                   >
                     Запитване за оферта
@@ -1338,7 +1338,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 PVC калкулатор
               </Link>
             </div>
-            <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
+            <Link href={INQUIRY_PATH} className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
               Запитване за оферта →
             </Link>
             <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Основни предимства на PVC дограмата">
@@ -1443,13 +1443,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">Цени на PVC дограма</h2>
             <p className="mt-5 text-base leading-relaxed text-slate-700">Цената на PVC дограмата зависи от няколко основни фактора:</p>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-              <li>- вида и марката на профилната система</li>
-              <li>- избрания стъклопакет</li>
-              <li>- размерите и конфигурацията</li>
-              <li>- броя и вида на отваряемите части</li>
-              <li>- цвета и декора</li>
-              <li>- вида на обкова</li>
-              <li>- дали е включен монтаж</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />вида и марката на профилната система</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />избрания стъклопакет</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />размерите и конфигурацията</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />броя и вида на отваряемите части</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />цвета и декора</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />вида на обкова</li>
+              <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />дали е включен монтаж</li>
             </ul>
             <p className="mt-4 text-base leading-relaxed text-slate-700">
               Профилите се предлагат в шест цвята: {PROFILES.colors}. По този начин може да се постигне както добра
@@ -1533,7 +1533,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                href="/kontakti"
+                href={INQUIRY_PATH}
                 className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
               >
                 Запитване за оферта

@@ -157,16 +157,15 @@ export function StaklopaketiPriceTable() {
                         </tr>
                       </thead>
                       <tbody>
-                        {rows.map((row, i) => (
+                        {rows.map((row) => (
                           <tr
                             key={row.name}
-                            className="border-b border-slate-100 last:border-0"
-                            style={{ backgroundColor: i % 2 === 1 ? "#FFFDE7" : undefined }}
+                            className="border-b border-slate-100 last:border-0 even:bg-slate-50"
                           >
                             <td className="px-5 py-2.5 text-[15px] text-slate-800">
                               {row.name}
                             </td>
-                            <td className="border-l border-slate-100 px-4 py-2.5 text-center text-[15px] tabular-nums font-semibold text-slate-900">
+                            <td className="border-l border-slate-100 whitespace-nowrap px-4 py-2.5 text-center text-[15px] tabular-nums font-semibold text-slate-900">
                               {row.eur.toFixed(2).replace(".", ",")} €
                             </td>
                           </tr>

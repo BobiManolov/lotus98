@@ -214,10 +214,10 @@ export function SiteHeader() {
               );
             }
 
-            if (item.href === "/proekti") {
+            if (item.href === "/galeriya") {
               const active = navActive(pathname, item.href);
               return (
-                <div key="nav-proekti-polezno" className="flex items-center gap-x-4 xl:gap-x-6 2xl:gap-x-7">
+                <div key="nav-galeriya-polezno" className="flex items-center gap-x-4 xl:gap-x-6 2xl:gap-x-7">
                   <div className="group/drop relative flex items-center">
                     <div className="flex cursor-default items-center gap-1.5 py-1">
                       <span className={desktopNavLinkClass(usefulNavActive, "drop")}>{NAV.useful.label}</span>
@@ -384,7 +384,7 @@ export function SiteHeader() {
             ) : null}
           </div>
 
-          {mobileLink("/proekti")}
+          {mobileLink("/galeriya")}
 
           {mobileLink("/kontakti")}
 

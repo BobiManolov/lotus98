@@ -5,9 +5,9 @@ import { YouTubeVideo } from "@/components/YouTubeVideo";
 import { PROJECT_VIDEOS } from "@/content/projects";
 import { staticPageMetadata } from "@/lib/seo";
 
-export const metadata = staticPageMetadata("/proekti");
+export const metadata = staticPageMetadata("/galeriya");
 
-export default function ProjectsPage() {
+export default function GalleryPage() {
   return (
     <>
       <ProjectsGallery />

@@ -138,8 +138,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/proekti" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
-                  Проекти
+                <Link href="/galeriya" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  Галерия
                 </Link>
               </li>
               <li>

@@ -6,15 +6,14 @@
  *
  * Всеки адрес се пробва на кирилица и кодиран (%D0… и %d0…), с и без „/“ накрая,
  * без параметри и с gclid и UTM. Грешка е, ако: крайната страница е друга или не
- * връща 200, пренасочванията са повече от 2 или не са постоянни (308), има кръг
- * или параметрите се губят.
+ * връща 200, пренасочванията са повече от нужните или не са постоянни (308), има кръг
+ * или параметрите се губят. Нужно е най-много 1 (0, ако адресът е самата страница) и още 1 за „/“ накрая.
  */
 import http from "node:http";
 import https from "node:https";
 import { GALLERY_PATH } from "../src/content/redirects.ts";
 
 const BASE = new URL(process.argv[2] ?? "http://localhost:3000").origin;
-const MAX_REDIRECTS = 2;
 const QUERY = "?gclid=Test_123-abc&utm_source=google&utm_medium=cpc&utm_campaign=dograma%20sofia";
 
 const PVC_CARE = "/statii/pochistvane-na-pvc-dograma";
@@ -48,6 +47,8 @@ const OLD_URLS = {
   "/галерия/фолксваген": GALLERY_PATH,
   "/за-нас/галерия": GALLERY_PATH,
   // От предишната версия на новия сайт.
+  "/proekti": GALLERY_PATH,
+  // Самата страница – не бива да пренасочва никъде.
   "/galeriya": GALLERY_PATH,
   "/за-нас": "/za-nas",
   "/защо-лотос-98": "/za-nas",
@@ -117,6 +118,7 @@ function get(url) {
 }
 
 async function check(path, expected, query) {
+  const maxRedirects = (decodeURI(path).replace(/\/$/, "") === expected.replace(/\/$/, "") ? 0 : 1) + (path !== "/" && path.endsWith("/") ? 1 : 0);
   const problems = [];
   const seen = new Set();
   let url = new URL(path + query, BASE);
@@ -142,7 +144,7 @@ async function check(path, expected, query) {
     url = target;
   }
 
-  if (redirects > MAX_REDIRECTS) problems.push(`${redirects} пренасочвания`);
+  if (redirects > maxRedirects) problems.push(`${redirects} пренасочвания`);
   if (status !== 200) problems.push(`код ${status}`);
   if (url.pathname !== expected) problems.push(`очаквано ${expected}`);
   const sent = new URLSearchParams(query).toString();

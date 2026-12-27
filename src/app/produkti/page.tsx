@@ -84,16 +84,16 @@ export default function ProductsPage() {
                 />
                 <div className="relative z-10 px-6 py-8 sm:px-8 sm:py-10">
                   <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.8rem]">
-                    Нашите проекти
+                    Галерия
                   </SectionHeading>
                   <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-slate-600 sm:text-[1.05rem]">
                     Разгледайте реализирани обекти и вижте как сме помогнали на нашите клиенти да преобразят домовете си.
                   </p>
                   <Link
-                    href="/proekti"
+                    href="/galeriya"
                     className="mt-7 inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-[background-color,transform,box-shadow] duration-300 hover:bg-brand-600 hover:shadow-md motion-safe:hover:-translate-y-0.5"
                   >
-                    Виж проектите →
+                    Виж галерията →
                   </Link>
                 </div>
               </div>

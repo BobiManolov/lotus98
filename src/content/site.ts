@@ -114,7 +114,7 @@ export const NAV = {
     { href: "/produkti", label: "Продукти" },
     { href: "/prices", label: "Цени" },
     { href: "/uslugi", label: "Услуги" },
-    { href: "/proekti", label: "Проекти" },
+    { href: "/galeriya", label: "Галерия" },
     { href: "/kontakti", label: "Контакти" },
   ],
   useful: {

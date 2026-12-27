@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV, PRODUCT_PAGE_CARD_DATA, SITE } from "@/content/site";
 
 function navActive(pathname: string, href: string) {
@@ -61,19 +61,112 @@ function desktopNavLinkClass(active: boolean, group?: "drop") {
     .join(" ");
 }
 
+/**
+ * „Продукти“ на компютър. С мишка се отваря при посочване, а с клавиатура и докосване – от стрелката.
+ * Затваря се с Esc, при избор на страница и при клик или преминаване извън него.
+ */
+function ProductsMenu({ label, active }: { label: string; active: boolean }) {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const mouseInside = useRef(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      // Фокусът не бива да остане върху скрит линк.
+      if (menuRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+
+  return (
+    <div
+      ref={menuRef}
+      className="group/drop relative flex items-center"
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "mouse") return;
+        mouseInside.current = true;
+        setOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType !== "mouse") return;
+        mouseInside.current = false;
+        setOpen(false);
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="flex items-center gap-1.5 py-1">
+        <Link href="/produkti" className={desktopNavLinkClass(active, "drop")} onClick={close}>
+          {label}
+        </Link>
+        <button
+          ref={buttonRef}
+          type="button"
+          className="-my-1 -ml-1.5 -mr-3.5 flex h-11 cursor-pointer items-center pl-1.5 pr-3.5"
+          aria-label="Покажи продуктите"
+          aria-expanded={open}
+          aria-controls="products-menu"
+          // Мишката вече го е отворила при посочване – кликът не бива да го затваря.
+          onClick={() => setOpen((value) => mouseInside.current || !value)}
+        >
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 transition-all duration-300 ease-out ${open ? "rotate-180 text-brand-800" : "text-slate-500"}`}
+          />
+        </button>
+      </div>
+      <div
+        id="products-menu"
+        className={`absolute left-1/2 top-full z-50 w-max min-w-[16rem] -translate-x-1/2 pt-4 transition-all duration-200 ease-out ${
+          open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="rounded-lg border border-slate-100/80 bg-white py-3 shadow-lg">
+          {PRODUCT_PAGE_CARD_DATA.map((p) => (
+            <Link
+              key={p.slug}
+              href={p.href}
+              className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
+              onClick={close}
+            >
+              {p.title}
+            </Link>
+          ))}
+          <div className="my-1 border-t border-slate-100" />
+          <Link
+            href="/produkti"
+            className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
+            onClick={close}
+          >
+            Всички продукти →
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [mobileProdukti, setMobileProdukti] = useState(false);
   const [mobilePolezno, setMobilePolezno] = useState(false);
-  const [activeProduktiSub, setActiveProduktiSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const usefulNavActive = NAV.useful.items.some((item) => navActive(pathname, item.href));
-  const PRICES_SLUG_OVERRIDES: Record<string, string> = { komarnitsi: "komarnici" };
-  const produktiItems = PRODUCT_PAGE_CARD_DATA.map((p) => ({
-    ...p,
-    pricesHref: `/prices/${PRICES_SLUG_OVERRIDES[p.slug] ?? p.slug}`,
-  }));
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -152,66 +245,7 @@ export function SiteHeader() {
         >
           {NAV.main.filter((item) => item.href !== "/").map((item) => {
             if (item.href === "/produkti") {
-              const active = pathname === "/produkti" || pathname.startsWith("/produkti");
-              return (
-                <div key={item.href} className="group/drop relative flex items-center">
-                  <div className="flex cursor-default items-center gap-1.5 py-1">
-                    <Link href="/produkti" className={desktopNavLinkClass(active, "drop")}>
-                      {item.label}
-                    </Link>
-                    <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-all duration-300 ease-out group-hover/drop:rotate-180 group-hover/drop:text-brand-800" />
-                  </div>
-                  <div
-                    className="pointer-events-none invisible absolute left-1/2 top-full z-50 w-max min-w-[16rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-200 ease-out group-hover/drop:pointer-events-auto group-hover/drop:visible group-hover/drop:translate-y-0 group-hover/drop:opacity-100 group-focus-within/drop:pointer-events-auto group-focus-within/drop:visible group-focus-within/drop:translate-y-0 group-focus-within/drop:opacity-100"
-                    role="presentation"
-                  >
-                    <div className="rounded-lg border border-slate-100/80 bg-white py-3 shadow-lg">
-                      {produktiItems.map((p) => {
-                        const subOpen = activeProduktiSub === p.slug;
-                        return (
-                          <div
-                            key={p.slug}
-                            className="relative"
-                            onMouseEnter={() => setActiveProduktiSub(p.slug)}
-                            onMouseLeave={() => setActiveProduktiSub(null)}
-                          >
-                            <Link
-                              href={p.href}
-                              className="flex items-center justify-between gap-3 px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
-                            >
-                              <span>{p.title}</span>
-                              <ChevronDown className={`h-3.5 w-3.5 -rotate-90 transition-colors duration-200 ${subOpen ? "text-slate-700" : "text-slate-400"}`} />
-                            </Link>
-                            <div className={`absolute left-full top-0 z-50 min-w-[15.5rem] pl-1 transition-all duration-200 ease-out ${subOpen ? "pointer-events-auto visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0"}`}>
-                              <div className="rounded-lg border border-slate-100/80 bg-white py-1.5 shadow-lg">
-                                <Link
-                                  href={p.href}
-                                  className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
-                                >
-                                  Полезна информация
-                                </Link>
-                                <Link
-                                  href={p.pricesHref}
-                                  className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
-                                >
-                                  Цени
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                      <div className="my-1 border-t border-slate-100" />
-                      <Link
-                        href="/produkti"
-                        className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
-                      >
-                        Всички продукти →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
+              return <ProductsMenu key={item.href} label={item.label} active={navActive(pathname, item.href)} />;
             }
 
             if (item.href === "/galeriya") {
@@ -309,30 +343,15 @@ export function SiteHeader() {
             </button>
             {mobileProdukti ? (
               <div className="border-t border-slate-100 bg-slate-50/80 py-1">
-                {produktiItems.map((p) => (
-                  <div key={p.slug}>
-                    <Link
-                      href={p.href}
-                      className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
-                      onClick={closeMenu}
-                    >
-                      {p.title}
-                    </Link>
-                    <Link
-                      href={p.href}
-                      className="block px-8 py-2 text-[14px] font-medium text-slate-500 transition-colors duration-200 hover:bg-white hover:text-slate-800"
-                      onClick={closeMenu}
-                    >
-                      Полезна информация
-                    </Link>
-                    <Link
-                      href={p.pricesHref}
-                      className="block px-8 py-2 text-[14px] font-medium text-slate-500 transition-colors duration-200 hover:bg-white hover:text-slate-800"
-                      onClick={closeMenu}
-                    >
-                      Цени
-                    </Link>
-                  </div>
+                {PRODUCT_PAGE_CARD_DATA.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={p.href}
+                    className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
+                    onClick={closeMenu}
+                  >
+                    {p.title}
+                  </Link>
                 ))}
                 <div className="my-1 border-t border-slate-100" />
                 <Link

@@ -23,7 +23,7 @@ test("празна форма, грешен имейл, грешен телеф�
   assert.deepEqual(Object.keys(validateContact(fields({ name: "", phone: "", message: "" }))), ["name", "phone", "message"]);
   for (const email of ["ivan", "ivan@abv", "ivan @abv.bg", "a@b.bg, c@d.bg"]) assert.ok(validateContact(fields({ email })).email, email);
   for (const phone of ["123", "123456", "0888 12 345", "+359 888 12 345", "02 963 36"]) assert.ok(validateContact(fields({ phone })).phone, phone);
-  for (const phone of ["0888123456", "+359 888 123 456", "00359888123456", "02 963 36 95", "+359 2 963 36 95", "0888 123 456 / 0889 123 456", "+44 20 7946 0958"])
+  for (const phone of ["0888123456", "+359 888 123 456", "00359888123456", "02 123 45 67", "+359 2 123 45 67", "0888 123 456 / 0889 123 456", "+44 20 7946 0958"])
     assert.equal(validateContact(fields({ phone })).phone, undefined, phone);
   assert.ok(validateContact(fields({ interest: "Покриви" })).interest);
 });

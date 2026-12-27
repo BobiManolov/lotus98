@@ -12,7 +12,7 @@ export const metadata = staticPageMetadata("/kontakti");
 
 const { officeLozenets, production, directions } = CONTACTS;
 
-/** „инж. … – 0894 724 164, 02 963 36 95“ с номера, които се натискат. */
+/** „инж. … – 0894 724 164“ с номер, който се натиска. */
 function PersonPhones({ person, phones }: { person: string; phones: readonly string[] }) {
   return (
     <p className="mt-3 text-base leading-relaxed text-slate-700">

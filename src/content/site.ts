@@ -425,7 +425,7 @@ export const CONTACTS = {
     ],
     gps: "42.6739355; 23.3233886",
     person: "инж. Борислав Манолов",
-    phones: ["0894 724 164", "02 963 36 95"],
+    phones: ["0894 724 164"],
     email: "office@lotos98.eu",
     hours: `понеделник – петък, ${OFFICE_HOURS}`,
     hoursShort: `пон. – пет., ${OFFICE_HOURS}`,

@@ -1,8 +1,8 @@
 /**
  * Сметките на калкулатора за дограма. Само чисти функции, без React и без достъп до страницата.
  *
- * Редът на събиране и закръгляването са като в стария калкулатор на фирмата, с шест потвърдени
- * поправки, и се пазят от tests/dogramaCalc.test.ts. Не ги „подреждайте“, без да пуснете `npm test`.
+ * Редът на събиране и закръгляването са като в калкулатора на фирмата, с потвърдените поправки,
+ * и се пазят от tests/dogramaCalc.test.ts. Не ги „подреждайте“, без да пуснете `npm test`.
  * Цените идват от src/content/dogramaPrices.ts, поправките – от src/content/dogramaFixes.ts.
  */
 import type { DogramaFixes } from "@/content/dogramaFixes";
@@ -218,6 +218,10 @@ export function readyPrice(prices: DogramaPrices, amount: number): PriceResult {
 
 const m = (mm: number) => mm / 1000 || 0;
 
+/** Монтаж на един комарник или една щора. */
+const netInstall = (prices: DogramaPrices, fixes: DogramaFixes, input: DogramaInput) =>
+  input.install || !fixes.noNetInstallWithoutInstall ? prices.install.netOrBlind : 0;
+
 function averagedGlassArea(minArea: number, area: number, panes: number): number {
   let avg = area / panes;
   if (avg < minArea) avg = minArea;
@@ -235,7 +239,7 @@ export function calcDograma(prices: DogramaPrices, fixes: DogramaFixes, input: D
   const height = m(input.height);
   if (!(width > 0) || !(height > 0)) return null;
 
-  const { profiles, hardware, work, install } = prices;
+  const { profiles, hardware, work } = prices;
   const area = width * height;
   const perimeter = 2 * (width + height);
   const finalArea = area > 0 && area < prices.minFrameArea ? prices.minFrameArea : area;
@@ -285,10 +289,8 @@ export function calcDograma(prices: DogramaPrices, fixes: DogramaFixes, input: D
     let wingsCost = 0;
     let hardwareCost = 0;
     for (const { ww, wh, wc, wd } of wings) {
-      const h = hardware.pvcWindow;
-      const lock = wh <= 1.7 ? (ww <= 0.9 ? h.small : h.wide) : ww <= 0.9 ? h.tall : h.wideTall;
-      hardwareCost += lock * wc;
-      wingsCost += 2 * (ww + wh) * frame * wc + wd * (ww <= 0.9 ? hardware.pvcTilt.narrow : hardware.pvcTilt.wide);
+      hardwareCost += pvcWindowLock(prices, ww, wh) * wc;
+      wingsCost += 2 * (ww + wh) * frame * wc + wd * pvcTilt(prices, ww);
     }
     unitTotal =
       finalArea * work.perSqm +
@@ -387,24 +389,27 @@ export function calcDograma(prices: DogramaPrices, fixes: DogramaFixes, input: D
   const productTotal = unitTotal * frameCount;
 
   // Изделия „на готово“
-  const netsGross = beforeAdvance(prices, netsCost(prices, input));
+  const netsGross = beforeAdvance(prices, netsCost(prices, fixes, input));
   let blindsGross = 0;
   if (input.blinds !== "none") {
     const perWing =
       product === "alSlidingDouble" || singleRail || (fixes.tripleRailBlindsPerWing && product === "alSlidingTriple");
     let count = (perWing ? totalWingCount + dividerCount : dividerCount + 1) * frameCount;
     if (count <= 0) count = frameCount;
+    const blindsArea =
+      singleRail && fixes.singleRailBlindsByWings
+        ? averagedGlassArea(
+            prices.minGlassArea,
+            wingsArea - 0.04 * dividerLength - 0.058 * wingsPerimeter,
+            Math.max(1, totalWingCount + dividerCount),
+          )
+        : paneArea;
     blindsGross = beforeAdvance(
       prices,
-      paneArea * frameCount * prices.blinds[input.blinds] + count * install.netOrBlind,
+      blindsArea * frameCount * prices.blinds[input.blinds] + count * netInstall(prices, fixes, input),
     );
   }
-  const isAlDoor = product === "alDoor";
-  const wcGross = isAlDoor && input.cylinder === "wc" ? beforeAdvance(prices, hardware.wcCylinder * frameCount) : 0;
-  const trimGross =
-    isAlDoor && input.doorTrim !== "none"
-      ? beforeAdvance(prices, prices.doorTrim[input.doorTrim][color] * frameCount)
-      : 0;
+  const { wcGross, trimGross } = doorExtras(prices, input, frameCount);
   const anglesGross = input.angles > 0 ? beforeAdvance(prices, work.perAngle * input.angles * frameCount) : 0;
 
   const gross = productTotal + netsGross + blindsGross + wcGross + trimGross + anglesGross;
@@ -448,6 +453,27 @@ export function calcDograma(prices: DogramaPrices, fixes: DogramaFixes, input: D
   return { ...withAdvance(prices, gross), breakdown };
 }
 
+/** Обков на едно крило на PVC прозорец според размера му (в метри). */
+function pvcWindowLock(prices: DogramaPrices, width: number, height: number): number {
+  const h = prices.hardware.pvcWindow;
+  return height <= 1.7 ? (width <= 0.9 ? h.small : h.wide) : width <= 0.9 ? h.tall : h.wideTall;
+}
+function pvcTilt(prices: DogramaPrices, width: number): number {
+  return width <= 0.9 ? prices.hardware.pvcTilt.narrow : prices.hardware.pvcTilt.wide;
+}
+
+/** WC патрон и перваз – само при алуминиева врата. */
+function doorExtras(prices: DogramaPrices, input: DogramaInput, count: number) {
+  const isAlDoor = input.product === "alDoor";
+  return {
+    wcGross: isAlDoor && input.cylinder === "wc" ? beforeAdvance(prices, prices.hardware.wcCylinder * count) : 0,
+    trimGross:
+      isAlDoor && input.doorTrim !== "none"
+        ? beforeAdvance(prices, prices.doorTrim[input.doorTrim][input.color] * count)
+        : 0,
+  };
+}
+
 /** Само крило и делители, без рамка. Тук комарници, щори, ъгли и шнапер не се смятат. */
 function calcWithoutFrame(prices: DogramaPrices, fixes: DogramaFixes, input: DogramaInput): DogramaResult | null {
   const { product, color } = input;
@@ -455,7 +481,7 @@ function calcWithoutFrame(prices: DogramaPrices, fixes: DogramaFixes, input: Dog
   const al = profiles.aluminium;
 
   const wings = input.wings
-    .map((w) => ({ ww: m(w.width), wh: m(w.height), wc: w.count || 0 }))
+    .map((w) => ({ ww: m(w.width), wh: m(w.height), wc: w.count || 0, wd: w.tilt || 0 }))
     .filter((w) => w.ww > 0 && w.wh > 0 && w.wc > 0);
   const wingsArea = wings.reduce((sum, w) => sum + w.ww * w.wh * w.wc, 0);
 
@@ -490,15 +516,18 @@ function calcWithoutFrame(prices: DogramaPrices, fixes: DogramaFixes, input: Dog
     alWindow: hardware.alWindow,
     alSlidingSingle: hardware.alSliding,
     alSlidingDouble: hardware.alSliding,
-    alSlidingTriple: 0,
+    alSlidingTriple: fixes.chargeWingOnlyHardware ? hardware.alSliding : 0,
   }[product];
 
   let wingsCost = 0;
   let lockCost = 0;
   let wingsPerimeter = 0;
-  for (const { ww, wh, wc } of wings) {
+  for (const { ww, wh, wc, wd } of wings) {
     wingsCost += 2 * (ww + wh) * wc * wingPrice;
     lockCost += wc * lockPrice;
+    if (isPvcWindow(product) && fixes.chargeWingOnlyHardware) {
+      lockCost += wc * pvcWindowLock(prices, ww, wh) + wd * pvcTilt(prices, ww);
+    }
     wingsPerimeter += 2 * (ww + wh) * wc;
   }
   let dividerLength = 0;
@@ -534,6 +563,7 @@ function calcWithoutFrame(prices: DogramaPrices, fixes: DogramaFixes, input: Dog
   for (const key of SILL_KEYS) sills += sillLineCost(prices, input, key, m(input.sills[key]?.length ?? 0));
 
   if (wingsArea === 0 && sills === 0 && adaptersCost(prices, input) === 0) return null;
+  const { wcGross, trimGross } = doorExtras(prices, input, fixes.chargeWingOnlyHardware ? 1 : 0);
 
   const gross =
     wingsCost +
@@ -543,7 +573,9 @@ function calcWithoutFrame(prices: DogramaPrices, fixes: DogramaFixes, input: Dog
     lockCost +
     tiltCost +
     sills +
-    adaptersCost(prices, input);
+    adaptersCost(prices, input) +
+    wcGross +
+    trimGross;
   if (!(gross > 0)) return null;
   return { ...withAdvance(prices, gross), breakdown: null };
 }
@@ -565,10 +597,17 @@ function irregularGlass(prices: DogramaPrices, input: DogramaInput, glassUnit: n
 
 function installPerSqm(prices: DogramaPrices, fixes: DogramaFixes, input: DogramaInput): number {
   let rate = input.install ? prices.install.perSqm : 0;
-  if (isTripleGlass(prices, input.glass) && (input.install || !fixes.noTripleInstallWithoutInstall)) {
-    rate += prices.install.tripleGlassPerSqm;
+  if (input.install || !fixes.noTripleInstallWithoutInstall) {
+    rate += prices.install.tripleGlassPerSqm * tripleShare(prices, fixes, input);
   }
   return rate;
+}
+/** Каква част от стъклата е троен стъклопакет, от 0 до 1. */
+function tripleShare(prices: DogramaPrices, fixes: DogramaFixes, input: DogramaInput): number {
+  const first = isTripleGlass(prices, input.glass) ? 1 : 0;
+  if (!fixes.tripleInstallByShare || input.glassPercent >= 100) return first;
+  const second = isTripleGlass(prices, input.glass2) ? 1 : 0;
+  return (first * input.glassPercent + second * (100 - input.glassPercent)) / 100;
 }
 /** Демонтаж и извозване има само заедно с монтаж. */
 function demolitionPerSqm(prices: DogramaPrices, input: DogramaInput): number {
@@ -617,7 +656,7 @@ function adaptersCost(prices: DogramaPrices, input: DogramaInput): number {
   return adapterLineCost(prices, input, "straight") + adapterLineCost(prices, input, "free");
 }
 
-function netsCost(prices: DogramaPrices, input: DogramaInput): number {
+function netsCost(prices: DogramaPrices, fixes: DogramaFixes, input: DogramaInput): number {
   let total = 0;
   let pieces = 0;
   for (const wing of input.wings) {
@@ -629,7 +668,7 @@ function netsCost(prices: DogramaPrices, input: DogramaInput): number {
     total += unit * count;
     pieces += count;
   }
-  return total + pieces * prices.install.netOrBlind;
+  return total + pieces * netInstall(prices, fixes, input);
 }
 
 // ── Добавки без дограма ──────────────────────────────────────────────────────
@@ -764,20 +803,28 @@ export function transportGross(prices: DogramaPrices, t: TransportInput): number
 
 export type OfferTotals = { price50: number; price100: number; transport100: number };
 
-/** Крайните суми на офертата се закръглят до 10 €. */
+/** Общата сума, под която закръгляме до 1 €, а не до 10 €. */
+export const SMALL_OFFER = 100;
+
+/** Крайните суми на офертата се закръглят до 10 €, а при малка поръчка – до 1 €. */
 export function calcOfferTotals(
   prices: DogramaPrices,
+  fixes: DogramaFixes,
   items: { grossRounded: number }[],
   transport: TransportInput,
 ): OfferTotals {
   const { at50, at100 } = prices.advance;
   const transportSum = transportGross(prices, transport);
   const total = items.reduce((sum, item) => sum + item.grossRounded, 0) + Math.round(transportSum);
+  const transport100 = Math.round(transportSum * (1 - at50 / 100) * (1 - at100 / 100));
+  if (fixes.smallOfferToOneEuro && total < SMALL_OFFER) {
+    return {
+      price50: Math.round(total * (1 - at50 / 100)),
+      price100: Math.round(total * (1 - at50 / 100) * (1 - at100 / 100)),
+      transport100,
+    };
+  }
   const price100 = Math.round((total * (1 - at50 / 100) * (1 - at100 / 100)) / 10) * 10;
   const price50 = Math.round(price100 / (1 - at100 / 100) / 10) * 10;
-  return {
-    price50,
-    price100,
-    transport100: Math.round(transportSum * (1 - at50 / 100) * (1 - at100 / 100)),
-  };
+  return { price50, price100, transport100 };
 }

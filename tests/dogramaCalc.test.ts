@@ -1,6 +1,7 @@
 /**
  * Сравнява формулите с резултати, снети от стария калкулатор на 26.12.2026 (само вход и крайни числа).
  * Сравнението е с изключени поправки (OFF); поправките от src/content/dogramaFixes.ts се проверяват отделно.
+ * С включени поправки сметките се сравняват и с версия v_1009 на собственика от 27.12.2026.
  * Ползва замразено копие на цените, затова промяна в src/content/dogramaPrices.ts не чупи теста.
  * Пускане: npm test
  */
@@ -29,6 +30,8 @@ type Cases = {
 
 const load = <T,>(name: string): T => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8"));
 const cases = load<Cases>("dogramaCases.json");
+/** expected: обща цена, при 50% и при 100% аванс. */
+const v1009 = load<{ dograma: { input: Partial<DogramaInput>; expected: [number, number, number] }[] }>("dogramaCasesV1009.json");
 const prices = load<DogramaPrices>("dogramaPrices.snapshot.json");
 
 const OFF: DogramaFixes = {
@@ -38,6 +41,11 @@ const OFF: DogramaFixes = {
   tripleRailBlindsPerWing: false,
   noTripleInstallWithoutInstall: false,
   liftByFloorNumber: false,
+  noNetInstallWithoutInstall: false,
+  tripleInstallByShare: false,
+  singleRailBlindsByWings: false,
+  chargeWingOnlyHardware: false,
+  smallOfferToOneEuro: false,
 };
 const ON = Object.fromEntries(Object.keys(OFF).map((key) => [key, true])) as DogramaFixes;
 const full = (input: Partial<DogramaInput>) => ({ ...cases.dogramaDefaults, ...input }) as DogramaInput;
@@ -83,7 +91,7 @@ test("добавки: цени и монтаж като в стария калк
 test("оферта: сбор, транспорт и закръгляне до 10 € като в стария калкулатор", () => {
   const differences: string[] = [];
   cases.offers.forEach(({ input, expected }, i) => {
-    const r = calcOfferTotals(prices, input.items.map((grossRounded) => ({ grossRounded })), input.transport);
+    const r = calcOfferTotals(prices, OFF, input.items.map((grossRounded) => ({ grossRounded })), input.transport);
     if (r.price50 !== expected.p50 || r.price100 !== expected.p100) {
       differences.push(`№${i} ${JSON.stringify(input)}\n  стар ${JSON.stringify(expected)}\n  нов ${JSON.stringify(r)}`);
     }
@@ -91,17 +99,34 @@ test("оферта: сбор, транспорт и закръгляне до 10
   report("Оферти", cases.offers.length, differences);
 });
 
+test("с поправките: същите цени като във версия v_1009", () => {
+  const differences: string[] = [];
+  v1009.dograma.forEach(({ input, expected }, i) => {
+    const r = calcDograma(prices, ON, full(input));
+    const actual = r && [r.grossRounded, r.price50, r.price100];
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+      differences.push(`№${i} ${JSON.stringify(input)}\n  v_1009 ${JSON.stringify(expected)}\n  сайт ${JSON.stringify(actual)}`);
+    }
+  });
+  report("Версия v_1009", v1009.dograma.length, differences);
+});
+
 test("поправките променят само случаите, за които са", () => {
-  const applies: Record<Exclude<keyof DogramaFixes, "liftByFloorNumber">, (i: DogramaInput) => boolean> = {
+  const hasNets = (i: DogramaInput) => i.wings.some((w) => w.net);
+  const applies: Record<Exclude<keyof DogramaFixes, "liftByFloorNumber" | "smallOfferToOneEuro">, (i: DogramaInput) => boolean> = {
     chargeSnapper: (i) => i.snappers > 0 && i.frameCount > 0,
     irregularGlassOnce: (i) => i.angles > 0 && i.frameCount > 1,
     singleRailInstallOnce: (i) => i.product === "alSlidingSingle" && i.frameCount > 1,
     tripleRailBlindsPerWing: (i) => i.product === "alSlidingTriple" && i.blinds !== "none",
     noTripleInstallWithoutInstall: (i) => !i.install,
+    noNetInstallWithoutInstall: (i) => !i.install && i.frameCount > 0 && (hasNets(i) || i.blinds !== "none"),
+    tripleInstallByShare: (i) => i.glassPercent < 100,
+    singleRailBlindsByWings: (i) => i.product === "alSlidingSingle" && i.blinds !== "none",
+    chargeWingOnlyHardware: (i) => i.frameCount === 0,
   };
   for (const key of Object.keys(applies) as (keyof typeof applies)[]) {
     let changed = 0;
-    for (const { input } of cases.dograma) {
+    for (const { input } of [...cases.dograma, ...v1009.dograma]) {
       const i = full(input);
       const before = calcDograma(prices, OFF, i);
       const after = calcDograma(prices, { ...OFF, [key]: true }, i);
@@ -119,7 +144,7 @@ const near = (actual: number, expected: number, message?: string) =>
   assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? ""} получено ${actual}, очаквано ${expected}`);
 const advance = (1 - prices.advance.at50 / 100) * (1 - prices.advance.at100 / 100);
 
-test("в сайта са включени и шестте поправки", () => {
+test("в сайта са включени всички поправки", () => {
   assert.deepEqual(DOGRAMA_FIXES, ON);
 });
 
@@ -185,6 +210,15 @@ test("качването по етажи променя само стъклат�
     assert.ok(i.install && i.glass && i.glass.floor > 1, JSON.stringify(input));
   }
   assert.ok(changed > 0);
+});
+
+test("малка поръчка се закръглява до 1 €, останалите – до 10 €", () => {
+  const free = { place: "free", city: "", km: 0, trips: 2 } as const;
+  const total = (fixes: DogramaFixes, grossRounded: number) => calcOfferTotals(prices, fixes, [{ grossRounded }], free).price100;
+  assert.equal(total(OFF, 3), 0);
+  assert.equal(total(ON, 3), 3);
+  assert.equal(total(ON, 99), Math.round(99 * advance));
+  assert.equal(total(ON, 100), total(OFF, 100));
 });
 
 test("бележка: сменени ли са цените", () => {

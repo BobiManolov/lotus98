@@ -303,8 +303,8 @@ const BREAKDOWN_LABELS: Record<keyof Breakdown, string> = {
   install: "Монтаж",
   demolition: "Демонтаж",
   disposal: "Извозване",
-  nets: "Комарници с монтаж",
-  blinds: "Щори с монтаж",
+  nets: "Комарници",
+  blinds: "Щори",
   wcCylinder: "WC патрон",
   doorTrim: "Перваз на вратата",
   irregular: "Неправилна форма",
@@ -312,7 +312,10 @@ const BREAKDOWN_LABELS: Record<keyof Breakdown, string> = {
 export function breakdownParts(b: Breakdown): { label: string; price: number }[] {
   return (Object.keys(BREAKDOWN_LABELS) as (keyof Breakdown)[])
     .filter((key) => b[key] > 0)
-    .map((key) => ({ label: BREAKDOWN_LABELS[key], price: b[key] }));
+    .map((key) => {
+      const installed = b.install > 0 && (key === "nets" || key === "blinds");
+      return { label: `${BREAKDOWN_LABELS[key]}${installed ? " с монтаж" : ""}`, price: b[key] };
+    });
 }
 
 // ── Документът ───────────────────────────────────────────────────────────────
@@ -338,7 +341,7 @@ export type OfferDoc = {
 };
 
 export const ROUNDING_NOTE =
-  "Общата сума се закръглява до 10 €, затова може малко да се различава от сбора на позициите.";
+  "Общата сума се закръглява до 10 €, а при поръчка под 100 € – до 1 €, затова може малко да се различава от сбора на позициите.";
 
 export function buildOfferDoc(offer: Offer, now: Date): OfferDoc {
   let area = 0;
@@ -363,7 +366,7 @@ export function buildOfferDoc(offer: Offer, now: Date): OfferDoc {
   });
 
   const transport = effectiveTransport(offer);
-  const totals = calcOfferTotals(DOGRAMA_PRICES, priced, transport);
+  const totals = calcOfferTotals(DOGRAMA_PRICES, DOGRAMA_FIXES, priced, transport);
   const tooFar = isTooFar(transport);
   const { name, contact, address } = offer.client;
   return {

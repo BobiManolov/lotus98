@@ -148,9 +148,9 @@ export function HomeServicesProcess() {
               </p>
               <Link
                 href="/uslugi"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2.5 min-[1140px]:whitespace-nowrap rounded-full bg-accent-dark px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-800"
+                className="mt-4 inline-flex w-full items-center justify-center text-balance rounded-full bg-accent-dark px-2 py-3 text-center text-sm font-semibold lg:text-xs text-white transition hover:bg-brand-800"
               >
-                Подробности за услугите →
+                Подробности за услугите&nbsp;→
               </Link>
             </div>
           </div>

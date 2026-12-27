@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bg" className={`${manrope.variable} h-full scroll-smooth`}>
+    <html lang="bg" data-scroll-behavior="smooth" className={`${manrope.variable} h-full scroll-smooth`}>
       <body className="flex min-h-full flex-col antialiased">
         <SiteShell>{children}</SiteShell>
         <FloatingPhoneButton />

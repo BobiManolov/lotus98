@@ -33,6 +33,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* При смяна на страница Next.js превърта до началото на съдържанието, без да брои залепената горна лента.
+   Отстъпът е по-голям от нея, затова страницата се отваря от най-горе. Класовете scroll-mt-* имат предимство. */
+@layer base {
+  main > * {
+    scroll-margin-top: 6rem;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

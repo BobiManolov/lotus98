@@ -14,7 +14,7 @@ export default function ProductsPage() {
       <InnerPageHero
         title="Нашите продукти"
         subtitle="PVC и алуминиева дограма, комарници, первази, щори и стъклопакети — производство и монтаж от Лотос 98."
-        imageSrc="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=82"
+        imageSrc="/images/snimki/hero-vrati.webp"
       />
 
       <section className="bg-gradient-to-b from-slate-50/80 to-white pb-16 pt-16 sm:pb-20 sm:pt-20">
@@ -47,8 +47,8 @@ export default function ProductsPage() {
               <div className="relative grid min-h-[240px] grid-cols-2 grid-rows-2 overflow-hidden sm:min-h-[300px]">
                 <div className="relative col-span-2 row-span-1">
                   <Image
-                    src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1400&q=82"
-                    alt="Реализиран проект с PVC дограма и интериор"
+                    src="/images/snimki/al-plazgane-1.webp"
+                    alt="Алуминиева плъзгаща се дограма в дървена къща"
                     fill
                     className="object-cover transition-transform duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.03]"
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -56,8 +56,8 @@ export default function ProductsPage() {
                 </div>
                 <div className="relative">
                   <Image
-                    src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=1000&q=82"
-                    alt="Фасада с модерни прозорци"
+                    src="/images/snimki/pvc-erker.webp"
+                    alt="Еркер с нова бяла дограма"
                     fill
                     className="object-cover transition-transform duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.035]"
                     sizes="(max-width: 1024px) 50vw, 20vw"
@@ -65,15 +65,15 @@ export default function ProductsPage() {
                 </div>
                 <div className="relative">
                   <Image
-                    src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1000&q=82"
-                    alt="Интериор с нови прозорци и естествена светлина"
+                    src="/images/snimki/pvc-sgrada.webp"
+                    alt="Нова бяла дограма на фасадата на сграда"
                     fill
                     className="object-cover transition-transform duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.035]"
                     sizes="(max-width: 1024px) 50vw, 20vw"
                   />
                 </div>
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-slate-900/10 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/10 via-transparent to-transparent"
                   aria-hidden
                 />
               </div>

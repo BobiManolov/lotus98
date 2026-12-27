@@ -9,7 +9,7 @@ export function PvcCalculatorPlaceholder() {
       className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-6 py-7 shadow-lg ring-1 ring-slate-900/20 sm:px-7 sm:py-8 lg:ml-auto"
       style={{
         backgroundImage:
-          "url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2000&q=82')",
+          "url('/images/snimki/fon-kalkulator.webp')",
         backgroundSize: "cover",
         backgroundPosition: "right center",
         backgroundRepeat: "no-repeat",

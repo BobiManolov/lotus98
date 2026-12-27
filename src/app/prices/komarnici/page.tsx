@@ -27,32 +27,32 @@ function maxSize(type: NetType): string {
 const MOSQUITO_TYPES = [
   {
     title: "Статични комарници за прозорци",
-    img: "/images/komarnici/statichni.png",
+    img: "/images/komarnici/statichni.webp",
     desc: "Изработени от алуминиев профил 25/17 мм и мрежа от фибростъкло. Закрепват се неподвижно от външната страна чрез рапидки. Хоризонтален делител при височина над 1200 мм.",
   },
   {
     title: "Отваряеми комарници на панти за прозорци",
-    img: "/images/komarnici/panti-prozortsi.png",
+    img: "/images/komarnici/panti-prozortsi.webp",
     desc: "Алуминиев профил 25/17 мм. Закрепват се от външната страна чрез панти и заключалка. Включена дръжка. Пантите, заключалката и дръжката се монтират на място при инсталацията.",
   },
   {
     title: "Отваряеми комарници на панти за врати",
-    img: "/images/komarnici/panti-vrati.png",
+    img: "/images/komarnici/panti-vrati.webp",
     desc: "Двукамерен алуминиев профил 42/17 мм. Подходящи за балконски врати. Закрепват се от външната страна чрез панти и заключалка. Хоризонтален делител при височина над 1200 мм.",
   },
   {
     title: "Ролетни комарници",
-    img: "/images/komarnici/roletni.png",
+    img: "/images/komarnici/roletni.webp",
     desc: "Ролетна мрежа в алуминиева рамка, навива се в заоблена кутия. Водачи с четки направляват движението. Дебелина 40 мм. При ураганни ветрове се препоръчва прибиране.",
   },
   {
     title: "Комарници едностранно плисе",
-    img: "/images/komarnici/plise-edno.png",
+    img: "/images/komarnici/plise-edno.webp",
     desc: `Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. ${maxSize("plisse")} Събира се хоризонтално в единия край.`,
   },
   {
     title: "Комарници двустранно плисе",
-    img: "/images/komarnici/plise-dve.png",
+    img: "/images/komarnici/plise-dve.webp",
     desc: `Подходящ за врати с големи размери. ${maxSize("plisse2")} Събира се от двата края към средата. Заема много малко място в събрано положение.`,
   },
 ];

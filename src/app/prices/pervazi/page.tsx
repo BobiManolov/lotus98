@@ -102,14 +102,14 @@ export default function PervaziKozirkiPricesPage() {
           </SectionHeading>
 
           <article className="mt-8 overflow-hidden rounded-xl border border-slate-200/80 shadow-sm">
-            <div className="grid grid-cols-[2fr_3fr]">
-              <div className="relative h-full overflow-hidden bg-slate-50">
+            <div className="grid sm:grid-cols-[2fr_3fr]">
+              <div className="relative h-56 overflow-hidden sm:h-full bg-slate-50">
                 <Image
-                  src="/images/pervazi/Вътрешна алуминиева подпрозоречна пола .jpg"
-                  alt="Вътрешна PVC подпрозоречна пола"
+                  src="/images/snimki/pervaz-vatreshen.webp"
+                  alt="Бял вътрешен PVC перваз под прозорец"
                   fill
                   loading="lazy"
-                  className="object-fill"
+                  className="object-cover object-[80%_50%]"
                   sizes="(max-width: 1280px) 40vw, 400px"
                 />
               </div>
@@ -158,11 +158,11 @@ export default function PervaziKozirkiPricesPage() {
           </SectionHeading>
 
           <article className="mt-8 overflow-hidden rounded-xl border border-slate-200/80 shadow-sm">
-            <div className="grid grid-cols-[2fr_3fr]">
-              <div className="h-72 overflow-hidden bg-white">
+            <div className="grid sm:grid-cols-[2fr_3fr]">
+              <div className="h-56 overflow-hidden sm:h-72 bg-white">
                 <Image
-                  src="/images/pervazi/Външна алуминиева подпрозоречна пола .jpg.webp"
-                  alt="Външна алуминиева подпрозоречна пола"
+                  src="/images/snimki/pervaz-vanshen.webp"
+                  alt="Бял алуминиев перваз, монтиран отвън под прозорец"
                   width={500}
                   height={288}
                   loading="lazy"
@@ -197,11 +197,11 @@ export default function PervaziKozirkiPricesPage() {
           </SectionHeading>
 
           <article className="mt-8 overflow-hidden rounded-xl border border-slate-200/80 shadow-sm">
-            <div className="grid grid-cols-[2fr_3fr]">
-              <div className="h-72 overflow-hidden bg-slate-50">
+            <div className="grid sm:grid-cols-[2fr_3fr]">
+              <div className="h-56 overflow-hidden sm:h-72 bg-slate-50">
                 <Image
-                  src="/images/pervazi/Алуминиеви козирки.webp"
-                  alt="Алуминиева козирка"
+                  src="/images/snimki/kozirki.webp"
+                  alt="Алуминиеви профили в бордо, кафяво, зелено и бяло"
                   width={500}
                   height={288}
                   loading="lazy"

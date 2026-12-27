@@ -95,8 +95,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
               <Image
-                src="https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?auto=format&fit=crop&w=1600&q=82"
-                alt="Модерна сграда с алуминиева дограма"
+                src="/images/snimki/al-plazgane-3.webp"
+                alt="Плъзгащ се алуминиев прозорец в дървена къща"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 44vw"
@@ -143,8 +143,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1400&q=82"
-                    alt="Съвременна фасада с алуминиеви профили"
+                    src="/images/snimki/vrati-al-darvo.webp"
+                    alt="Две алуминиеви врати с пълнеж в цвят дърво"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 30vw"
@@ -190,8 +190,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-5 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=1200&q=82"
-                    alt="Фасадна алуминиева система"
+                    src="/images/snimki/al-profili.webp"
+                    alt="Разрез на алуминиев профил с троен стъклопакет"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 24vw"
@@ -247,8 +247,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=82"
-                    alt="Офисно алуминиево преграждане"
+                    src="/images/snimki/al-pregrada-2.webp"
+                    alt="Плъзгаща се алуминиева преграда с матирани стъкла"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 24vw"
@@ -282,7 +282,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
                 <Image
-                  src="https://images.unsplash.com/photo-1534237710431-e2fc698436d0?auto=format&fit=crop&w=1600&q=82"
+                  src="/images/snimki/al-ugal.webp"
                   alt=""
                   fill
                   className="object-cover"
@@ -330,28 +330,28 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       {
         title: "Нискоемисионно (Ка) стъкло",
         text: "Ка стъклото се поставя от вътрешната страна на стъклопакета и отразява топлинните лъчи обратно към помещението. Това намалява загубите на топлина и подобрява топлоизолационните качества.",
-        image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=82",
-        alt: "Прозорец с нискоемисионно стъкло",
+        image: "/images/snimki/steklo-4.webp",
+        alt: "Стъклопакет на метална стойка в двора на базата",
       },
       {
         title: "Високоенергийно (четири сезона) стъкло",
         text: "Четирисезонното стъкло ограничава прегряването през лятото и същевременно подпомага добрата изолация през зимата. Подходящо е за изложени на слънце помещения и модерни жилищни решения.",
-        image: "https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?auto=format&fit=crop&w=1200&q=82",
-        alt: "Слънчево изложение с четирисезонно стъкло",
+        image: "/images/snimki/steklo-2.webp",
+        alt: "Стъклопакет, в който се отразяват дърво и небе",
       },
       {
         title: "Цветни стъкла",
         text: "Цветните стъкла могат да променят визията и светлопропускането, но трябва да се избират внимателно според конкретното приложение и нуждите на помещението.",
-        image: "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=82",
-        alt: "Фасада с цветни остъклявания",
+        image: "/images/snimki/steklo-cvetno.webp",
+        alt: "Прозорец с оцветено стъкло и профил в цвят дърво",
       },
     ] as const;
 
     const ornamentalOptions = [
-      { name: "Матирано", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=82" },
-      { name: "Структурно", image: "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=900&q=82" },
-      { name: "Лентово", image: "https://images.unsplash.com/photo-1519643381401-22c77e60520e?auto=format&fit=crop&w=900&q=82" },
-      { name: "Декоративно", image: "https://images.unsplash.com/photo-1616594039964-3e6b1f3b0d52?auto=format&fit=crop&w=900&q=82" },
+      { name: "Матирано", image: "/images/snimki/steklo-matirano.webp" },
+      { name: "Структурно", image: "/images/snimki/steklo-strukturno.webp" },
+      { name: "Лентово", image: "/images/snimki/steklo-lentovo.webp" },
+      { name: "Декоративно", image: "/images/snimki/steklo-dekorativno.webp" },
     ] as const;
 
     return (
@@ -384,8 +384,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
               <Image
-                src="https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?auto=format&fit=crop&w=1600&q=82"
-                alt="Модерен прозорец с качествен стъклопакет"
+                src="/images/snimki/steklo-3.webp"
+                alt="Готови стъклопакети, подредени на стойка"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 44vw"
@@ -463,8 +463,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-5 grid gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1200&q=82"
-                    alt="Детайл на многослоен стъклопакет"
+                    src="/images/snimki/stoklopaket-troen.webp"
+                    alt="Ъгъл на прозорец с троен стъклопакет"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 24vw"
@@ -546,7 +546,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
                 <Image
-                  src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=82"
+                  src="/images/snimki/steklo-1.webp"
                   alt=""
                   fill
                   className="object-cover"
@@ -593,22 +593,22 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       {
         title: "Статични комарници",
         text: "Подходящи за стандартни прозорци с външен достъп.",
-        image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=82",
+        image: "/images/snimki/komarnik-prozorec-2.webp",
       },
       {
         title: "Комарници на панти",
         text: "Удобни за врати и често използвани отвори.",
-        image: "https://images.unsplash.com/photo-1588854337236-6889d631faa8?auto=format&fit=crop&w=1000&q=82",
+        image: "/images/snimki/komarnik-vrata.webp",
       },
       {
         title: "Ролетни комарници",
         text: "Гъвкаво решение - могат да се вдигат и свалят.",
-        image: "https://images.unsplash.com/photo-1598928636135-d146006ff4be?auto=format&fit=crop&w=1000&q=82",
+        image: "/images/snimki/komarnik-roleten-3.webp",
       },
       {
         title: "Комарници плисе",
         text: "Модерен вариант за големи отвори и врати.",
-        image: "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1000&q=82",
+        image: "/images/snimki/komarnik-plise-golyam.webp",
       },
     ] as const;
 
@@ -645,8 +645,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
               <Image
-                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=82"
-                alt="Прозорец с комарник в модерен дом"
+                src="/images/snimki/komarnik-prozorec-1.webp"
+                alt="Прозорец с отворен комарник на панти"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 44vw"
@@ -674,8 +674,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=82"
-                    alt="Балконска врата с комарник"
+                    src="/images/snimki/komarnik-detail.webp"
+                    alt="Долният ъгъл на ролетен комарник отблизо"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 28vw"
@@ -809,7 +809,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
                 <Image
-                  src="https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1600&q=82"
+                  src="/images/snimki/komarnik-ugal.webp"
                   alt=""
                   fill
                   className="object-cover"
@@ -892,8 +892,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
               <Image
-                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=82"
-                alt="Модерен интериор с прозорец и вътрешни щори"
+                src="/images/snimki/shtora-siniya.webp"
+                alt="Сини хоризонтални щори на прозорец"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 44vw"
@@ -910,8 +910,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-5 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
                 <div className="relative min-h-[300px] overflow-hidden rounded-2xl border border-slate-200/80 sm:min-h-[340px]">
                   <Image
-                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=82"
-                    alt="Интериор с хоризонтални щори"
+                    src="/images/snimki/shtora-byala.webp"
+                    alt="Бели хоризонтални щори на прозорец"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 32vw"
@@ -1002,7 +1002,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
                 <Image
-                  src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=82"
+                  src="/images/snimki/shtora-krem.webp"
                   alt=""
                   fill
                   className="object-cover"
@@ -1073,8 +1073,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
               <Image
-                src="https://images.unsplash.com/photo-1464146072230-91cabc968266?auto=format&fit=crop&w=1600&q=82"
-                alt="Детайл на прозорец с перваз и фасадна защита"
+                src="/images/snimki/pervaz-1.webp"
+                alt="Бял вътрешен PVC перваз"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 44vw"
@@ -1113,8 +1113,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-5 grid gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
                 <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-slate-200/80 sm:min-h-[360px]">
                   <Image
-                    src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=82"
-                    alt="Вътрешен PVC перваз"
+                    src="/images/snimki/pervaz-2.webp"
+                    alt="Вътрешен PVC перваз с бяла повърхност"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 32vw"
@@ -1152,8 +1152,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </p>
               <div className="mt-6 relative aspect-[16/7] overflow-hidden rounded-2xl border border-slate-200/80">
                 <Image
-                  src="https://images.unsplash.com/photo-1464146072230-91cabc968266?auto=format&fit=crop&w=1400&q=82"
-                  alt="Външна фасадна зона с алуминиев перваз"
+                  src="/images/snimki/pervaz-vanshen.webp"
+                  alt="Бял алуминиев перваз, монтиран отвън под прозорец"
                   fill
                   className="object-cover"
                   sizes="100vw"
@@ -1200,8 +1200,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-slate-200/80 sm:min-h-[360px]">
                   <Image
-                    src="https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?auto=format&fit=crop&w=1200&q=82"
-                    alt="Външна козирка и фасадна защита"
+                    src="/images/snimki/kozirki.webp"
+                    alt="Алуминиеви профили в бордо, кафяво, зелено и бяло"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 30vw"
@@ -1248,7 +1248,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
                 <Image
-                  src="https://images.unsplash.com/photo-1464146072230-91cabc968266?auto=format&fit=crop&w=1600&q=82"
+                  src="/images/snimki/pervaz-1.webp"
                   alt=""
                   fill
                   className="object-cover"
@@ -1333,8 +1333,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           </div>
           <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
             <Image
-              src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1600&q=82"
-              alt="Модерна сграда с PVC прозорци"
+              src="/images/snimki/pvc-dvor-1.webp"
+              alt="Мостри на бели PVC прозорци в дървена рамка на двора"
               fill
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 44vw"
@@ -1382,8 +1382,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                 <Image
-                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=82"
-                  alt="PVC прозорци и модерен интериор"
+                  src="/images/snimki/pvc-mostri-ugli.webp"
+                  alt="Мостри на PVC профили – в цвят дърво и бял"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 28vw"
@@ -1397,8 +1397,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <div className="mt-5 grid gap-6 lg:grid-cols-[0.78fr_1fr] lg:items-start">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                 <Image
-                  src="https://images.unsplash.com/photo-1618221469555-7f3ad97540d6?auto=format&fit=crop&w=1200&q=82"
-                  alt="Детайл на прозоречна система"
+                  src="/images/snimki/ceh-profil-otryazan.webp"
+                  alt="Отрязан PVC профил с видими вътрешни камери"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 24vw"
@@ -1460,8 +1460,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                 <Image
-                  src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=82"
-                  alt="Измерване на прозоречни отвори"
+                  src="/images/snimki/pvc-trapec.webp"
+                  alt="Трапецовидна PVC рамка, изработена по размер"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 24vw"
@@ -1502,7 +1502,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
             <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
               <Image
-                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=82"
+                src="/images/snimki/pvc-dvor-2.webp"
                 alt=""
                 fill
                 className="object-cover"

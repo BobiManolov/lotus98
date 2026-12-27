@@ -52,7 +52,7 @@ export function ProductCategoryCard({
         />
 
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/88 via-slate-950/28 to-slate-950/[0.07]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/5 to-transparent"
           aria-hidden
         />
         <div
@@ -65,7 +65,7 @@ export function ProductCategoryCard({
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/55 via-black/20 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-black/45 via-black/15 to-transparent"
           aria-hidden
         />
 

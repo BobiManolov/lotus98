@@ -87,6 +87,7 @@ export default function ServicesPage() {
     <>
       <InnerPageHero
         title="Услуги"
+        imageSrc="/images/snimki/hero-bus.webp"
         subtitle="Предлагаме цялостно съдействие – от първоначалната консултация и огледа на място до изработката, монтажа и последващата поддръжка."
         actions={
           <Link

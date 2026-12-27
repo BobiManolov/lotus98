@@ -17,6 +17,7 @@ export default function ContactPage() {
       <JsonLd data={companyJsonLd()} />
       <InnerPageHero
         title="Контакти"
+        imageSrc="/images/snimki/hero-baza-bus.webp"
         subtitle="Свържете се с нас по телефон, имейл или Viber, посетете офиса ни в Лозенец или производствената база в Горни Лозен."
       />
 

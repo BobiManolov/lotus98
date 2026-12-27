@@ -20,8 +20,7 @@ export const ALUMINUM_PRICES_TITLE = "Алуминиева дограма - Це
 export const ALUMINUM_PRICES_SUBTITLE =
   "Ориентировъчни цени за София за алуминиеви врати и плъзгаща се алуминиева дограма. Крайната цена зависи от размери, конфигурация, пълнеж, цвят и монтаж.";
 
-export const ALUMINUM_HERO_IMAGE =
-  "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1800&q=82";
+export const ALUMINUM_HERO_IMAGE = "/images/snimki/al-plazgane-2.webp";
 
 export const ALUMINUM_DOORS_STANDARD_CONFIGURATION = [
   "Каса с ширина 38 мм",

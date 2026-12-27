@@ -33,7 +33,7 @@ export const ARTICLES: Article[] = [
     title: "PVC или алуминиева дограма — кое да изберем?",
     excerpt:
       "Това е може би най-честият въпрос, който чуваме от клиенти. И разбираемо — дограмата не е нещо, което се сменя всяка година.",
-    image: "https://images.unsplash.com/photo-1730718949490-8bb461a9d9bc?w=800&q=80",
+    image: "/images/snimki/pvc-ili-al.webp",
     content: [
       {
         type: "paragraph",
@@ -91,7 +91,7 @@ export const ARTICLES: Article[] = [
     title: "Щори за прозорци — видове и как да изберем",
     excerpt:
       "Щорите са едно от нещата, при които хората лесно се объркват — има много видове и не винаги е ясно кои са подходящи за конкретен случай.",
-    image: "https://images.unsplash.com/photo-1603299938527-d035bc6fc2c8?w=800&q=80",
+    image: "/images/snimki/shtora-krem.webp",
     content: [
       {
         type: "paragraph",
@@ -137,7 +137,7 @@ export const ARTICLES: Article[] = [
     title: "Комарници — видове и на какво да обърнем внимание",
     excerpt:
       "Комарниците са малък детайл, който много хора оставят за накрая — и после съжаляват, ако не са избрали правилно.",
-    image: "https://images.unsplash.com/photo-1707819056053-c812026680bd?w=800&q=80",
+    image: "/images/snimki/komarnitsi-dva.webp",
     content: [
       {
         type: "paragraph",
@@ -177,7 +177,7 @@ export const ARTICLES: Article[] = [
     title: "Цена на PVC дограма — от какво зависи и как да не се излъжете",
     excerpt:
       "„Защо за един и същи прозорец едната фирма ми даде почти двойно по-висока оферта от другата?“ — Чуваме този въпрос редовно.",
-    image: "https://plus.unsplash.com/premium_photo-1681989493328-0e5301879a4f?w=800&q=80",
+    image: "/images/snimki/pvc-mostra-bial.webp",
     content: [
       {
         type: "paragraph",
@@ -231,7 +231,7 @@ export const ARTICLES: Article[] = [
     title: "Как да разберем кога трябва да сменим дограмата?",
     excerpt:
       "Много хора чакат дограмата да се счупи, за да я сменят. Това не е добра стратегия — обикновено проблемите се виждат много по-рано, ако знаете накъде да гледате.",
-    image: "https://images.unsplash.com/photo-1536518556134-df54d3d502ab?w=800&q=80",
+    image: "/images/snimki/star-prozorec.webp",
     content: [
       {
         type: "paragraph",
@@ -270,7 +270,7 @@ export const ARTICLES: Article[] = [
     title: "Двоен или троен стъклопакет — кога си заслужава?",
     excerpt:
       "Стъклопакетът е един от най-важните елементи на дограмата — и един от най-подценяваните.",
-    image: "https://plus.unsplash.com/premium_photo-1661884060068-1728a85b458a?w=800&q=80",
+    image: "/images/snimki/stoklopaket-troen.webp",
     content: [
       {
         type: "paragraph",
@@ -301,7 +301,7 @@ export const ARTICLES: Article[] = [
     title: "Первази за прозорци — вътрешни и външни",
     excerpt:
       "Первазите са детайл, за който много хора не мислят при поръчка на дограма — и после го добавят, когато вече е по-сложно.",
-    image: "https://plus.unsplash.com/premium_photo-1726783285232-8e92ba97ac54?w=800&q=80",
+    image: "/images/snimki/pervaz-vatreshen.webp",
     content: [
       {
         type: "paragraph",
@@ -344,7 +344,7 @@ export const ARTICLES: Article[] = [
     title: "Как да почистваме и поддържаме PVC дограма?",
     excerpt:
       "PVC дограмата не изисква много грижи, но има няколко неща, които могат да я увредят — и няколко, които я поддържат в добро състояние с години.",
-    image: "https://images.unsplash.com/photo-1721620958961-cccc239cbb49?w=800&q=80",
+    image: "/images/snimki/pvc-montirani-2.webp",
     content: [
       {
         type: "paragraph",
@@ -429,7 +429,7 @@ export const ARTICLES: Article[] = [
     title: "Какво е обков за дограма и защо е важен?",
     excerpt:
       "„Обков“ е дума, която чувате от всяка фирма за дограма, но малко хора знаят точно какво означава.",
-    image: "https://images.unsplash.com/photo-1776417078345-7a33d7a3860a?w=800&q=80",
+    image: "/images/snimki/obkov-vrata.webp",
     content: [
       {
         type: "paragraph",
@@ -465,7 +465,7 @@ export const ARTICLES: Article[] = [
       "Монтаж на дограма — защо е също толкова важен, колкото самата дограма",
     excerpt:
       "Може да имате най-качествения профил, най-добрия стъклопакет и перфектен обков — и пак да останете недоволни, ако монтажът е направен зле.",
-    image: "https://plus.unsplash.com/premium_photo-1683140920401-36b43c727bb5?w=800&q=80",
+    image: "/images/snimki/vrata-montazh.webp",
     content: [
       {
         type: "paragraph",

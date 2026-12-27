@@ -173,8 +173,7 @@ export const ABOUT = {
     title: "За нас",
     subtitle:
       "Над 25 години опит в производството и монтажа на алуминиева и PVC дограма в София.",
-    imageSrc:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80",
+    imageSrc: "/images/snimki/hero-profili.webp",
   },
   who: {
     id: "koi-sme",
@@ -227,9 +226,8 @@ export const ABOUT = {
   quality: {
     id: "kachestvo",
     heading: "Качество и гаранция",
-    imageSrc:
-      "https://images.unsplash.com/photo-1647549972576-187cbb91a9b8?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Работа по монтаж и изработка на дограма",
+    imageSrc: "/images/snimki/ceh-tsirkulyar.webp",
+    imageAlt: "Циркуляр за рязане на профили в цеха",
     bullets: [
       "Работим с утвърдени производители и материали в бранша",
       "Оторизиран производител на PVC профили ALUPLAST",
@@ -249,9 +247,8 @@ export const ABOUT = {
     heading: "За дистрибутори",
     lead:
       "Търсим дистрибутори за разширяване на нашата партньорска мрежа, като предлагаме качествени продукти, коректни срокове и конкурентни условия на сътрудничество. Осигуряваме професионално съдействие при изчисления и консултации с цел изграждане на дългосрочни и устойчиви партньорства.",
-    imageSrc:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80",
-    imageAlt: "Професионално партньорство и сътрудничество с дистрибутори",
+    imageSrc: "/images/snimki/ceh-svetal.webp",
+    imageAlt: "Цехът в Горни Лозен със сглобени рамки за дограма",
     cta: {
       href: "https://d2-1.lotos98.eu/D2-1/publish/publish.htm",
       label:

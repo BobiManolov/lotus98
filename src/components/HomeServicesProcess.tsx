@@ -16,13 +16,13 @@ export function HomeServicesProcess() {
   const steps = HOME_SERVICES_PROCESS_STEPS;
 
   const STEPS = [
-    { n: 1, label: "Консултация", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80", left: "9%", top: "18%" },
-    { n: 2, label: "Оглед на място", img: "https://images.unsplash.com/photo-1667923006173-9e0d2251f608?w=800&q=80", left: "37%", top: "18%" },
-    { n: 3, label: "Финална оферта", img: "https://images.unsplash.com/photo-1608303588026-884930af2559?w=800&q=80", left: "65%", top: "18%" },
-    { n: 4, label: "Сключване на договор", img: "https://images.unsplash.com/photo-1627518788331-b3b7fdaa382f?w=800&q=80", left: "90%", top: "50%" },
-    { n: 5, label: "Изработка", img: "https://images.unsplash.com/photo-1598302936625-6075fbd98dd7?w=800&q=80", left: "65%", top: "82%" },
-    { n: 6, label: "Доставка и монтаж", img: "https://images.unsplash.com/photo-1662394027253-dc37506c2587?w=800&q=80", left: "37%", top: "82%" },
-    { n: 7, label: "Гаранционна поддръжка", img: "https://images.unsplash.com/photo-1681505531034-8d67054e07f6?w=800&q=80", left: "9%", top: "82%" },
+    { n: 1, label: "Консултация", img: "/images/snimki/ofis-mostri.webp", left: "9%", top: "18%" },
+    { n: 2, label: "Оглед на място", img: "/images/snimki/merene.webp", left: "37%", top: "18%" },
+    { n: 3, label: "Финална оферта", img: "/images/snimki/ofis-byuro.webp", left: "65%", top: "18%" },
+    { n: 4, label: "Сключване на договор", img: "/images/snimki/ofis-byuro-2.webp", left: "90%", top: "50%" },
+    { n: 5, label: "Изработка", img: "/images/snimki/ceh-tsirkulyar.webp", left: "65%", top: "82%" },
+    { n: 6, label: "Доставка и монтаж", img: "/images/snimki/bus-stoyka.webp", left: "37%", top: "82%" },
+    { n: 7, label: "Гаранционна поддръжка", img: "/images/snimki/drazhka-vrata.webp", left: "9%", top: "82%" },
   ];
 
   return (

@@ -82,8 +82,8 @@ export default function HomePage() {
             <div className="order-2 flex min-h-0 min-w-0 flex-1 justify-end lg:pt-0">
               <div className="relative aspect-[4/3] w-full max-w-full min-w-0 overflow-hidden rounded-xl shadow-md ring-1 ring-slate-900/5 sm:aspect-[5/4] sm:max-w-lg lg:ml-8 lg:aspect-[4/3] lg:max-w-xl xl:ml-12">
                 <Image
-                  src="https://images.unsplash.com/photo-1581578731256-de834a1fc8af?auto=format&fit=crop&w=1200&q=80"
-                  alt="Монтаж и измерване на обект"
+                  src="/images/snimki/ceh-prozorci.webp"
+                  alt="Сглобени рамки за прозорци в цеха в Горни Лозен"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, min(36rem, 50vw)"
@@ -100,8 +100,8 @@ export default function HomePage() {
             <div className="order-1 flex w-full min-h-0 min-w-0 items-start justify-start lg:flex-1 lg:pt-0">
               <div className="relative aspect-[4/3] w-full max-w-full min-w-0 overflow-hidden rounded-xl shadow-md ring-1 ring-slate-900/5 sm:aspect-[5/4] sm:max-w-xl lg:mr-8 lg:-translate-y-2 lg:aspect-[4/3] lg:max-w-2xl xl:mr-12 xl:-translate-y-2.5">
                 <Image
-                  src="https://images.unsplash.com/photo-1766603636611-bd03b0a9965c?auto=format&fit=crop&w=1200&q=80"
-                  alt="Модерни прозорци и интериор"
+                  src="/images/snimki/al-vrati-ceh.webp"
+                  alt="Готови алуминиеви врати в цеха на Лотос 98"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, min(42rem, 58vw)"

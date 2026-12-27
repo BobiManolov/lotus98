@@ -40,12 +40,12 @@ export default function ShtoriPricesPage() {
           </SectionHeading>
 
           <article className="mt-8 overflow-hidden rounded-xl border border-slate-200/80 shadow-sm">
-            <div className="grid grid-cols-[2fr_3fr]">
+            <div className="grid sm:grid-cols-[2fr_3fr]">
               {/* Left: image fills full card height */}
-              <div className="relative h-full overflow-hidden">
+              <div className="relative h-56 overflow-hidden sm:h-full">
                 <Image
-                  src="/images/shtori/Вътрешни хоризонтални щори.jpg"
-                  alt="Вътрешни хоризонтални щори"
+                  src="/images/snimki/shtora-byala.webp"
+                  alt="Бели хоризонтални щори на прозорец"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1280px) 40vw, 400px"

@@ -20,7 +20,7 @@ export function CtaStrip({ variant = "default", sectionClassName }: CtaStripProp
             ].join(" ")}
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80')",
+                "url('/images/snimki/fon-nebe.webp')",
             }}
             aria-hidden
           />

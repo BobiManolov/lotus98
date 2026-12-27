@@ -121,6 +121,7 @@ export default function AboutPage() {
       <InnerPageHero
         title={ABOUT.hero.title}
         subtitle={ABOUT.hero.subtitle}
+        imageSrc={ABOUT.hero.imageSrc}
       />
 
       <AboutSectionNav items={SUBNAV} />
@@ -171,8 +172,8 @@ export default function AboutPage() {
               </SectionHeading>
               <div className={`relative w-full overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/5 lg:mx-0 ${sectionAfterHeadingSpacing}`} style={{aspectRatio: '16/9'}}>
                 <Image
-                  src="/images/base-exterior.jpg"
-                  alt="Производствена база и офис — Горни Лозен"
+                  src="/images/snimki/baza-gradina.webp"
+                  alt="Базата и офисът на Лотос 98 в Горни Лозен, гледани от градината"
                   fill
                   className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 50vw"

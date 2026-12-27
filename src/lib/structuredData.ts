@@ -79,7 +79,7 @@ export function articleJsonLd(article: Article) {
     "@type": "Article",
     headline: article.title,
     description: article.description,
-    image: article.image,
+    image: url(article.image),
     inLanguage: "bg",
     mainEntityOfPage: url(`/statii/${article.slug}`),
     author: publisher,

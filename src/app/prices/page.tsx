@@ -14,7 +14,11 @@ export default function PricesOverviewPage() {
 
   return (
     <>
-      <InnerPageHero title="Цени" subtitle={`${PRICES_OVERVIEW_SUBTITLE}. ${PRICES_VALID_NOTE}`} />
+      <InnerPageHero
+        title="Цени"
+        subtitle={`${PRICES_OVERVIEW_SUBTITLE}. ${PRICES_VALID_NOTE}`}
+        imageSrc="/images/snimki/hero-ceh.webp"
+      />
 
       <section className="relative z-10 overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 py-16 sm:py-20">
         <div

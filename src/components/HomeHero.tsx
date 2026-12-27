@@ -13,27 +13,27 @@ export function HomeHero() {
         aria-hidden
       >
         <Image
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+          src="/images/snimki/hero-baza.webp"
           alt=""
           fill
-          className="object-cover object-center"
+          className="object-cover object-[50%_55%]"
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 min-h-full min-w-full bg-black/45" />
-        <div className="absolute inset-0 min-h-full min-w-full bg-gradient-to-b from-black/35 via-black/25 to-black/52" />
-        <div className="absolute inset-0 min-h-full min-w-full bg-[radial-gradient(100%_65%_at_20%_15%,rgba(14,162,201,0.14),transparent_60%)]" />
+        <div className="absolute inset-0 min-h-full min-w-full bg-slate-950/20" />
+        <div className="absolute inset-0 min-h-full min-w-full bg-[linear-gradient(180deg,rgba(2,6,23,0.18)_0%,rgba(2,6,23,0.06)_45%,rgba(2,6,23,0.5)_100%)]" />
+        <div className="absolute inset-0 min-h-full min-w-full bg-[radial-gradient(90%_78%_at_50%_46%,rgba(2,6,23,0.52)_0%,rgba(2,6,23,0.4)_50%,rgba(2,6,23,0.1)_80%,transparent_100%)] sm:bg-[radial-gradient(52%_78%_at_50%_46%,rgba(2,6,23,0.62)_0%,rgba(2,6,23,0.42)_45%,rgba(2,6,23,0.12)_75%,transparent_100%)]" />
       </div>
 
       <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-0">
         <div className="mx-auto w-full max-w-5xl text-center">
           <h1
             id="hero-brand"
-            className="text-[32px] font-bold leading-[1.12] sm:text-[40px] lg:text-[48px] lg:leading-[1.06] tracking-tight text-white"
+            className="text-[32px] font-bold leading-[1.12] sm:text-[40px] lg:text-[48px] lg:leading-[1.06] tracking-tight text-white [text-shadow:0_2px_18px_rgb(0_0_0/_0.45)]"
           >
             Качествена дограма директно от производител
           </h1>
-          <p className="mx-auto mt-4 max-w-4xl text-[15px] font-normal leading-relaxed text-white/85 sm:text-[17px]">
+          <p className="mx-auto mt-4 max-w-4xl text-[15px] font-normal leading-relaxed text-white [text-shadow:0_1px_8px_rgb(0_0_0/_0.55)] sm:text-[17px]">
             Алуминиева и PVC дограма, комарници и щори. Производство, доставка и монтаж в София.
           </p>
 

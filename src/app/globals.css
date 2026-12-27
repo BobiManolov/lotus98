@@ -194,11 +194,26 @@ body {
   }
 }
 
+/* Размер на кръглите бутони за телефон и Viber (FloatingPhoneButton). */
+:root {
+  --fab: 3.5rem;
+}
+@media (width >= 64rem) {
+  :root {
+    --fab: 5rem;
+  }
+}
+
 /* Докато се вижда калкулатор, бутоните за телефон и Viber не бива да закриват цена, поле или бутон.
-   От 1440 px (90rem) нагоре стоят встрани от съдържанието. Атрибутът идва от useHideContactButtons. */
+   От 1440 px (90rem) нагоре стоят встрани от съдържанието, но до 1536 px (96rem) има място само за по-малкия размер. Атрибутът идва от useHideContactButtons. */
 @media screen and (width < 90rem) {
   body[data-calculator-visible] .site-fab {
     display: none;
+  }
+}
+@media screen and (90rem <= width < 96rem) {
+  body[data-calculator-visible] {
+    --fab: 3.5rem;
   }
 }
 

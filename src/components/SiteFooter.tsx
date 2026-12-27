@@ -133,7 +133,7 @@ export function SiteFooter() {
 
       {/* Подравнено е вляво, за да не влиза под кръглите бутони. На телефон те стоят под текста. */}
       <div className="border-t border-white/10">
-        <div className="mx-auto max-w-7xl px-4 pb-[92px] pt-5 text-sm sm:px-6 lg:px-10 lg:pb-6 lg:pr-44 xl:pl-12">
+        <div className="mx-auto max-w-7xl px-4 pb-[92px] pt-5 text-sm sm:px-6 lg:px-10 lg:pb-6 lg:pr-52 xl:pl-12">
           <nav className="flex flex-wrap gap-x-6" aria-label="Правна информация">
             <Link href={LEGAL_ROUTES.privacy} className={LEGAL_LINK}>
               {LEGAL_LABELS.privacy}

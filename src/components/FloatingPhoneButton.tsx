@@ -2,18 +2,19 @@ import { ViberIcon } from "@/components/ViberIcon";
 
 const fabShadow = "shadow-[0_8px_24px_rgba(15,23,42,0.28)]";
 
+/** Размерът е --fab в globals.css: 80 px на компютър, 56 px на телефон и таблет. Мястото за тях е запазено в HomeHero (lg:px-52) и SiteFooter (lg:pr-52). */
 const fabBase =
-  `site-fab fixed bottom-[calc(1.5rem+var(--consent-height,0px))] z-[9999] flex h-14 w-14 items-center justify-center rounded-full ${fabShadow} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
+  `site-fab fixed bottom-[calc(1.5rem+var(--consent-height,0px))] z-[9999] flex h-(--fab) w-(--fab) items-center justify-center rounded-full lg:border-2 lg:border-white ${fabShadow} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
 
 export function FloatingPhoneButton() {
   return (
     <>
       <a
         href="viber://chat?number=%2B359894724164"
-        className={`${fabBase} right-[92px] bg-[#7360F2] hover:brightness-[0.92]`}
+        className={`${fabBase} right-[calc(2.25rem+var(--fab))] bg-[#7360F2] hover:brightness-[0.92]`}
         aria-label="Viber: 0894 724 164"
       >
-        <ViberIcon className="h-6 w-6 shrink-0 text-white" />
+        <ViberIcon className="h-[calc(var(--fab)*3/7)] w-[calc(var(--fab)*3/7)] shrink-0 text-white" />
       </a>
       <a
         href="tel:+359894724164"
@@ -21,7 +22,7 @@ export function FloatingPhoneButton() {
         aria-label="Обаждане: 0894 724 164"
       >
         <svg
-          className="h-6 w-6 shrink-0"
+          className="h-[calc(var(--fab)*3/7)] w-[calc(var(--fab)*3/7)] shrink-0"
           viewBox="0 0 24 24"
           fill="none"
           stroke="white"

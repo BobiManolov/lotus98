@@ -111,7 +111,7 @@ export function HomeHero() {
       </ul>
 
       {/* Отстоянието е еднакво отляво и отдясно: така редът е в средата и не влиза под кръглите бутони. */}
-      <div className="relative z-10 hidden shrink-0 border-t border-white/15 bg-slate-900/45 px-6 py-3 backdrop-blur-[2px] sm:block lg:px-40 lg:py-[clamp(0.56rem,calc(1.5*var(--u)),1.1rem)]">
+      <div className="relative z-10 hidden shrink-0 border-t border-white/15 bg-slate-900/45 px-6 py-3 backdrop-blur-[2px] sm:block lg:px-52 lg:py-[clamp(0.56rem,calc(1.5*var(--u)),1.1rem)]">
         {/* До 1600 px са два реда по две, а нагоре – един ред. */}
         <ul
           className="mx-auto flex max-w-[58em] list-none flex-wrap justify-center gap-x-[2.2em] gap-y-1 p-0 text-[12.5px] text-white/90 min-[1150px]:text-[clamp(0.84rem,min(calc(1.5*var(--u)),0.85vw),1.06rem)] min-[1600px]:max-w-none min-[1600px]:flex-nowrap"

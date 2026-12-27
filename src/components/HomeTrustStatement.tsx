@@ -1,9 +1,17 @@
-import { HOME_TRUST_STATS } from "@/content/site";
+import Link from "next/link";
+import { PVC_CALCULATOR_PATH, RESPONSE_TIME } from "@/content/site";
+
+const BENEFITS = [
+  "Безплатна доставка в София при дограма с монтаж",
+  "Безплатен оглед при поръчка на дограма",
+  `Отговор до ${RESPONSE_TIME}`,
+  "Гаранция от производител",
+];
 
 export function HomeTrustStatement() {
   return (
     <section
-      className="relative z-10 border-y border-slate-200/70 bg-gradient-to-b from-brand-800/[0.06] via-slate-50/95 to-[var(--background)] py-12 sm:py-14 md:py-16"
+      className="relative z-10 border-y border-slate-200/70 bg-gradient-to-b from-brand-800/[0.06] via-slate-50/95 to-[var(--background)] py-10 sm:py-12"
       aria-labelledby="home-trust-statement-heading"
     >
       <div
@@ -26,26 +34,37 @@ export function HomeTrustStatement() {
           </p>
         </div>
 
-        <ul
-          className="mx-auto mt-12 grid max-w-2xl list-none grid-cols-1 gap-10 p-0 sm:mt-14 sm:grid-cols-3 sm:gap-8 md:max-w-none md:gap-12"
-          role="list"
-        >
-          {HOME_TRUST_STATS.map((stat) => (
-            <li
-              key={stat.label}
-              className="flex flex-col items-center text-center"
-            >
-              <div className="flex h-[6.375rem] w-[6.375rem] shrink-0 items-center justify-center rounded-full bg-accent/[0.07] shadow-sm ring-1 ring-slate-200/70 sm:h-32 sm:w-32">
-                <span className="px-1.5 text-center text-2xl font-extrabold leading-none tracking-tight text-[#334155] sm:text-3xl">
-                  {stat.value}
-                </span>
-              </div>
-              <span className="mt-3 max-w-[14rem] text-sm font-semibold leading-snug text-slate-600 sm:mt-3 sm:text-base sm:leading-snug">
-                {stat.label}
-              </span>
+
+        {/* На телефон отметките са тук, а не върху снимката, за да не ги закриват кръглите бутони. */}
+        <ul className="mx-auto mt-6 max-w-sm list-none space-y-2 p-0 text-[15px] text-slate-700 sm:hidden" role="list">
+          {BENEFITS.map((b) => (
+            <li key={b} className="flex gap-2.5">
+              <span className="font-bold text-accent-dark" aria-hidden>✓</span>
+              {b}
             </li>
           ))}
         </ul>
+
+        <div className="mt-8 flex flex-col items-center gap-5 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm lg:flex-row lg:justify-between lg:text-left">
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Сметнете цената сами</h2>
+            <p className="mt-1 text-base text-slate-600">Въведете размерите и вижте ориентировъчна цена.</p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link
+              href={PVC_CALCULATOR_PATH}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-6 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-900"
+            >
+              За дограма
+            </Link>
+            <Link
+              href="/prices/komarnici#kalkulator"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-[15px] font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+            >
+              За комарници
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

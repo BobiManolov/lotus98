@@ -25,6 +25,9 @@ function MailIcon({ className }: { className?: string }) {
   );
 }
 
+/** Висок е 36 px, за да се улучва с пръст. */
+const LEGAL_LINK = "inline-flex min-h-9 items-center transition hover:text-white hover:underline sm:min-h-7";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-brand-900 text-white">
@@ -182,34 +185,34 @@ export function SiteFooter() {
             </span>
           </p>
           <nav
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-white/80 sm:justify-end sm:text-[0.8125rem]"
+            className="flex flex-wrap items-center justify-center gap-x-4 text-[0.8125rem] text-white/80 sm:justify-end sm:gap-x-2"
             aria-label="Правна информация"
           >
-            <Link href={LEGAL_ROUTES.privacy} className="transition hover:text-white hover:underline">
+            <Link href={LEGAL_ROUTES.privacy} className={LEGAL_LINK}>
               {LEGAL_LABELS.privacy}
             </Link>
-            <span className="text-white/35" aria-hidden>
+            <span className="hidden text-white/35 sm:inline" aria-hidden>
               |
             </span>
-            <Link href={LEGAL_ROUTES.terms} className="transition hover:text-white hover:underline">
+            <Link href={LEGAL_ROUTES.terms} className={LEGAL_LINK}>
               {LEGAL_LABELS.terms}
             </Link>
-            <span className="text-white/35" aria-hidden>
+            <span className="hidden text-white/35 sm:inline" aria-hidden>
               |
             </span>
-            <Link href={LEGAL_GUARANTEE.href} className="transition hover:text-white hover:underline">
+            <Link href={LEGAL_GUARANTEE.href} className={LEGAL_LINK}>
               {LEGAL_GUARANTEE.label}
             </Link>
-            <span className="text-white/35" aria-hidden>
+            <span className="hidden text-white/35 sm:inline" aria-hidden>
               |
             </span>
-            <Link href={LEGAL_ROUTES.cookies} className="transition hover:text-white hover:underline">
+            <Link href={LEGAL_ROUTES.cookies} className={LEGAL_LINK}>
               {LEGAL_LABELS.cookies}
             </Link>
-            <span className="text-white/35" aria-hidden>
+            <span className="hidden text-white/35 sm:inline" aria-hidden>
               |
             </span>
-            <CookieSettingsLink className="transition hover:text-white hover:underline" />
+            <CookieSettingsLink className={LEGAL_LINK} />
           </nav>
         </div>
       </div>

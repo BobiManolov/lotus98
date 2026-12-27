@@ -7,16 +7,13 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
-import { PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
+import { ROLLER_REPAIR } from "@/content/netRepair";
+import { INSTALL_LIMITS, PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT } from "@/content/site";
 import { netRange } from "@/lib/dogramaCalc";
 import { NET_EXTRAS } from "@/lib/netPricing";
 import { staticPageMetadata } from "@/lib/seo";
 
 const HERO_IMAGE = PRODUCT_CATEGORY_IMAGES["komarnitsi"];
-
-const ROLLER_WIDTHS = [500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600];
-const UNDER_EUR = [28, 32, 35, 39, 42, 45, 49, 52, 56, 59, 62, 65];
-const OVER_EUR = [31, 35, 39, 43, 47, 51, 55, 59, 63, 67, 71, 75];
 
 /** Най-големият размер е последният от таблицата с цени – същият, до който смята калкулаторът. */
 function maxSize(type: NetType): string {
@@ -77,6 +74,9 @@ export default function KomahniciPricesPage() {
           >
             Видове комарници
           </SectionHeading>
+          <p className="mt-5 rounded-xl border border-red-200/80 bg-red-50/70 px-4 py-3 text-sm font-semibold leading-relaxed text-red-800 sm:text-base">
+            {INSTALL_LIMITS.nets}
+          </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {MOSQUITO_TYPES.map((t) => (
               <article
@@ -190,7 +190,7 @@ export default function KomahniciPricesPage() {
                   <th className="whitespace-nowrap border-b border-r border-slate-200 px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Височина \ Ширина
                   </th>
-                  {ROLLER_WIDTHS.map((w) => (
+                  {ROLLER_REPAIR.widths.map((w) => (
                     <th
                       key={w}
                       className="border-b border-r border-slate-200 px-3 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
@@ -205,7 +205,7 @@ export default function KomahniciPricesPage() {
                   <td className="whitespace-nowrap border-b border-r border-slate-200 px-3 py-3 text-xs font-semibold text-slate-700">
                     до 1600 мм
                   </td>
-                  {UNDER_EUR.map((eur, i) => (
+                  {ROLLER_REPAIR.upTo1600.map((eur, i) => (
                     <td
                       key={i}
                       className="border-b border-r border-slate-200 px-3 py-2.5 text-center tabular-nums last:border-r-0"
@@ -218,7 +218,7 @@ export default function KomahniciPricesPage() {
                   <td className="whitespace-nowrap border-r border-slate-200 px-3 py-3 text-xs font-semibold text-slate-700">
                     над 1600 мм
                   </td>
-                  {OVER_EUR.map((eur, i) => (
+                  {ROLLER_REPAIR.over1600.map((eur, i) => (
                     <td
                       key={i}
                       className="border-r border-slate-200 px-3 py-2.5 text-center tabular-nums last:border-r-0"

@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { StaklopaketiPriceTable } from "@/components/StaklopaketiPriceTable";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
-import { EXTRA_FEES, EXTRA_FEE_NOTES, GLASS_LIST_VALID_FROM } from "@/content/staklopaketi";
+import { EXTRA_FEES, EXTRA_FEE_NOTES } from "@/content/staklopaketi";
 import { INSTALL_LIMITS, PRICES_VALID_FROM, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -24,7 +24,7 @@ export default function StaklopaketiPricesPage() {
     <>
       <InnerPageHero
         title="Стъклопакети и стъкла — Цени"
-        subtitle={`Ценова листа валидна от ${GLASS_LIST_VALID_FROM} · Цени с ДДС · Лотос 98 ООД`}
+        subtitle="Ценова листа · Цени с ДДС · Лотос 98 ООД"
         imageSrc={HERO_IMAGE}
       />
 

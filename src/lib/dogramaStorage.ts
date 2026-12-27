@@ -3,7 +3,7 @@
  * промяна. Описано е в „Политика за бисквитки“ – виж COOKIE_ROWS в src/content/legal.ts.
  */
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
-import { GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR, type GlassId } from "@/lib/dogramaCalc";
+import { GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR, type GlassId, type SillKey } from "@/lib/dogramaCalc";
 import {
   emptyExtras,
   emptyNet,
@@ -42,6 +42,12 @@ export const emptyState = (): CalculatorState => ({
 const knownGlass = (id: GlassId, fallback: GlassId): GlassId =>
   [GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR].includes(id) || DOGRAMA_PRICES.glass.some((g) => g.id === id) ? id : fallback;
 
+/** Перваз или козирка с ширина, която вече не се предлага, се маха от записа: няма цена за нея. */
+function knownSills<T extends { id: string }>(sills: Record<SillKey, T>, fresh: Record<SillKey, T>): Record<SillKey, T> {
+  const known = (key: SillKey) => (DOGRAMA_PRICES.sills[key].some((s) => s.id === sills[key].id) ? sills[key] : fresh[key]);
+  return { internal: known("internal"), external: known("external"), canopy: known("canopy") };
+}
+
 /** Допълва липсващите полета: записът може да е от по-стара версия на страницата. */
 export function restoreWindow(saved: Partial<WindowForm> | undefined): WindowForm {
   const fresh = emptyWindow();
@@ -53,7 +59,7 @@ export function restoreWindow(saved: Partial<WindowForm> | undefined): WindowFor
     dividers: form.dividers ?? [],
     glass: knownGlass(form.glass, fresh.glass),
     glass2: knownGlass(form.glass2, fresh.glass2),
-    sills: { ...fresh.sills, ...form.sills },
+    sills: knownSills({ ...fresh.sills, ...form.sills }, fresh.sills),
     adapters: { ...fresh.adapters, ...form.adapters },
   };
 }
@@ -62,7 +68,7 @@ function restoreExtras(saved: Partial<ExtrasForm> | undefined): ExtrasForm {
   const form = { ...fresh, ...saved };
   return {
     ...form,
-    sills: { ...fresh.sills, ...form.sills },
+    sills: knownSills({ ...fresh.sills, ...form.sills }, fresh.sills),
     adapter: { ...fresh.adapter, ...form.adapter },
     net: { ...fresh.net, ...form.net },
     glass: { ...fresh.glass, ...form.glass, id: knownGlass(form.glass?.id ?? "", fresh.glass.id) },

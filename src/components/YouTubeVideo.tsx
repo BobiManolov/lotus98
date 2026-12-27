@@ -1,27 +1,95 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ProjectVideo } from "@/content/projects";
 
-/** Видео от YouTube. Преди клик се вижда само наша картинка и не се прави заявка към Google. */
-export function YouTubeVideo({ youtubeId, title, poster }: { youtubeId: string; title: string; poster: string }) {
+const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
+/** Състояние „свърши“ в плейъра на YouTube. */
+const ENDED = 0;
+/** Плейърът може да съобщи време, което е с малко встрани от зададеното. */
+const TOLERANCE_S = 1;
+
+/**
+ * Адресът на плейъра. Лентата и клавишите за превъртане са изключени, защото с тях може да се стигне
+ * до частите преди `start` и след `end`. Пауза става с натискане върху видеото.
+ */
+function playerUrl({ youtubeId, start, end }: ProjectVideo): string {
+  const params = new URLSearchParams({
+    autoplay: "1",
+    rel: "0",
+    hl: "bg",
+    controls: "0",
+    disablekb: "1",
+    playsinline: "1",
+    enablejsapi: "1",
+    origin: window.location.origin,
+    ...(start ? { start: String(start) } : null),
+    end: String(end),
+  });
+  return `${PLAYER_ORIGIN}/embed/${youtubeId}?${params}`;
+}
+
+/**
+ * Видео от YouTube. Преди клик се вижда само наша картинка и не се прави заявка към Google.
+ * Пуска се само частта от `start` до `end`, а накрая пак се показва картинката: иначе бутонът на
+ * YouTube пуска видеото от нулата.
+ */
+export function YouTubeVideo(video: ProjectVideo) {
+  const { title, poster, start = 0, end } = video;
   const [playing, setPlaying] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!playing) return;
+    // Бутонът изчезва, затова клавиатурата отива при видеото.
+    frameRef.current?.focus();
+    // Преди да стигне до `start`, плейърът съобщава време 0.
+    let started = false;
+
+    function stop() {
+      const hadFocus = document.activeElement === frameRef.current;
+      setPlaying(false);
+      if (hadFocus) requestAnimationFrame(() => buttonRef.current?.focus({ preventScroll: true }));
+    }
+
+    function onMessage(e: MessageEvent) {
+      if (e.origin !== PLAYER_ORIGIN || e.source !== frameRef.current?.contentWindow) return;
+      let info: { playerState?: number; currentTime?: number } | null;
+      try {
+        info = JSON.parse(e.data).info;
+      } catch {
+        return;
+      }
+      if (!info || typeof info !== "object") return;
+      const { playerState, currentTime } = info;
+      if (playerState === ENDED) return stop();
+      if (currentTime === undefined) return;
+      if (currentTime >= start) started = true;
+      if (currentTime > end + TOLERANCE_S || (started && currentTime < start - TOLERANCE_S)) stop();
+    }
+
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [playing, start, end]);
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-950 shadow-sm">
       {playing ? (
         <iframe
-          // Бутонът изчезва, затова клавиатурата отива при видеото.
-          ref={(frame) => frame?.focus()}
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&hl=bg`}
+          ref={frameRef}
+          src={playerUrl(video)}
           title={`Видео: ${title}`}
           className="absolute inset-0 h-full w-full border-0"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allow="autoplay; encrypted-media"
           referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
+          // След това съобщение плейърът започва да праща времето и състоянието си.
+          onLoad={(e) => e.currentTarget.contentWindow?.postMessage(JSON.stringify({ event: "listening" }), PLAYER_ORIGIN)}
         />
       ) : (
         <button
+          ref={buttonRef}
           type="button"
           onClick={() => setPlaying(true)}
           className="group absolute inset-0 h-full w-full cursor-pointer focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-white"

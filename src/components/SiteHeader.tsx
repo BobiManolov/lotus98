@@ -37,8 +37,9 @@ function PhoneIcon({ className }: { className?: string }) {
   );
 }
 
+/** Менюто се показва от 1024 px нагоре. До 1140 px е по-дребно, за да не се застъпва с логото и телефона. */
 const navTypo =
-  "whitespace-nowrap text-[0.9375rem] font-semibold uppercase tracking-[0.1em] sm:text-[15px] lg:text-[15px] xl:text-base";
+  "whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.06em] min-[1140px]:text-[15px] min-[1140px]:tracking-[0.1em] xl:text-base";
 
 /** Desktop nav link: soft underline on hover, stronger bar when active. */
 function desktopNavLinkClass(active: boolean, group?: "drop") {
@@ -95,6 +96,24 @@ export function SiteHeader() {
     setMobilePolezno(false);
   }
 
+  /** Ред в мобилното меню без подменю. */
+  function mobileLink(href: (typeof NAV.main)[number]["href"]) {
+    return (
+      <Link
+        href={href}
+        className={[
+          "block rounded-lg px-3 py-3.5 text-lg font-semibold uppercase tracking-[0.14em] transition-[color,background-color,box-shadow] duration-300 ease-out",
+          navActive(pathname, href)
+            ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
+            : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
+        ].join(" ")}
+        onClick={closeMenu}
+      >
+        {NAV.main.find((item) => item.href === href)?.label}
+      </Link>
+    );
+  }
+
   return (
     <header
       className={[
@@ -128,7 +147,7 @@ export function SiteHeader() {
         </Link>
 
         <nav
-          className="hidden w-full min-w-0 flex-nowrap items-center justify-center justify-self-center gap-x-5 lg:flex xl:gap-x-6 2xl:gap-x-7"
+          className="hidden w-full min-w-0 flex-nowrap items-center justify-center justify-self-center gap-x-4 lg:flex xl:gap-x-6 2xl:gap-x-7"
           aria-label="Основна навигация"
         >
           {NAV.main.filter((item) => item.href !== "/").map((item) => {
@@ -184,12 +203,6 @@ export function SiteHeader() {
                       })}
                       <div className="my-1 border-t border-slate-100" />
                       <Link
-                        href="/prices"
-                        className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
-                      >
-                        Цени →
-                      </Link>
-                      <Link
                         href="/produkti"
                         className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
                       >
@@ -204,7 +217,7 @@ export function SiteHeader() {
             if (item.href === "/proekti") {
               const active = navActive(pathname, item.href);
               return (
-                <div key="nav-proekti-polezno" className="flex items-center gap-x-5 xl:gap-x-6 2xl:gap-x-7">
+                <div key="nav-proekti-polezno" className="flex items-center gap-x-4 xl:gap-x-6 2xl:gap-x-7">
                   <div className="group/drop relative flex items-center">
                     <div className="flex cursor-default items-center gap-1.5 py-1">
                       <span className={desktopNavLinkClass(usefulNavActive, "drop")}>{NAV.useful.label}</span>
@@ -278,18 +291,7 @@ export function SiteHeader() {
         ].join(" ")}
       >
         <div className="mx-auto max-w-7xl space-y-0.5 px-6 py-5 sm:px-8 lg:px-10 xl:px-12">
-          <Link
-            href="/za-nas"
-            className={[
-              "block rounded-lg px-3 py-3.5 text-lg font-semibold uppercase tracking-[0.14em] transition-[color,background-color,box-shadow] duration-300 ease-out",
-              pathname.startsWith("/za-nas")
-                ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
-                : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
-            ].join(" ")}
-            onClick={closeMenu}
-          >
-            За нас
-          </Link>
+          {mobileLink("/za-nas")}
 
           <div className="rounded-lg border border-slate-100">
             <button
@@ -334,13 +336,6 @@ export function SiteHeader() {
                 ))}
                 <div className="my-1 border-t border-slate-100" />
                 <Link
-                  href="/prices"
-                  className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800"
-                  onClick={closeMenu}
-                >
-                  Цени →
-                </Link>
-                <Link
                   href="/produkti"
                   className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800"
                   onClick={closeMenu}
@@ -351,18 +346,8 @@ export function SiteHeader() {
             ) : null}
           </div>
 
-          <Link
-            href="/uslugi"
-            className={[
-              "block rounded-lg px-3 py-3.5 text-lg font-semibold uppercase tracking-[0.14em] transition-[color,background-color,box-shadow] duration-300 ease-out",
-              pathname.startsWith("/uslugi")
-                ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
-                : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
-            ].join(" ")}
-            onClick={closeMenu}
-          >
-            Услуги
-          </Link>
+          {mobileLink("/prices")}
+          {mobileLink("/uslugi")}
 
           <div className="rounded-lg border border-slate-100">
             <button
@@ -399,45 +384,9 @@ export function SiteHeader() {
             ) : null}
           </div>
 
-          <Link
-            href="/proekti"
-            className={[
-              "block rounded-lg px-3 py-3.5 text-lg font-semibold uppercase tracking-[0.14em] transition-[color,background-color,box-shadow] duration-300 ease-out",
-              pathname.startsWith("/proekti")
-                ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
-                : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
-            ].join(" ")}
-            onClick={closeMenu}
-          >
-            Проекти
-          </Link>
+          {mobileLink("/proekti")}
 
-          {NAV.main
-            .filter(
-              (i) =>
-                i.href !== "/" &&
-                i.href !== "/produkti" &&
-                i.href !== "/uslugi" &&
-                i.href !== "/proekti",
-            )
-            .map((item) => {
-              const active = navActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={[
-                    "block rounded-lg px-3 py-3.5 text-lg font-semibold uppercase tracking-[0.14em] transition-[color,background-color,box-shadow] duration-300 ease-out",
-                    active
-                      ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
-                      : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
-                  ].join(" ")}
-                  onClick={closeMenu}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          {mobileLink("/kontakti")}
 
           <a
             href="tel:+359894724164"

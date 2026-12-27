@@ -87,7 +87,7 @@ export default function ProductsPage() {
                     Нашите проекти
                   </SectionHeading>
                   <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-slate-600 sm:text-[1.05rem]">
-                    Разгледайте реализирани обекти и вижте как сме помогнали на нашите клиенти да преобразят домовете си
+                    Разгледайте реализирани обекти и вижте как сме помогнали на нашите клиенти да преобразят домовете си.
                   </p>
                   <Link
                     href="/proekti"

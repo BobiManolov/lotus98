@@ -6,6 +6,9 @@ import { SectionHeading } from "@/components/SectionHeading";
 
 const ALL_ID = "all";
 
+/** Без интервали, за да се намира и „24мм“, и „24 мм“. */
+const searchable = (text: string) => text.toLowerCase().replace(/\s/g, "");
+
 function ChevronDown({ open }: { open: boolean }) {
   return (
     <svg
@@ -39,14 +42,14 @@ export function StaklopaketiPriceTable() {
     });
   };
 
-  const q = search.toLowerCase().trim();
+  const q = searchable(search);
   const isSearching = q.length > 0;
 
   const visibleGroups = useMemo(() => {
     return GLASS_GROUPS.map((g) => ({
       ...g,
       filtered: isSearching
-        ? g.rows.filter((r) => r.name.toLowerCase().includes(q))
+        ? g.rows.filter((r) => searchable(r.name).includes(q))
         : g.rows,
     }))
       .filter((g) => filter === ALL_ID || g.id === filter)
@@ -133,7 +136,7 @@ export function StaklopaketiPriceTable() {
                   <div className="flex items-center gap-3">
                     <span className="font-semibold text-slate-900">{group.label}</span>
                     <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-semibold text-slate-600">
-                      {rows.length} артикула
+                      {rows.length} {rows.length === 1 ? "артикул" : "артикула"}
                     </span>
                   </div>
                   {!isSearching && <ChevronDown open={isOpen} />}

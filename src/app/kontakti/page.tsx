@@ -9,7 +9,24 @@ import { companyJsonLd } from "@/lib/structuredData";
 
 export const metadata = staticPageMetadata("/kontakti");
 
-const { officeLozenets, production } = CONTACTS;
+const { officeLozenets, production, directions } = CONTACTS;
+
+/** „инж. … – 0894 724 164, 02 963 36 95“ с номера, които се натискат. */
+function PersonPhones({ person, phones }: { person: string; phones: readonly string[] }) {
+  return (
+    <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+      {person} –{" "}
+      {phones.map((phone, i) => (
+        <span key={phone}>
+          {i > 0 ? ", " : null}
+          <a href={`tel:+359${phone.replace(/\s/g, "").slice(1)}`} className="whitespace-nowrap hover:underline">
+            {phone}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 export default function ContactPage() {
   return (
@@ -114,9 +131,7 @@ export default function ContactPage() {
                   <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     {officeLozenets.addressLines.join(", ")}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    инж. Борислав Манолов – 0894 724 164
-                  </p>
+                  <PersonPhones person={officeLozenets.person} phones={officeLozenets.phones} />
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     {officeLozenets.hours}
                   </p>
@@ -164,8 +179,11 @@ export default function ContactPage() {
                   <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     {production.addressLines.join(", ")}
                   </p>
+                  <PersonPhones person={production.person} phones={production.phones} />
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
-                    инж. Петър Петров – 0899 859 276
+                    <a href={`mailto:${production.email}`} className="hover:underline">
+                      {production.email}
+                    </a>
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
                     {production.hours}
@@ -185,6 +203,14 @@ export default function ContactPage() {
                 <div className="min-h-0 min-w-0 self-stretch lg:h-full">
                   <MapEmbed query="42.61427,23.46426" label="Производствена база Горни Лозен" />
                 </div>
+              </div>
+              <div className="mt-8 border-t border-slate-200/80 pt-6">
+                <h3 className="text-base font-bold text-[#1e2a3a] sm:text-lg">Как да стигнете до базата</h3>
+                <ol className="mt-3 max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  {directions.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
               </div>
             </article>
           </div>

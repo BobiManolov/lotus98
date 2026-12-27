@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { INSTALL_LIMITS, PVC_CALCULATOR_PATH } from "@/content/site";
+import { INSTALL_LIMITS, PROFILES, PVC_CALCULATOR_PATH } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 type ProductDetailPageProps = {
@@ -75,8 +75,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </SectionHeading>
               <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
                 Алуминиевата дограма е отлично решение, когато са нужни висока здравина, дълъг експлоатационен живот и
-                елегантна визия. Тя е подходяща както за жилищни и офис пространства, така и за търговски обекти,
-                вътрешни преграждания и специализирани решения според конкретното приложение.
+                елегантна визия. Ние работим със студен алуминиев профил. Той е подходящ за врати за баня, вътрешни
+                преграждания, търговски обекти и неотопляеми тераси.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -137,8 +137,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Минимална поддръжка</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Подходяща за големи отвори и сложни конструкции</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Елегантна и модерна визия</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Възможност за прахово боядисване по RAL</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Възможност за различни метални покрития</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Шест цвята: {PROFILES.colors}</li>
                   </ul>
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
@@ -154,32 +153,31 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </article>
 
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">Термомост или студен профил</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900">Студен алуминий или PVC</h2>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700">
+                {PROFILES.aluminium}. За външна дограма на отопляеми помещения изберете{" "}
+                <Link href="/produkti/pvc-dograma" className="font-semibold text-accent-dark underline underline-offset-4">
+                  PVC дограма
+                </Link>
+                .
+              </p>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
-                <div className="flex h-full flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_12px_30px_rgba(0,180,120,0.12)] ring-1 ring-emerald-400/10 sm:p-7">
-                  <div className="h-8 w-8 rounded-full bg-emerald-500/15 ring-1 ring-emerald-500/20" aria-hidden />
-                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700/80">
-                    ПРЕПОРЪЧИТЕЛНО ЗА ЖИЛИЩА
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Алуминий с термомост</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />Подходящ за външна дограма</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-добра топлоизолация</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-висок комфорт</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-висока цена</li>
-                  </ul>
-                </div>
                 <div className="flex h-full flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_12px_30px_rgba(0,120,255,0.12)] ring-1 ring-sky-400/10 sm:p-7">
-                  <div className="h-8 w-8 rounded-full bg-sky-500/15 ring-1 ring-sky-500/20" aria-hidden />
-                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-700/75">
-                    ПОДХОДЯЩО ЗА ВЪТРЕШНИ РЕШЕНИЯ
-                  </p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-800">ЗА НЕОТОПЛЯЕМИ И ВЪТРЕШНИ ПОМЕЩЕНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Студен алуминиев профил</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Подходящ за вътрешни помещения</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />По-ниска цена</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Без топлоизолация</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Използва се за бани, прегради и тераси</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Без топлоизолация</li>
+                  </ul>
+                </div>
+                <div className="flex h-full flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_12px_30px_rgba(0,180,120,0.12)] ring-1 ring-emerald-400/10 sm:p-7">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-800">ЗА ОТОПЛЯЕМИ ПОМЕЩЕНИЯ</p>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">PVC дограма</h3>
+                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />Подходяща за външна дограма</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-добра топлоизолация</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-висок комфорт</li>
                   </ul>
                 </div>
               </div>
@@ -190,8 +188,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-5 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="/images/snimki/al-profili.webp"
-                    alt="Разрез на алуминиев профил с троен стъклопакет"
+                    src="/images/snimki/al-vrati-ceh.webp"
+                    alt="Готови алуминиеви врати в цеха"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 24vw"
@@ -200,7 +198,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="space-y-3 text-base leading-relaxed text-slate-700">
                   <p>При избора на алуминиева дограма е важно да се обърне внимание на:</p>
                   <ul className="space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-                    <li>- дали профилът е с термомост</li>
+                    <li>- дали помещението се отоплява</li>
                     <li>- дебелината на профила</li>
                     <li>- качеството на обкова</li>
                   </ul>
@@ -213,17 +211,40 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             </article>
 
             <aside className="rounded-3xl border border-accent/25 bg-accent/5 p-6 shadow-sm ring-1 ring-accent/10 sm:p-8">
-              <h2 className="text-xl font-bold tracking-tight text-slate-900">Важно при външна алуминиева дограма</h2>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
-                Алуминият е добър проводник на температура. При висока влажност и големи температурни разлики може да се
-                образува конденз. Затова за жилища и офиси е препоръчително използването на профили с прекъснат термомост.
-              </p>
+              <h2 className="text-xl font-bold tracking-tight text-slate-900">Съвет: какво е прекъснат термомост</h2>
+              <div className="mt-4 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+                <div className="space-y-4 text-base leading-relaxed text-slate-700">
+                  <p>
+                    Алуминият е добър проводник на температура. При висока влажност и големи температурни разлики може да
+                    се образува конденз. Затова има профили с прекъснат термомост: между външната и вътрешната част на
+                    профила има материал, който спира топлината.
+                  </p>
+                  <p>
+                    Ние не предлагаме такива профили. Ако някъде Ви предлагат алуминий за отопляемо помещение, питайте дали
+                    профилът е с прекъснат термомост. Нашият съвет за външна дограма на отопляеми помещения е PVC.
+                  </p>
+                </div>
+                <figure>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
+                    <Image
+                      src="/images/snimki/al-profili.webp"
+                      alt="Разрез на алуминиев профил с прекъснат термомост"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 30vw"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-sm leading-relaxed text-slate-600">
+                    Мостра само за пример: черната част в средата прекъсва термомоста.
+                  </figcaption>
+                </figure>
+              </div>
             </aside>
 
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Къде е подходяща</h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {["Жилища и офиси", "Търговски обекти", "Фасадни решения", "Вътрешни прегради", "Врати за бани", "Неотопляеми тераси"].map((item) => (
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {["Врати за бани", "Вътрешни прегради", "Неотопляеми тераси", "Търговски обекти"].map((item) => (
                   <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 text-sm font-medium text-slate-800 sm:text-base">
                     {item}
                   </div>
@@ -260,16 +281,15 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Цени на алуминиева дограма</h2>
               <ul className="mt-5 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
-                <li>- Вид профил (с или без термомост)</li>
                 <li>- Размери и конфигурация</li>
                 <li>- Остъкляване</li>
-                <li>- Цвят и покритие</li>
+                <li>- Цвят</li>
                 <li>- Обков</li>
                 <li>- Монтаж</li>
               </ul>
               <p className="mt-4 text-base leading-relaxed text-slate-700">
-                Профилите с термомост са по-скъпи, но са правилният избор за външна дограма. Студените профили са
-                по-достъпни и подходящи за вътрешни решения.
+                Цените ни са за студен алуминиев профил. За външна дограма на отопляеми помещения вижте цените на PVC
+                дограма.
               </p>
               <Link
                 href="/prices/al-dograma"
@@ -495,7 +515,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <p className="mt-3 text-base leading-relaxed text-slate-700">
                 Пълненето с аргон може да подобри топлоизолационните характеристики на стъклопакета. Реалният ефект
                 зависи от цялостната конфигурация на системата, а не само от един отделен елемент. Най-добрият резултат
-                идва от правилната комбинация между стъкла, покрития, камери и монтаж.
+                идва от правилната комбинация между стъкла, покрития, камери и монтаж. {PROFILES.argon}
               </p>
             </aside>
 
@@ -886,9 +906,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   Запитване за оферта
                 </Link>
               </div>
-              <Link href="/kontakti" className="mt-5 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
-                Запитване за оферта →
-              </Link>
             </div>
             <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
               <Image
@@ -1356,8 +1373,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </p>
               <p>
                 При алуминиевите профили работата трябва да бъде по-прецизна, а обковът обикновено е нерегулируем. За
-                външна дограма са подходящи PVC профили или алуминиеви профили с прекъснат термомост, при които
-                вътрешната и външната част на профила са изолирани една от друга.
+                външна дограма на отопляеми помещения препоръчваме PVC. Алуминият върши там работа само с прекъснат
+                термомост, а такива профили не предлагаме.
               </p>
             </div>
           </article>
@@ -1374,7 +1391,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Добри шумоизолационни свойства</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Лесна поддръжка и добър външен вид</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Устойчивост на корозия</li>
-                  <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Богат избор от цветове и декори, включително имитация на дърво</li>
+                  <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Шест цвята: {PROFILES.colors}</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Възможност за комбиниране с различни видове стъкла</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Добра статична устойчивост благодарение на стоманени усилвания</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Здрави и добре заварени ъгли</li>
@@ -1407,8 +1424,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="space-y-4 text-base leading-relaxed text-slate-700">
                 <p>
                   Качеството на PVC дограмата зависи в голяма степен от произхода на профилите, използвания обков и
-                  правилната изработка. Съвременните профилни системи се предлагат в различни варианти с 4, 5 или 6
-                  камери, като по-големият брой камери обикновено означава по-добра топлоизолация.
+                  правилната изработка. {PROFILES.pvc}. Камерите са затворени въздушни джобове, които задържат топлината.
                 </p>
                 <p>
                   Качествените PVC профили са устойчиви на климатични промени и UV-лъчи, запазват по-добре външния си вид
@@ -1428,7 +1444,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <p className="mt-5 text-base leading-relaxed text-slate-700">Цената на PVC дограмата зависи от няколко основни фактора:</p>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
               <li>- вида и марката на профилната система</li>
-              <li>- броя на камерите</li>
               <li>- избрания стъклопакет</li>
               <li>- размерите и конфигурацията</li>
               <li>- броя и вида на отваряемите части</li>
@@ -1437,8 +1452,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <li>- дали е включен монтаж</li>
             </ul>
             <p className="mt-4 text-base leading-relaxed text-slate-700">
-              Предлагат се както стандартни бели профили, така и различни цветове и декори с дървесен ефект. По този
-              начин може да се постигне както добра функционалност, така и завършена визия според стила на сградата.
+              Профилите се предлагат в шест цвята: {PROFILES.colors}. По този начин може да се постигне както добра
+              функционалност, така и завършена визия според стила на сградата.
             </p>
           </article>
 

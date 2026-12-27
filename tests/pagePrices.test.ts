@@ -11,6 +11,7 @@ import {
   type SplitPriceCard,
 } from "@/content/aluminumPricesPageData";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
+import { ROLLER_REPAIR } from "@/content/netRepair";
 import { PVC_DOOR_CARDS, PVC_GLAZING_SURCHARGES, PVC_PRICING_CARDS, PVC_TWO_WAY_MECHANISM, type PvcBrandPrices } from "@/content/pvcPricesPageData";
 import { emptyWindow } from "@/lib/dogramaForm";
 import { priceWindow, TRANSPORT_FINAL } from "@/lib/dogramaOffer";
@@ -60,6 +61,9 @@ function sitePrices(): Row[] {
       ...["100", "150", "200", "250"].map((w): Row => ["Первази", "Външен ал. перваз", `${w} мм`, name, sillPerMeter("external", w, color)]),
     ];
   });
+  const rollerRepair = (["upTo1600", "over1600"] as const).flatMap((key) =>
+    ROLLER_REPAIR[key].map((price, i): Row => ["Ремонт на ролетни комарници", "Смяна на мрежа", `ширина ${ROLLER_REPAIR.widths[i]} мм`, key === "upTo1600" ? "до 1600 мм" : "над 1600 мм", price]),
+  );
   const small = (item: string, size: string, variant: string, price: number): Row => ["Дребни суми", item, size, variant, price];
   const trim = ALUMINUM_DOORS_EXTRA_PRICING.rows.map((r) => number(r.value));
   return [
@@ -70,6 +74,7 @@ function sitePrices(): Row[] {
     ...aluminium("Плъзгане", "Две крила", DOUBLE_SLIDING_PRICE_CARDS),
     ...aluminium("Плъзгане", "Четири крила", FOUR_PANEL_SLIDING_PRICE_CARDS),
     ...sills,
+    ...rollerRepair,
     small("Монтаж на външен перваз", "на метър", "", SILL_INSTALL_PER_METER),
     small("Капачки за PVC перваз", "комплект", "", inPage("капачки за PVC перваз е")),
     small("Зарязване под 45°", "", "", inPage("Рязане под 45°:")),
@@ -103,7 +108,7 @@ test("всяка цена в сайта е равна на одобрената 
   console.log(`Цени: ${site.length} от ${rows.length} са равни на одобрените`);
 });
 
-test("двете цени за потвърждение са точно както на lotos98.eu", () => {
+test("двете необичайни цени са точно както ги потвърди фирмата", () => {
   const find = (card: SplitPriceCard | undefined, label: string) => card?.color.find((e) => e.label === label)?.price;
   assert.equal(find(ALUMINUM_DOOR_PRICE_CARDS.find((c) => c.size === "1000 x 2000"), "с матирано стъкло"), "313 €");
   assert.equal(find(FOUR_PANEL_SLIDING_PRICE_CARDS.find((c) => c.size === "3000 x 2000"), "с термопанел"), "1174 €");

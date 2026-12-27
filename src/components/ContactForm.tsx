@@ -29,7 +29,7 @@ import { clearInquiry, readInquiry, type Inquiry } from "@/lib/dogramaStorage";
 import { shrinkImage } from "@/lib/shrinkImage";
 
 const FIELD_CLASS =
-  "mt-1 w-full scroll-mt-32 rounded-lg border border-slate-200 px-3 py-2.5 text-slate-900 outline-none ring-accent/30 transition focus:border-accent focus:ring-2 aria-invalid:border-red-500";
+  "mt-1 w-full scroll-mt-32 rounded-lg border border-slate-200 px-3 py-2.5 text-slate-900 outline-none ring-accent/30 transition placeholder:text-slate-500 focus:border-accent focus:ring-2 aria-invalid:border-red-500";
 
 const LABEL_CLASS = "block text-sm font-medium text-slate-700";
 
@@ -312,7 +312,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
             defaultValue=""
             aria-invalid={Boolean(fieldErrors.interest)}
             aria-describedby={fieldErrors.interest ? "interest-error" : undefined}
-            className={`${FIELD_CLASS} mt-0! cursor-pointer appearance-none truncate bg-transparent pr-10 has-[option[value='']:checked]:text-slate-900/50`}
+            className={`${FIELD_CLASS} mt-0! cursor-pointer appearance-none truncate bg-transparent pr-10 has-[option[value='']:checked]:text-slate-500`}
           >
             <option value="" className="text-slate-900">
               Изберете от списъка

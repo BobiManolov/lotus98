@@ -4,6 +4,7 @@ import {
   MAX_FILES,
   MAX_TOTAL_SIZE,
   UPLOAD_ERRORS,
+  detectType,
   formatFileSize,
   isAcceptedType,
   totalSize,
@@ -64,10 +65,12 @@ export async function POST(request: Request) {
   const attachments: Attachment[] = [];
   for (const file of uploaded) {
     if (!isAcceptedType(file.name, file.type)) return fail(400, UPLOAD_ERRORS.type(file.name));
+    const contentType = await detectType(file);
+    if (!contentType) return fail(400, UPLOAD_ERRORS.content(file.name));
     attachments.push({
       filename: file.name,
       content: Buffer.from(await file.arrayBuffer()),
-      contentType: file.type || "application/octet-stream",
+      contentType,
     });
   }
 

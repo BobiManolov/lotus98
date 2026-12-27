@@ -121,7 +121,7 @@ export default function PervaziKozirkiPricesPage() {
                     стъпи върху полата по време на монтажа на дограмата.
                   </p>
                   <p className="mt-3 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
-                    Изработват се от PVC профили с ширина <span className="font-semibold">200 мм, 250 мм или 300 мм</span>{" "}
+                    Изработват се от PVC профили с ширина <span className="font-semibold">200 мм, 250 мм или 300 мм.</span>{" "}
                     Ефективната ширина се намалява с 60–70 мм, скрити под рамката на прозореца. Поли под 200 мм се режат
                     надлъжно от 200 мм пола. Дебелина при всички ширини: <span className="font-semibold">20 мм.</span>
                   </p>

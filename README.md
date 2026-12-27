@@ -2,7 +2,7 @@
 
 A production website I designed and built for **Lotos 98**, a Bulgarian company that manufactures and installs windows, doors and related joinery — PVC and aluminium frames (дограма), glazing units, blinds, mosquito nets and window sills.
 
-It's a real client project (built for my father's business), currently **~90% complete and in active development**.
+It's a real client project (built for my father's business), **finished and about to be launched**.
 
 > 🔗 **Live demo:** https://lotus98.vercel.app
 
@@ -19,7 +19,7 @@ Main sections:
 - **Products & services** — categorised catalogue for PVC and aluminium joinery, glazing units, blinds, mosquito nets and window sills, with detail pages.
 - **Price calculators** — interactive tools that estimate cost for PVC frames and mosquito nets based on the visitor's inputs.
 - **Price lists** — dedicated pricing pages per product category.
-- **Projects** (`/proekti`) — filterable photos of installed work and finished products, plus two YouTube videos that load only after a click. The list is in `src/content/projects.ts`.
+- **Projects** (`/proekti`) — filterable photos of installed work and finished products, plus two YouTube videos that load only after a click. The list is in `src/content/projects.ts`. Each video plays only from `start` to `end`, because the rest shows an old phone number. If a video is trimmed in YouTube Studio, update the seconds.
 - **Articles** — a small content section (blog-style) with dynamic per-article pages.
 - **Certificates** — supplier/quality certificates (Aluplast, Viva-Plast, Lenox).
 - **Promotions & special offers, About, FAQ, Contact.**
@@ -62,19 +62,24 @@ Every price is in euro with VAT, at 100% advance payment. The company updates th
 | PVC windows and doors | `src/content/pvcPricesPageData.ts` |
 | Aluminium doors and sliding systems | `src/content/aluminumPricesPageData.ts` |
 | Calculators, mosquito nets, sills, blinds, glass replacement | `src/content/dogramaPrices.ts` (the price pages read these numbers from here) |
-| Glass price list per m² | `src/content/staklopaketi.ts`, with its own date in `GLASS_LIST_VALID_FROM` |
+| Glass price list per m² | `src/content/staklopaketi.ts` (published without a date) |
+| Mesh replacement for roller mosquito nets | `src/content/netRepair.ts` |
 | "Valid from" date for everything else | `PRICES_VALID_FROM` in `src/content/site.ts` |
 
 **Monthly update:** change the numbers and `PRICES_VALID_FROM`, then the approved table in `tests/fixtures/approvedPrices.json`, and run `npm test`. It fails if any price on the site differs from the table.
 
-### To be confirmed („за потвърждение“)
+### Unusual but confirmed prices
 
-Two prices look like typing mistakes on the old site. They are published exactly as they are there, by decision of the owner (26.12.2026), until the company confirms them:
+Two prices look like typing mistakes. The company confirmed both on 27.12.2026, so do not "fix" them:
 
 | Product | Price | Why it looks wrong | Calculator |
 | --- | --- | --- | --- |
 | Aluminium door 1000 × 2000, coloured, frosted glass | 313 € | cheaper than the same door at 900 mm (388 €) | 408 € |
 | Sliding, four panels, 3000 × 2000, wood colour, thermo panel | 1174 € | cheaper than frosted glass (1197 €), while in every other size the panel costs more than frosted glass | 1261 € |
+
+### What the company does not sell
+
+Aluminium with a thermal break, PVC profiles other than 5-chamber, colours outside the six in `PROFILES` (`src/content/site.ts`), and outside aluminium sills or canopies wider than 250 mm. Texts may explain these things as advice, but must not offer them.
 
 ## Redirects from the old site
 
@@ -108,8 +113,9 @@ Two things live in the hosting settings, not in the code:
 2. **Recreate the rate limit.** The Vercel rule does not move with the code, so without this step the form has no limit per visitor. Use the new host's firewall, Cloudflare, or nginx `limit_req`. Answer with status `429`; the form already shows the right message for it. The hidden field and the minimum fill time are in the code and keep working.
 3. **Check that the host allows outgoing connections on port 465** (`smtp.gmail.com`). Send a real test inquiry and check that it arrives at `office@lotos98.eu`.
 4. **Check the request size limit.** The form sends up to 4 MB of files, so the host must accept at least 4.5 MB (nginx allows only 1 MB by default: set `client_max_body_size 5m`).
-5. **Node.js is required** (`npm run build`, `npm start`). A static-only host cannot run the form.
-6. **Update the privacy policy** (`src/app/politika-za-poveritelnost/page.tsx`, sections 2.1 and 6), which names Vercel (and Gmail, if the mail provider changes too), and the date in `LEGAL_UPDATED`.
+5. **HSTS.** Vercel adds the `Strict-Transport-Security` header by itself. The other security headers are in `next.config.ts` and move with the code.
+6. **Node.js is required** (`npm run build`, `npm start`). A static-only host cannot run the form.
+7. **Update the privacy policy** (`src/app/politika-za-poveritelnost/page.tsx`, sections 2.1 and 6), which names Vercel (and Gmail, if the mail provider changes too), and the date in `LEGAL_UPDATED`.
 
 ## Analytics, ads and cookie consent
 
@@ -134,7 +140,7 @@ Google Analytics 4 and Google Ads run with **Consent Mode v2 in basic mode**: `g
 Do the steps in this order.
 
 1. **Old addresses.** Every address of the old site must redirect to a page on the new one, above all the landing pages of the active ads. Open each ad's final URL and check it.
-2. **Domain.** Check that `SITE.url` is the final address. If it is a different domain, Google stays off until this is changed.
+2. **Domain.** At the DNS provider change only the records of the site (`lotos98.eu` and `www`). Keep the `MX` records (the office mail is at ABV) and `d2-1.lotos98.eu` (the calculator for distributors). Check that `SITE.url` is the final address. If it is a different domain, Google stays off until this is changed.
 3. **Split the shared Google tag.** Analytics (`G-Y4XJZD7Q0M`), the active Ads code (`AW-17579955002`) and the old one (`AW-1062756132`) are in one Google tag, so loading one starts all three. In Google Analytics open *Admin → Data streams → lotos98.eu → Configure tag settings* and, under the tag's destinations, remove both `AW-` codes so that only `G-Y4XJZD7Q0M` is left. The Ads code keeps its own tag and the site loads it separately. In the same place turn off automatic collection of *user-provided data*. Google renames these menus from time to time. **Do not continue until this prints only `G-Y4XJZD7Q0M`** (it can take a few minutes):
 
    ```bash
@@ -168,13 +174,9 @@ src/
 public/           # images, brand assets, certificates
 ```
 
-## Status & roadmap
+## Status
 
-The site is around 90% complete. Remaining work includes:
-
-- **Images are placeholders and not final** — the current product, gallery and workshop photos are temporary and will be replaced with the company's final photography.
-- Final content polish across pages.
-- Completing the remaining calculator and price pages.
+The site is finished and waiting for launch. The remaining steps are in [Launch day](#launch-day).
 
 ---
 

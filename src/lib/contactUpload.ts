@@ -25,16 +25,31 @@ export const ACCEPTED_MIME_TYPES = [
   "application/pdf",
 ] as const;
 
-/** Разширения — резервна проверка, когато браузърът не подаде MIME тип. */
-export const ACCEPTED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".pdf"] as const;
+/** Позволени разширения. .jfif е JPG, както го записва Windows. */
+export const ACCEPTED_EXTENSIONS = [".jpg", ".jpeg", ".jfif", ".png", ".webp", ".pdf"] as const;
 
 /** Стойност за атрибута accept на <input type="file">. */
 export const ACCEPT_ATTRIBUTE = [...ACCEPTED_MIME_TYPES, ...ACCEPTED_EXTENSIONS].join(",");
 
 export function isAcceptedType(fileName: string, mimeType: string): boolean {
-  if ((ACCEPTED_MIME_TYPES as readonly string[]).includes(mimeType)) return true;
-  const lower = fileName.toLowerCase();
-  return ACCEPTED_EXTENSIONS.some((ext) => lower.endsWith(ext));
+  const ext = fileName.toLowerCase().match(/\.[^.]+$/)?.[0];
+  // Някои телефони подават снимка без разширение. Само тогава решава типът.
+  return ext ? (ACCEPTED_EXTENSIONS as readonly string[]).includes(ext) : (ACCEPTED_MIME_TYPES as readonly string[]).includes(mimeType);
+}
+
+/** Толкова от началото на файла стига, за да се познае видът му. */
+const HEAD_SIZE = 1024;
+
+/** Видът според съдържанието, а не според името. null = не е снимка или PDF. */
+export async function detectType(file: Blob): Promise<(typeof ACCEPTED_MIME_TYPES)[number] | null> {
+  const bytes = new Uint8Array(await file.slice(0, HEAD_SIZE).arrayBuffer());
+  const head = String.fromCharCode(...bytes);
+  if (head.startsWith("\xff\xd8\xff")) return "image/jpeg";
+  if (head.startsWith("\x89PNG\r\n\x1a\n")) return "image/png";
+  if (head.startsWith("RIFF") && head.slice(8, 12) === "WEBP") return "image/webp";
+  // Преди „%PDF-“ може да има няколко излишни байта.
+  if (head.includes("%PDF-")) return "application/pdf";
+  return null;
 }
 
 export const isPdf = (file: File) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
@@ -53,6 +68,7 @@ const LIMIT = formatFileSize(MAX_TOTAL_SIZE);
 export const UPLOAD_ERRORS = {
   type: (name: string) =>
     `„${name}“ не е позволен файл. Приемаме само снимки (JPG, PNG, WEBP) и PDF.`,
+  content: (name: string) => `„${name}“ не се чете като снимка или PDF. Опитайте с друг файл.`,
   empty: (name: string) => `„${name}“ е празен файл.`,
   pdfSize: (name: string, size: number) =>
     `„${name}“ не е добавен, защото е ${formatFileSize(size)}. Всички файлове общо може да са до ${LIMIT}, а PDF не можем да смалим.`,
@@ -95,6 +111,10 @@ export async function prepareFiles(
     }
     if (file.size === 0) {
       errors.push(UPLOAD_ERRORS.empty(file.name));
+      continue;
+    }
+    if (!(await detectType(file))) {
+      errors.push(UPLOAD_ERRORS.content(file.name));
       continue;
     }
     if (existing.length + accepted.length >= MAX_FILES) {

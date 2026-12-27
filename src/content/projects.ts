@@ -53,10 +53,16 @@ export type ProjectVideo = {
   title: string;
   /** Наша снимка вместо корицата от YouTube, за да не се иска нищо от Google преди клик. */
   poster: string;
+  /** От коя до коя секунда се пуска. Извън тази част се вижда стар телефон на фирмата. */
+  start?: number;
+  end: number;
 };
 
-/** Видеа от канала на фирмата в YouTube – проверени на 27.12.2026. */
+/**
+ * Видеа от канала на фирмата в YouTube – проверени кадър по кадър на 27.12.2026.
+ * Ако видео се отреже в YouTube Studio, секундите тук трябва да се сменят.
+ */
 export const PROJECT_VIDEOS: readonly ProjectVideo[] = [
-  { youtubeId: "HdT1AR99aCY", title: "PVC дограма", poster: "/images/snimki/pvc-mostri-ugli.webp" },
-  { youtubeId: "vuMWeLnRoio", title: "Алуминиеви врати", poster: "/images/snimki/hero-vrati.webp" },
+  { youtubeId: "HdT1AR99aCY", title: "PVC дограма", poster: "/images/snimki/pvc-mostri-ugli.webp", end: 188 },
+  { youtubeId: "vuMWeLnRoio", title: "Алуминиеви врати", poster: "/images/snimki/hero-vrati.webp", start: 15, end: 207 },
 ];

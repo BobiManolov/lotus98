@@ -57,6 +57,15 @@ export function readContactFields(form: FormData): ContactFields {
   };
 }
 
+/**
+ * Липсва ли цифра. Мобилните у нас са с 10 цифри (0888 123 456), а най-късите стационарни – с 9 (02 963 36 95).
+ * Повече цифри са позволени: чужд номер или два номера в едно поле.
+ */
+function isShortPhone(phone: string): boolean {
+  const digits = phone.replace(/\D/g, "").replace(/^(00)?359/, "0");
+  return digits.length < (/^08[789]/.test(digits) ? 10 : 9);
+}
+
 export function validateContact(fields: ContactFields): ContactFieldErrors {
   const errors: ContactFieldErrors = {};
   const { name, email, phone, interest, message } = fields;
@@ -67,7 +76,7 @@ export function validateContact(fields: ContactFields): ContactFieldErrors {
   if (!phone && !email) {
     errors.phone = "Моля, оставете телефон или имейл, за да можем да ви отговорим.";
   } else {
-    if (phone && (phone.length > MAX_LINE_LENGTH || phone.replace(/\D/g, "").length < 6)) {
+    if (phone && (phone.length > MAX_LINE_LENGTH || isShortPhone(phone))) {
       errors.phone = "Моля, проверете телефона. Пример: 0888 123 456.";
     }
     if (email && (email.length > MAX_LINE_LENGTH || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email))) {

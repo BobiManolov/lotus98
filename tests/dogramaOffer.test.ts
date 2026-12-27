@@ -108,7 +108,7 @@ test("добавки: не се предлага монтаж, който фир
 
 test("текстът за транспорта извън София казва същото, което смята калкулаторът", () => {
   const price = TRANSPORT_FINAL.perKm.replace(/\u00a0/g, " ");
-  const { outside: text } = TRANSPORT;
+  const text = TRANSPORT.outside.replace(/\u00a0/g, " ");
   assert.ok(text.includes(`${price} за един курс`), text);
   assert.ok(text.includes(`С монтаж са 2 курса – един за вземане на размери и един за монтажа, например ${value(outside([item("1")], "30"))} за обект на 30 км`), text);
   assert.ok(text.includes(`Без монтаж е 1 курс, тоест ${value(outside([item("1", { install: false })], "30"))} за същия обект`), text);
@@ -189,6 +189,17 @@ test("повреден или стар запис не чупи страница
   assert.equal(state.offer.items[0].kind === "window" && state.offer.items[0].form.wings.length, 1);
   assert.deepEqual(state.extras, emptyExtras());
   assert.ok((buildOfferDoc(state.offer, NOW).total?.price100 ?? 0) > 0);
+});
+
+test("записан външен перваз или козирка 300 мм се маха, а вътрешният остава", () => {
+  const data = fakeStorage();
+  for (const key of ["external", "canopy"] as const) assert.deepEqual(DOGRAMA_PRICES.sills[key].map((s) => s.id), ["100", "150", "200", "250"]);
+  const sills = { internal: { id: "300", offset: "" }, external: { id: "300", offset: "50" }, canopy: { id: "250", offset: "" } };
+  const extras = { ...emptyExtras(), sillsOn: true, sills: { internal: { id: "300", length: "900" }, external: { id: "200", length: "900" }, canopy: { id: "300", length: "900" } } };
+  data.set(OFFER_STORAGE_KEY, JSON.stringify({ version: 2, savedAt: Date.now(), state: { ...emptyState(), window: { ...emptyState().window, sills }, extras } }));
+  const state = loadState();
+  assert.deepEqual(state.window.sills, { ...sills, external: { id: "", offset: "" } });
+  assert.deepEqual(state.extras.sills, { ...extras.sills, canopy: { id: "", length: "" } });
 });
 
 test("в стар запис двата курса извън София не са избор на клиента", () => {

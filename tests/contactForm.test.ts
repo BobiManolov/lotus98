@@ -22,13 +22,23 @@ test("достатъчен е само телефон или само имейл
 test("празна форма, грешен имейл, грешен телефон и непознат избор дават грешка", () => {
   assert.deepEqual(Object.keys(validateContact(fields({ name: "", phone: "", message: "" }))), ["name", "phone", "message"]);
   for (const email of ["ivan", "ivan@abv", "ivan @abv.bg", "a@b.bg, c@d.bg"]) assert.ok(validateContact(fields({ email })).email, email);
-  assert.ok(validateContact(fields({ phone: "123" })).phone);
+  for (const phone of ["123", "123456", "0888 12 345", "+359 888 12 345", "02 963 36"]) assert.ok(validateContact(fields({ phone })).phone, phone);
+  for (const phone of ["0888123456", "+359 888 123 456", "00359888123456", "02 963 36 95", "+359 2 963 36 95", "0888 123 456 / 0889 123 456", "+44 20 7946 0958"])
+    assert.equal(validateContact(fields({ phone })).phone, undefined, phone);
   assert.ok(validateContact(fields({ interest: "Покриви" })).interest);
 });
 
 // ── Файлове ──────────────────────────────────────────────────────────────────
 
-const file = (name: string, size: number, type = "image/jpeg") => new File([new Uint8Array(size)], name, { type });
+const JPG = "\xff\xd8\xff\xe0";
+const PDF = "%PDF-1.4\n";
+const latin1 = (text: string) => Uint8Array.from(text, (c) => c.charCodeAt(0));
+/** Файл с истинско начало на JPG или PDF, допълнен с нули до размера. */
+function file(name: string, size: number, type = "image/jpeg", head = type === "application/pdf" ? PDF : JPG) {
+  const bytes = new Uint8Array(size);
+  bytes.set(latin1(head).slice(0, size));
+  return new File([bytes], name, { type });
+}
 const MB = 1024 * 1024;
 const noShrink = async (f: File) => f;
 
@@ -49,6 +59,17 @@ test("общият размер, броят и видът на файловет�
   assert.equal(many.errors.length, 1);
   assert.equal((await prepareFiles([file("x.exe", 10, "")], [], noShrink)).accepted.length, 0);
   assert.equal(formatFileSize(1.44 * MB), "1,4 MB");
+});
+
+test("файл се приема само ако и името, и съдържанието са на снимка или PDF", async () => {
+  const accepted = async (f: File) => (await prepareFiles([f], [], noShrink)).accepted.length === 1;
+  const webp = "RIFF\x10\0\0\0WEBPVP8 ";
+  const png = "\x89PNG\r\n\x1a\n";
+  for (const good of [file("a.JPG", 50), file("a.jfif", 50), file("a.png", 50, "image/png", png), file("a.webp", 50, "image/webp", webp), file("a.pdf", 50, "application/pdf"), file("1000012345", 50)])
+    assert.ok(await accepted(good), good.name);
+  // Програма, представена за снимка: по тип, по разширение и без разширение.
+  for (const evil of [file("a.exe", 50, "image/jpeg"), file("a.exe", 50, "image/jpeg", "MZ"), file("a.jpg", 50, "image/jpeg", "MZ"), file("a", 50, "image/jpeg", "MZ"), file("a.jpg.html", 50)])
+    assert.equal(await accepted(evil), false, evil.name);
 });
 
 // ── Сървърът и писмото ───────────────────────────────────────────────────────
@@ -148,6 +169,8 @@ test("файловете се проверяват и на сървъра", asyn
   assert.equal((await send({}, [file("план.pdf", MAX_TOTAL_SIZE, "application/pdf")])).status, 200);
   assert.equal((await send({}, [file("a.jpg", 2.5 * MB), file("b.jpg", 1.6 * MB)])).status, 413);
   assert.equal((await send({}, [file("x.exe", 10, "application/x-msdownload")])).status, 400);
+  assert.equal((await send({}, [file("x.exe", 10, "image/jpeg")])).status, 400);
+  assert.equal((await send({}, [file("x.jpg", 10, "image/jpeg", "MZ")])).status, 400);
   assert.equal((await send({}, Array.from({ length: 6 }, (_, i) => file(`${i}.jpg`, 10)))).status, 400);
   assert.equal(mails.length, 1);
 });

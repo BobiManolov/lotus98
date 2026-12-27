@@ -154,7 +154,7 @@ function AccordionGroup({ group }: { group: FaqGroup }) {
                 onClick={() => setOpenIndex(isOpen ? null : i)}
                 aria-expanded={isOpen}
               >
-                <span className="text-sm font-bold uppercase tracking-wide text-white sm:text-[15px]">
+                <span className="text-sm font-bold uppercase tracking-wide text-white sm:text-[16px]">
                   {item.q}
                 </span>
                 <ArrowIcon isOpen={isOpen} />
@@ -167,7 +167,7 @@ function AccordionGroup({ group }: { group: FaqGroup }) {
                 ].join(" ")}
               >
                 <div className="overflow-hidden">
-                  <div className="border border-t-0 border-slate-200 bg-white px-5 py-5 text-[15px] leading-relaxed text-slate-700">
+                  <div className="border border-t-0 border-slate-200 bg-white px-5 py-5 text-[16px] leading-relaxed text-slate-700">
                     {item.a}
                     {item.link ? (
                       <div className="flex justify-end mt-3">

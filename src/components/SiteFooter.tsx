@@ -48,10 +48,10 @@ export function SiteFooter() {
                 sizes="(max-width: 1024px) 180px, 220px"
               />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white sm:text-[0.9375rem]">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white sm:text-[1rem]">
               Над 25 години опит. Безкомпромисно качество.
             </p>
-            <div className="mt-6 flex flex-col gap-3 text-sm font-medium sm:text-[0.9375rem]">
+            <div className="mt-6 flex flex-col gap-3 text-sm font-medium sm:text-[1rem]">
               <a
                 href="tel:+359894724164"
                 className="inline-flex items-center gap-2.5 text-white transition hover:text-white/90"
@@ -78,32 +78,32 @@ export function SiteFooter() {
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 <li>
-                  <Link href="/produkti/pvc-dograma" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  <Link href="/produkti/pvc-dograma" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                     PVC дограма
                   </Link>
                 </li>
                 <li>
-                  <Link href="/produkti/aluminieva-dograma" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  <Link href="/produkti/aluminieva-dograma" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                     Алуминиева дограма
                   </Link>
                 </li>
                 <li>
-                  <Link href="/produkti/staklopaketi" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  <Link href="/produkti/staklopaketi" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                     Стъклопакети
                   </Link>
                 </li>
                 <li>
-                  <Link href="/produkti/komarnitsi" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  <Link href="/produkti/komarnitsi" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                     Комарници
                   </Link>
                 </li>
                 <li>
-                  <Link href="/produkti/pervazi-i-kozirki" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  <Link href="/produkti/pervazi-i-kozirki" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                     Первази и козирки
                   </Link>
                 </li>
                 <li>
-                  <Link href="/produkti/vatreshni-shtori" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                  <Link href="/produkti/vatreshni-shtori" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                     Вътрешни щори
                   </Link>
                 </li>
@@ -113,37 +113,37 @@ export function SiteFooter() {
             {/* Right column — misc links */}
             <ul className="flex flex-col gap-3">
               <li>
-                <Link href="/prices" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/prices" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   Цени
                 </Link>
               </li>
               <li>
-                <Link href="/za-nas" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/za-nas" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   За нас
                 </Link>
               </li>
               <li>
-                <Link href="/uslugi" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/uslugi" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   Услуги
                 </Link>
               </li>
               <li>
-                <Link href="/statii" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/statii" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   Статии
                 </Link>
               </li>
               <li>
-                <Link href="/chesto-zadavani-vaprosi" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/chesto-zadavani-vaprosi" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   Често задавани въпроси
                 </Link>
               </li>
               <li>
-                <Link href="/galeriya" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/galeriya" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   Галерия
                 </Link>
               </li>
               <li>
-                <Link href="/kontakti" className="text-sm text-white transition hover:underline sm:text-[0.9375rem]">
+                <Link href="/kontakti" className="text-sm text-white transition hover:underline sm:text-[1rem]">
                   Контакти
                 </Link>
               </li>
@@ -155,16 +155,16 @@ export function SiteFooter() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
               РАБОТНО ВРЕМЕ И ЛОКАЦИИ
             </p>
-            <div className="mt-5 space-y-8 text-sm leading-relaxed text-white sm:text-[0.9375rem]">
+            <div className="mt-5 space-y-8 text-sm leading-relaxed text-white sm:text-[1rem]">
               <div className="space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/55">
                   ОФИС — СОФИЯ, ЛОЗЕНЕЦ
                 </p>
                 <p>{CONTACTS.officeLozenets.hoursShort}</p>
                 <p className="text-white/95">{CONTACTS.officeLozenets.addressShort}</p>
               </div>
               <div className="space-y-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-white/55">
                   ЦЕХ — ГОРНИ ЛОЗЕН
                 </p>
                 <p>{CONTACTS.production.hoursShort}</p>
@@ -185,7 +185,7 @@ export function SiteFooter() {
             </span>
           </p>
           <nav
-            className="flex flex-wrap items-center justify-center gap-x-4 text-[0.8125rem] text-white/80 sm:justify-end sm:gap-x-2"
+            className="flex flex-wrap items-center justify-center gap-x-4 text-[0.875rem] text-white/80 sm:justify-end sm:gap-x-2"
             aria-label="Правна информация"
           >
             <Link href={LEGAL_ROUTES.privacy} className={LEGAL_LINK}>

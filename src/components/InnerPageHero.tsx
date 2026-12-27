@@ -20,7 +20,7 @@ const TITLE_CLASS =
   "relative text-[1.72rem] font-bold tracking-tight text-white [text-shadow:0_2px_16px_rgb(0_0_0/_0.42)] sm:text-[2.05rem]";
 
 const SUBTITLE_CLASS =
-  "relative mx-auto mt-2.5 max-w-2xl text-[13px] font-medium leading-relaxed text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/_0.36)] sm:text-[15px]";
+  "relative mx-auto mt-2.5 max-w-2xl text-[15px] font-medium leading-relaxed text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/_0.36)] sm:text-[16px]";
 
 const ACTIONS_ROW_CLASS =
   "relative mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-2.5";

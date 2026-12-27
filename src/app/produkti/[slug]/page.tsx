@@ -163,7 +163,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </p>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
                 <div className="flex h-full flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_12px_30px_rgba(0,120,255,0.12)] ring-1 ring-sky-400/10 sm:p-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-800">ЗА НЕОТОПЛЯЕМИ И ВЪТРЕШНИ ПОМЕЩЕНИЯ</p>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-sky-800">ЗА НЕОТОПЛЯЕМИ И ВЪТРЕШНИ ПОМЕЩЕНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Студен алуминиев профил</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Подходящ за вътрешни помещения</li>
@@ -172,7 +172,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   </ul>
                 </div>
                 <div className="flex h-full flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_12px_30px_rgba(0,180,120,0.12)] ring-1 ring-emerald-400/10 sm:p-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-800">ЗА ОТОПЛЯЕМИ ПОМЕЩЕНИЯ</p>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-emerald-800">ЗА ОТОПЛЯЕМИ ПОМЕЩЕНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">PVC дограма</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />Подходяща за външна дограма</li>
@@ -454,7 +454,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">С две или три стъкла</h2>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
                 <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-sky-400/10 sm:p-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-700/75">ПОПУЛЯРЕН ИЗБОР</p>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-sky-700/75">ПОПУЛЯРЕН ИЗБОР</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Двоен стъклопакет</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden />По-разпространено решение</li>
@@ -463,7 +463,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   </ul>
                 </div>
                 <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-emerald-400/10 sm:p-7">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700/80">ЗА ПО-ВИСОКИ ИЗИСКВАНИЯ</p>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-emerald-700/80">ЗА ПО-ВИСОКИ ИЗИСКВАНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Троен стъклопакет</h3>
                   <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-добра топло- и шумоизолация</li>

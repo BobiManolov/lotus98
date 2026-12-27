@@ -47,7 +47,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
     case "paragraph":
       return (
         <p
-          className={`text-[17px] leading-[1.8] text-slate-700 sm:text-lg ${
+          className={`text-[18px] leading-[1.8] text-slate-700 sm:text-lg ${
             lead
               ? "first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:text-[4.5rem] first-letter:font-bold first-letter:leading-[0.8] first-letter:text-brand-900"
               : ""
@@ -75,7 +75,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
       );
     case "list":
       return (
-        <ul className="space-y-3 text-[17px] leading-[1.8] text-slate-700 sm:text-lg">
+        <ul className="space-y-3 text-[18px] leading-[1.8] text-slate-700 sm:text-lg">
           {block.items.map((item) => (
             <li key={item} className="flex gap-3">
               <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -91,7 +91,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
             <thead>
               <tr className="bg-brand-900 text-white">
                 {block.head.map((cell, index) => (
-                  <th key={index} className="px-4 py-3 font-semibold">
+                  <th key={index} className="px-2.5 py-3 font-semibold sm:px-4">
                     {cell}
                   </th>
                 ))}
@@ -103,7 +103,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
                   {row.map((cell, cellIndex) => (
                     <td
                       key={cellIndex}
-                      className={`border-b border-slate-100 px-4 py-3 text-slate-700 ${
+                      className={`border-b border-slate-100 px-2.5 py-3 text-slate-700 sm:px-4 ${
                         cellIndex === 0 ? "font-semibold text-slate-900" : ""
                       }`}
                     >
@@ -118,7 +118,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
       );
     case "closing":
       return (
-        <p className="rounded-2xl border border-accent/25 bg-accent/5 p-5 text-[17px] leading-[1.8] text-slate-700 sm:p-6 sm:text-lg">
+        <p className="rounded-2xl border border-accent/25 bg-accent/5 p-5 text-[18px] leading-[1.8] text-slate-700 sm:p-6 sm:text-lg">
           {block.text}
         </p>
       );

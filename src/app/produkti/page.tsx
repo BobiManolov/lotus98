@@ -86,7 +86,7 @@ export default function ProductsPage() {
                   <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.8rem]">
                     Галерия
                   </SectionHeading>
-                  <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-slate-600 sm:text-[1.05rem]">
+                  <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-slate-600 sm:text-[1.125rem]">
                     Разгледайте реализирани обекти и вижте как сме помогнали на нашите клиенти да преобразят домовете си.
                   </p>
                   <Link

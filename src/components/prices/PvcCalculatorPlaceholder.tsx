@@ -28,7 +28,7 @@ export function PvcCalculatorPlaceholder() {
         </div>
         <Link
           href={PVC_CALCULATOR_PATH}
-          className="inline-flex w-[300px] items-center justify-center self-start rounded-full bg-brand-800 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
+          className="inline-flex w-full max-w-[300px] items-center justify-center self-start rounded-full bg-brand-800 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
         >
           Отвори калкулатора
         </Link>

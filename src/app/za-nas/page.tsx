@@ -166,7 +166,7 @@ export default function AboutPage() {
             >
               <SectionHeading
                 align="center"
-                titleClassName="text-center text-2xl font-[725] tracking-tight text-slate-900 sm:text-3xl lg:shrink-0 lg:whitespace-nowrap lg:text-[1.25rem] xl:text-[1.3125rem]"
+                titleClassName="text-center text-2xl font-[725] tracking-tight text-slate-900 sm:text-3xl lg:shrink-0 lg:whitespace-nowrap lg:text-[1.125rem] xl:text-[1.3125rem]"
               >
                 {ABOUT.base.text}
               </SectionHeading>
@@ -294,7 +294,7 @@ export default function AboutPage() {
                     >
                       <IconCheck className="h-3.5 w-3.5" />
                     </span>
-                    <span className="min-w-0 text-base leading-relaxed text-slate-700 sm:text-[1.0625rem]">
+                    <span className="min-w-0 text-base leading-relaxed text-slate-700 sm:text-[1.125rem]">
                       {line}
                     </span>
                   </li>
@@ -312,7 +312,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-slate-200/80 pt-5 sm:mt-10 sm:pt-6">
-            <h3 className="text-center text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-slate-600 sm:text-sm sm:tracking-[0.12em]">
+            <h3 className="text-center text-[0.875rem] font-semibold uppercase tracking-[0.14em] text-slate-600 sm:text-sm sm:tracking-[0.12em]">
               {ABOUT.quality.certificatesHeading}
             </h3>
             <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-6 sm:gap-4">

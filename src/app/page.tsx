@@ -26,7 +26,7 @@ export default function HomePage() {
       </div>
 
       {/* Само тук всичко е малко по-дребно, в крак с горната част. Другите страници ползват същите елементи в пълен размер. */}
-      <div className="[zoom:0.93] sm:[zoom:0.9] lg:[zoom:0.89]">
+      <div className="home-compact">
         <HomeTrustStatement />
 
         <section className="relative z-10 overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 pt-12 pb-8 sm:pt-14 sm:pb-10">
@@ -64,7 +64,7 @@ export default function HomePage() {
 
                 <ul className={`flex list-none flex-col gap-4 p-0 ${sectionAfterHeadingSpacing}`} role="list">
                   {LEAD_TIME.list.map((line) => (
-                    <li key={line} className="flex gap-2.5 text-base leading-snug text-slate-600 sm:text-[1.0625rem] sm:leading-relaxed">
+                    <li key={line} className="flex gap-2.5 text-base leading-snug text-slate-600 sm:text-[1.125rem] sm:leading-relaxed">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
                       <span className="min-w-0">{line}</span>
                     </li>
@@ -74,7 +74,7 @@ export default function HomePage() {
                 <div className="mt-6 flex flex-row flex-wrap items-center justify-start gap-3 sm:mt-7 md:flex-nowrap md:gap-4">
                   <Link
                     href="/prices"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-800 px-7 py-3 text-[0.9375rem] font-semibold tracking-wide text-white shadow-sm shadow-brand-900/20 transition-all duration-300 ease-out hover:bg-brand-900 hover:shadow-md hover:shadow-brand-900/25 sm:px-8 sm:py-3.5 sm:text-base"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-800 px-7 py-3 text-[1rem] font-semibold tracking-wide text-white shadow-sm shadow-brand-900/20 transition-all duration-300 ease-out hover:bg-brand-900 hover:shadow-md hover:shadow-brand-900/25 sm:px-8 sm:py-3.5 sm:text-base"
                   >
                     Актуални цени
                   </Link>

@@ -14,7 +14,7 @@ const { officeLozenets, production, directions } = CONTACTS;
 /** „инж. … – 0894 724 164, 02 963 36 95“ с номера, които се натискат. */
 function PersonPhones({ person, phones }: { person: string; phones: readonly string[] }) {
   return (
-    <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+    <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
       {person} –{" "}
       {phones.map((phone, i) => (
         <span key={phone}>
@@ -43,7 +43,7 @@ export default function ContactPage() {
           <div className="grid gap-5 md:grid-cols-3">
             <a
               href="tel:+359894724164"
-              className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm md:max-lg:px-4 ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff1ec] text-[#c2410c]">
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -58,14 +58,14 @@ export default function ContactPage() {
               </div>
               <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Телефон</h2>
               <p className="mt-2">
-                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg font-semibold text-[#1e4d5e]">0894 724 164</span>
+                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#1e4d5e]">0894 724 164</span>
               </p>
               <p className="mt-2 text-sm text-slate-600">{officeLozenets.hours}</p>
             </a>
 
             <a
               href="mailto:office@lotos98.eu"
-              className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm md:max-lg:px-4 ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff1ec] text-[#c2410c]">
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -75,14 +75,14 @@ export default function ContactPage() {
               </div>
               <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Имейл</h2>
               <p className="mt-2">
-                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg font-semibold text-[#1e4d5e]">office@lotos98.eu</span>
+                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#1e4d5e]">office@lotos98.eu</span>
               </p>
               <p className="mt-2 text-sm text-slate-600">Отговаряме в рамките на {RESPONSE_TIME}</p>
             </a>
 
             <a
               href="viber://chat?number=%2B359894724164"
-              className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              className="group rounded-2xl border border-slate-200/90 bg-white p-6 text-center shadow-sm md:max-lg:px-4 ring-1 ring-slate-900/[0.03] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
                 <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -98,7 +98,7 @@ export default function ContactPage() {
               </div>
               <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Viber</h2>
               <p className="mt-2">
-                <span className="inline-flex rounded-full bg-[#f3e8ff] px-4 py-1.5 text-lg font-semibold text-[#7c3aed]">Пишете ни във Viber</span>
+                <span className="inline-flex rounded-full bg-[#f3e8ff] px-4 py-1.5 text-lg md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#7c3aed]">Пишете ни във Viber</span>
               </p>
               <p className="mt-2 text-sm text-slate-600">Бърз и удобен начин за връзка</p>
             </a>
@@ -128,14 +128,14 @@ export default function ContactPage() {
                       Офис – София, Лозенец
                     </h2>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
                     {officeLozenets.addressLines.join(", ")}
                   </p>
                   <PersonPhones person={officeLozenets.person} phones={officeLozenets.phones} />
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
                     {officeLozenets.hours}
                   </p>
-                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[13px] sm:leading-snug">
+                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[15px] sm:leading-snug">
                     Моля да се обаждате преди посещение в нашия офис.
                   </p>
                   <a
@@ -176,19 +176,19 @@ export default function ContactPage() {
                       Производствена база – Горни Лозен
                     </h2>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
                     {production.addressLines.join(", ")}
                   </p>
                   <PersonPhones person={production.person} phones={production.phones} />
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
                     <a href={`mailto:${production.email}`} className="hover:underline">
                       {production.email}
                     </a>
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
                     {production.hours}
                   </p>
-                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[13px] sm:leading-snug">
+                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[15px] sm:leading-snug">
                     Моля да се обаждате преди посещение в нашата производствена база.
                   </p>
                   <a
@@ -206,7 +206,7 @@ export default function ContactPage() {
               </div>
               <div className="mt-8 border-t border-slate-200/80 pt-6">
                 <h3 className="text-base font-bold text-[#1e2a3a] sm:text-lg">Как да стигнете до базата</h3>
-                <ol className="mt-3 max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                <ol className="mt-3 max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
                   {directions.map((step) => (
                     <li key={step}>{step}</li>
                   ))}

@@ -39,7 +39,7 @@ function PhoneIcon({ className }: { className?: string }) {
 
 /** Менюто се показва от 1024 px нагоре. До 1140 px е по-дребно, за да не се застъпва с логото и телефона. */
 const navTypo =
-  "whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.06em] min-[1140px]:text-[15px] min-[1140px]:tracking-[0.1em] xl:text-base";
+  "whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.06em] min-[1140px]:text-[15px] min-[1140px]:tracking-[0.1em] xl:text-[16px]";
 
 /** Desktop nav link: soft underline on hover, stronger bar when active. */
 function desktopNavLinkClass(active: boolean, group?: "drop") {
@@ -140,7 +140,7 @@ function ProductsMenu({ label, active }: { label: string; active: boolean }) {
             <Link
               key={p.slug}
               href={p.href}
-              className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
+              className="block px-5 py-2.5 text-[16px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
               onClick={close}
             >
               {p.title}
@@ -149,7 +149,7 @@ function ProductsMenu({ label, active }: { label: string; active: boolean }) {
           <div className="my-1 border-t border-slate-100" />
           <Link
             href="/produkti"
-            className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
+            className="block px-5 py-2.5 text-[16px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
             onClick={close}
           >
             Всички продукти →
@@ -266,7 +266,7 @@ export function SiteHeader() {
                           <Link
                             key={link.href}
                             href={link.href}
-                            className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
+                            className="block px-5 py-2.5 text-[16px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
                           >
                             {link.label}
                           </Link>
@@ -320,11 +320,13 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         className={[
-          "border-t border-slate-200/80 bg-white/95 backdrop-blur-md backdrop-saturate-150 lg:hidden",
+          // Страницата отдолу не се скролва, затова дългото меню се скролва само.
+          "max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-slate-200/80 bg-white/95 backdrop-blur-md backdrop-saturate-150 lg:hidden",
           open ? "block" : "hidden",
         ].join(" ")}
       >
-        <div className="mx-auto max-w-7xl space-y-0.5 px-6 py-5 sm:px-8 lg:px-10 xl:px-12">
+        {/* При отворено подменю остава място отдолу, за да не закриват кръглите бутони последния ред. */}
+        <div className={`mx-auto max-w-7xl space-y-0.5 px-6 pt-5 sm:px-8 ${mobileProdukti || mobilePolezno ? "pb-24" : "pb-5"}`}>
           {mobileLink("/za-nas")}
 
           <div className="rounded-lg border border-slate-100">
@@ -347,7 +349,7 @@ export function SiteHeader() {
                   <Link
                     key={p.slug}
                     href={p.href}
-                    className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
+                    className="block px-5 py-2.5 text-[16px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
                     onClick={closeMenu}
                   >
                     {p.title}
@@ -356,7 +358,7 @@ export function SiteHeader() {
                 <div className="my-1 border-t border-slate-100" />
                 <Link
                   href="/produkti"
-                  className="block px-5 py-2.5 text-[15px] font-semibold text-brand-800"
+                  className="block px-5 py-2.5 text-[16px] font-semibold text-brand-800"
                   onClick={closeMenu}
                 >
                   Всички продукти →
@@ -393,7 +395,7 @@ export function SiteHeader() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="block px-5 py-2.5 text-[15px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
+                    className="block px-5 py-2.5 text-[16px] font-medium text-slate-600 transition-colors duration-200 hover:bg-white hover:text-slate-900"
                     onClick={closeMenu}
                   >
                     {link.label}

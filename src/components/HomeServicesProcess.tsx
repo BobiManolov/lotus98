@@ -48,7 +48,7 @@ export function HomeServicesProcess() {
             </h2>
             <SectionHeadingAccentRule align="center" />
           </div>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-[1.05rem]">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-[1.125rem]">
             Ясен процес, прозрачна комуникация и професионално изпълнение от първия разговор до гаранционната поддръжка.
           </p>
         </header>
@@ -127,7 +127,7 @@ export function HomeServicesProcess() {
               </p>
               <Link
                 href="/kontakti"
-                className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
+                className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
               >
                 Запитване за оферта
               </Link>
@@ -148,7 +148,7 @@ export function HomeServicesProcess() {
               </p>
               <Link
                 href="/uslugi"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent-dark px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2.5 min-[1140px]:whitespace-nowrap rounded-full bg-accent-dark px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-800"
               >
                 Подробности за услугите →
               </Link>

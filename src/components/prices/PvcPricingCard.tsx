@@ -1,7 +1,7 @@
 import type { PvcBrandPrices, PvcPricingCardData } from "@/content/pvcPricesPageData";
 import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 
-const CARD_SECTION_LABEL_CLASS = "text-[13px] font-bold uppercase tracking-wide text-slate-900";
+const CARD_SECTION_LABEL_CLASS = "text-[15px] font-bold uppercase tracking-wide text-slate-900";
 
 const BRANDS = [
   { key: "viva", name: "VIVA PLAST" },

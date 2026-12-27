@@ -23,7 +23,7 @@ export function MapEmbed({ query, label }: { query: string; label: string }) {
 
   if (!maps) {
     return (
-      <div className={`${shellClass} items-center justify-center bg-slate-50 px-5 py-6 text-center`}>
+      <div className={`${shellClass} items-center justify-center bg-slate-50 px-3 py-6 sm:px-5 text-center`}>
         <p className="text-sm font-semibold text-brand-900">Картата е блокирана</p>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">
           За да я покажем, е нужно Вашето съгласие за карти на Google.
@@ -40,7 +40,7 @@ export function MapEmbed({ query, label }: { query: string; label: string }) {
             href={externalHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+            className="inline-flex min-h-11 items-center justify-center rounded-full whitespace-nowrap border border-slate-300 bg-white px-4 py-2.5 text-center text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
           >
             Отвори в Google Карти
           </a>

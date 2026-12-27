@@ -124,7 +124,7 @@ function CheckboxOption({
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-const FIELD_LABEL = "mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-slate-500";
+const FIELD_LABEL = "mb-1.5 block text-[13px] font-semibold uppercase tracking-wide text-slate-500";
 const INPUT_CLASS =
   "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
@@ -410,9 +410,9 @@ ${servicesSection}
             ref={helpButtonRef}
             type="button"
             onClick={() => setShowHelp(true)}
-            className="mb-1 flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-200/90 bg-transparent px-5 py-3 text-[14px] font-semibold text-[#444] transition-colors hover:border-slate-300 hover:bg-slate-50"
+            className="mb-1 flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-200/90 bg-transparent px-5 py-3 text-[16px] font-semibold text-[#444] transition-colors hover:border-slate-300 hover:bg-slate-50"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold text-slate-500" aria-hidden>?</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[13px] font-bold text-slate-500" aria-hidden>?</span>
             Как работи?
           </button>
         </div>
@@ -489,7 +489,7 @@ ${servicesSection}
               {/* Door-only extras */}
               {isDoor && (
                 <div className="space-y-2 border-t border-slate-100 pt-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-accent-dark">
+                  <p className="text-[13px] font-semibold uppercase tracking-wide text-accent-dark">
                     Допълнителни опции за врата
                   </p>
                   <CheckboxOption
@@ -515,14 +515,14 @@ ${servicesSection}
                         <p className="text-xs text-slate-500">
                           {preview.wv}
                           {preview.wv !== preview.rw && (
-                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-[10px] font-semibold text-accent-dark">
+                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-[13px] font-semibold text-accent-dark">
                               ↑ {preview.rw}
                             </span>
                           )}
                           {" × "}
                           {preview.hv}
                           {preview.hv !== preview.rh && (
-                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-[10px] font-semibold text-accent-dark">
+                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-[13px] font-semibold text-accent-dark">
                               ↑ {preview.rh}
                             </span>
                           )}
@@ -585,12 +585,12 @@ ${servicesSection}
                           {item.qty > 1 && <strong className="text-slate-700">{item.qty} бр. · </strong>}
                           {item.wInput}
                           {item.wInput !== item.rw && (
-                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-semibold text-slate-500">↑ {item.rw}</span>
+                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-[13px] font-semibold text-slate-500">↑ {item.rw}</span>
                           )}
                           {" × "}
                           {item.hInput}
                           {item.hInput !== item.rh && (
-                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-[10px] font-semibold text-slate-500">↑ {item.rh}</span>
+                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-[13px] font-semibold text-slate-500">↑ {item.rh}</span>
                           )}
                           {" мм · "}
                           {item.isColor ? <span className="text-accent-dark">цветен</span> : "бял"}
@@ -657,7 +657,7 @@ ${servicesSection}
                   </div>
                   <div className="flex items-center gap-2">
                     {services.montage && (
-                      <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent-dark">
+                      <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[13px] font-medium text-accent-dark">
                         задължителна
                       </span>
                     )}

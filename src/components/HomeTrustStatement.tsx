@@ -36,7 +36,7 @@ export function HomeTrustStatement() {
 
 
         {/* На телефон отметките са тук, а не върху снимката, за да не ги закриват кръглите бутони. */}
-        <ul className="mx-auto mt-6 max-w-sm list-none space-y-2 p-0 text-[15px] text-slate-700 sm:hidden" role="list">
+        <ul className="mx-auto mt-6 max-w-sm list-none space-y-2 p-0 text-[16px] text-slate-700 sm:hidden" role="list">
           {BENEFITS.map((b) => (
             <li key={b} className="flex gap-2.5">
               <span className="font-bold text-accent-dark" aria-hidden>✓</span>
@@ -50,16 +50,16 @@ export function HomeTrustStatement() {
             <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Сметнете цената сами</h2>
             <p className="mt-1 text-base text-slate-600">Въведете размерите и вижте ориентировъчна цена.</p>
           </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:shrink-0 sm:flex-row">
             <Link
               href={PVC_CALCULATOR_PATH}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-6 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-900"
+              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-brand-800 px-6 py-2.5 text-[16px] font-semibold text-white transition hover:bg-brand-900"
             >
               За дограма
             </Link>
             <Link
               href="/prices/komarnici#kalkulator"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-[15px] font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-6 py-2.5 text-[16px] font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
             >
               За комарници
             </Link>

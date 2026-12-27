@@ -55,11 +55,11 @@ export default function ShtoriPricesPage() {
               {/* Right: description + price table */}
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
-                  <p className="text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Вътрешни хоризонтални щори за PVC и алуминиева дограма с ламели ширина{" "}
                     <span className="font-semibold">25 мм.</span>
                   </p>
-                  <p className="mt-2 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="mt-2 text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Цени без монтаж и с ДДС.
                   </p>
                 </div>

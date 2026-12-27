@@ -20,7 +20,7 @@ export function LegalPageLayout({
       <section className="bg-[var(--background)] py-14 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8 lg:p-10">
-            <div className="legal-content text-[15px] leading-relaxed text-slate-700 sm:text-base">
+            <div className="legal-content text-[16px] leading-relaxed text-slate-700 sm:text-base">
               <p className="mb-6 text-sm text-slate-500">Последна промяна: {updated}</p>
               {children}
             </div>

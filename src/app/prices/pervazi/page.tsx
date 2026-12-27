@@ -38,7 +38,7 @@ const CANOPY_ROWS = priceTable("canopy", AL_IDS);
 function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; rows: { label: string; eurs: number[] }[]; headerBg?: "slate" | "white" }) {
   return (
     <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200/80 bg-white shadow-sm">
-      <table className="w-full border-collapse text-sm">
+      <table className="w-full border-collapse text-[15px] sm:text-sm">
         <thead>
           <tr className={headerBg === "white" ? "bg-white" : "bg-slate-50"}>
             <th className="whitespace-nowrap border-b border-r border-slate-200 px-2 sm:px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -60,11 +60,11 @@ function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; ro
               key={row.label}
               className={ri < rows.length - 1 ? "border-b border-slate-200" : ""}
             >
-              <td className="whitespace-nowrap border-r border-slate-200 px-2 sm:px-4 py-3 text-xs font-semibold text-slate-700">
+              <td className="border-r border-slate-200 px-2 py-3 text-xs sm:whitespace-nowrap sm:px-4 font-semibold text-slate-700">
                 {row.label}
               </td>
               {row.eurs.map((e, i) => (
-                <td key={i} className="border-r border-slate-200 px-1.5 sm:px-4 py-2.5 text-center tabular-nums last:border-r-0">
+                <td key={i} className="border-r border-slate-200 whitespace-nowrap px-1 sm:px-4 py-2.5 text-center tabular-nums last:border-r-0">
                   <span className="block whitespace-nowrap font-semibold text-slate-900">{e} €/м</span>
                 </td>
               ))}
@@ -115,23 +115,23 @@ export default function PervaziKozirkiPricesPage() {
               </div>
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
-                  <p className="text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Вътрешните PVC поли предпазват стената от прах и конденз.{" "}
                     <span className="font-semibold">Не могат да се монтират на по-късен етап</span> — рамката трябва да
                     стъпи върху полата по време на монтажа на дограмата.
                   </p>
-                  <p className="mt-3 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="mt-3 text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Изработват се от PVC профили с ширина <span className="font-semibold">200 мм, 250 мм или 300 мм.</span>{" "}
                     Ефективната ширина се намалява с 60–70 мм, скрити под рамката на прозореца. Поли под 200 мм се режат
                     надлъжно от 200 мм пола. Дебелина при всички ширини: <span className="font-semibold">20 мм.</span>
                   </p>
-                  <p className="mt-3 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="mt-3 text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Полата разполага с горен гребен, който влиза между ребрата на рамката за по-добро уплътнение.
                   </p>
-                  <p className="mt-3 text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="mt-3 text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете с нас при запитване.
                   </p>
-                  <p className="mt-4 text-[13px] font-bold uppercase tracking-wide text-red-600">
+                  <p className="mt-4 text-[15px] font-bold uppercase tracking-wide text-red-600">
                     {INSTALL_LIMITS.internalSill}
                   </p>
                 </div>
@@ -171,12 +171,12 @@ export default function PervaziKozirkiPricesPage() {
               </div>
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
-                  <p className="text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Изработват се от алуминиев профил с ширина{" "}
                     <span className="font-semibold">100, 150, 200 и 250 мм.</span> Предпазват стената от дъжд и сняг.
                     Могат да се монтират на по-късен етап.
                   </p>
-                  <p className="mt-3 text-[13px] italic text-slate-500">Нямаме капачки за алуминиеви поли.</p>
+                  <p className="mt-3 text-[15px] italic text-slate-500">Нямаме капачки за алуминиеви поли.</p>
                 </div>
               </div>
             </div>
@@ -210,10 +210,10 @@ export default function PervaziKozirkiPricesPage() {
               </div>
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
-                  <p className="text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Алуминиеви козирки с ширини <span className="font-semibold text-slate-900">100, 150, 200 и 250 мм.</span> Подходящи за тераси или когато прозорецът е монтиран във външната страна на стената. Най-добре е да се поръчат заедно с дограмата.
                   </p>
-                  <p className="mt-4 text-[13px] font-bold uppercase tracking-wide text-red-600">
+                  <p className="mt-4 text-[15px] font-bold uppercase tracking-wide text-red-600">
                     {INSTALL_LIMITS.canopy}
                   </p>
                 </div>
@@ -301,7 +301,7 @@ export default function PervaziKozirkiPricesPage() {
                     className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
                     aria-hidden
                   />
-                  <span className="text-[13px] font-semibold leading-tight tracking-[0.01em] text-slate-800">
+                  <span className="text-[15px] font-semibold leading-tight tracking-[0.01em] text-slate-800">
                     {c.label}
                   </span>
                 </div>

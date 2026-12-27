@@ -249,7 +249,7 @@ export function Choice<T extends string>({
                 </span>
               )}
               <span className="min-w-0 max-w-full flex-1 wrap-break-word">
-                <span className={`block font-semibold leading-snug text-slate-900 ${o.picture ? "text-sm" : "text-[15px]"}`}>
+                <span className={`block font-semibold leading-snug text-slate-900 ${o.picture ? "text-sm" : "text-[16px]"}`}>
                   {o.title}
                 </span>
                 {o.text ? <span className="mt-0.5 block text-sm leading-snug text-slate-600">{o.text}</span> : null}
@@ -296,7 +296,7 @@ export function Check({
           ) : null}
         </span>
         <span className="min-w-32 flex-1 wrap-break-word">
-          <span className="block text-[15px] font-semibold leading-snug text-slate-900">{title}</span>
+          <span className="block text-[16px] font-semibold leading-snug text-slate-900">{title}</span>
           {text ? <span className="mt-0.5 block text-sm leading-snug text-slate-600">{text}</span> : null}
         </span>
         {price ? <span className="shrink-0 text-sm font-semibold tabular-nums text-accent-dark">{price}</span> : null}

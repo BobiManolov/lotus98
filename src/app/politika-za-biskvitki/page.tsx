@@ -58,16 +58,16 @@ export default function CookiePolicyPage() {
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="bg-brand-900 text-white">
-              <th className="px-4 py-3 font-semibold">Име и вид</th>
-              <th className="px-4 py-3 font-semibold">Доставчик</th>
-              <th className="px-4 py-3 font-semibold">Предназначение</th>
-              <th className="px-4 py-3 font-semibold">Срок</th>
+              <th className="px-3 py-3 font-semibold">Име и вид</th>
+              <th className="px-3 py-3 font-semibold">Доставчик</th>
+              <th className="px-3 py-3 font-semibold">Предназначение</th>
+              <th className="px-3 py-3 font-semibold">Срок</th>
             </tr>
           </thead>
           <tbody>
             {COOKIE_ROWS.map((row) => (
               <tr key={row.name} className="odd:bg-white even:bg-slate-50">
-                <td className="border-b border-slate-100 px-4 py-3 font-semibold text-slate-900">
+                <td className="border-b border-slate-100 px-3 py-3 font-semibold text-slate-900">
                   {row.name}
                   <span
                     className={`mt-1.5 flex w-fit whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${CATEGORY_STYLES[row.category]}`}
@@ -75,9 +75,9 @@ export default function CookiePolicyPage() {
                     {row.category}
                   </span>
                 </td>
-                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.provider}</td>
-                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.purpose}</td>
-                <td className="border-b border-slate-100 px-4 py-3 text-slate-700">{row.duration}</td>
+                <td className="border-b border-slate-100 px-3 py-3 text-slate-700">{row.provider}</td>
+                <td className="border-b border-slate-100 px-3 py-3 text-slate-700">{row.purpose}</td>
+                <td className="border-b border-slate-100 px-3 py-3 text-slate-700">{row.duration}</td>
               </tr>
             ))}
           </tbody>

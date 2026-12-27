@@ -413,7 +413,7 @@ function Calculator({ saved }: { saved: boolean }) {
                 : "Комарници, первази, козирки, щори и стъкла за дограма, която вече имате."}
             </p>
             {editingId ? (
-              <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-[15px] font-semibold text-amber-900">
+              <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-[16px] font-semibold text-amber-900">
                 Редактирате изделие {editingAt + 1} от офертата.
               </p>
             ) : null}
@@ -436,7 +436,7 @@ function Calculator({ saved }: { saved: boolean }) {
                     <>
                       <p className="text-sm font-semibold text-slate-700">Цена при 100% аванс</p>
                       <p className="text-4xl font-bold tabular-nums tracking-tight text-accent-dark">{euro(price.price100)}</p>
-                      <p className="mt-1 text-[15px] text-slate-700">
+                      <p className="mt-1 text-[16px] text-slate-700">
                         При 50% аванс: <strong className="font-semibold tabular-nums text-slate-900">{euro(price.price50)}</strong>
                       </p>
                       {issues.bigWing ? (
@@ -495,7 +495,7 @@ function Calculator({ saved }: { saved: boolean }) {
           <div ref={offerRef} id="oferta" className="mt-10 scroll-mt-24">
             {undo ? (
               <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-800 px-4 py-3 text-white">
-                <p className="text-[15px] font-semibold">Офертата е променена.</p>
+                <p className="text-[16px] font-semibold">Офертата е променена.</p>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -576,7 +576,7 @@ function Notice({ notice, onClose, onOffer }: { notice: NoticeData | null; onClo
   return (
     <div
       role="status"
-      className={`mb-3 flex items-center lg:mb-0 justify-between gap-3 rounded-xl px-4 py-2 text-[15px] font-semibold text-white shadow-lg ${notice.error ? "bg-red-800" : "bg-slate-800"}`}
+      className={`mb-3 flex items-center lg:mb-0 justify-between gap-3 rounded-xl px-4 py-2 text-[16px] font-semibold text-white shadow-lg ${notice.error ? "bg-red-800" : "bg-slate-800"}`}
     >
       <span>{notice.text}</span>
       <span className="flex shrink-0 gap-1">

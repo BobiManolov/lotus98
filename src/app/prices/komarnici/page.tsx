@@ -85,7 +85,7 @@ export default function KomahniciPricesPage() {
                 style={{ minHeight: "400px" }}
               >
                 <div className="border-b border-slate-200/80 px-6 py-3">
-                  <h3 className="text-center text-[18px] font-bold leading-snug text-slate-900">{t.title}</h3>
+                  <h3 className="text-center text-[19px] font-bold leading-snug text-slate-900">{t.title}</h3>
                 </div>
                 <div className="grid grid-cols-[2fr_3fr]">
                   <div className="flex items-center justify-center bg-white" style={{ minHeight: "340px", width: "100%" }}>
@@ -101,7 +101,7 @@ export default function KomahniciPricesPage() {
                   </div>
                   <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6">
                     <div className="border-l-[3px] border-l-accent pl-4">
-                      <p className="text-[14px] text-[#374151]" style={{ lineHeight: 1.7 }}>{t.desc}</p>
+                      <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>{t.desc}</p>
                     </div>
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function KomahniciPricesPage() {
                     className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
                     aria-hidden
                   />
-                  <span className="text-[13px] font-semibold leading-tight tracking-[0.01em] text-slate-800">
+                  <span className="text-[15px] font-semibold leading-tight tracking-[0.01em] text-slate-800">
                     {c.label}
                   </span>
                 </div>

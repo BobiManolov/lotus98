@@ -15,7 +15,7 @@ import { CONSENT_OPTIONS, LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
 
 /** „Само необходими“ и „Приемам всички“ са еднакви нарочно: никой от двата избора не бива да изпъква. */
 const MAIN_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 hover:shadow-md sm:px-6";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-2 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 hover:shadow-md sm:px-4";
 const SETTINGS_BUTTON =
   "col-span-2 inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800";
 

@@ -59,10 +59,10 @@ export default function StaklopaketiPricesPage() {
                     key={fee.description}
                     className={i < EXTRA_FEES.length - 1 ? "border-b border-slate-200" : ""}
                   >
-                    <td className="border-r border-slate-200 px-5 py-3 text-[13px] text-slate-800">
+                    <td className="border-r border-slate-200 px-5 py-3 text-[15px] text-slate-800">
                       {fee.description}
                     </td>
-                    <td className="px-4 py-3 text-center text-[13px] tabular-nums font-semibold text-slate-900">
+                    <td className="px-4 py-3 text-center text-[15px] tabular-nums font-semibold text-slate-900">
                       {fee.eur}
                     </td>
                   </tr>

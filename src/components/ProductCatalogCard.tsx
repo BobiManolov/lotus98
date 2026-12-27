@@ -30,7 +30,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
   const calculatorLabel =
     item.slug === "pvc-dograma" ? "PVC калкулатор" : item.slug === "komarnitsi" ? "Калкулатор за\nкомарници" : null;
   const calculatorButtonClass =
-    "inline-flex min-h-[2.5rem] w-[10.5rem] items-center justify-center rounded-full border border-slate-300 bg-white px-3 py-1.5 text-center text-sm font-semibold leading-tight text-slate-800 whitespace-pre-line transition-colors duration-200 hover:border-brand-800 hover:text-brand-800";
+    "inline-flex min-h-[2.5rem] w-[10.5rem] items-center justify-center rounded-full border border-slate-300 bg-white shrink-0 px-3 py-1.5 text-center text-sm font-semibold leading-tight text-slate-800 whitespace-pre-line transition-colors duration-200 hover:border-brand-800 hover:text-brand-800";
   const hasCalculator = calculatorHref && calculatorLabel;
 
   return (
@@ -102,7 +102,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
       </Link>
 
       <div className="flex flex-1 flex-col border-t border-slate-200/90 bg-white px-4 py-4 sm:px-5 sm:py-5">
-        <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">{item.detail}</p>
+        <p className="text-sm leading-relaxed text-slate-600 sm:text-[16px]">{item.detail}</p>
         <div className="mt-auto w-full pt-4">
           {hasCalculator ? (
             <div className="flex flex-col gap-4">
@@ -120,13 +120,13 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
                   Запитване
                 </Link>
               </div>
-              <div className="flex w-full items-center justify-between gap-4">
+              <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <Link href={calculatorHref} className={calculatorButtonClass}>
                   {calculatorLabel}
                 </Link>
                 <Link
                   href={item.href}
-                  className="ml-auto inline-flex items-center text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"
+                  className="ml-auto inline-flex items-center whitespace-nowrap text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"
                 >
                   Научете повече →
                 </Link>
@@ -150,7 +150,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
               </div>
               <Link
                 href={item.href}
-                className="ml-auto inline-flex items-center text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"
+                className="ml-auto inline-flex items-center whitespace-nowrap text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"
               >
                 Научете повече →
               </Link>

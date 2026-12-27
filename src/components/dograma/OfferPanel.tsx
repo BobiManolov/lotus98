@@ -248,7 +248,7 @@ export function OfferPanel({
         <h2 id="offer-total" className="text-lg font-bold">
           Общо за офертата
         </h2>
-        <dl className="mt-4 space-y-2 text-[15px]">
+        <dl className="mt-4 space-y-2 text-[16px]">
           {doc.area ? (
             <div className="flex justify-between gap-4 text-white/85">
               <dt>Площ на дограмата</dt>
@@ -313,7 +313,7 @@ function BulkEditor({ onApply }: { onApply: (change: BulkChange) => void }) {
   const ready = change.color || change.install || (useGlass && change.glass);
   return (
     <details className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70">
-      <summary className="flex min-h-12 cursor-pointer items-center rounded-xl px-4 text-[15px] font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-dark">
+      <summary className="flex min-h-12 cursor-pointer items-center rounded-xl px-4 text-[16px] font-semibold text-slate-800 focus-visible:outline-2 focus-visible:outline-accent-dark">
         Промени всички изделия наведнъж
       </summary>
       <div className="grid gap-4 border-t border-slate-200 p-4 sm:grid-cols-2">

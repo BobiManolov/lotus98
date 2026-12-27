@@ -72,7 +72,7 @@ export function HomeHero() {
           >
             Качествена дограма директно от производител
           </h1>
-          <p className="mx-auto mt-4 text-balance text-[14px] max-sm:[@media(max-height:700px)]:mt-3 max-sm:[@media(max-height:700px)]:text-[13px] font-normal leading-relaxed text-white [text-shadow:0_1px_8px_rgb(0_0_0/_0.55)] sm:text-[15px] lg:mt-[calc(1.8*var(--u))] lg:text-[clamp(0.95rem,calc(1.9*var(--u)),1.33rem)] lg:leading-normal">
+          <p className="mx-auto mt-4 text-balance text-base max-sm:[@media(max-height:700px)]:mt-3 font-normal leading-relaxed text-white [text-shadow:0_1px_8px_rgb(0_0_0/_0.55)] lg:mt-[calc(1.8*var(--u))] lg:text-[clamp(1.0625rem,calc(1.9*var(--u)),1.33rem)] lg:leading-normal">
             Алуминиева и PVC дограма, комарници и щори. Производство, доставка и монтаж в София.
           </p>
 

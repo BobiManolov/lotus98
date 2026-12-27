@@ -343,7 +343,7 @@ export default function AboutPage() {
               >
                 {ABOUT.distributors.heading}
               </SectionHeading>
-              <p className={`leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
+              <p className={`text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 {ABOUT.distributors.lead}
               </p>
               <a

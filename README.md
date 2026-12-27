@@ -19,7 +19,7 @@ Main sections:
 - **Products & services** — categorised catalogue for PVC and aluminium joinery, glazing units, blinds, mosquito nets and window sills, with detail pages.
 - **Price calculators** — interactive tools that estimate cost for PVC frames and mosquito nets based on the visitor's inputs.
 - **Price lists** — dedicated pricing pages per product category.
-- **Gallery** — photos of completed work and the workshop.
+- **Projects** (`/proekti`) — filterable photos of installed work and finished products, plus two YouTube videos that load only after a click. The list is in `src/content/projects.ts`.
 - **Articles** — a small content section (blog-style) with dynamic per-article pages.
 - **Certificates** — supplier/quality certificates (Aluplast, Viva-Plast, Lenox).
 - **Promotions & special offers, About, FAQ, Contact.**

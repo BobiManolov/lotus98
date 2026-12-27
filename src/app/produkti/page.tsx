@@ -90,7 +90,7 @@ export default function ProductsPage() {
                     Разгледайте реализирани обекти и вижте как сме помогнали на нашите клиенти да преобразят домовете си
                   </p>
                   <Link
-                    href="/galeriya"
+                    href="/proekti"
                     className="mt-7 inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-[background-color,transform,box-shadow] duration-300 hover:bg-brand-600 hover:shadow-md motion-safe:hover:-translate-y-0.5"
                   >
                     Виж проектите →

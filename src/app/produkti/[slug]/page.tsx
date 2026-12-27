@@ -247,8 +247,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/80">
                   <Image
-                    src="/images/snimki/al-pregrada-2.webp"
-                    alt="Плъзгаща се алуминиева преграда с матирани стъкла"
+                    src="/images/snimki/vrata-drazhka-bronz.webp"
+                    alt="Алуминиева врата в цвят дърво до стена с плочки"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 24vw"

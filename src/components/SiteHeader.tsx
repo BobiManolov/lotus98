@@ -201,10 +201,10 @@ export function SiteHeader() {
               );
             }
 
-            if (item.href === "/galeriya") {
+            if (item.href === "/proekti") {
               const active = navActive(pathname, item.href);
               return (
-                <div key="nav-galeriya-polezno" className="flex items-center gap-x-5 xl:gap-x-6 2xl:gap-x-7">
+                <div key="nav-proekti-polezno" className="flex items-center gap-x-5 xl:gap-x-6 2xl:gap-x-7">
                   <div className="group/drop relative flex items-center">
                     <div className="flex cursor-default items-center gap-1.5 py-1">
                       <span className={desktopNavLinkClass(usefulNavActive, "drop")}>{NAV.useful.label}</span>
@@ -400,10 +400,10 @@ export function SiteHeader() {
           </div>
 
           <Link
-            href="/galeriya"
+            href="/proekti"
             className={[
               "block rounded-lg px-3 py-3.5 text-lg font-semibold uppercase tracking-[0.14em] transition-[color,background-color,box-shadow] duration-300 ease-out",
-              pathname.startsWith("/galeriya")
+              pathname.startsWith("/proekti")
                 ? "bg-accent/8 text-accent-dark shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_28%,transparent)]"
                 : "text-slate-700 hover:bg-slate-50/90 hover:text-brand-900",
             ].join(" ")}
@@ -418,7 +418,7 @@ export function SiteHeader() {
                 i.href !== "/" &&
                 i.href !== "/produkti" &&
                 i.href !== "/uslugi" &&
-                i.href !== "/galeriya",
+                i.href !== "/proekti",
             )
             .map((item) => {
               const active = navActive(pathname, item.href);

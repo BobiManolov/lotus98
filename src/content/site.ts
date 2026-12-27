@@ -102,7 +102,7 @@ export const NAV = {
     { href: "/za-nas", label: "За нас" },
     { href: "/produkti", label: "Продукти" },
     { href: "/uslugi", label: "Услуги" },
-    { href: "/galeriya", label: "Проекти" },
+    { href: "/proekti", label: "Проекти" },
     { href: "/kontakti", label: "Контакти" },
   ],
   useful: {

@@ -3,11 +3,12 @@
  * Проверяват се със scripts/check-redirects.mjs (виж README).
  */
 
-/** Страницата с проекти. Ако стане /proekti, смени адреса тук и добави ["/galeriya", GALLERY_PATH]. */
-export const GALLERY_PATH = "/galeriya";
+/** Страницата с проекти. */
+export const GALLERY_PATH = "/proekti";
 
 /** Адреси от предишни версии на новия сайт. */
 const NEW_SITE: [from: string, to: string][] = [
+  ["/galeriya", GALLERY_PATH],
   ["/tseni", "/prices"],
   ["/spetsialni-oferti", "/prices"],
   ["/prices/komarnitsi", "/prices/komarnici"],

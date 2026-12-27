@@ -60,8 +60,10 @@ export function HomeServicesProcess() {
           <div className="md:hidden flex flex-col items-center gap-8">
             {STEPS.map((s) => (
               <div key={s.n} className="flex flex-col items-center">
-                <div className="relative h-28 w-28 overflow-hidden rounded-full border border-gray-200 shadow-sm">
-                  <Image src={s.img} alt={s.label} fill className="object-cover" sizes="112px" />
+                <div className="relative h-28 w-28">
+                  <div className="relative h-full w-full overflow-hidden rounded-full border border-gray-200 shadow-sm">
+                    <Image src={s.img} alt={s.label} fill className="object-cover" sizes="112px" />
+                  </div>
                   <span className="absolute left-[14%] top-[14%] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-900 text-xs font-medium text-white">{s.n}</span>
                 </div>
                 <span className="mt-2 text-center text-sm text-gray-700">{s.label}</span>

@@ -44,7 +44,7 @@ export default function PvcPricesPage() {
 
       <section id="prozortsi" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Външни PVC прозорци
           </SectionHeading>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -57,7 +57,7 @@ export default function PvcPricesPage() {
 
       <section id="vrati" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Външни PVC врати
           </SectionHeading>
 
@@ -95,7 +95,7 @@ export default function PvcPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:items-center lg:gap-8">
             <div className="lg:self-start">
-              <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Налични цветове
               </SectionHeading>
               <div className="mt-8 flex flex-wrap justify-start gap-x-1 gap-y-4">
@@ -105,7 +105,7 @@ export default function PvcPricesPage() {
                       className={`h-[62px] w-[62px] rounded-[12px] border border-slate-200/90 shadow-[0_4px_14px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/[0.05] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_10px_20px_rgba(15,23,42,0.12)] ${c.swatchClass}`}
                       aria-hidden
                     />
-                    <span className="text-[15px] font-semibold leading-tight text-slate-800">
+                    <span className="text-base font-semibold leading-tight text-slate-800">
                       {c.label}
                     </span>
                   </div>
@@ -121,7 +121,7 @@ export default function PvcPricesPage() {
 
       <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Допълнителни условия, оскъпявания и информация
           </SectionHeading>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -141,12 +141,12 @@ export default function PvcPricesPage() {
           </div>
           <div className="mt-8 space-y-6">
             <div className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-5 sm:p-7">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Цената с монтаж включва</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-800 sm:text-base">{PVC_PRICE_INCLUDES}</p>
+              <h3 className="text-base font-semibold uppercase tracking-wide text-slate-500">Цената с монтаж включва</h3>
+              <p className="mt-3 text-base leading-relaxed text-slate-800">{PVC_PRICE_INCLUDES}</p>
             </div>
             <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
-              <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
+              <h3 className="text-base font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
+              <ul className="mt-3 list-none space-y-3 text-base italic leading-relaxed text-slate-800">
                 <li>* Всички цени са с монтаж, при 100% аванс. Декорът е дървесен цвят или антрацитно сиво.</li>
                 <li>* Комарниците и первазите под чертежите са бели, с монтаж. Комарникът е за размера на отварящото се крило.</li>
                 {PVC_NOTES.map((note) => (

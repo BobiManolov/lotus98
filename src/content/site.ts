@@ -272,8 +272,8 @@ export const ABOUT = {
   },
   base: {
     id: "baza",
-    heading: "Производствена база и офис",
-    text: "Нашата база и офис се намират в Горни Лозен",
+    heading: "Производствена база",
+    text: "Производствената ни база е в Горни Лозен",
     mapSearchUrl: "https://maps.app.goo.gl/38mJieXu3ugF3F89A?g_st=av",
     mapLabel: "Отвори в Google Карти",
   },

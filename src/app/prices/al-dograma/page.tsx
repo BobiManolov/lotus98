@@ -203,7 +203,7 @@ function SlidingSystemDiagram({ variant, size }: { variant: "single" | "double" 
 function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colorLabel: string }) {
   const { white, color } = card;
   const headCell =
-    "px-0.5 py-2.5 text-center text-[13px] font-semibold uppercase tracking-tight text-slate-600 md:px-1 md:text-[14px] md:tracking-normal lg:px-2.5 lg:text-[15px] lg:tracking-[0.06em]";
+    "px-0.5 py-2.5 text-center text-xs font-semibold uppercase tracking-tight text-slate-600 md:px-1 md:text-[14px] md:tracking-normal lg:px-2.5 lg:text-[15px] lg:tracking-[0.06em]";
   const bodyPad = "px-1.5 py-2 align-middle lg:px-2.5";
 
   return (
@@ -262,7 +262,7 @@ export default function AluminumPricesPage() {
 
       <section id="aluminum-doors" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Алуминиеви врати
           </SectionHeading>
 
@@ -280,14 +280,14 @@ export default function AluminumPricesPage() {
           </div>
 
           <section className="mt-10 py-5 sm:py-6">
-            <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               Допълнителна информация
             </SectionHeading>
 
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <article className="rounded-2xl border border-slate-200/70 border-l-4 border-l-sky-500 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.02]">
                 <h3 className="text-xl font-bold tracking-tight text-slate-900">За алуминиевите врати</h3>
-                <div className="mt-3 space-y-2.5 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+                <div className="mt-3 space-y-2.5 text-base leading-[1.45] text-slate-700">
                   <p>
                     Алуминиевите врати са практично решение за различни пространства. Най-често се използват за бани и тоалетни, но
                     са подходящи и за вътрешни помещения, търговски обекти и други зони.
@@ -301,19 +301,19 @@ export default function AluminumPricesPage() {
 
               <article className="rounded-2xl border border-slate-200/70 border-l-4 border-l-sky-500 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.02]">
                 <h3 className="text-xl font-bold tracking-tight text-slate-900">Материали и конфигурации</h3>
-                <p className="mt-3 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">{ALUMINUM_DOORS_MATERIAL_NOTE}</p>
+                <p className="mt-3 text-base leading-[1.45] text-slate-700">{ALUMINUM_DOORS_MATERIAL_NOTE}</p>
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                   <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Стандартна окомплектовка</h4>
-                    <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+                    <h4 className="text-base font-semibold uppercase tracking-wide text-slate-500">Стандартна окомплектовка</h4>
+                    <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                       {ALUMINUM_DOORS_STANDARD_CONFIGURATION.map((item) => (
                         <li key={item}>• {item}</li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Видове пълнежи</h4>
-                    <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+                    <h4 className="text-base font-semibold uppercase tracking-wide text-slate-500">Видове пълнежи</h4>
+                    <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                       {ALUMINUM_DOORS_FILLINGS.map((item) => (
                         <li key={item}>• {item}</li>
                       ))}
@@ -326,16 +326,16 @@ export default function AluminumPricesPage() {
                 <h3 className="text-xl font-bold tracking-tight text-slate-900">Монтаж и размери</h3>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-4">
                   <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Варианти за праг</h4>
-                    <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+                    <h4 className="text-base font-semibold uppercase tracking-wide text-slate-500">Варианти за праг</h4>
+                    <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                       {ALUMINUM_DOORS_THRESHOLD_OPTIONS.map((item) => (
                         <li key={item}>• {item}</li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Размери и обработка</h4>
-                    <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+                    <h4 className="text-base font-semibold uppercase tracking-wide text-slate-500">Размери и обработка</h4>
+                    <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                       {ALUMINUM_DOORS_SIZE_NOTES.map((item) => (
                         <li key={item}>• {item}</li>
                       ))}
@@ -350,7 +350,7 @@ export default function AluminumPricesPage() {
 
       <section id="sliding-aluminum" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Плъзгаща се алуминиева дограма
           </SectionHeading>
 
@@ -408,14 +408,14 @@ export default function AluminumPricesPage() {
 
       <section id="informatsiya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Допълнителна информация
           </SectionHeading>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <article className="rounded-2xl border border-slate-200/70 border-l-4 border-l-sky-500 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.02]">
               <h3 className="text-xl font-bold tracking-tight text-slate-900">Общи условия</h3>
-              <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+              <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                 <li>• Цените важат за цели конфигурации от студен алуминиев профил с долно водене.</li>
                 <li>• Плъзгащите системи не са подходящи за помещения, отопляващи се през цялата зима.</li>
                 <li>• Всички системи се изработват по снети или подадени размери.</li>
@@ -424,7 +424,7 @@ export default function AluminumPricesPage() {
 
             <article className="rounded-2xl border border-slate-200/70 border-l-4 border-l-sky-500 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.02]">
               <h3 className="text-xl font-bold tracking-tight text-slate-900">Единично плъзгане</h3>
-              <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+              <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                 <li>• Крилото се изработва с размера на отвора и се плъзга по стената върху каса, която е двойно по-широка (една релса).</li>
                 <li>• Подходящо решение при липса на място за врата с отваряне на панти.</li>
                 <li>• Стената трябва да е в една равнина — по трасето не трябва да има первази, цокли, контакти, ключове, розетки или други препятствия.</li>
@@ -433,7 +433,7 @@ export default function AluminumPricesPage() {
 
             <article className="rounded-2xl border border-slate-200/70 border-l-4 border-l-sky-500 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.02] lg:col-span-2">
               <h3 className="text-xl font-bold tracking-tight text-slate-900">Двойно плъзгане</h3>
-              <ul className="mt-1.5 space-y-1 text-[15px] leading-[1.45] text-slate-700 sm:text-[16px]">
+              <ul className="mt-1.5 space-y-1 text-base leading-[1.45] text-slate-700">
                 <li>• При двойно плъзгане с две крила касата се изработва с размера на отвора и дограмата запълва целия отвор.</li>
                 <li>• При четири крила касата също се прави с размера на отвора.</li>
               </ul>
@@ -445,14 +445,14 @@ export default function AluminumPricesPage() {
       <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div>
-            <h2 className="text-[28px] font-bold tracking-tight text-[#1e2a3a]">Бележки и условия</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1e2a3a]">Бележки и условия</h2>
             <div className="mt-2 h-0.5 w-20 rounded-full bg-[#2563eb]" aria-hidden />
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div className="rounded-2xl border border-blue-200/80 bg-blue-50/50 px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
               <h3 className="text-base font-semibold text-blue-900/90">{ALUMINUM_DOORS_EXTRA_PRICING.title}</h3>
-              <ul className="mt-4 space-y-2 text-sm">
+              <ul className="mt-4 space-y-2 text-base">
                 {ALUMINUM_DOORS_EXTRA_PRICING.rows.map((row) => (
                   <li key={row.label} className="flex flex-col gap-0.5 border-b border-slate-200/80 pb-2 last:border-b-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <span className="text-[#4b5563]">{row.label}</span>
@@ -463,7 +463,7 @@ export default function AluminumPricesPage() {
             </div>
             <div className="rounded-2xl border border-blue-200/80 bg-blue-50/50 px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
               <h3 className="text-base font-semibold text-blue-900/90">Допълнителни условия</h3>
-              <div className="mt-4 space-y-2 text-[16px] leading-[1.7] text-[#4b5563]">
+              <div className="mt-4 space-y-2 text-base leading-[1.7] text-[#4b5563]">
                 {ALUMINUM_DOORS_ADDITIONAL_CONDITIONS.map((item) => (
                   <p key={item}>{item}</p>
                 ))}
@@ -488,7 +488,7 @@ export default function AluminumPricesPage() {
                       className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
                       aria-hidden
                     />
-                    <span className="text-[15px] font-semibold leading-tight tracking-[0.01em] text-slate-800">
+                    <span className="text-base font-semibold leading-tight tracking-[0.01em] text-slate-800">
                       {c.label}
                     </span>
                   </div>
@@ -500,7 +500,7 @@ export default function AluminumPricesPage() {
           <div className="mt-6">
             <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
               <h3 className="text-base font-semibold text-amber-900/90">Монтаж и транспорт</h3>
-              <div className="mt-4 space-y-2 text-[16px] leading-[1.7] text-[#4b5563]">
+              <div className="mt-4 space-y-2 text-base leading-[1.7] text-[#4b5563]">
                 <p>
                   Всички цени са с монтаж, при 100% аванс. Цената включва: ДДС, снемане на размери, монтаж, демонтаж на старата дървена дограма, алуминиеви профили,
                   различни видове пълнежи, обков, отстъпки – 7% + 5% за авансово плащане на цялата сума.

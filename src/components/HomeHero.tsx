@@ -77,16 +77,16 @@ export function HomeHero() {
           </p>
 
           {/* Двата бутона са еднакво широки, за да е средата между тях точно под средата на текста. */}
-          <div className="mx-auto mt-6 grid max-w-[21.4rem] grid-cols-2 gap-3 text-[14px] font-semibold sm:mt-8 lg:mt-[calc(3.6*var(--u))] lg:max-w-[clamp(22.25rem,calc(44.5*var(--u)),30.25rem)] lg:gap-3.5 lg:text-[clamp(0.9rem,calc(1.74*var(--u)),1.17rem)]">
+          <div className="mx-auto mt-6 grid max-w-[24rem] grid-cols-2 gap-3 sm:mt-8 lg:mt-[calc(3.6*var(--u))] lg:max-w-[clamp(24rem,calc(44.5*var(--u)),30.25rem)] lg:gap-3.5">
             <Link
               href={HERO.secondaryCta.href}
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-white px-3 text-brand-900 transition hover:bg-slate-100 sm:bg-brand-800 sm:text-white sm:hover:bg-brand-900 lg:min-h-[clamp(2.75rem,calc(5.5*var(--u)),3.8rem)]"
+              className="btn bg-white px-3 text-brand-900 hover:bg-slate-100 sm:bg-brand-800 sm:text-white sm:hover:bg-brand-900"
             >
               Цени
             </Link>
             <Link
               href={HERO.primaryCta.href}
-              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border-2 border-white bg-transparent px-3 text-white transition hover:border-white/85 hover:bg-white/10 lg:min-h-[clamp(2.75rem,calc(5.5*var(--u)),3.8rem)]"
+              className="btn whitespace-nowrap border-2 border-white px-1 sm:px-3 max-[379px]:text-[15px] max-[349px]:text-[14px] text-white hover:bg-white/10"
             >
               Поискайте оферта
             </Link>

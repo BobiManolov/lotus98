@@ -24,9 +24,7 @@ export default function HomePage() {
       <div className="flex flex-col bg-brand-900">
         <HomeHero />
       </div>
-
-      {/* Само тук всичко е малко по-дребно, в крак с горната част. Другите страници ползват същите елементи в пълен размер. */}
-      <div className="home-compact">
+      <div className="bg-white">
         <HomeTrustStatement />
 
         <section className="relative z-10 overflow-hidden bg-gradient-to-b from-[var(--background)] via-white to-slate-50/80 pt-12 pb-8 sm:pt-14 sm:pb-10">
@@ -34,10 +32,10 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200/90 to-transparent"
             aria-hidden
           />
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHeading
               align="start"
-              titleClassName="max-w-4xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.35rem] lg:leading-[1.12]"
+              titleClassName="max-w-4xl text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
             >
               Нашите продукти
             </SectionHeading>
@@ -57,14 +55,14 @@ export default function HomePage() {
               <div className="order-1 flex w-full max-w-xl shrink-0 flex-col text-left">
                 <SectionHeading
                   align="start"
-                  titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.65rem] sm:leading-snug md:text-[1.85rem] lg:text-3xl"
+                  titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
                 >
                   Срок за изработка
                 </SectionHeading>
 
                 <ul className={`flex list-none flex-col gap-4 p-0 ${sectionAfterHeadingSpacing}`} role="list">
                   {LEAD_TIME.list.map((line) => (
-                    <li key={line} className="flex gap-2.5 text-base leading-snug text-slate-600 sm:text-[1.125rem] sm:leading-relaxed">
+                    <li key={line} className="flex gap-2.5 text-base leading-snug text-slate-600 sm:leading-relaxed">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
                       <span className="min-w-0">{line}</span>
                     </li>
@@ -74,7 +72,7 @@ export default function HomePage() {
                 <div className="mt-6 flex flex-row flex-wrap items-center justify-start gap-3 sm:mt-7 md:flex-nowrap md:gap-4">
                   <Link
                     href="/prices"
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand-800 px-7 py-3 text-[1rem] font-semibold tracking-wide text-white shadow-sm shadow-brand-900/20 transition-all duration-300 ease-out hover:bg-brand-900 hover:shadow-md hover:shadow-brand-900/25 sm:px-8 sm:py-3.5 sm:text-base"
+                    className="btn btn-primary shrink-0"
                   >
                     Актуални цени
                   </Link>
@@ -121,8 +119,8 @@ export default function HomePage() {
                     <li key={a.title} className="flex gap-3.5">
                       <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden />
                       <div className="min-w-0">
-                        <p className="font-semibold text-slate-900">{a.title}</p>
-                        <p className="mt-1 text-sm leading-relaxed text-muted">{a.text}</p>
+                        <p className="text-base font-semibold text-slate-900">{a.title}</p>
+                        <p className="mt-1 text-base leading-relaxed text-muted">{a.text}</p>
                       </div>
                     </li>
                   ))}

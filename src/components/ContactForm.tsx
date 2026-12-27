@@ -69,7 +69,7 @@ async function waitMinFillTime(openedAt: number): Promise<number> {
 function FieldError({ id, text }: { id: string; text?: string }) {
   if (!text) return null;
   return (
-    <p id={id} className="mt-1 text-sm leading-relaxed text-red-600">
+    <p id={id} className="mt-1 text-base leading-relaxed text-red-600">
       {text}
     </p>
   );
@@ -226,7 +226,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
       className="relative space-y-4 rounded-2xl border border-slate-200 bg-card p-6 shadow-sm"
     >
       {inquiry ? (
-        <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-sm leading-relaxed text-slate-800">
+        <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-base leading-relaxed text-slate-800">
           <p>
             Попълнихме съобщението с офертата ви от калкулатора. Проверете го, допълнете името и телефона или имейла и натиснете
             „Изпрати“.
@@ -378,12 +378,12 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
           ].join(" ")}
         >
           <PaperclipIcon className="h-4 w-4 shrink-0 text-slate-400" />
-          <span className="hidden text-sm text-slate-600 sm:inline">
+          <span className="hidden text-base text-slate-600 sm:inline">
             Пуснете файлове тук или
           </span>
           <button
             type="button"
-            className="ml-auto inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+            className="btn btn-small btn-secondary ml-auto"
           >
             Изберете файлове
           </button>
@@ -409,14 +409,14 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
           смаляват автоматично.
         </p>
 
-        <p role="status" className="text-sm text-slate-600 not-empty:mt-2">
+        <p role="status" className="text-base text-slate-600 not-empty:mt-2">
           {preparing ? "Подготвяме файловете…" : null}
         </p>
 
         {fileErrors.length > 0 ? (
           <ul role="alert" className="mt-2 space-y-1">
             {fileErrors.map((err) => (
-              <li key={err} className="text-sm leading-relaxed text-red-600">
+              <li key={err} className="text-base leading-relaxed text-red-600">
                 {err}
               </li>
             ))}
@@ -430,7 +430,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
                 key={`${file.name}-${file.size}-${i}`}
                 className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2.5"
               >
-                <span className="min-w-0 flex-1 truncate text-sm text-slate-800">{file.name}</span>
+                <span className="min-w-0 flex-1 truncate text-base text-slate-800">{file.name}</span>
                 <span className="shrink-0 text-xs text-slate-500">{formatFileSize(file.size)}</span>
                 <button
                   type="button"
@@ -456,7 +456,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         type="submit"
         // Преди страницата да е заредила докрай, браузърът би пратил данните в адреса.
         disabled={!canPrefill || sending || preparing}
-        className="w-full rounded-xl bg-brand-800 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+        className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
       >
         {sending ? "Изпращане…" : "Изпрати"}
       </button>
@@ -470,13 +470,13 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
       </p>
 
       {status === "sent" ? (
-        <p role="status" className="text-center text-sm text-muted">
+        <p role="status" className="text-center text-base text-muted">
           Благодарим! Получихме вашето запитване и ще се свържем с вас възможно най-скоро.
         </p>
       ) : null}
 
       {status === "error" ? (
-        <div role="alert" className="text-center text-sm leading-relaxed text-red-600">
+        <div role="alert" className="text-center text-base leading-relaxed text-red-600">
           <p>{errorText}</p>
           <p className="mt-1">
             Телефон:{" "}

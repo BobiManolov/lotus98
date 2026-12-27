@@ -20,8 +20,8 @@ export function LegalPageLayout({
       <section className="bg-[var(--background)] py-14 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8 lg:p-10">
-            <div className="legal-content text-[16px] leading-relaxed text-slate-700 sm:text-base">
-              <p className="mb-6 text-sm text-slate-500">Последна промяна: {updated}</p>
+            <div className="legal-content text-base leading-relaxed text-slate-700">
+              <p className="mb-6 text-base text-slate-500">Последна промяна: {updated}</p>
               {children}
             </div>
           </div>
@@ -34,7 +34,7 @@ export function LegalPageLayout({
 /** Заглавие на номерирана секция. */
 export function LegalHeading({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="mt-10 scroll-mt-28 text-xl font-bold tracking-tight text-brand-900 first:mt-0 sm:text-2xl">
+    <h2 id={id} className="mt-10 scroll-mt-28 text-xl font-bold tracking-tight text-brand-900 first:mt-0">
       {children}
     </h2>
   );
@@ -43,7 +43,7 @@ export function LegalHeading({ id, children }: { id?: string; children: ReactNod
 /** Подзаглавие (напр. 2.1, 7.3). */
 export function LegalSubheading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="mt-6 text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
+    <h3 className="mt-6 text-xl font-semibold tracking-tight text-slate-900">
       {children}
     </h3>
   );

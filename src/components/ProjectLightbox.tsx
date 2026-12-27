@@ -87,7 +87,7 @@ export function ProjectLightbox({
       className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none flex-col overflow-hidden bg-slate-950 text-white open:flex"
     >
       <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3">
-        <p className="text-sm font-semibold tabular-nums text-white/80">
+        <p className="text-base font-semibold tabular-nums text-white/80">
           {index + 1} / {count}
         </p>
         <button type="button" onClick={onClose} className={ROUND_BUTTON} aria-label="Затвори">

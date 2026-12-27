@@ -9,7 +9,7 @@ export function CookieSettingsButton() {
     <button
       type="button"
       onClick={() => reopenConsentBanner()}
-      className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
+      className="btn btn-primary"
     >
       {LEGAL_LABELS.settings}
     </button>

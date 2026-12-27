@@ -70,11 +70,11 @@ export default function KomahniciPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Видове комарници
           </SectionHeading>
-          <p className="mt-5 rounded-xl border border-red-200/80 bg-red-50/70 px-4 py-3 text-sm font-semibold leading-relaxed text-red-800 sm:text-base">
+          <p className="mt-5 rounded-xl border border-red-200/80 bg-red-50/70 px-4 py-3 text-base font-semibold leading-relaxed text-red-800">
             {INSTALL_LIMITS.nets}
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -84,7 +84,7 @@ export default function KomahniciPricesPage() {
                 className="flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm"
               >
                 <div className="border-b border-slate-200/80 px-6 py-3">
-                  <h3 className="text-center text-[19px] font-bold leading-snug text-slate-900">{t.title}</h3>
+                  <h3 className="text-center text-xl font-bold leading-snug text-slate-900">{t.title}</h3>
                 </div>
                 <div className="grid flex-1 sm:grid-cols-[2fr_3fr]">
                   <div className="flex items-center justify-center bg-white py-4 sm:min-h-[340px] sm:py-0">
@@ -100,7 +100,7 @@ export default function KomahniciPricesPage() {
                   </div>
                   <div className="flex flex-col justify-center border-[#e5e7eb] bg-white p-6 max-sm:border-t sm:border-l">
                     <div className="border-l-[3px] border-l-accent pl-4">
-                      <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>{t.desc}</p>
+                      <p className="text-base text-[#374151]" style={{ lineHeight: 1.7 }}>{t.desc}</p>
                     </div>
                   </div>
                 </div>
@@ -131,7 +131,7 @@ export default function KomahniciPricesPage() {
                     className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
                     aria-hidden
                   />
-                  <span className="text-[15px] font-semibold leading-tight tracking-[0.01em] text-slate-800">
+                  <span className="text-base font-semibold leading-tight tracking-[0.01em] text-slate-800">
                     {c.label}
                   </span>
                 </div>
@@ -146,7 +146,7 @@ export default function KomahniciPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Ремонт на статични и на панти комарници
           </SectionHeading>
@@ -174,11 +174,11 @@ export default function KomahniciPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Ремонт на ролетни комарници
           </SectionHeading>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 text-base leading-relaxed text-slate-600">
             Цени за смяна на мрежа на вертикални ролетни комарници с ДДС.
           </p>
 
@@ -232,7 +232,7 @@ export default function KomahniciPricesPage() {
 
           <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50 p-5 sm:p-6">
             <h3 className="text-base font-semibold text-slate-900">Допълнителни условия</h3>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+            <ul className="mt-3 space-y-2 text-base leading-relaxed text-slate-700">
               <li className="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4">
                 <span>Вземане на комарници от адрес в София</span>
                 <span className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-slate-900">20 € за цялата поръчка</span>
@@ -249,8 +249,8 @@ export default function KomahniciPricesPage() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
-            <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
+            <h3 className="text-base font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
+            <ul className="mt-3 list-none space-y-3 text-base italic leading-relaxed text-slate-800">
               <li>* {TRANSPORT.sofia}</li>
               <li>
                 * {TRANSPORT.outside}

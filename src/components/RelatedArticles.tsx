@@ -21,10 +21,10 @@ function RelatedCard({ article }: { article: Article }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <h3 className="text-lg font-bold leading-snug tracking-tight text-brand-900 sm:text-xl">
+        <h3 className="text-xl font-bold leading-snug tracking-tight text-brand-900">
           {article.title}
         </h3>
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-accent-dark">
+        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-base font-semibold text-accent-dark">
           Прочети повече
           <span
             aria-hidden

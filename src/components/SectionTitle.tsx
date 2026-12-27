@@ -19,14 +19,14 @@ export function SectionTitle({
   const alignClass = align === "center" ? "text-center mx-auto" : "";
   const descClass =
     descriptionClassName ??
-    "mt-3 text-base leading-relaxed text-muted sm:text-lg";
+    "mt-3 text-base leading-relaxed text-muted";
   const titleWrap =
     align === "center" ? "mx-auto w-fit max-w-full text-center" : "w-fit max-w-full";
 
   return (
     <div className={`max-w-3xl ${alignClass}`}>
       {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-wider text-accent-dark">
+        <p className="text-base font-semibold uppercase tracking-wider text-accent-dark">
           {eyebrow}
         </p>
       ) : null}

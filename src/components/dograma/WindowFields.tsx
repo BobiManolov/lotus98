@@ -198,7 +198,7 @@ export function WindowFields({
               unit="бр."
               placeholder="1"
             />
-            <p className="col-span-full text-sm leading-snug text-slate-600">
+            <p className="col-span-full text-base leading-snug text-slate-600">
               Мерете в милиметри: 1 метър е 1000 мм, 120 см са 1200 мм.{" "}
               {form.product === "alSlidingSingle"
                 ? "При единичната релса рамката е двойно по-широка от отвора, за да може крилото да се прибере."
@@ -264,7 +264,7 @@ export function WindowFields({
         ) : null}
 
         {!manual && sizes && openCount > 0 ? (
-          <div className="rounded-xl bg-slate-50 p-3.5 text-sm leading-snug text-slate-700">
+          <div className="rounded-xl bg-slate-50 p-3.5 text-base leading-snug text-slate-700">
             <p>
               Сметнахме {openCount > 1 ? "крилата" : "крилото"} приблизително:{" "}
               <strong className="whitespace-nowrap font-semibold text-slate-900">
@@ -319,7 +319,7 @@ export function WindowFields({
         {framed ? (
           <>
             {!manual && openCount === 0 ? (
-              <p className="text-sm text-slate-600">Комарник може да се добави само към част, която се отваря.</p>
+              <p className="text-base text-slate-600">Комарник може да се добави само към част, която се отваря.</p>
             ) : (
               wings.map((w, i) => {
                 const net = form.wings[i]?.net ?? emptyNet();
@@ -378,12 +378,12 @@ export function WindowFields({
                 </SelectField>
               ))}
             </div>
-            <p className="text-sm leading-snug text-slate-600">
+            <p className="text-base leading-snug text-slate-600">
               Дължината им се смята по ширината на рамката. По-дълъг перваз се задава в „Още настройки“.
             </p>
           </>
         ) : (
-          <p className="text-sm text-slate-600">
+          <p className="text-base text-slate-600">
             Към крило без рамка няма екстри. Комарници, щори и первази можете да добавите от „Само добавки“.
           </p>
         )}
@@ -425,7 +425,7 @@ export function WindowFields({
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-4 text-lg font-bold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark sm:px-6 [&::-webkit-details-marker]:hidden">
           <span>
             Още настройки
-            <span className="block text-sm font-normal text-slate-600">
+            <span className="block text-base font-normal text-slate-600">
               Втори вид стъкло, нестандартна форма, адаптори, дължина на первазите и други
             </span>
           </span>
@@ -549,7 +549,7 @@ export function WindowFields({
                       />
                     ))}
                   </div>
-                  <p className="mt-1.5 text-sm text-slate-600">
+                  <p className="mt-1.5 text-base text-slate-600">
                     Колко милиметра да се добавят към ширината на рамката. С минус се скъсява, например −50.
                   </p>
                 </fieldset>
@@ -557,7 +557,7 @@ export function WindowFields({
 
               <fieldset>
                 <legend className="mb-1.5 text-sm font-semibold text-slate-800">Адаптори за свързване на две рамки</legend>
-                <p className="mb-3 text-sm text-slate-600">
+                <p className="mb-3 text-base text-slate-600">
                   Нужни са, когато рамките се срещат под ъгъл, например на ъглова тераса. Оставете празно, ако нямате такава.
                 </p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -628,7 +628,7 @@ function ManualSizes({
   return (
     <div className="space-y-6">
       <div className="space-y-3">
-        <p className="text-sm font-semibold text-slate-800">
+        <p className="text-base font-semibold text-slate-800">
           Крила, които се отварят
           <span className="block font-normal text-slate-600">
             Рисунката е за ориентир: показва крилата, но не и точното им място и делителите.
@@ -637,7 +637,7 @@ function ManualSizes({
         {form.wings.map((w, i) => (
           <div key={i} className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-slate-700">Крило {i + 1}</p>
+              <p className="text-base font-semibold text-slate-700">Крило {i + 1}</p>
               <button
                 type="button"
                 className={TEXT_BUTTON}
@@ -664,7 +664,7 @@ function ManualSizes({
         ) : null}
       </div>
       <div className="space-y-3">
-        <p className="text-sm font-semibold text-slate-800">
+        <p className="text-base font-semibold text-slate-800">
           Делители
           <span className="block font-normal text-slate-600">Профилите, които разделят рамката на части.</span>
         </p>

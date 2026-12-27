@@ -28,9 +28,7 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
         ? "/prices/komarnici#kalkulator"
         : null;
   const calculatorLabel =
-    item.slug === "pvc-dograma" ? "PVC калкулатор" : item.slug === "komarnitsi" ? "Калкулатор за\nкомарници" : null;
-  const calculatorButtonClass =
-    "inline-flex min-h-[2.5rem] w-[10.5rem] items-center justify-center rounded-full border border-slate-300 bg-white shrink-0 px-3 py-1.5 text-center text-sm font-semibold leading-tight text-slate-800 whitespace-pre-line transition-colors duration-200 hover:border-brand-800 hover:text-brand-800";
+    item.slug === "pvc-dograma" ? "PVC калкулатор" : item.slug === "komarnitsi" ? "Калкулатор за комарници" : null;
   const hasCalculator = calculatorHref && calculatorLabel;
 
   return (
@@ -102,60 +100,27 @@ export function ProductCatalogCard({ item }: { item: ProductCatalogCardData }) {
       </Link>
 
       <div className="flex flex-1 flex-col border-t border-slate-200/90 bg-white px-4 py-4 sm:px-5 sm:py-5">
-        <p className="text-sm leading-relaxed text-slate-600 sm:text-[16px]">{item.detail}</p>
+        <p className="text-base leading-relaxed text-slate-600">{item.detail}</p>
         <div className="mt-auto w-full pt-4">
-          {hasCalculator ? (
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href={pricesHref}
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-700"
-                >
-                  Цени
-                </Link>
-                <Link
-                  href={INQUIRY_PATH}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-brand-800 hover:text-brand-800"
-                >
-                  Запитване
-                </Link>
-              </div>
-              <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <Link href={calculatorHref} className={calculatorButtonClass}>
-                  {calculatorLabel}
-                </Link>
-                <Link
-                  href={item.href}
-                  className="ml-auto inline-flex items-center whitespace-nowrap text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"
-                >
-                  Научете повече →
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  href={pricesHref}
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-700"
-                >
-                  Цени
-                </Link>
-                <Link
-                  href={INQUIRY_PATH}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-brand-800 hover:text-brand-800"
-                >
-                  Запитване
-                </Link>
-              </div>
-              <Link
-                href={item.href}
-                className="ml-auto inline-flex items-center whitespace-nowrap text-sm font-medium text-brand-800/90 transition-[color,transform] duration-200 hover:text-brand-900 hover:underline motion-safe:hover:translate-x-0.5"
-              >
-                Научете повече →
+          <div className="grid grid-cols-2 gap-3">
+            <Link href={pricesHref} className="btn btn-primary px-3">
+              Цени
+            </Link>
+            <Link href={INQUIRY_PATH} className="btn btn-secondary px-3">
+              Запитване
+            </Link>
+            {hasCalculator ? (
+              <Link href={calculatorHref} className="btn btn-secondary col-span-2 px-3">
+                {calculatorLabel}
               </Link>
-            </div>
-          )}
+            ) : null}
+          </div>
+          <Link
+            href={item.href}
+            className="mt-3 flex min-h-11 items-center justify-center text-base font-semibold text-accent-dark underline-offset-4 hover:underline"
+          >
+            Научете повече →
+          </Link>
         </div>
       </div>
     </article>

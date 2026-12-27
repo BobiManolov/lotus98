@@ -115,7 +115,7 @@ function CheckboxOption({
         )}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-slate-800">{label}</span>
+        <span className="block text-base font-medium text-slate-800">{label}</span>
         {sublabel && <span className="mt-0.5 block text-xs text-slate-500">{sublabel}</span>}
       </span>
     </button>
@@ -124,7 +124,7 @@ function CheckboxOption({
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-const FIELD_LABEL = "mb-1.5 block text-[13px] font-semibold uppercase tracking-wide text-slate-500";
+const FIELD_LABEL = "mb-1.5 block text-base font-semibold text-slate-700";
 const INPUT_CLASS =
   "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
@@ -398,29 +398,29 @@ ${servicesSection}
   const frameHintPrice = NET_EXTRAS.frame[form.isColor ? "colored" : "white"];
 
   return (
-    <section ref={sectionRef} id="kalkulator" className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
+    <section ref={sectionRef} id="kalkulator" data-calculator className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
 
         {/* Heading row */}
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Калкулатор за комарници
           </SectionHeading>
           <button
             ref={helpButtonRef}
             type="button"
             onClick={() => setShowHelp(true)}
-            className="mb-1 flex items-center gap-1.5 rounded-lg border-[1.5px] border-slate-200/90 bg-transparent px-5 py-3 text-[16px] font-semibold text-[#444] transition-colors hover:border-slate-300 hover:bg-slate-50"
+            className="btn btn-secondary mb-1"
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-[13px] font-bold text-slate-500" aria-hidden>?</span>
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-xs font-bold text-slate-500" aria-hidden>?</span>
             Как работи?
           </button>
         </div>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-base text-slate-600">
           Цените са с ДДС и са <strong className="font-semibold text-slate-900">при 100% аванс</strong>. Цената при 50%
           аванс е показана до тях. Валидни от {PRICES_VALID_FROM}
         </p>
-        <p className="mt-1 text-sm text-slate-600">{ADVANCE_HINT}</p>
+        <p className="mt-1 text-base text-slate-600">{ADVANCE_HINT}</p>
 
         {/* Main grid */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -489,7 +489,7 @@ ${servicesSection}
               {/* Door-only extras */}
               {isDoor && (
                 <div className="space-y-2 border-t border-slate-100 pt-3">
-                  <p className="text-[13px] font-semibold uppercase tracking-wide text-accent-dark">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">
                     Допълнителни опции за врата
                   </p>
                   <CheckboxOption
@@ -515,14 +515,14 @@ ${servicesSection}
                         <p className="text-xs text-slate-500">
                           {preview.wv}
                           {preview.wv !== preview.rw && (
-                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-[13px] font-semibold text-accent-dark">
+                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-xs font-semibold text-accent-dark">
                               ↑ {preview.rw}
                             </span>
                           )}
                           {" × "}
                           {preview.hv}
                           {preview.hv !== preview.rh && (
-                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-[13px] font-semibold text-accent-dark">
+                            <span className="ml-1 inline-block rounded-full bg-accent/20 px-1.5 py-px text-xs font-semibold text-accent-dark">
                               ↑ {preview.rh}
                             </span>
                           )}
@@ -555,11 +555,11 @@ ${servicesSection}
             <button
               type="button"
               onClick={addToBasket}
-              className="mt-5 w-full rounded-xl bg-brand-800 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-900 hover:shadow-md active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              className="btn btn-primary mt-5 w-full focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               + Добави към поръчката
             </button>
-            <p role="status" className="mt-2 text-sm font-semibold text-red-800 empty:hidden">{message}</p>
+            <p role="status" className="mt-2 text-base font-semibold text-red-800 empty:hidden">{message}</p>
           </div>
 
           {/* ── RIGHT: Basket + Services + Total ── */}
@@ -571,7 +571,7 @@ ${servicesSection}
                 Поръчка
               </h3>
               {basket.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-400">Все още няма добавени комарници.</p>
+                <p className="py-6 text-center text-base text-slate-400">Все още няма добавени комарници.</p>
               ) : (
                 <ul className="space-y-0 divide-y divide-slate-100">
                   {basket.map((item, i) => (
@@ -580,17 +580,17 @@ ${servicesSection}
                         {i + 1}
                       </span>
                       <div className="min-w-32 flex-1">
-                        <p className="text-sm font-medium text-slate-800">{item.label}</p>
+                        <p className="text-base font-medium text-slate-800">{item.label}</p>
                         <p className="mt-0.5 text-xs text-slate-500">
                           {item.qty > 1 && <strong className="text-slate-700">{item.qty} бр. · </strong>}
                           {item.wInput}
                           {item.wInput !== item.rw && (
-                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-[13px] font-semibold text-slate-500">↑ {item.rw}</span>
+                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-xs font-semibold text-slate-500">↑ {item.rw}</span>
                           )}
                           {" × "}
                           {item.hInput}
                           {item.hInput !== item.rh && (
-                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-[13px] font-semibold text-slate-500">↑ {item.rh}</span>
+                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-xs font-semibold text-slate-500">↑ {item.rh}</span>
                           )}
                           {" мм · "}
                           {item.isColor ? <span className="text-accent-dark">цветен</span> : "бял"}
@@ -607,7 +607,7 @@ ${servicesSection}
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-bold tabular-nums text-accent-dark">{euro(item.price)}</p>
+                        <p className="text-base font-bold tabular-nums text-accent-dark">{euro(item.price)}</p>
                         <p className="text-xs tabular-nums text-slate-600">{euro(at50(item.price))} при 50%</p>
                       </div>
                       <button
@@ -633,13 +633,13 @@ ${servicesSection}
                 {/* Montage */}
                 <div className="flex items-center justify-between gap-3 py-3 first:pt-0">
                   <div className="min-w-0">
-                    <p className="text-sm text-slate-800">Монтаж</p>
+                    <p className="text-base text-slate-800">Монтаж</p>
                     <p className="text-xs text-slate-500">
                       {basket.length > 0 ? `${totals.pieces} × ${NET_EXTRAS.install} € = ${euro(totals.pieces * NET_EXTRAS.install)}` : `+${NET_EXTRAS.install} € за всеки комарник`}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="whitespace-nowrap text-sm tabular-nums text-slate-500">
+                    <span className="whitespace-nowrap text-base tabular-nums text-slate-500">
                       {services.montage && basket.length > 0 ? euro(totals.montage) : "—"}
                     </span>
                     <Toggle
@@ -652,16 +652,16 @@ ${servicesSection}
                 {/* Delivery */}
                 <div className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
-                    <p className="text-sm text-slate-800">Доставка в гр. София</p>
+                    <p className="text-base text-slate-800">Доставка в гр. София</p>
                     <p className="text-xs text-slate-500">+{SOFIA_DELIVERY_EUR} € еднократно</p>
                     {services.montage && (
-                      <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-[13px] font-medium text-accent-dark">
+                      <span className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent-dark">
                         задължителна
                       </span>
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="whitespace-nowrap text-sm tabular-nums text-slate-500">
+                    <span className="whitespace-nowrap text-base tabular-nums text-slate-500">
                       {delivery ? `${SOFIA_DELIVERY_EUR} €` : "—"}
                     </span>
                     <Toggle
@@ -675,11 +675,11 @@ ${servicesSection}
                 {/* Measurement */}
                 <div className="flex items-center justify-between gap-3 py-3 last:pb-0">
                   <div className="min-w-0">
-                    <p className="text-sm text-slate-800">Вземане на размери и консултация</p>
+                    <p className="text-base text-slate-800">Вземане на размери и консултация</p>
                     <p className="text-xs text-slate-500">+{VISIT_FEE_EUR} € еднократно · гр. София</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="whitespace-nowrap text-sm tabular-nums text-slate-500">
+                    <span className="whitespace-nowrap text-base tabular-nums text-slate-500">
                       {services.measurement ? `${VISIT_FEE_EUR} €` : "—"}
                     </span>
                     <Toggle
@@ -696,24 +696,24 @@ ${servicesSection}
             {basket.length > 0 && (
               <div className="rounded-2xl bg-brand-900 px-6 py-5 shadow-md">
                 <div className="mb-3 space-y-1.5">
-                  <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
+                  <div className="flex flex-wrap justify-between gap-x-4 text-base text-white/75">
                     <span>Комарници ({totals.pieces} бр.)</span>
                     <span className="text-white/90 font-medium">{euro(totals.sumItems)}</span>
                   </div>
                   {services.montage && (
-                    <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
+                    <div className="flex flex-wrap justify-between gap-x-4 text-base text-white/75">
                       <span>Монтаж ({totals.pieces} × {NET_EXTRAS.install} €)</span>
                       <span className="text-white/90 font-medium">{euro(totals.montage)}</span>
                     </div>
                   )}
                   {delivery && (
-                    <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
+                    <div className="flex flex-wrap justify-between gap-x-4 text-base text-white/75">
                       <span>Доставка</span>
                       <span className="text-white/90 font-medium">{SOFIA_DELIVERY_EUR} €</span>
                     </div>
                   )}
                   {services.measurement && (
-                    <div className="flex flex-wrap justify-between gap-x-4 text-sm text-white/75">
+                    <div className="flex flex-wrap justify-between gap-x-4 text-base text-white/75">
                       <span>Вземане на размери</span>
                       <span className="text-white/90 font-medium">{VISIT_FEE_EUR} €</span>
                     </div>
@@ -722,9 +722,9 @@ ${servicesSection}
                 <hr className="border-white/20" />
                 <div className="mt-3 flex items-baseline gap-3 flex-wrap">
                   <span className="text-4xl font-bold tabular-nums text-white">{euro(totals.grand)}</span>
-                  <span className="text-sm text-white/85">при 100% аванс</span>
+                  <span className="text-base text-white/85">при 100% аванс</span>
                 </div>
-                <p className="mt-2 text-sm text-white/85">
+                <p className="mt-2 text-base text-white/85">
                   При 50% аванс: <strong className="font-semibold tabular-nums text-white">{euro(totals.grand50)}</strong>
                 </p>
               </div>
@@ -736,7 +736,7 @@ ${servicesSection}
         <button
           type="button"
           onClick={handlePrint}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-3 text-sm font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50"
+          className="btn btn-secondary mt-5 w-full"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0" aria-hidden>
             <polyline points="6 9 6 2 18 2 18 9" />
@@ -761,7 +761,7 @@ ${servicesSection}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-              <h3 id="kk-modal-title" className="text-lg font-semibold text-slate-900">Инструкция за работа</h3>
+              <h3 id="kk-modal-title" className="text-xl font-semibold text-slate-900">Инструкция за работа</h3>
               <button
                 ref={closeHelpRef}
                 type="button"
@@ -812,8 +812,8 @@ ${servicesSection}
                     {step.n}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">{step.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{step.text}</p>
+                    <p className="text-base font-semibold text-slate-900">{step.title}</p>
+                    <p className="mt-1 text-base leading-relaxed text-slate-600">{step.text}</p>
                   </div>
                 </div>
               ))}

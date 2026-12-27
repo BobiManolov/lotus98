@@ -192,7 +192,7 @@ const SILL_LIMITS: Partial<Record<SillKey, string>> = {
 };
 
 function LimitNote({ children }: { children: string }) {
-  return <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm leading-snug text-amber-900 sm:col-span-2">{children}</p>;
+  return <p className="rounded-lg bg-amber-50 px-3 py-2 text-base leading-snug text-amber-900 sm:col-span-2">{children}</p>;
 }
 
 /** Стъкла и външни первази монтираме само на дограма, монтирана от нас – затова питаме. */
@@ -232,7 +232,7 @@ function SizeRows({
         <div key={i}>
           {rows.length > 1 ? (
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-slate-700">
+              <p className="text-base font-semibold text-slate-700">
                 {name} {i + 1}
               </p>
               <button
@@ -252,7 +252,7 @@ function SizeRows({
           </div>
         </div>
       ))}
-      <p className="text-sm text-slate-600">{hint}</p>
+      <p className="text-base text-slate-600">{hint}</p>
       {rows.length < MAX_SIZE_ROWS ? (
         <button type="button" className={SECONDARY_BUTTON} onClick={() => onChange([...rows, emptyRow()])}>
           + Друг размер

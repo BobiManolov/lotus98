@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 export type AboutSectionNavItem = { readonly href: string; readonly label: string };
 
 const pillBase =
-  "inline-flex rounded-full border font-medium transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
+  "chip border transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
 type Props = {
   items: readonly AboutSectionNavItem[];
@@ -55,7 +55,7 @@ export function AboutSectionNav({ items, action }: Props) {
       aria-label="Секции на страницата"
     >
       <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-3.5">
-        <ul className="flex flex-wrap justify-center gap-2.5 max-[389px]:gap-2 sm:gap-3">
+        <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
           {items.map((item) => {
             const id = item.href.replace(/^#/, "");
             const active = activeId === id;
@@ -66,7 +66,6 @@ export function AboutSectionNav({ items, action }: Props) {
                   href={item.href}
                   className={[
                     pillBase,
-                    "px-4 py-2 text-xs max-[389px]:px-3 sm:px-5 sm:py-2.5 sm:text-sm",
                     active
                       ? "border-brand-800 bg-brand-800 text-white shadow-[0_2px_8px_-2px_rgba(30,85,102,0.4)] hover:bg-brand-700"
                       : "border-slate-200/65 bg-white/90 text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.06)] motion-safe:hover:scale-[1.03] motion-reduce:hover:scale-100 hover:border-slate-200/45 hover:bg-slate-100 hover:text-accent-dark motion-safe:active:scale-[0.99]",
@@ -81,7 +80,7 @@ export function AboutSectionNav({ items, action }: Props) {
             <li>
               <Link
                 href={action.href}
-                className={`${pillBase} border-brand-800 bg-white px-4 py-2 text-xs max-[389px]:px-3 text-brand-800 hover:bg-slate-100 sm:px-5 sm:py-2.5 sm:text-sm`}
+                className={`${pillBase} border-brand-800 bg-white text-brand-800 hover:bg-slate-100`}
               >
                 {action.label}
               </Link>

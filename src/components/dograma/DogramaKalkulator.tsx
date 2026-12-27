@@ -373,7 +373,7 @@ function Calculator({ saved }: { saved: boolean }) {
 
   return (
     <>
-      <div ref={rootRef} className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
+      <div ref={rootRef} data-calculator className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div ref={topRef} className="scroll-mt-24">
             <div role="tablist" aria-label="Какво смятате" className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-200/80 p-1 sm:inline-grid sm:min-w-[26rem]">
@@ -407,13 +407,13 @@ function Calculator({ saved }: { saved: boolean }) {
                 </button>
               ))}
             </div>
-            <p className="mt-2.5 text-sm text-slate-600">
+            <p className="mt-2.5 text-base text-slate-600">
               {isWindow
                 ? "Прозорци и врати, заедно с комарници, щори, первази и монтаж."
                 : "Комарници, первази, козирки, щори и стъкла за дограма, която вече имате."}
             </p>
             {editingId ? (
-              <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-[16px] font-semibold text-amber-900">
+              <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-base font-semibold text-amber-900">
                 Редактирате изделие {editingAt + 1} от офертата.
               </p>
             ) : null}
@@ -434,16 +434,16 @@ function Calculator({ saved }: { saved: boolean }) {
                 <div aria-live="polite">
                   {price ? (
                     <>
-                      <p className="text-sm font-semibold text-slate-700">Цена при 100% аванс</p>
+                      <p className="text-base font-semibold text-slate-700">Цена при 100% аванс</p>
                       <p className="text-4xl font-bold tabular-nums tracking-tight text-accent-dark">{euro(price.price100)}</p>
-                      <p className="mt-1 text-[16px] text-slate-700">
+                      <p className="mt-1 text-base text-slate-700">
                         При 50% аванс: <strong className="font-semibold tabular-nums text-slate-900">{euro(price.price50)}</strong>
                       </p>
                       {issues.bigWing ? (
-                        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm leading-snug text-amber-900">{issues.bigWing.text}</p>
+                        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-base leading-snug text-amber-900">{issues.bigWing.text}</p>
                       ) : null}
                       {isWindow && num(windowForm.count) > 1 && !windowForm.withoutFrame ? (
-                        <p className="mt-1 text-sm text-slate-600">Общо за {Math.floor(num(windowForm.count))} еднакви изделия.</p>
+                        <p className="mt-1 text-base text-slate-600">Общо за {Math.floor(num(windowForm.count))} еднакви изделия.</p>
                       ) : null}
                     </>
                   ) : (
@@ -455,7 +455,7 @@ function Calculator({ saved }: { saved: boolean }) {
                     <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-accent-dark focus-visible:outline-2 focus-visible:outline-accent-dark">
                       Какво влиза в цената
                     </summary>
-                    <dl className="space-y-1 pb-1 text-sm text-slate-700">
+                    <dl className="space-y-1 pb-1 text-base text-slate-700">
                       {parts.map((p) => (
                         <div key={p.label} className="flex justify-between gap-3">
                           <dt>{p.label}</dt>
@@ -484,8 +484,8 @@ function Calculator({ saved }: { saved: boolean }) {
                     Откажи промяната
                   </button>
                 ) : null}
-                <p className="mt-3 text-sm leading-snug text-slate-600">{ADVANCE_HINT}</p>
-                <p className="mt-2 text-sm leading-snug text-slate-600">
+                <p className="mt-3 text-base leading-snug text-slate-600">{ADVANCE_HINT}</p>
+                <p className="mt-2 text-base leading-snug text-slate-600">
                   {DOGRAMA_DISCLAIMER} Валидни от {PRICES_VALID_FROM}
                 </p>
               </div>
@@ -495,7 +495,7 @@ function Calculator({ saved }: { saved: boolean }) {
           <div ref={offerRef} id="oferta" className="mt-10 scroll-mt-24">
             {undo ? (
               <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-800 px-4 py-3 text-white">
-                <p className="text-[16px] font-semibold">Офертата е променена.</p>
+                <p className="text-base font-semibold">Офертата е променена.</p>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -554,7 +554,7 @@ function Calculator({ saved }: { saved: boolean }) {
                   </p>
                 </>
               ) : (
-                <p className="text-sm font-semibold leading-tight text-slate-700">{emptyText}</p>
+                <p className="text-base font-semibold leading-tight text-slate-700">{emptyText}</p>
               )}
             </div>
             <button type="button" onClick={submit} className={`${PRIMARY_BUTTON} shrink-0 px-4`}>

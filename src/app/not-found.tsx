@@ -10,20 +10,20 @@ const PHONE = CONTACTS.officeLozenets.phones[0];
 const PHONE_HREF = `tel:+359${PHONE.replace(/\D/g, "").replace(/^0/, "")}`;
 
 const secondaryButtonClass =
-  "inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800";
+  "btn btn-secondary";
 
 export default function NotFound() {
   return (
     <section className="flex min-h-[60vh] items-center justify-center px-4 py-16 sm:px-6">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Страницата не е намерена</h1>
-        <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-slate-600">
           Адресът може да е сменен или да има грешка в него. Изберете откъде да продължите или ни се обадете.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            className="btn btn-primary"
           >
             Начало
           </Link>

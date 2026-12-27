@@ -41,10 +41,10 @@ const PLACE_LABELS: Record<TransportPlace, string> = {
 export type BulkChange = { color: DogramaColor | ""; glass: GlassId | ""; install: "" | "yes" | "no" };
 
 const ITEM_BUTTON =
-  "inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:opacity-40";
+  "btn btn-small btn-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:opacity-40";
 /** Бутони върху тъмното поле с общата сума. */
 const DARK_BUTTON =
-  "inline-flex min-h-12 items-center justify-center rounded-xl px-5 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70";
+  "btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:opacity-70";
 
 export function OfferPanel({
   offer,
@@ -126,11 +126,11 @@ export function OfferPanel({
                     {i + 1}. {item.title}
                   </h3>
                   <p className="shrink-0 text-right">
-                    <span className="block text-lg font-bold tabular-nums text-accent-dark">{euro(item.price100)}</span>
-                    <span className="block text-sm tabular-nums text-slate-600">{euro(item.price50)} при 50%</span>
+                    <span className="block text-base font-bold tabular-nums text-accent-dark">{euro(item.price100)}</span>
+                    <span className="block text-base tabular-nums text-slate-600">{euro(item.price50)} при 50%</span>
                   </p>
                 </div>
-                <div className="mt-1.5 space-y-0.5 text-sm leading-snug text-slate-600">
+                <div className="mt-1.5 space-y-0.5 text-base leading-snug text-slate-600">
                   {item.lines.map((l) => (
                     <p key={l} className={l === BIG_WING_NOTE ? "rounded-lg bg-amber-50 px-2 py-1 font-semibold text-amber-900" : "wrap-anywhere"}>
                       {l}
@@ -165,7 +165,7 @@ export function OfferPanel({
         </section>
 
         <section aria-labelledby="offer-transport" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
-          <h2 id="offer-transport" className="text-lg font-bold text-slate-900">
+          <h2 id="offer-transport" className="text-xl font-bold text-slate-900">
             Транспорт
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -211,7 +211,7 @@ export function OfferPanel({
               </>
             ) : null}
           </div>
-          <p className="mt-3 text-sm leading-snug text-slate-600">
+          <p className="mt-3 text-base leading-snug text-slate-600">
             {transport.place === "outside" ? (
               `${TRANSPORT.outside} Цената е при 100% аванс.`
             ) : transport.place === "free" ? (
@@ -223,7 +223,7 @@ export function OfferPanel({
         </section>
 
         <section aria-labelledby="offer-client" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
-          <h2 id="offer-client" className="text-lg font-bold text-slate-900">
+          <h2 id="offer-client" className="text-xl font-bold text-slate-900">
             Вашите данни <span className="font-normal text-slate-600">(по желание)</span>
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -233,7 +233,7 @@ export function OfferPanel({
               <TextField label="Адрес на обекта" value={offer.client.address} onChange={(address) => onClient({ address })} autoComplete="street-address" />
             </div>
           </div>
-          <p className="mt-3 text-sm leading-snug text-slate-600">
+          <p className="mt-3 text-base leading-snug text-slate-600">
             {canSave
               ? "Офертата и данните се пазят само в този браузър до 30 дни след последната промяна. Не ги виждаме, докато не ни изпратите запитване. "
               : "Браузърът не позволява запазване. Изтеглете офертата като PDF, преди да затворите страницата. "}
@@ -245,10 +245,10 @@ export function OfferPanel({
       </div>
 
       <section aria-labelledby="offer-total" className="rounded-2xl bg-brand-900 p-5 text-white shadow-md sm:p-6 lg:sticky lg:top-24">
-        <h2 id="offer-total" className="text-lg font-bold">
+        <h2 id="offer-total" className="text-xl font-bold">
           Общо за офертата
         </h2>
-        <dl className="mt-4 space-y-2 text-[16px]">
+        <dl className="mt-4 space-y-2 text-base">
           {doc.area ? (
             <div className="flex justify-between gap-4 text-white/85">
               <dt>Площ на дограмата</dt>
@@ -273,7 +273,7 @@ export function OfferPanel({
           ) : null}
         </dl>
         {doc.total ? (
-          <p className="mt-3 text-sm leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
+          <p className="mt-3 text-base leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
         ) : (
           <p className="mt-3 border-t border-white/25 pt-3 text-base font-semibold leading-snug">
             {FAR.text}{" "}
@@ -299,7 +299,7 @@ export function OfferPanel({
             </button>
           </div>
         </div>
-        <p role="status" className="mt-3 min-h-5 text-sm font-semibold">
+        <p role="status" className="mt-3 min-h-5 text-base font-semibold">
           {message}
         </p>
       </section>

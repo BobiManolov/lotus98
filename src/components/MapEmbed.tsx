@@ -23,14 +23,14 @@ export function MapEmbed({ query, label }: { query: string; label: string }) {
   if (!maps) {
     return (
       <div className={`${shellClass} items-center justify-center bg-slate-50 px-3 py-6 sm:px-5 text-center`}>
-        <p className="text-sm font-semibold text-brand-900">Вижте ни на картата</p>
-        <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">
+        <p className="text-base font-semibold text-brand-900">Вижте ни на картата</p>
+        <p className="mt-2 max-w-xs text-base leading-relaxed text-slate-600">
           За да я покажем, е нужно Вашето съгласие за карти на Google.
         </p>
         <button
           type="button"
           onClick={() => reopenConsentBanner("maps")}
-          className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+          className="btn btn-primary mt-4"
         >
           Покажи картата
         </button>

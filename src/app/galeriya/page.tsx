@@ -14,7 +14,7 @@ export default function GalleryPage() {
 
       <section className="bg-slate-100 py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Видео
           </SectionHeading>
           <p className="mt-3 text-base leading-relaxed text-slate-600">

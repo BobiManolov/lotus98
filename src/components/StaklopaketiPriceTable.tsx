@@ -61,7 +61,7 @@ export function StaklopaketiPriceTable() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           align="start"
-          titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+          titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
         >
           Ценова листа
         </SectionHeading>
@@ -111,7 +111,7 @@ export function StaklopaketiPriceTable() {
 
         {/* No results */}
         {visibleGroups.length === 0 && (
-          <p className="mt-10 text-center text-sm text-slate-500">
+          <p className="mt-10 text-center text-base text-slate-500">
             Няма намерени резултати за &ldquo;{search}&rdquo;.
           </p>
         )}
@@ -162,10 +162,10 @@ export function StaklopaketiPriceTable() {
                             key={row.name}
                             className="border-b border-slate-100 last:border-0 even:bg-slate-50"
                           >
-                            <td className="px-5 py-2.5 text-[15px] text-slate-800">
+                            <td className="px-5 py-2.5 text-base text-slate-800">
                               {row.name}
                             </td>
-                            <td className="border-l border-slate-100 whitespace-nowrap px-4 py-2.5 text-center text-[15px] tabular-nums font-semibold text-slate-900">
+                            <td className="border-l border-slate-100 whitespace-nowrap px-4 py-2.5 text-center text-base tabular-nums font-semibold text-slate-900">
                               {row.eur.toFixed(2).replace(".", ",")} €
                             </td>
                           </tr>

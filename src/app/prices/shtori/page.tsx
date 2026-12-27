@@ -34,7 +34,7 @@ export default function ShtoriPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Вътрешни хоризонтални щори
           </SectionHeading>
@@ -55,11 +55,11 @@ export default function ShtoriPricesPage() {
               {/* Right: description + price table */}
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
-                  <p className="text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Вътрешни хоризонтални щори за PVC и алуминиева дограма с ламели ширина{" "}
                     <span className="font-semibold">25 мм.</span>
                   </p>
-                  <p className="mt-2 text-[16px] text-[#374151]" style={{ lineHeight: 1.7 }}>
+                  <p className="mt-2 text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Цени без монтаж и с ДДС.
                   </p>
                 </div>
@@ -107,7 +107,7 @@ export default function ShtoriPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Монтаж, транспорт и условия
           </SectionHeading>
@@ -133,8 +133,8 @@ export default function ShtoriPricesPage() {
           </div>
 
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
-            <ul className="mt-3 list-none space-y-3 text-sm italic leading-relaxed text-slate-800 sm:text-base">
+            <h3 className="text-base font-semibold uppercase tracking-wide text-amber-900/90">Забележки</h3>
+            <ul className="mt-3 list-none space-y-3 text-base italic leading-relaxed text-slate-800">
               <li>* Щори под {MIN_AREA} м² се смятат за {MIN_AREA} м².</li>
               <li>* Щорите са с водачи от корда.</li>
               <li>* {TRANSPORT.sofia}</li>

@@ -96,7 +96,7 @@ export default function CookiePolicyPage() {
                 {row.category}
               </span>
             </div>
-            <dl className="mt-3 space-y-1.5 text-sm">
+            <dl className="mt-3 space-y-1.5 text-base">
               <div>
                 <dt className="inline font-medium text-slate-500">Доставчик: </dt>
                 <dd className="inline text-slate-700">{row.provider}</dd>

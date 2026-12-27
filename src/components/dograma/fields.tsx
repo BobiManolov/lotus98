@@ -12,9 +12,9 @@ const HINT_CLASS = "mt-1.5 text-sm leading-snug text-slate-600";
 export const FIELD_GRID = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-3";
 
 export const PRIMARY_BUTTON =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-800 px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-brand-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600";
+  "btn btn-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-600";
 export const SECONDARY_BUTTON =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:cursor-not-allowed disabled:opacity-60";
+  "btn btn-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark disabled:cursor-not-allowed disabled:opacity-60";
 export const TEXT_BUTTON =
   "inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-accent-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent-dark";
 
@@ -92,7 +92,7 @@ export function NumberField({
           onKeyDown={(e) => e.key === "Enter" && setTyping(false)}
           className={`${INPUT_CLASS} pr-12 ${shown?.level === "error" ? "border-red-500" : "border-slate-300"}`}
         />
-        <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm text-slate-500" aria-hidden>
+        <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-base text-slate-500" aria-hidden>
           {unit}
         </span>
       </div>
@@ -252,8 +252,8 @@ export function Choice<T extends string>({
                 <span className={`block font-semibold leading-snug text-slate-900 ${o.picture ? "text-sm" : "text-[16px]"}`}>
                   {o.title}
                 </span>
-                {o.text ? <span className="mt-0.5 block text-sm leading-snug text-slate-600">{o.text}</span> : null}
-                {o.price ? <span className="mt-1 block text-sm font-semibold tabular-nums text-accent-dark">{o.price}</span> : null}
+                {o.text ? <span className="mt-0.5 block text-base leading-snug text-slate-600">{o.text}</span> : null}
+                {o.price ? <span className="mt-1 block text-base font-semibold tabular-nums text-accent-dark">{o.price}</span> : null}
               </span>
             </label>
           );
@@ -296,10 +296,10 @@ export function Check({
           ) : null}
         </span>
         <span className="min-w-32 flex-1 wrap-break-word">
-          <span className="block text-[16px] font-semibold leading-snug text-slate-900">{title}</span>
-          {text ? <span className="mt-0.5 block text-sm leading-snug text-slate-600">{text}</span> : null}
+          <span className="block text-base font-semibold leading-snug text-slate-900">{title}</span>
+          {text ? <span className="mt-0.5 block text-base leading-snug text-slate-600">{text}</span> : null}
         </span>
-        {price ? <span className="shrink-0 text-sm font-semibold tabular-nums text-accent-dark">{price}</span> : null}
+        {price ? <span className="shrink-0 text-base font-semibold tabular-nums text-accent-dark">{price}</span> : null}
       </label>
       {checked && children ? <div className="space-y-4 border-t border-accent-dark/20 bg-white/70 p-3.5">{children}</div> : null}
     </div>
@@ -310,9 +310,9 @@ export function Step({ n, title, children }: { n: number; title: string; childre
   const id = useId();
   return (
     <section aria-labelledby={id} className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
-      <h3 id={id} className="flex items-center gap-3 text-lg font-bold text-slate-900">
+      <h3 id={id} className="flex items-center gap-3 text-xl font-bold text-slate-900">
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-dark text-sm font-bold text-white"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-dark text-base font-bold text-white"
           aria-hidden
         >
           {n}

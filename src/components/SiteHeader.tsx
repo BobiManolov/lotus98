@@ -293,7 +293,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center justify-self-end gap-3 lg:gap-4">
           <a
             href="tel:+359894724164"
-            className="hidden items-center gap-2 rounded-full bg-brand-800 px-5 py-2 text-[14px] font-semibold tracking-wide text-white shadow-sm shadow-brand-900/20 transition-all duration-300 ease-out hover:scale-[1.02] hover:bg-brand-900 hover:brightness-[1.04] hover:shadow-md hover:shadow-brand-900/25 active:scale-[0.99] lg:inline-flex"
+            className="btn btn-small btn-primary hidden lg:inline-flex"
           >
             <PhoneIcon className="h-4 w-4 shrink-0 opacity-95" />
             <span className="tabular-nums">0894 724 164</span>
@@ -411,7 +411,7 @@ export function SiteHeader() {
 
           <a
             href="tel:+359894724164"
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-brand-800 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-all duration-300 ease-out hover:scale-[1.01] hover:bg-brand-900 hover:brightness-[1.04] hover:shadow-md hover:shadow-brand-900/25 active:scale-[0.99]"
+            className="btn btn-primary mt-3 w-full"
           >
             <PhoneIcon className="h-4 w-4" />
             Обадете се: 0894 724 164

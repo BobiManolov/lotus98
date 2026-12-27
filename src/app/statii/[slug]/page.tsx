@@ -47,7 +47,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
     case "paragraph":
       return (
         <p
-          className={`text-[18px] leading-[1.8] text-slate-700 sm:text-lg ${
+          className={`text-base leading-[1.8] text-slate-700 ${
             lead
               ? "first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:text-[4.5rem] first-letter:font-bold first-letter:leading-[0.8] first-letter:text-brand-900"
               : ""
@@ -67,7 +67,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
     case "heading":
       return (
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-brand-900 sm:text-[1.75rem]">
+          <h2 className="text-2xl font-bold tracking-tight text-brand-900">
             {block.text}
           </h2>
           <div className="mt-3 h-1 w-10 rounded-full bg-accent" aria-hidden />
@@ -75,7 +75,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
       );
     case "list":
       return (
-        <ul className="space-y-3 text-[18px] leading-[1.8] text-slate-700 sm:text-lg">
+        <ul className="space-y-3 text-base leading-[1.8] text-slate-700">
           {block.items.map((item) => (
             <li key={item} className="flex gap-3">
               <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
@@ -118,7 +118,7 @@ function ArticleBlockView({ block, lead = false }: { block: ArticleBlock; lead?:
       );
     case "closing":
       return (
-        <p className="rounded-2xl border border-accent/25 bg-accent/5 p-5 text-[18px] leading-[1.8] text-slate-700 sm:p-6 sm:text-lg">
+        <p className="rounded-2xl border border-accent/25 bg-accent/5 p-5 text-base leading-[1.8] text-slate-700 sm:p-6">
           {block.text}
         </p>
       );
@@ -167,18 +167,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <div className="flex flex-col gap-5">
                 <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
                   <h2 className="text-xl font-bold tracking-tight text-brand-900">Интересувате се?</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-3 text-base leading-relaxed text-slate-600">
                     Свържете се с нас за консултация. {VISIT.free}
                   </p>
                   <Link
                     href={INQUIRY_PATH}
-                    className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
+                    className="btn btn-primary mt-5 w-full"
                   >
                     Запитване за оферта
                   </Link>
                   <a
                     href="tel:+359894724164"
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent-dark transition hover:bg-accent-dark hover:text-white"
+                    className="btn btn-secondary mt-3 w-full"
                   >
                     <PhoneIcon className="h-5 w-5 shrink-0" />
                     0894 724 164
@@ -186,26 +186,26 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 </div>
 
                 <div className="rounded-3xl border-l-4 border-accent bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
-                  <h2 className="text-base font-bold tracking-tight text-brand-900">За Лотос 98</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <h2 className="text-xl font-bold tracking-tight text-brand-900">За Лотос 98</h2>
+                  <p className="mt-2 text-base leading-relaxed text-slate-600">
                     Правим дограма от 1998 година. Производство, доставка и монтаж — всичко от нас.
                   </p>
                   <Link
                     href="/za-nas"
-                    className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-accent-dark px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+                    className="btn btn-primary mt-4 w-full"
                   >
                     Научете повече →
                   </Link>
                 </div>
 
                 <div className="rounded-3xl border border-accent bg-[#F0F9FB] p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
-                  <h2 className="text-base font-bold tracking-tight text-brand-900">Вижте нашите цени</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <h2 className="text-xl font-bold tracking-tight text-brand-900">Вижте нашите цени</h2>
+                  <p className="mt-2 text-base leading-relaxed text-slate-600">
                     Прозрачни цени без изненади — вижте ориентировъчните цени по категории.
                   </p>
                   <Link
                     href="/prices"
-                    className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent-dark transition hover:bg-accent-dark hover:text-white"
+                    className="btn btn-secondary mt-4 w-full"
                   >
                     Към цените →
                   </Link>
@@ -217,7 +217,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           {/* Related articles */}
           {related.length > 0 ? (
             <div className="mt-16 sm:mt-20">
-              <h2 className="text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">Прочетете още</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-brand-900">Прочетете още</h2>
               <div className="mt-3 h-1 w-10 rounded-full bg-accent" aria-hidden />
               <RelatedArticles articles={related} />
             </div>

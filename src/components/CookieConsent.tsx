@@ -15,9 +15,9 @@ import { CONSENT_OPTIONS, LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
 
 /** „Само необходими“ и „Приемам всички“ са еднакви нарочно: никой от двата избора не бива да изпъква. */
 const MAIN_BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-brand-800 px-2 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 hover:shadow-md sm:px-4";
+  "btn btn-primary";
 const SETTINGS_BUTTON =
-  "col-span-2 inline-flex min-h-11 items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800";
+  "btn btn-secondary col-span-2";
 
 export function CookieConsent() {
   const { consent, hasDecision, hydrated } = useConsent();
@@ -93,10 +93,10 @@ function Banner({
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-5">
         <div className="min-w-0">
-          <h2 id="cookie-consent-title" className="text-base font-bold tracking-tight text-brand-900">
+          <h2 id="cookie-consent-title" className="text-xl font-bold tracking-tight text-brand-900">
             {showSettings ? LEGAL_LABELS.settings : "Използваме бисквитки"}
           </h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+          <p className="mt-1.5 text-base leading-relaxed text-slate-600">
             {showSettings
               ? "Изберете какво разрешавате. Можете да промените избора си по всяко време от линка най-долу на страницата."
               : "Необходимите пазят избора и офертата Ви. Само с Ваше съгласие използваме и услуги на Google: статистика за посещенията, измерване на рекламите ни и карта в „Контакти“."}{" "}
@@ -166,7 +166,7 @@ function Option({
           onChange={(e) => onChange?.(e.target.checked)}
           className="mt-0.5 h-5 w-5 shrink-0 accent-brand-800"
         />
-        <span className="text-sm leading-snug text-slate-600">
+        <span className="text-base leading-snug text-slate-600">
           <span className="font-semibold text-slate-900">{title}</span>
           {disabled ? " (винаги включени)" : null}
           <span className="block">{text}</span>

@@ -34,10 +34,10 @@ export default function ArticlesPage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <h2 className="text-lg font-bold leading-snug tracking-tight text-brand-900 sm:text-xl">
+                  <h2 className="text-xl font-bold leading-snug tracking-tight text-brand-900">
                     {article.title}
                   </h2>
-                  <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-dark">
+                  <span className="mt-auto pt-5 inline-flex items-center gap-1 text-base font-semibold text-accent-dark">
                     Прочети повече
                     <span
                       aria-hidden

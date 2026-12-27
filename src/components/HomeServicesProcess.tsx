@@ -43,12 +43,12 @@ export function HomeServicesProcess() {
 
         <header className="mx-auto max-w-3xl text-center">
           <div className="mx-auto w-fit max-w-full text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.1rem] lg:leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 lg:leading-tight">
               От запитването до монтажа
             </h2>
             <SectionHeadingAccentRule align="center" />
           </div>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-[1.125rem]">
+          <p className="mt-4 text-base leading-relaxed text-slate-600">
             Ясен процес, прозрачна комуникация и професионално изпълнение от първия разговор до гаранционната поддръжка.
           </p>
         </header>
@@ -66,7 +66,7 @@ export function HomeServicesProcess() {
                   </div>
                   <span className="absolute left-[14%] top-[14%] flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-900 text-xs font-medium text-white">{s.n}</span>
                 </div>
-                <span className="mt-2 text-center text-sm text-gray-700">{s.label}</span>
+                <span className="mt-2 text-center text-base text-gray-700">{s.label}</span>
               </div>
             ))}
           </div>
@@ -111,7 +111,7 @@ export function HomeServicesProcess() {
                   <Image src={s.img} alt={s.label} fill className="object-cover" sizes="160px" />
                 </div>
                 <span className="absolute left-[14%] top-[14%] flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand-900 text-xs font-medium text-white">{s.n}</span>
-                <span className="absolute left-1/2 top-full mt-3 w-32 -translate-x-1/2 text-center text-sm leading-tight text-gray-700">{s.label}</span>
+                <span className="absolute left-1/2 top-full mt-3 w-32 -translate-x-1/2 text-center text-base leading-tight text-gray-700">{s.label}</span>
               </div>
             ))}
           </div>
@@ -122,18 +122,18 @@ export function HomeServicesProcess() {
             {/* Card 1 — Интересувате се? */}
             <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
               <h3 className="text-xl font-bold tracking-tight text-brand-900">Интересувате се?</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
                 Свържете се с нас за консултация. {VISIT.free}
               </p>
               <Link
                 href={INQUIRY_PATH}
-                className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-brand-800 px-3 py-3 text-center text-sm font-semibold text-white transition hover:bg-brand-600 hover:shadow-md"
+                className="btn btn-primary px-2 mt-5 w-full"
               >
                 Запитване за оферта
               </Link>
               <a
                 href={`tel:+359${CONTACTS.officeLozenets.phones[0].replace(/\D/g, "").replace(/^0/, "")}`}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-accent bg-white px-6 py-3 text-sm font-semibold text-accent-dark transition hover:bg-accent-dark hover:text-white"
+                className="btn btn-secondary px-2 mt-3 w-full"
               >
                 <PhoneIcon className="h-5 w-5 shrink-0" />
                 {CONTACTS.officeLozenets.phones[0]}
@@ -143,14 +143,14 @@ export function HomeServicesProcess() {
             {/* Card 2 — Разгледайте услугите ни */}
             <div className="rounded-3xl border-l-4 border-accent bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
               <h3 className="text-base font-bold tracking-tight text-brand-900">Разгледайте услугите ни</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
                 Поемаме целия процес — от консултацията до монтажа и гаранцията.
               </p>
               <Link
                 href="/uslugi"
-                className="mt-4 inline-flex w-full items-center justify-center text-balance rounded-full bg-accent-dark px-2 py-3 text-center text-sm font-semibold lg:text-xs text-white transition hover:bg-brand-800"
+                className="btn btn-primary px-2 mt-4 w-full"
               >
-                Подробности за услугите&nbsp;→
+                Вижте услугите
               </Link>
             </div>
           </div>

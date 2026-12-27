@@ -36,7 +36,7 @@ export default function StaklopaketiPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Допълнителни такси
           </SectionHeading>
@@ -59,10 +59,10 @@ export default function StaklopaketiPricesPage() {
                     key={fee.description}
                     className={i < EXTRA_FEES.length - 1 ? "border-b border-slate-200" : ""}
                   >
-                    <td className="border-r border-slate-200 px-5 py-3 text-[15px] text-slate-800">
+                    <td className="border-r border-slate-200 px-5 py-3 text-base text-slate-800">
                       {fee.description}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center text-[15px] tabular-nums font-semibold text-slate-900">
+                    <td className="whitespace-nowrap px-4 py-3 text-center text-base tabular-nums font-semibold text-slate-900">
                       {fee.eur}
                     </td>
                   </tr>
@@ -72,10 +72,10 @@ export default function StaklopaketiPricesPage() {
           </div>
 
           <div className="mt-5 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-6">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-amber-900/90">
+            <h3 className="text-base font-semibold uppercase tracking-wide text-amber-900/90">
               Забележки
             </h3>
-            <ul className="mt-3 list-none space-y-2 text-sm italic leading-relaxed text-slate-800">
+            <ul className="mt-3 list-none space-y-2 text-base italic leading-relaxed text-slate-800">
               {EXTRA_FEE_NOTES.map((note) => (
                 <li key={note}>* {note}</li>
               ))}
@@ -97,7 +97,7 @@ export default function StaklopaketiPricesPage() {
                   />
                 </svg>
               </span>
-              <p className="text-sm font-semibold leading-relaxed text-red-800 sm:text-base">
+              <p className="text-base font-semibold leading-relaxed text-red-800">
                 {INSTALL_LIMITS.glass}
               </p>
             </div>
@@ -110,11 +110,11 @@ export default function StaklopaketiPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="start"
-            titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             Монтаж, транспорт и условия
           </SectionHeading>
-          <p className="mt-3 text-sm text-slate-600">Цените на услугите са с ДДС и са валидни от {PRICES_VALID_FROM}</p>
+          <p className="mt-3 text-base text-slate-600">Цените на услугите са с ДДС и са валидни от {PRICES_VALID_FROM}</p>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Смяна на стъклопакет" tone="teal">

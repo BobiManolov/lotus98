@@ -15,7 +15,7 @@ const { officeLozenets, production, directions } = CONTACTS;
 /** „инж. … – 0894 724 164, 02 963 36 95“ с номера, които се натискат. */
 function PersonPhones({ person, phones }: { person: string; phones: readonly string[] }) {
   return (
-    <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+    <p className="mt-3 text-base leading-relaxed text-slate-700">
       {person} –{" "}
       {phones.map((phone, i) => (
         <span key={phone}>
@@ -57,11 +57,11 @@ export default function ContactPage() {
                   />
                 </svg>
               </div>
-              <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Телефон</h2>
+              <h2 className="mt-4 text-xl font-semibold text-[#1e2a3a]">Телефон</h2>
               <p className="mt-2">
-                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#1e4d5e]">0894 724 164</span>
+                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-base md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#1e4d5e]">0894 724 164</span>
               </p>
-              <p className="mt-2 text-sm text-slate-600">{officeLozenets.hours}</p>
+              <p className="mt-2 text-base text-slate-600">{officeLozenets.hours}</p>
             </a>
 
             <a
@@ -74,11 +74,11 @@ export default function ContactPage() {
                   <path d="m5 8 7 5 7-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Имейл</h2>
+              <h2 className="mt-4 text-xl font-semibold text-[#1e2a3a]">Имейл</h2>
               <p className="mt-2">
-                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-lg md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#1e4d5e]">office@lotos98.eu</span>
+                <span className="inline-flex rounded-full bg-[#e8f4fd] px-4 py-1.5 text-base md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#1e4d5e]">office@lotos98.eu</span>
               </p>
-              <p className="mt-2 text-sm text-slate-600">Отговаряме в рамките на {RESPONSE_TIME}</p>
+              <p className="mt-2 text-base text-slate-600">Отговаряме в рамките на {RESPONSE_TIME}</p>
             </a>
 
             <a
@@ -88,11 +88,11 @@ export default function ContactPage() {
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#7360F2] text-white">
                 <ViberIcon className="h-6 w-6" />
               </div>
-              <h2 className="mt-4 text-lg font-semibold text-[#1e2a3a]">Viber</h2>
+              <h2 className="mt-4 text-xl font-semibold text-[#1e2a3a]">Viber</h2>
               <p className="mt-2">
-                <span className="inline-flex rounded-full bg-[#f3e8ff] px-4 py-1.5 text-lg md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#7c3aed]">Пишете ни във Viber</span>
+                <span className="inline-flex rounded-full bg-[#f3e8ff] px-4 py-1.5 text-base md:max-lg:px-3 md:max-lg:text-base font-semibold text-[#7c3aed]">Пишете ни във Viber</span>
               </p>
-              <p className="mt-2 text-sm text-slate-600">Бърз и удобен начин за връзка</p>
+              <p className="mt-2 text-base text-slate-600">Бърз и удобен начин за връзка</p>
             </a>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
 
       <section id="zapitvane" className="scroll-mt-20 bg-[#f8f9fa] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="center" titleClassName="text-2xl font-bold tracking-tight text-[#1e2a3a] sm:text-3xl">
+          <SectionHeading align="center" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-[#1e2a3a]">
             Изпратете ни вашето запитване
           </SectionHeading>
           <div className="mx-auto mt-6 w-full max-w-4xl">
@@ -131,25 +131,25 @@ export default function ContactPage() {
                         <circle cx="12" cy="10.18" r="2.35" stroke="currentColor" strokeWidth="1.65" />
                       </svg>
                     </div>
-                    <h2 className="min-w-0 text-xl font-bold leading-tight tracking-tight text-[#1e2a3a] sm:text-2xl">
+                    <h2 className="min-w-0 text-xl font-bold leading-tight tracking-tight text-[#1e2a3a]">
                       Офис – София, Лозенец
                     </h2>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+                  <p className="mt-4 text-base leading-relaxed text-slate-700">
                     {officeLozenets.addressLines.join(", ")}
                   </p>
                   <PersonPhones person={officeLozenets.person} phones={officeLozenets.phones} />
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+                  <p className="mt-3 text-base leading-relaxed text-slate-700">
                     {officeLozenets.hours}
                   </p>
-                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[15px] sm:leading-snug">
+                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-base leading-snug text-amber-900">
                     Моля да се обаждате преди посещение в нашия офис.
                   </p>
                   <a
                     href="https://maps.app.goo.gl/o3kMPUyQKHwtWrFJ6"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex w-fit items-center justify-center self-start rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+                    className="btn btn-primary mt-4 self-start"
                   >
                     Отвори в Google Maps
                   </a>
@@ -179,30 +179,30 @@ export default function ContactPage() {
                         <circle cx="12" cy="10.18" r="2.35" stroke="currentColor" strokeWidth="1.65" />
                       </svg>
                     </div>
-                    <h2 className="min-w-0 text-xl font-bold leading-tight tracking-tight text-[#1e2a3a] sm:text-2xl">
+                    <h2 className="min-w-0 text-xl font-bold leading-tight tracking-tight text-[#1e2a3a]">
                       Производствена база – Горни Лозен
                     </h2>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+                  <p className="mt-4 text-base leading-relaxed text-slate-700">
                     {production.addressLines.join(", ")}
                   </p>
                   <PersonPhones person={production.person} phones={production.phones} />
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+                  <p className="mt-3 text-base leading-relaxed text-slate-700">
                     <a href={`mailto:${production.email}`} className="hover:underline">
                       {production.email}
                     </a>
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+                  <p className="mt-3 text-base leading-relaxed text-slate-700">
                     {production.hours}
                   </p>
-                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-xs leading-relaxed text-amber-900 sm:text-[15px] sm:leading-snug">
+                  <p className="mt-4 rounded-lg border border-amber-200/60 bg-[#fffbeb] px-3 py-2.5 text-left text-base leading-snug text-amber-900">
                     Моля да се обаждате преди посещение в нашата производствена база.
                   </p>
                   <a
                     href="https://maps.app.goo.gl/gYmaFeJXtAja1Dk19"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex w-fit items-center justify-center self-start rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+                    className="btn btn-primary mt-4 self-start"
                   >
                     Отвори в Google Maps
                   </a>
@@ -212,8 +212,8 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="mt-8 border-t border-slate-200/80 pt-6">
-                <h3 className="text-base font-bold text-[#1e2a3a] sm:text-lg">Как да стигнете до базата</h3>
-                <ol className="mt-3 max-w-4xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-[16px]">
+                <h3 className="text-xl font-bold text-[#1e2a3a]">Как да стигнете до базата</h3>
+                <ol className="mt-3 max-w-4xl list-decimal space-y-2 pl-5 text-base leading-relaxed text-slate-700">
                   {directions.map((step) => (
                     <li key={step}>{step}</li>
                   ))}

@@ -41,7 +41,7 @@ export default function VivaPlastCertificatesPage() {
             Сертификати – Вива пласт
           </SectionHeading>
           <p
-            className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}
+            className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}
           >
             {INTRO}
           </p>

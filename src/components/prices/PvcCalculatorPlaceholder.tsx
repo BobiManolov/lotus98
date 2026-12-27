@@ -18,17 +18,17 @@ export function PvcCalculatorPlaceholder() {
       <div className="absolute inset-0 bg-gradient-to-r from-white/78 via-white/58 to-sky-50/34" aria-hidden />
       <div className="relative flex h-full flex-col justify-center gap-5">
         <div className="min-w-0">
-          <h2 id="pvc-calculator-heading" className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 id="pvc-calculator-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
             PVC калкулатор
           </h2>
           <div className="mt-3 h-0.5 w-16 rounded-full bg-accent/60" aria-hidden />
-          <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-slate-700 sm:text-base">
+          <p className="mt-3 max-w-[28ch] text-base leading-relaxed text-slate-700">
             Изчислете ориентировъчна цена според размери и конфигурация.
           </p>
         </div>
         <Link
           href={PVC_CALCULATOR_PATH}
-          className="inline-flex w-full max-w-[300px] items-center justify-center self-start rounded-full bg-brand-800 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
+          className="btn btn-primary w-full max-w-[300px] self-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-dark"
         >
           Отвори калкулатора
         </Link>

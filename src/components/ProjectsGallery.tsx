@@ -41,7 +41,7 @@ export function ProjectsGallery() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setCategory(filter.category)}
-                  className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  className={`chip border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                     selected
                       ? "border-white bg-white text-brand-900"
                       : "border-white/50 bg-slate-950/45 text-white hover:bg-slate-950/70"

@@ -49,7 +49,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           >
             {detail.title}
           </SectionHeading>
-          <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+          <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
             {detail.placeholder}
           </p>
           <Link href="/produkti" className="mt-8 inline-flex text-sm font-semibold text-accent-dark transition-colors hover:underline">
@@ -73,7 +73,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               >
                 Алуминиева дограма
               </SectionHeading>
-              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 Алуминиевата дограма е отлично решение, когато са нужни висока здравина, дълъг експлоатационен живот и
                 елегантна визия. Ние работим със студен алуминиев профил. Той е подходящ за врати за баня, вътрешни
                 преграждания, търговски обекти и неотопляеми тераси.
@@ -81,13 +81,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/prices/al-dograma"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                  className="btn btn-primary"
                 >
                   Цени
                 </Link>
                 <Link
                   href={INQUIRY_PATH}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   Запитване за оферта
                 </Link>
@@ -130,7 +130,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <p className="text-base leading-relaxed text-slate-700">
                     Алуминиевата дограма е отличен избор, когато търсите здравина, дълъг живот и модерна визия.
                   </p>
-                  <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-5 space-y-3 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Много висока здравина и устойчивост</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Дълъг експлоатационен живот</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Устойчивост на влага, корозия и атмосферни влияния</li>
@@ -163,18 +163,18 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </p>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
                 <div className="flex h-full flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_12px_30px_rgba(0,120,255,0.12)] ring-1 ring-sky-400/10 sm:p-7">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-sky-800">ЗА НЕОТОПЛЯЕМИ И ВЪТРЕШНИ ПОМЕЩЕНИЯ</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-800">ЗА НЕОТОПЛЯЕМИ И ВЪТРЕШНИ ПОМЕЩЕНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Студен алуминиев профил</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Подходящ за вътрешни помещения</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Използва се за бани, прегради и тераси</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-500" aria-hidden />Без топлоизолация</li>
                   </ul>
                 </div>
                 <div className="flex h-full flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_12px_30px_rgba(0,180,120,0.12)] ring-1 ring-emerald-400/10 sm:p-7">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-emerald-800">ЗА ОТОПЛЯЕМИ ПОМЕЩЕНИЯ</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">ЗА ОТОПЛЯЕМИ ПОМЕЩЕНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">PVC дограма</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />Подходяща за външна дограма</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-добра топлоизолация</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-висок комфорт</li>
@@ -197,7 +197,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="space-y-3 text-base leading-relaxed text-slate-700">
                   <p>При избора на алуминиева дограма е важно да се обърне внимание на:</p>
-                  <ul className="space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="space-y-2 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />дали помещението се отоплява</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />дебелината на профила</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />качеството на обкова</li>
@@ -245,7 +245,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Къде е подходяща</h2>
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {["Врати за бани", "Вътрешни прегради", "Неотопляеми тераси", "Търговски обекти"].map((item) => (
-                  <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 text-sm font-medium text-slate-800 sm:text-base">
+                  <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 text-base font-medium text-slate-800">
                     {item}
                   </div>
                 ))}
@@ -280,7 +280,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
             <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Цени на алуминиева дограма</h2>
-              <ul className="mt-5 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <ul className="mt-5 space-y-2 text-base leading-relaxed text-slate-700">
                 <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Размери и конфигурация</li>
                 <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Остъкляване</li>
                 <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Цвят</li>
@@ -293,7 +293,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </p>
               <Link
                 href="/prices/al-dograma"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                className="btn btn-primary mt-6"
               >
                 Цени
               </Link>
@@ -319,7 +319,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={INQUIRY_PATH}
-                    className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="btn btn-primary"
                   >
                     Запитване за оферта
                   </Link>
@@ -382,7 +382,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <SectionHeading as="h1" align="start" titleClassName="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                 Стъклопакети
               </SectionHeading>
-              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 Стъклопакетът има ключова роля за топлоизолацията, шумоизолацията и комфорта в помещението. Правилният
                 избор на стъкла, въздушни камери и покрития може да подобри значително поведението на дограмата през
                 всички сезони.
@@ -390,13 +390,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/prices/staklopaketi"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                  className="btn btn-primary"
                 >
                   Цени
                 </Link>
                 <Link
                   href={INQUIRY_PATH}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   Запитване за оферта
                 </Link>
@@ -427,7 +427,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 {glazingPriorityItems.map((item) => (
                   <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
                     <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -442,8 +442,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       <Image src={item.image} alt={item.alt} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 30vw" />
                     </div>
                     <div className="p-5">
-                      <h3 className="text-lg font-semibold tracking-tight text-slate-900">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                      <h3 className="text-xl font-semibold tracking-tight text-slate-900">{item.title}</h3>
+                      <p className="mt-3 text-base leading-relaxed text-slate-700">{item.text}</p>
                     </div>
                   </div>
                 ))}
@@ -454,25 +454,25 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">С две или три стъкла</h2>
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
                 <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-sky-400/10 sm:p-7">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-sky-700/75">ПОПУЛЯРЕН ИЗБОР</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-700/75">ПОПУЛЯРЕН ИЗБОР</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Двоен стъклопакет</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden />По-разпространено решение</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden />Добър баланс между цена и изолация</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden />Подходящо за много стандартни приложения</li>
                   </ul>
                 </div>
                 <div className="flex h-full cursor-pointer flex-col rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 shadow-[0_8px_20px_rgba(0,0,0,0.06)] ring-1 ring-emerald-400/10 sm:p-7">
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-emerald-700/80">ЗА ПО-ВИСОКИ ИЗИСКВАНИЯ</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700/80">ЗА ПО-ВИСОКИ ИЗИСКВАНИЯ</p>
                   <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900">Троен стъклопакет</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-добра топло- и шумоизолация</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />По-висок комфорт</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />Подходящ за по-високи изисквания към енергийна ефективност</li>
                   </ul>
                 </div>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p className="mt-6 text-base leading-relaxed text-slate-700">
                 Когато се използват три стъкла, е добре общата дебелина да бъде съобразена така, че да има достатъчно
                 въздушни междини и добри изолационни качества.
               </p>
@@ -501,7 +501,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     При много големи остъклявания натоварванията върху профилите и обкова се увеличават. Затова
                     конфигурацията винаги трябва да се съобразява с размерите и предназначението.
                   </p>
-                  <ul className="space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="space-y-2 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />4 мм стъкло е стандартно решение в много случаи</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />По-голямата дебелина може да подобри определени показатели</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Общата конфигурация е по-важна от единичния параметър</li>
@@ -531,7 +531,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <div className="relative aspect-[4/3]">
                       <Image src={option.image} alt={`Орнаментно стъкло ${option.name}`} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 22vw" />
                     </div>
-                    <p className="px-4 py-3 text-sm font-medium text-slate-800">{option.name}</p>
+                    <p className="px-4 py-3 text-base font-medium text-slate-800">{option.name}</p>
                   </div>
                 ))}
               </div>
@@ -542,19 +542,19 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За по-добра топлоизолация</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Ка стъкло или троен стъклопакет</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Ка стъкло или троен стъклопакет</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За по-добра шумоизолация</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Комбинация от различни стъкла и подходяща дебелина</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Комбинация от различни стъкла и подходяща дебелина</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За слънчеви изложения</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Четирисезонно стъкло</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Четирисезонно стъкло</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За повече дискретност</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Орнаментно стъкло</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Орнаментно стъкло</p>
                 </div>
               </div>
             </article>
@@ -583,13 +583,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={INQUIRY_PATH}
-                    className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="btn btn-primary"
                   >
                     Запитване за оферта
                   </Link>
                   <Link
                     href="/prices/staklopaketi"
-                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                    className="btn btn-secondary"
                   >
                     Цени
                   </Link>
@@ -640,7 +640,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <SectionHeading as="h1" align="start" titleClassName="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                 Комарници
               </SectionHeading>
-              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 Комарниците са удобно и практично решение за защита от насекоми, без да ограничават проветряването и
                 светлината. Те са подходящи за прозорци и врати и могат да бъдат изработени в различни варианти според
                 нуждите на всеки дом.
@@ -648,13 +648,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/prices/komarnici"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                  className="btn btn-primary"
                 >
                   Цени
                 </Link>
                 <Link
                   href="/prices/komarnici#kalkulator"
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   Калкулатор за комарници
                 </Link>
@@ -682,7 +682,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Предимства на комарниците</h2>
               <div className="mt-5 grid gap-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
                 <div>
-                  <ul className="space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="space-y-3 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Защита от комари и насекоми</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Свободно проветряване</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Лесна поддръжка</li>
@@ -716,8 +716,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       <Image src={item.image} alt={item.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 42vw" />
                     </div>
                     <div className="p-5">
-                      <h3 className="text-lg font-semibold tracking-tight text-slate-900">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                      <h3 className="text-xl font-semibold tracking-tight text-slate-900">{item.title}</h3>
+                      <p className="mt-2 text-base leading-relaxed text-slate-700">{item.text}</p>
                     </div>
                   </div>
                 ))}
@@ -729,19 +729,19 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За прозорци</h3>
-                  <p className="mt-2 text-sm text-slate-700">Статични</p>
+                  <p className="mt-2 text-base text-slate-700">Статични</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За врати</h3>
-                  <p className="mt-2 text-sm text-slate-700">Панти / Плисе</p>
+                  <p className="mt-2 text-base text-slate-700">Панти / Плисе</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За удобство</h3>
-                  <p className="mt-2 text-sm text-slate-700">Ролетни</p>
+                  <p className="mt-2 text-base text-slate-700">Ролетни</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За големи отвори</h3>
-                  <p className="mt-2 text-sm text-slate-700">Плисе</p>
+                  <p className="mt-2 text-base text-slate-700">Плисе</p>
                 </div>
               </div>
             </article>
@@ -757,11 +757,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
                   <Link
                     href="/prices/komarnici#kalkulator"
-                    className="inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="btn btn-primary"
                   >
                     Изчисли цена
                   </Link>
-                  <p className="text-sm font-medium text-slate-600">Без ангажимент</p>
+                  <p className="text-base font-medium text-slate-600">Без ангажимент</p>
                 </div>
               </div>
             </section>
@@ -769,35 +769,35 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <aside id="vnimanie-pri-porachka" className="rounded-3xl border border-amber-300/50 bg-amber-50/70 p-6 shadow-sm ring-1 ring-amber-400/15 sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Внимание при поръчка</h2>
               <ul className="mt-5 divide-y divide-amber-200/70 overflow-hidden rounded-2xl border border-amber-200/70 bg-white/75">
-                <li className="flex gap-3 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:px-5 sm:py-4 sm:text-base">
+                <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
                     <strong className="font-semibold text-slate-900">Ако има външни щори</strong> - може да пречат на
                     монтажа
                   </span>
                 </li>
-                <li className="flex gap-3 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:px-5 sm:py-4 sm:text-base">
+                <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
                     <strong className="font-semibold text-slate-900">Ако има решетки</strong> - може да блокират
                     поставянето
                   </span>
                 </li>
-                <li className="flex gap-3 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:px-5 sm:py-4 sm:text-base">
+                <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
                     <strong className="font-semibold text-slate-900">Ако има външни дръжки</strong> - изисква се
                     специално решение
                   </span>
                 </li>
-                <li className="flex gap-3 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:px-5 sm:py-4 sm:text-base">
+                <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
                     <strong className="font-semibold text-slate-900">Ако дограмата е стара</strong> - монтажът може да е
                     труден
                   </span>
                 </li>
-                <li className="flex gap-3 px-4 py-3 text-sm leading-relaxed text-slate-700 sm:px-5 sm:py-4 sm:text-base">
+                <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
                     <strong className="font-semibold text-slate-900">Ако касата е скрита</strong> - монтажът се усложнява
@@ -812,15 +812,15 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <ol className="grid divide-y divide-slate-200 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                   <li className="p-5 sm:p-6">
                     <h3 className="text-base font-semibold text-slate-900">Свържете се с нас</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">Ще преценим най-доброто решение</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">Ще преценим най-доброто решение</p>
                   </li>
                   <li className="p-5 sm:p-6">
                     <h3 className="text-base font-semibold text-slate-900">Предлагаме алтернативи</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">Плисе или ролетни системи</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">Плисе или ролетни системи</p>
                   </li>
                   <li className="p-5 sm:p-6">
                     <h3 className="text-base font-semibold text-slate-900">Индивидуален подход</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">Съобразено с конкретната ситуация</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">Съобразено с конкретната ситуация</p>
                   </li>
                 </ol>
               </div>
@@ -845,13 +845,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={INQUIRY_PATH}
-                    className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="btn btn-primary"
                   >
                     Запитване за оферта
                   </Link>
                   <Link
                     href="/prices/komarnici"
-                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                    className="btn btn-secondary"
                   >
                     Цени
                   </Link>
@@ -888,20 +888,20 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <SectionHeading as="h1" align="start" titleClassName="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                 Вътрешни щори
               </SectionHeading>
-              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 Вътрешните щори са практично и елегантно решение за контрол на светлината и уюта в помещението. Те
                 позволяват лесно регулиране на осветеността и създават комфортна атмосфера във всеки дом или офис.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/prices/shtori"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                  className="btn btn-primary"
                 >
                   Цени
                 </Link>
                 <Link
                   href={INQUIRY_PATH}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   Запитване за оферта
                 </Link>
@@ -943,7 +943,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     Алуминиевият профил прилепва добре към дограмата, а ламелите позволяват прецизен контрол на
                     светлината.
                   </p>
-                  <ul className="space-y-2 text-sm leading-relaxed sm:text-base">
+                  <ul className="space-y-2 text-base leading-relaxed">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Лесно управление</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Прецизен контрол на светлината</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Подходящи за PVC и алуминиева дограма</li>
@@ -960,7 +960,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 {advantageCards.map((item) => (
                   <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
                     <h3 className="text-base font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.text}</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -978,7 +978,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </svg>
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-slate-900">Лесно управление</h3>
-                  <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600">Механизмът позволява бързо и удобно регулиране</p>
+                  <p className="mt-2 max-w-[220px] text-base leading-relaxed text-slate-600">Механизмът позволява бързо и удобно регулиране</p>
                 </div>
                 <div className="flex flex-1 flex-col items-center text-center lg:min-w-0 lg:px-6">
                   <span className="text-slate-500" aria-hidden>
@@ -991,7 +991,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </svg>
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-slate-900">Контрол на светлината</h3>
-                  <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600">Регулирате ъгъла на ламелите според нуждите</p>
+                  <p className="mt-2 max-w-[220px] text-base leading-relaxed text-slate-600">Регулирате ъгъла на ламелите според нуждите</p>
                 </div>
                 <div className="flex flex-1 flex-col items-center text-center lg:min-w-0 lg:px-6">
                   <span className="text-slate-500" aria-hidden>
@@ -1002,7 +1002,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </svg>
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-slate-900">Гъвкав монтаж</h3>
-                  <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600">Управлението може да бъде отляво или отдясно</p>
+                  <p className="mt-2 max-w-[220px] text-base leading-relaxed text-slate-600">Управлението може да бъде отляво или отдясно</p>
                 </div>
                 <div className="flex flex-1 flex-col items-center text-center lg:min-w-0 lg:px-6 last:lg:pr-0">
                   <span className="text-slate-500" aria-hidden>
@@ -1011,7 +1011,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </svg>
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-slate-900">Комфорт в ежедневието</h3>
-                  <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-slate-600">Създавате идеална светлина във всяка ситуация</p>
+                  <p className="mt-2 max-w-[220px] text-base leading-relaxed text-slate-600">Създавате идеална светлина във всяка ситуация</p>
                 </div>
               </div>
             </article>
@@ -1035,13 +1035,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={INQUIRY_PATH}
-                    className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="btn btn-primary"
                   >
                     Запитване за оферта
                   </Link>
                   <Link
                     href="/prices/shtori"
-                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                    className="btn btn-secondary"
                   >
                     Цени
                   </Link>
@@ -1069,20 +1069,20 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <SectionHeading as="h1" align="start" titleClassName="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                 Первази и козирки
               </SectionHeading>
-              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+              <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 Первазите и козирките са важен завършващ елемент към прозорците и вратите. Те имат както практична, така
                 и естетическа функция - предпазват стените, отвеждат водата и допринасят за завършения вид на отвора.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/prices/pervazi"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                  className="btn btn-primary"
                 >
                   Цени
                 </Link>
                 <Link
                   href={INQUIRY_PATH}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   Запитване за оферта
                 </Link>
@@ -1108,7 +1108,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-6 grid gap-5 lg:grid-cols-2 lg:gap-6">
                 <div className="rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 ring-1 ring-sky-400/10 sm:p-7">
                   <h3 className="text-xl font-semibold tracking-tight text-slate-900">Вътрешни первази</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Завършват отвора от вътрешната страна</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Предпазват стената от прах и евентуален конденз</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Допринасят за по-завършен интериорен вид</li>
@@ -1116,7 +1116,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </div>
                 <div className="rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 ring-1 ring-emerald-400/10 sm:p-7">
                   <h3 className="text-xl font-semibold tracking-tight text-slate-900">Външни первази и козирки</h3>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+                  <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Предпазват фасадата от стичаща се вода</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Подобряват отвеждането на водата</li>
                     <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Подходящи са за по-добра защита на външната стена</li>
@@ -1148,7 +1148,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     не могат да се монтират на по-късен етап след монтажа на дограмата, тъй като рамката трябва да стъпи
                     върху тях.
                   </p>
-                  <ul className="space-y-2 text-sm leading-relaxed sm:text-base">
+                  <ul className="space-y-2 text-base leading-relaxed">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за вътрешно приложение</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Различни ширини според отвора</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Изчистен и завършен вид</li>
@@ -1179,19 +1179,19 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За външна защита</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Предпазват фасадата от вода</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Предпазват фасадата от вода</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">Отвеждане на водата</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Подобряват поведението при дъжд и сняг</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Подобряват поведението при дъжд и сняг</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">Различни размери</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Подходящи за различни отвори</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Подходящи за различни отвори</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">Завършен външен вид</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Придават по-добра визия на прозореца</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Придават по-добра визия на прозореца</p>
                 </div>
               </div>
             </article>
@@ -1208,7 +1208,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <p>
                     Важно е да се планират навреме и да се поръчат заедно с дограмата.
                   </p>
-                  <ul className="space-y-2 text-sm leading-relaxed sm:text-base">
+                  <ul className="space-y-2 text-base leading-relaxed">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за външни отвори</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Допълнителна защита от вода</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Добро решение за тераси и по-изнесени прозорци</li>
@@ -1233,10 +1233,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <aside className="rounded-3xl border border-amber-300/50 bg-amber-50/70 p-6 shadow-sm ring-1 ring-amber-400/15 sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Важно при планирането</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-sm font-medium text-slate-800 sm:text-base">Предвидете ги още при поръчката на дограмата</div>
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-sm font-medium text-slate-800 sm:text-base">Съобразете вътрешна и външна ширина</div>
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-sm font-medium text-slate-800 sm:text-base">Помислете за отвеждането на водата</div>
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-sm font-medium text-slate-800 sm:text-base">Изберете решение според мястото и приложението</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Предвидете ги още при поръчката на дограмата</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Съобразете вътрешна и външна ширина</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Помислете за отвеждането на водата</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Изберете решение според мястото и приложението</div>
               </div>
               <p className="mt-5 text-base leading-relaxed text-slate-700">
                 Первазите и козирките не са просто детайл, а важна част от правилното завършване на отвора. Най-добрият
@@ -1249,15 +1249,15 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За интериорен завършек</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Вътрешни PVC первази</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Вътрешни PVC первази</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За външна защита от вода</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Външни алуминиеви первази</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Външни алуминиеви первази</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За допълнително отвеждане и защита</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">Алуминиеви козирки</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Алуминиеви козирки</p>
                 </div>
               </div>
             </article>
@@ -1282,13 +1282,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href={INQUIRY_PATH}
-                    className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="btn btn-primary"
                   >
                     Запитване за оферта
                   </Link>
                   <Link
                     href="/prices/pervazi"
-                    className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                    className="btn btn-secondary"
                   >
                     Цени
                   </Link>
@@ -1319,7 +1319,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             >
               PVC дограма
             </SectionHeading>
-            <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 sm:text-lg ${sectionAfterHeadingSpacing}`}>
+            <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
               PVC дограмата е практично и надеждно решение за жилища, офиси и търговски обекти. Тя предлага много добра
               топло- и шумоизолация, лесна поддръжка и богат избор от профили, цветове и конфигурации според нуждите на
               всеки проект.
@@ -1327,13 +1327,13 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/prices/pvc-dograma"
-                className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                className="btn btn-primary"
               >
                 Цени
               </Link>
               <Link
                 href={PVC_CALCULATOR_PATH}
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                className="btn btn-secondary"
               >
                 PVC калкулатор
               </Link>
@@ -1342,10 +1342,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               Запитване за оферта →
             </Link>
             <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Основни предимства на PVC дограмата">
-              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">Добра топлоизолация</li>
-              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">Надежден обков</li>
-              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">Различни профилни системи</li>
-              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">Възможност за индивидуални решения</li>
+              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-medium text-slate-700">Добра топлоизолация</li>
+              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-medium text-slate-700">Надежден обков</li>
+              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-medium text-slate-700">Различни профилни системи</li>
+              <li className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-base font-medium text-slate-700">Възможност за индивидуални решения</li>
             </ul>
           </div>
           <div className="relative aspect-[5/4] overflow-hidden rounded-3xl border border-slate-200/80 shadow-sm ring-1 ring-slate-900/[0.03]">
@@ -1386,7 +1386,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <p className="text-base leading-relaxed text-slate-700">
                   PVC дограмата е предпочитан избор, когато търсите добро съотношение между цена, изолация и дълготрайност.
                 </p>
-                <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                <ul className="mt-5 space-y-3 text-base leading-relaxed text-slate-700">
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Отлична топлоизолация и по-добро задържане на топлината</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Добри шумоизолационни свойства</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Лесна поддръжка и добър външен вид</li>
@@ -1442,7 +1442,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           <article className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900">Цени на PVC дограма</h2>
             <p className="mt-5 text-base leading-relaxed text-slate-700">Цената на PVC дограмата зависи от няколко основни фактора:</p>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700 sm:text-base">
+            <ul className="mt-4 space-y-2 text-base leading-relaxed text-slate-700">
               <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />вида и марката на профилната система</li>
               <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />избрания стъклопакет</li>
               <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />размерите и конфигурацията</li>
@@ -1464,7 +1464,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <p className="text-base leading-relaxed text-slate-700">
                   За ориентировъчна оферта по телефона можете предварително да измерите дограмата си.
                 </p>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                <ul className="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />При подмяна на стара дограма: измерва се външният отвор от стена до стена и се добавят 10–20 мм</li>
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />При нова дограма: измерва се отворът и се намаляват 30–50 мм</li>
                 </ul>
@@ -1534,19 +1534,19 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={INQUIRY_PATH}
-                className="inline-flex items-center justify-center rounded-full bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                className="btn btn-primary"
               >
                 Запитване за оферта
               </Link>
               <Link
                 href="/prices/pvc-dograma"
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                className="btn btn-secondary"
               >
                 Цени
               </Link>
               <Link
                 href={PVC_CALCULATOR_PATH}
-                className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-brand-800 hover:text-brand-800"
+                className="btn btn-secondary"
               >
                 PVC калкулатор
               </Link>

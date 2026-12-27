@@ -92,7 +92,7 @@ export default function ServicesPage() {
         actions={
           <Link
             href="/kontakti"
-            className="inline-flex min-w-[122px] items-center justify-center rounded-full bg-brand-800 px-4.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+            className="btn btn-primary"
           >
             Контакти
           </Link>
@@ -101,10 +101,10 @@ export default function ServicesPage() {
 
       <section className="py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Как протича процесът
           </SectionHeading>
-          <p className="mt-4 max-w-3xl text-base font-normal leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base font-normal leading-relaxed text-slate-600">
             Работим по ясен и подреден процес, за да осигурим спокойствие, точност и качество на всяка стъпка.
           </p>
 
@@ -119,14 +119,14 @@ export default function ServicesPage() {
                       aria-hidden
                     />
                   ) : null}
-                  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 transition-colors duration-200 group-hover:border-brand-900 group-hover:bg-brand-900 group-hover:text-white">
+                  <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-base font-semibold text-slate-700 transition-colors duration-200 group-hover:border-brand-900 group-hover:bg-brand-900 group-hover:text-white">
                     {index + 1}
                   </span>
                   <article className="flex-1 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm ring-1 ring-slate-900/[0.03] transition-colors duration-200 group-hover:border-brand-900 sm:p-6">
-                    <h3 className="text-lg font-semibold leading-snug text-slate-900">
+                    <h3 className="text-xl font-semibold leading-snug text-slate-900">
                       {step.title}
                     </h3>
-                    <p className="mt-2 text-sm font-normal leading-relaxed text-slate-500 sm:text-base">
+                    <p className="mt-2 text-base font-normal leading-relaxed text-slate-500">
                       {step.description}
                     </p>
                   </article>
@@ -137,10 +137,10 @@ export default function ServicesPage() {
 
           <div className="mt-10 grid gap-6 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-10">
             <div>
-              <SectionHeading align="start" titleClassName="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+              <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Гаранция и Вашите права
               </SectionHeading>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">{WARRANTY.full}</p>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">{WARRANTY.full}</p>
               <div className="mt-4 flex flex-col items-start gap-3">
                 <Link
                   href={WARRANTY.extra.href}
@@ -164,17 +164,17 @@ export default function ServicesPage() {
       <section className="bg-slate-100 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="rounded-3xl border border-amber-300/50 bg-amber-50/70 p-6 shadow-sm ring-1 ring-amber-400/15 sm:p-8">
-            <SectionHeading align="start" titleClassName="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               Какво не извършваме в Лотос 98 ООД?
             </SectionHeading>
-            <p className="mt-4 max-w-4xl text-sm font-normal leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-4 max-w-4xl text-base font-normal leading-relaxed text-slate-600">
               За да се фокусираме върху качественото изпълнение на основните си дейности, Лотос 98 ООД не предлага
               следните услуги:
             </p>
 
             <ul className="mt-6 divide-y divide-amber-200/70 overflow-hidden rounded-2xl border border-amber-200/70 bg-white/75">
               {EXCLUSIONS.map((item) => (
-                <li key={item.lead} className="group flex gap-3 px-4 py-3 text-sm leading-relaxed text-slate-600 transition-colors duration-200 hover:bg-amber-50/45 sm:px-5 sm:py-4 sm:text-base">
+                <li key={item.lead} className="group flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-600 transition-colors duration-200 hover:bg-amber-50/45 sm:px-5 sm:py-4">
                   <span
                     className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900"
                     aria-hidden
@@ -189,7 +189,7 @@ export default function ServicesPage() {
               ))}
             </ul>
 
-            <p className="mt-6 text-sm font-normal leading-relaxed text-slate-500 sm:text-base">
+            <p className="mt-6 text-base font-normal leading-relaxed text-slate-500">
               Ако имате специфичен казус, свържете се с нас – ще Ви насочим към най-доброто възможно решение.
             </p>
           </div>

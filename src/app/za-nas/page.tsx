@@ -37,7 +37,7 @@ function TimelineYearInCard({ year }: { year: string }) {
       <span className="text-2xl font-bold leading-none tracking-tight text-slate-900 sm:text-3xl">
         {parts.num}
       </span>
-      <span className="text-xs font-normal leading-snug text-slate-900 sm:text-sm">
+      <span className="text-xs font-normal leading-snug text-slate-900">
         {parts.suffix}
       </span>
     </span>
@@ -135,12 +135,12 @@ export default function AboutPage() {
             <div className="flex min-h-0 min-w-0 flex-col lg:h-full">
               <SectionHeading
                 align="start"
-                titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
               >
                 {ABOUT.who.heading}
               </SectionHeading>
               <div
-                className={`min-h-0 space-y-5 text-pretty text-base leading-relaxed text-slate-700 sm:text-lg lg:flex-1 lg:min-h-0 ${sectionAfterHeadingSpacing}`}
+                className={`min-h-0 space-y-5 text-pretty text-base leading-relaxed text-slate-700 lg:flex-1 lg:min-h-0 ${sectionAfterHeadingSpacing}`}
               >
                 {ABOUT.who.paragraphs.map((p) => (
                   <p key={p.slice(0, 48)}>{p}</p>
@@ -153,7 +153,7 @@ export default function AboutPage() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex justify-center rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+                    className="btn btn-secondary"
                   >
                     {link.label}
                   </a>
@@ -166,14 +166,14 @@ export default function AboutPage() {
             >
               <SectionHeading
                 align="center"
-                titleClassName="text-center text-2xl font-[725] tracking-tight text-slate-900 sm:text-3xl lg:shrink-0 lg:whitespace-nowrap lg:text-[1.125rem] xl:text-[1.3125rem]"
+                titleClassName="text-center text-balance text-xl font-bold tracking-tight text-slate-900"
               >
                 {ABOUT.base.text}
               </SectionHeading>
               <div className={`relative w-full overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-900/5 lg:mx-0 ${sectionAfterHeadingSpacing}`} style={{aspectRatio: '16/9'}}>
                 <Image
                   src="/images/snimki/baza-gradina.webp"
-                  alt="Базата и офисът на Лотос 98 в Горни Лозен, гледани от градината"
+                  alt="Производствената база на Лотос 98 в Горни Лозен, гледана от градината"
                   fill
                   className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -184,7 +184,7 @@ export default function AboutPage() {
                   href={ABOUT.base.mapSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   {ABOUT.base.mapLabel}
                 </a>
@@ -201,7 +201,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="center"
-            titleClassName="text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+            titleClassName="text-center text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             {ABOUT.timeline.heading}
           </SectionHeading>
@@ -214,7 +214,7 @@ export default function AboutPage() {
                   <div className="relative flex min-h-[7.25rem] w-full items-center justify-center rounded-2xl border border-slate-200/90 bg-white px-3 py-3 text-center shadow-sm md:h-[8.5rem] md:min-h-0 md:w-[11rem]">
                     <TimelineYearInCard year={step.year} />
                   </div>
-                  <p className="mt-3 max-w-full text-center text-sm font-medium leading-snug text-slate-950 sm:text-base">
+                  <p className="mt-3 max-w-full text-center text-base font-medium leading-snug text-slate-950">
                     {step.text}
                   </p>
                 </li>
@@ -239,7 +239,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             align="center"
-            titleClassName="text-center text-[1.65rem] font-bold tracking-tight text-slate-900 sm:text-3xl sm:tracking-tight lg:text-[2rem]"
+            titleClassName="text-center text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             {ABOUT.strengths.heading}
           </SectionHeading>
@@ -258,10 +258,10 @@ export default function AboutPage() {
                     <Icon className="h-[1.35rem] w-[1.35rem]" />
                   </span>
                   <div className="min-w-0 flex-1 pt-0.5">
-                    <h3 className="text-lg font-semibold tracking-tight text-slate-900 sm:text-[1.125rem]">
+                    <h3 className="text-xl font-semibold tracking-tight text-slate-900">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base sm:leading-[1.65]">
+                    <p className="mt-2.5 text-base leading-relaxed text-slate-600 sm:mt-3 sm:leading-[1.65]">
                       {item.text}
                     </p>
                   </div>
@@ -281,7 +281,7 @@ export default function AboutPage() {
             <div className="min-w-0">
               <SectionHeading
                 align="start"
-                titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
               >
                 {ABOUT.quality.heading}
               </SectionHeading>
@@ -294,7 +294,7 @@ export default function AboutPage() {
                     >
                       <IconCheck className="h-3.5 w-3.5" />
                     </span>
-                    <span className="min-w-0 text-base leading-relaxed text-slate-700 sm:text-[1.125rem]">
+                    <span className="min-w-0 text-base leading-relaxed text-slate-700">
                       {line}
                     </span>
                   </li>
@@ -312,7 +312,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="mt-8 border-t border-slate-200/80 pt-5 sm:mt-10 sm:pt-6">
-            <h3 className="text-center text-[0.875rem] font-semibold uppercase tracking-[0.14em] text-slate-600 sm:text-sm sm:tracking-[0.12em]">
+            <h3 className="text-center text-base font-semibold uppercase tracking-[0.14em] text-slate-600 sm:tracking-[0.12em]">
               {ABOUT.quality.certificatesHeading}
             </h3>
             <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-6 sm:gap-4">
@@ -320,7 +320,7 @@ export default function AboutPage() {
                 <Link
                   key={c.href}
                   href={c.href}
-                  className="inline-flex justify-center rounded-full border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-brand-800 hover:text-brand-800"
+                  className="btn btn-secondary"
                 >
                   {c.label}
                 </Link>
@@ -339,7 +339,7 @@ export default function AboutPage() {
             <div className="min-w-0 lg:col-start-2 lg:row-start-1">
               <SectionHeading
                 align="start"
-                titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
               >
                 {ABOUT.distributors.heading}
               </SectionHeading>
@@ -350,7 +350,7 @@ export default function AboutPage() {
                 href={ABOUT.distributors.cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex max-w-full whitespace-normal rounded-full bg-brand-800 px-8 py-3.5 text-center text-sm font-semibold leading-snug text-white transition hover:bg-brand-700 sm:px-10"
+                className="btn btn-primary mt-8"
               >
                 {ABOUT.distributors.cta.label}
               </a>

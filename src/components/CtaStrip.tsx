@@ -40,11 +40,11 @@ export function CtaStrip({ variant = "default", sectionClassName }: CtaStripProp
           <div className="relative z-10 flex flex-col items-start gap-6 sm:gap-7 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-3xl">
               <p className="text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">{CTA_STRIP.text}</p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">{CTA_STRIP.sub}</p>
+              <p className="mt-3 text-base leading-relaxed text-slate-700">{CTA_STRIP.sub}</p>
             </div>
             <Link
               href={INQUIRY_PATH}
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
+              className="btn btn-primary shrink-0"
             >
               За запитване
             </Link>

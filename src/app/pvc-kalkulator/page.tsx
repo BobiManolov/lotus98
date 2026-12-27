@@ -29,7 +29,7 @@ export default function PvcCalculatorPage() {
       <DogramaKalkulator />
       <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Добре е да знаете
           </SectionHeading>
           <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">

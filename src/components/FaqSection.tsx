@@ -132,7 +132,7 @@ function AccordionGroup({ group }: { group: FaqGroup }) {
 
   return (
     <div>
-      <SectionHeading align="start" titleClassName="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+      <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
         {group.label}
       </SectionHeading>
 
@@ -175,7 +175,7 @@ function AccordionGroup({ group }: { group: FaqGroup }) {
                 ].join(" ")}
               >
                 <div className="overflow-hidden">
-                  <div className="px-5 pb-5 text-[16px] leading-relaxed text-slate-700">
+                  <div className="px-5 pb-5 text-base leading-relaxed text-slate-700">
                     {item.a}
                     {item.link ? (
                       <div className="mt-3 flex justify-end">

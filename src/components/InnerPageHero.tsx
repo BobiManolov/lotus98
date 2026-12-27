@@ -17,10 +17,10 @@ const RADIAL_CLASS =
   "pointer-events-none absolute -inset-x-28 -inset-y-20 bg-[radial-gradient(closest-side,rgba(2,6,23,0.72)_0%,rgba(2,6,23,0.55)_60%,transparent_100%)] sm:-inset-x-40";
 
 const TITLE_CLASS =
-  "relative text-[1.72rem] font-bold tracking-tight text-white [text-shadow:0_2px_16px_rgb(0_0_0/_0.42)] sm:text-[2.05rem]";
+  "relative text-[1.75rem] font-bold tracking-tight text-white [text-shadow:0_2px_16px_rgb(0_0_0/_0.42)] sm:text-4xl";
 
 const SUBTITLE_CLASS =
-  "relative mx-auto mt-2.5 max-w-2xl text-[15px] font-medium leading-relaxed text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/_0.36)] sm:text-[16px]";
+  "relative mx-auto mt-2.5 max-w-2xl text-balance text-base font-medium leading-relaxed text-white/95 [text-shadow:0_1px_2px_rgb(0_0_0/_0.36)]";
 
 const ACTIONS_ROW_CLASS =
   "relative mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-2.5";

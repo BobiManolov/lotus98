@@ -310,7 +310,7 @@ export function Step({ n, title, children }: { n: number; title: string; childre
   const id = useId();
   return (
     <section aria-labelledby={id} className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
-      <h3 id={id} className="flex items-center gap-3 text-xl font-bold text-slate-900">
+      <h2 id={id} className="flex items-center gap-3 text-xl font-bold text-slate-900">
         <span
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-dark text-base font-bold text-white"
           aria-hidden
@@ -318,7 +318,7 @@ export function Step({ n, title, children }: { n: number; title: string; childre
           {n}
         </span>
         {title}
-      </h3>
+      </h2>
       <div className="mt-5 space-y-6">{children}</div>
     </section>
   );

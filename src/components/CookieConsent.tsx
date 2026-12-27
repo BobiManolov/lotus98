@@ -64,7 +64,7 @@ function Banner({
   const [choice, setChoice] = useState(initial);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Бутоните за телефон и Viber се вдигат с височината на банера (виж FloatingPhoneButton).
+  // На компютър бутоните за телефон и Viber се вдигат с височината на банера, а под 1024 px остават зад него (виж FloatingPhoneButton).
   useEffect(() => {
     const element = ref.current;
     if (!element) return;

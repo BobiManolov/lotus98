@@ -4,7 +4,7 @@ const fabShadow = "shadow-[0_8px_24px_rgba(15,23,42,0.28)]";
 
 /** Размерът е --fab в globals.css: 80 px на компютър, 56 px на телефон и таблет. Мястото за тях е запазено в HomeHero (lg:px-52) и SiteFooter (lg:pr-52). */
 const fabBase =
-  `site-fab fixed bottom-[calc(1.5rem+var(--consent-height,0px))] z-[9999] flex h-(--fab) w-(--fab) items-center justify-center rounded-full lg:border-2 lg:border-white ${fabShadow} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
+  `site-fab fixed bottom-6 z-40 lg:z-[9999] lg:-translate-y-[var(--consent-height,0px)] flex h-(--fab) w-(--fab) items-center justify-center rounded-full lg:border-2 lg:border-white ${fabShadow} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
 
 export function FloatingPhoneButton() {
   return (

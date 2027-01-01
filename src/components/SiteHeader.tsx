@@ -351,7 +351,7 @@ export function SiteHeader() {
         id="mobile-menu"
         className={[
           // Страницата отдолу не се скролва, затова дългото меню се скролва само.
-          "max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-slate-200/80 bg-white/95 backdrop-blur-md backdrop-saturate-150 lg:hidden",
+          "max-h-[calc(100dvh-4.625rem)] overflow-y-auto overscroll-contain border-t border-slate-200/80 bg-white/95 backdrop-blur-md backdrop-saturate-150 lg:hidden",
           open ? "block" : "hidden",
         ].join(" ")}
       >

@@ -176,7 +176,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.widths.map((w) => (
                     <th
                       key={w}
-                      className="border-b border-r border-slate-200 px-3 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
+                      className="border-b border-r border-slate-200 px-1.5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
                     >
                       {w} мм
                     </th>
@@ -191,7 +191,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.upTo1600.map((eur, i) => (
                     <td
                       key={i}
-                      className="border-b border-r border-slate-200 whitespace-nowrap px-3 py-2.5 text-center tabular-nums last:border-r-0"
+                      className="border-b border-r border-slate-200 whitespace-nowrap px-1.5 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
                     </td>
@@ -204,7 +204,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.over1600.map((eur, i) => (
                     <td
                       key={i}
-                      className="border-r border-slate-200 whitespace-nowrap px-3 py-2.5 text-center tabular-nums last:border-r-0"
+                      className="border-r border-slate-200 whitespace-nowrap px-1.5 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
                     </td>

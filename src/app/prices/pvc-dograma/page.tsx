@@ -83,6 +83,7 @@ export default function PvcPricesPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <h3 className="mb-4 text-base font-bold leading-snug text-slate-900">Врата с брава</h3>
                     <PvcBrandPriceList prices={door.prices} />
                   </div>
                 </article>

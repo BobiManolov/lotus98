@@ -13,6 +13,7 @@ import {
   euro,
   FAR,
   FAR_NOTE,
+  hasDetails,
   isTooFar,
   MAX_TRIPS,
   minTrips,
@@ -85,16 +86,28 @@ export function OfferPanel({
   onCopyText: () => void;
   onInquiry: () => void;
 }) {
-  if (doc.items.length === 0) {
-    return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
-        <h2 className="text-xl font-bold text-slate-900">Вашата оферта</h2>
-        <p className="mx-auto mt-2 max-w-lg text-base text-slate-600">
-          Още няма изделия. Въведете размерите и натиснете „Добави в офертата“. Можете да съберете всички прозорци и врати в една оферта.
-        </p>
-      </div>
-    );
-  }
+  const empty = doc.items.length === 0;
+  const emptyBox = (
+    <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-8">
+      <h2 className="text-xl font-bold text-slate-900">Вашата оферта</h2>
+      <p className="mx-auto mt-2 max-w-lg text-base text-slate-600">
+        {/* На телефон бутонът в лентата долу е по-къс. */}
+        Още няма изделия. Въведете размерите и натиснете <span className="lg:hidden">„Добави“</span>
+        <span className="max-lg:hidden">„Добави в офертата“</span>. Можете да съберете всички прозорци и врати в една оферта.
+      </p>
+      {hasDetails(offer) ? (
+        <>
+          <p className="mx-auto mt-3 max-w-lg text-base text-slate-600">
+            Данните{offer.number ? ` и номер ${offer.number}` : ""} по-долу са останали от предишната оферта. Ако започвате нова, изчистете ги.
+          </p>
+          <div className="mt-4 flex justify-center">
+            <ClearButton onClear={onClear} />
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
+  if (empty && !hasDetails(offer)) return emptyBox;
 
   const transport = effectiveTransport(offer);
   const fewest = minTrips(transport.place, offer.items);
@@ -107,62 +120,62 @@ export function OfferPanel({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+    <div className={`grid grid-cols-1 gap-5 lg:items-start ${empty ? "" : "lg:grid-cols-[minmax(0,1fr)_22rem]"}`}>
       <div className="space-y-5">
-        <section aria-labelledby="offer-items" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="offer-items" className="text-xl font-bold text-slate-900">
-              Вашата оферта
-            </h2>
-            <button type="button" onClick={onClear} className={ITEM_BUTTON}>
-              Изчисти всичко
-            </button>
-          </div>
-          <ol className="mt-4 divide-y divide-slate-200">
-            {doc.items.map((item, i) => (
-              <li key={item.id} className={`py-5 first:pt-0 last:pb-0 ${item.id === editingId ? "opacity-60" : ""}`}>
-                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                  <h3 className="min-w-32 flex-1 text-base font-bold text-slate-900">
-                    {i + 1}. {item.title}
-                  </h3>
-                  <p className="shrink-0 text-right">
-                    <span className="block text-base font-bold tabular-nums text-accent-dark">{euro(item.price100)}</span>
-                    <span className="block text-base tabular-nums text-slate-600">{euro(item.price50)} при 50%</span>
-                  </p>
-                </div>
-                <div className="mt-1.5 space-y-0.5 text-base leading-snug text-slate-600">
-                  {item.lines.map((l) => (
-                    <p key={l} className={l === BIG_WING_NOTE ? "rounded-lg bg-amber-50 px-2 py-1 font-semibold text-amber-900" : "wrap-anywhere"}>
-                      {l}
+        {empty ? emptyBox : (
+          <section aria-labelledby="offer-items" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="offer-items" className="text-xl font-bold text-slate-900">
+                Вашата оферта
+              </h2>
+              <ClearButton onClear={onClear} />
+            </div>
+            <ol className="mt-4 divide-y divide-slate-200">
+              {doc.items.map((item, i) => (
+                <li key={item.id} className={`py-5 first:pt-0 last:pb-0 ${item.id === editingId ? "opacity-60" : ""}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+                    <h3 className="min-w-32 flex-1 text-base font-bold text-slate-900">
+                      {i + 1}. {item.title}
+                    </h3>
+                    <p className="shrink-0 text-right">
+                      <span className="block text-base font-bold tabular-nums text-accent-dark">{euro(item.price100)}</span>
+                      <span className="block text-base tabular-nums text-slate-600">{euro(item.price50)} при 50%</span>
                     </p>
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" className={ITEM_BUTTON} onClick={() => onEdit(item.id)} aria-label={`Редактирай изделие ${i + 1}`}>
-                    {item.id === editingId ? "Редактира се…" : "Редактирай"}
-                  </button>
-                  <button type="button" className={ITEM_BUTTON} onClick={() => onCopyItem(item.id)} aria-label={`Копирай изделие ${i + 1}`}>
-                    Копирай
-                  </button>
-                  <button type="button" className={ITEM_BUTTON} onClick={() => onRemove(item.id)} aria-label={`Изтрий изделие ${i + 1}`}>
-                    Изтрий
-                  </button>
-                  {doc.items.length > 1 ? (
-                    <>
-                      <button type="button" className={ITEM_BUTTON} disabled={i === 0} onClick={() => onMove(item.id, -1)} aria-label={`Премести изделие ${i + 1} нагоре`}>
-                        ↑
-                      </button>
-                      <button type="button" className={ITEM_BUTTON} disabled={i === doc.items.length - 1} onClick={() => onMove(item.id, 1)} aria-label={`Премести изделие ${i + 1} надолу`}>
-                        ↓
-                      </button>
-                    </>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ol>
-          {doc.items.length > 1 ? <BulkEditor onApply={onBulk} /> : null}
-        </section>
+                  </div>
+                  <div className="mt-1.5 space-y-0.5 text-base leading-snug text-slate-600">
+                    {item.lines.map((l) => (
+                      <p key={l} className={l === BIG_WING_NOTE ? "rounded-lg bg-amber-50 px-2 py-1 font-semibold text-amber-900" : "wrap-anywhere"}>
+                        {l}
+                      </p>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" className={ITEM_BUTTON} onClick={() => onEdit(item.id)} aria-label={`Редактирай изделие ${i + 1}`}>
+                      {item.id === editingId ? "Редактира се…" : "Редактирай"}
+                    </button>
+                    <button type="button" className={ITEM_BUTTON} onClick={() => onCopyItem(item.id)} aria-label={`Копирай изделие ${i + 1}`}>
+                      Копирай
+                    </button>
+                    <button type="button" className={ITEM_BUTTON} onClick={() => onRemove(item.id)} aria-label={`Изтрий изделие ${i + 1}`}>
+                      Изтрий
+                    </button>
+                    {doc.items.length > 1 ? (
+                      <>
+                        <button type="button" className={ITEM_BUTTON} disabled={i === 0} onClick={() => onMove(item.id, -1)} aria-label={`Премести изделие ${i + 1} нагоре`}>
+                          ↑
+                        </button>
+                        <button type="button" className={ITEM_BUTTON} disabled={i === doc.items.length - 1} onClick={() => onMove(item.id, 1)} aria-label={`Премести изделие ${i + 1} надолу`}>
+                          ↓
+                        </button>
+                      </>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {doc.items.length > 1 ? <BulkEditor onApply={onBulk} /> : null}
+          </section>
+        )}
 
         <section aria-labelledby="offer-transport" className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-6">
           <h2 id="offer-transport" className="text-xl font-bold text-slate-900">
@@ -244,65 +257,98 @@ export function OfferPanel({
         </section>
       </div>
 
-      <section aria-labelledby="offer-total" className="rounded-2xl bg-brand-900 p-5 text-white shadow-md sm:p-6 lg:sticky lg:top-24">
-        <h2 id="offer-total" className="text-xl font-bold">
-          Общо за офертата
-        </h2>
-        <dl className="mt-4 space-y-2 text-base">
-          {doc.area ? (
+      {empty ? null : (
+        <section aria-labelledby="offer-total" className="rounded-2xl bg-brand-900 p-5 text-white shadow-md sm:p-6 lg:sticky lg:top-24">
+          <h2 id="offer-total" className="text-xl font-bold">
+            Общо за офертата
+          </h2>
+          <dl className="mt-4 space-y-2 text-base">
+            {doc.area ? (
+              <div className="flex justify-between gap-4 text-white/85">
+                <dt>Площ на дограмата</dt>
+                <dd className="shrink-0 tabular-nums">{doc.area}</dd>
+              </div>
+            ) : null}
             <div className="flex justify-between gap-4 text-white/85">
-              <dt>Площ на дограмата</dt>
-              <dd className="shrink-0 tabular-nums">{doc.area}</dd>
+              <dt className="wrap-anywhere">{doc.transport.label}</dt>
+              <dd className="shrink-0 text-right tabular-nums">{doc.transport.value}</dd>
             </div>
-          ) : null}
-          <div className="flex justify-between gap-4 text-white/85">
-            <dt className="wrap-anywhere">{doc.transport.label}</dt>
-            <dd className="shrink-0 text-right tabular-nums">{doc.transport.value}</dd>
-          </div>
+            {doc.total ? (
+              <>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/25 pt-3">
+                  <dt>При 50% аванс</dt>
+                  <dd className="shrink-0 text-xl font-bold tabular-nums">{euro(doc.total.price50)}</dd>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <dt className="font-semibold">При 100% аванс</dt>
+                  <dd className="shrink-0 text-3xl font-bold tabular-nums">{euro(doc.total.price100)}</dd>
+                </div>
+              </>
+            ) : null}
+          </dl>
           {doc.total ? (
-            <>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-white/25 pt-3">
-                <dt>При 50% аванс</dt>
-                <dd className="shrink-0 text-xl font-bold tabular-nums">{euro(doc.total.price50)}</dd>
-              </div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <dt className="font-semibold">При 100% аванс</dt>
-                <dd className="shrink-0 text-3xl font-bold tabular-nums">{euro(doc.total.price100)}</dd>
-              </div>
-            </>
-          ) : null}
-        </dl>
-        {doc.total ? (
-          <p className="mt-3 text-base leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
-        ) : (
-          <p className="mt-3 border-t border-white/25 pt-3 text-base font-semibold leading-snug">
-            {FAR.text}{" "}
-            <a href={`tel:+359${FAR.phone.replace(/\s/g, "").slice(1)}`} className="whitespace-nowrap underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
-              {FAR.phone}
-            </a>
-            .
-          </p>
-        )}
-        <div className="mt-5 grid gap-2.5">
-          <button type="button" onClick={onInquiry} className={`${DARK_BUTTON} bg-white text-brand-900 hover:bg-slate-100`}>
-            Изпратете запитване
-          </button>
-          <button type="button" onClick={onPdf} disabled={busy} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
-            {busy ? "Подготвяме файла…" : "Изтегли PDF"}
-          </button>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2.5">
-            <button type="button" onClick={onPrint} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
-              Печат
+            <p className="mt-3 text-base leading-snug text-white/80">С ДДС, ориентировъчно. {ROUNDING_NOTE}</p>
+          ) : (
+            <p className="mt-3 border-t border-white/25 pt-3 text-base font-semibold leading-snug">
+              {FAR.text}{" "}
+              <a href={`tel:+359${FAR.phone.replace(/\s/g, "").slice(1)}`} className="whitespace-nowrap underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
+                {FAR.phone}
+              </a>
+              .
+            </p>
+          )}
+          <div className="mt-5 grid gap-2.5">
+            <button type="button" onClick={onInquiry} className={`${DARK_BUTTON} bg-white text-brand-900 hover:bg-slate-100`}>
+              Изпратете запитване
             </button>
-            <button type="button" onClick={onCopyText} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
-              Копирай
+            <button type="button" onClick={onPdf} disabled={busy} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
+              {busy ? "Подготвяме файла…" : "Изтегли PDF"}
             </button>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-2.5">
+              <button type="button" onClick={onPrint} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
+                Печат
+              </button>
+              <button type="button" onClick={onCopyText} className={`${DARK_BUTTON} border border-white/50 text-white hover:bg-white/10`}>
+                Копирай
+              </button>
+            </div>
           </div>
-        </div>
-        <p role="status" className="mt-3 min-h-5 text-base font-semibold">
-          {message}
-        </p>
-      </section>
+          <p role="status" className="mt-3 min-h-5 text-base font-semibold">
+            {message}
+          </p>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** Изтрива и данните на клиента, затова първо пита. */
+function ClearButton({ onClear }: { onClear: () => void }) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) {
+    return (
+      <button type="button" onClick={() => setAsking(true)} className={ITEM_BUTTON}>
+        Изчисти всичко
+      </button>
+    );
+  }
+  return (
+    <div role="group" aria-label="Изчистване на офертата" className="flex flex-wrap items-center gap-2">
+      <p className="text-base font-semibold text-slate-900">Да изтрием ли изделията, данните Ви и бележките?</p>
+      <button
+        type="button"
+        autoFocus
+        className={ITEM_BUTTON}
+        onClick={() => {
+          setAsking(false);
+          onClear();
+        }}
+      >
+        Да, изчисти
+      </button>
+      <button type="button" className={ITEM_BUTTON} onClick={() => setAsking(false)}>
+        Не
+      </button>
     </div>
   );
 }

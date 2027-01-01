@@ -128,10 +128,15 @@ test("калкулаторът за комарници не дава цена з
   assert.deepEqual([netLine(fields({ count: "" })).count, netLine(fields({ count: "1000" })).count], [1, 1000]);
 });
 
-test("дробен размер: показаната стъпка и цената са от една и съща колона", () => {
-  for (const [width, step, price] of [["700,4", 700, 35], ["700.6", 800, 36]] as const) {
-    const { quote } = netLine(fields({ width }));
-    assert.deepEqual([quote?.tableWidth, quote?.unit], [step, price]);
+test("дробен размер не дава цена, а предлага цели милиметри", () => {
+  for (const [width, fix] of [["700,4", "700"], ["700.6", "701"]] as const) {
+    const { quote, issues } = netLine(fields({ width }));
+    assert.deepEqual([quote, issues.width?.level, issues.width?.fix], [null, "error", fix]);
+  }
+  // Самата сметка закръгля до милиметър: показаната стъпка и цената са от една и съща колона.
+  for (const [width, step, price] of [[700.4, 700, 35], [700.6, 800, 36]] as const) {
+    const quote = quoteNet({ type: "static", width, height: 1400, colored: false, frame: false, springHinges: false });
+    assert.deepEqual(quote.err === undefined && [quote.tableWidth, quote.unit], [step, price]);
   }
   for (const width of [-700, 0, NaN]) assert.ok(quoteNet({ ...fields({}), width, height: 1400 }).err);
 });

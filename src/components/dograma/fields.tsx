@@ -18,10 +18,12 @@ export const SECONDARY_BUTTON =
 export const TEXT_BUTTON =
   "inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold text-accent-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent-dark";
 
-export function IssueText({ id, issue, onFix }: { id?: string; issue: Issue; onFix?: (value: string) => void }) {
+/** standalone: грешка без свое поле. „Добави“ води до самия текст. */
+export function IssueText({ id, issue, onFix, standalone }: { id?: string; issue: Issue; onFix?: (value: string) => void; standalone?: boolean }) {
   return (
     <p
       id={id}
+      {...(standalone ? { "data-issue": issue.level, tabIndex: -1 } : {})}
       className={[
         "mt-2 rounded-lg px-3 py-2 text-sm leading-snug",
         issue.level === "error" ? "bg-red-50 text-red-800" : "bg-amber-50 text-amber-900",
@@ -148,12 +150,16 @@ export function SelectField({
   value,
   onChange,
   hint,
+  issue,
+  disabled,
   children,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   hint?: ReactNode;
+  issue?: Issue;
+  disabled?: boolean;
   children: ReactNode;
 }) {
   const id = useId();
@@ -167,8 +173,11 @@ export function SelectField({
           id={id}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          aria-describedby={hint ? `${id}-hint` : undefined}
-          className={`${INPUT_CLASS} cursor-pointer appearance-none truncate border-slate-300 pr-10`}
+          disabled={disabled}
+          data-issue={issue?.level}
+          aria-invalid={issue?.level === "error" || undefined}
+          aria-describedby={[issue && `${id}-issue`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined}
+          className={`${INPUT_CLASS} appearance-none truncate pr-10 ${disabled ? "" : "cursor-pointer"} ${issue?.level === "error" ? "border-red-500" : "border-slate-300"}`}
         >
           {children}
         </select>
@@ -181,6 +190,7 @@ export function SelectField({
           <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
+      {issue ? <IssueText id={`${id}-issue`} issue={issue} /> : null}
       {hint ? (
         <p id={`${id}-hint`} className={HINT_CLASS}>
           {hint}

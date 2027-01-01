@@ -4,13 +4,14 @@
  */
 import { BIG_WING_NOTE, USUAL_WINGS } from "@/content/dogramaLimits";
 import { DOGRAMA_FIXES } from "@/content/dogramaFixes";
-import type { DogramaColor, DogramaPrices, NetType } from "@/content/dogramaPrices";
+import { DOGRAMA_PRICES, type DogramaColor, type DogramaPrices, type NetType } from "@/content/dogramaPrices";
 import {
   allowedNets,
   allowsTilt,
   calcExtras,
   GLASS_NONE,
   isDoor,
+  isInsulatingGlass,
   isPvc,
   isPvcWindow,
   isSliding,
@@ -288,6 +289,21 @@ export function layoutSizes(form: Pick<WindowForm, "product" | "threshold" | "pa
   };
 }
 
+/** Има ли поне един стъклопакет сред избраните пълнежи. Само тогава има аргон и PVC дистанционер. */
+export const hasInsulatingGlass = (form: Pick<WindowForm, "glass" | "twoGlasses" | "glass2">) =>
+  isInsulatingGlass(DOGRAMA_PRICES, form.glass) || (form.twoGlasses && isInsulatingGlass(DOGRAMA_PRICES, form.glass2));
+
+/** Сменя пълнежа. Ако вече няма стъклопакет, маха и отметките за аргон и дистанционер. */
+export function withGlass(form: WindowForm, patch: Partial<Pick<WindowForm, "glass" | "twoGlasses" | "glass2">>): WindowForm {
+  const next = { ...form, ...patch };
+  return hasInsulatingGlass(next) ? next : { ...next, argon: false, pvcSpacer: false };
+}
+/** Същото за „Само добавки“. */
+export function withExtrasGlass(form: ExtrasForm, id: GlassId): ExtrasForm {
+  const glass = { ...form.glass, id };
+  return { ...form, glass: isInsulatingGlass(DOGRAMA_PRICES, id) ? glass : { ...glass, argon: false, pvcSpacer: false } };
+}
+
 export const hasFrame = (form: WindowForm) => !form.withoutFrame;
 /** Въвежда ли клиентът крилата сам. */
 export const isManual = (form: WindowForm) => form.manual || form.withoutFrame;
@@ -340,6 +356,22 @@ export function toManual(form: WindowForm): WindowForm {
       : [],
     dividers: sizes.dividers.map((d) => ({ length: String(d.length), count: String(d.count) })),
   };
+}
+
+/** „Само крило, без рамка“. Размери, които клиентът вече е въвел сам, остават. */
+export function toWithoutFrame(form: WindowForm): WindowForm {
+  const manual = form.manual ? form : toManual(form);
+  return { ...manual, withoutFrame: true, wings: manual.wings.length ? manual.wings : [emptyWing()] };
+}
+
+/**
+ * При едно крило полето за брой комарници се скрива. Грешно число в него би спряло цената или би махнало
+ * комарника, без да се вижда защо – затова се връща към празно, тоест по един за крило.
+ */
+export function withValidNetCounts(form: WindowForm): WindowForm {
+  const hidden = effectiveWings(form).map((w) => w.count === 1 && w.net.type !== "" && w.net.count.trim() !== "" && w.net.count.trim() !== "1");
+  if (!hidden.includes(true)) return form;
+  return { ...form, wings: form.wings.map((w, i) => (hidden[i] ? { ...w, net: { ...w.net, count: "" } } : w)) };
 }
 
 export function effectiveWings(form: WindowForm): { width: number; height: number; count: number; tilt: number; net: NetForm }[] {
@@ -414,8 +446,8 @@ export function windowToInput(form: WindowForm): DogramaInput {
     glass: form.glass,
     glassPercent: form.twoGlasses ? Math.min(99, Math.max(1, num(form.glassPercent) || 50)) : 100,
     glass2: form.glass2,
-    argon: form.argon,
-    pvcSpacer: form.pvcSpacer,
+    argon: form.argon && hasInsulatingGlass(form),
+    pvcSpacer: form.pvcSpacer && hasInsulatingGlass(form),
     width: framed ? num(form.width) : 0,
     height: framed ? num(form.height) : 0,
     frameCount: framed ? whole(form.count) || 1 : 0,
@@ -467,8 +499,8 @@ export function extrasToInput(form: ExtrasForm): ExtrasInput {
       form.glassOn && toRows(form.glass.rows).length && form.glass.id !== GLASS_NONE
         ? {
             id: form.glass.id,
-            argon: form.glass.argon,
-            pvcSpacer: form.glass.pvcSpacer,
+            argon: form.glass.argon && isInsulatingGlass(DOGRAMA_PRICES, form.glass.id),
+            pvcSpacer: form.glass.pvcSpacer && isInsulatingGlass(DOGRAMA_PRICES, form.glass.id),
             floor: Math.min(MAX_FLOOR, whole(form.glass.floor) || 1),
             rows: toRows(form.glass.rows),
           }
@@ -493,7 +525,7 @@ export type Issues = Record<string, Issue>;
 
 export const hasErrors = (issues: Issues) => Object.values(issues).some((i) => i.level === "error");
 
-/** Проверява дали размерът не е в сантиметри или метри. Празно поле не е грешка. */
+/** Проверява дали размерът е в цели милиметри, а не в сантиметри или метри. Празно поле не е грешка. */
 export function sizeIssue(value: string, max = Infinity): Issue | null {
   if (value.trim() === "") return null;
   const v = num(value);
@@ -502,14 +534,16 @@ export function sizeIssue(value: string, max = Infinity): Issue | null {
     const inMeters = v < 10;
     const fixed = Math.round(v * (inMeters ? 1000 : 10));
     return {
-      level: v < TOO_SMALL_MM ? "error" : "warning",
+      level: v < TOO_SMALL_MM || !Number.isInteger(v) ? "error" : "warning",
       text: `${value} мм е много малко. Ако сте мерили в ${inMeters ? "метри" : "сантиметри"}, това са ${fixed} мм.`,
       fix: String(fixed),
     };
   }
   if (v > max) return { level: "error", text: `Най-големият размер е ${max} мм.` };
+  if (!Number.isInteger(v)) return { level: "error", text: WHOLE_MM, fix: String(Math.round(v)) };
   return null;
 }
+const WHOLE_MM = "Въведете цели милиметри, без десетична запетая.";
 
 /** Празно поле не е грешка: тогава важи стойността по подразбиране (0 или 1). */
 export function countIssue(value: string, min: 0 | 1 = 1, max = MAX_COUNT): Issue | null {
@@ -529,6 +563,7 @@ function offsetIssue(value: string, frameWidth: number): Issue | null {
   if (text === "" || text === "-") return null;
   if (!DECIMAL.test(text)) return { level: "error", text: "Въведете число в милиметри, например 50 или −50." };
   const offset = signed(value);
+  if (!Number.isInteger(offset)) return { level: "error", text: WHOLE_MM, fix: String(Math.round(offset)) };
   if (Math.abs(offset) > MAX_SILL_OFFSET_MM) return { level: "error", text: `Най-много ${MAX_SILL_OFFSET_MM} мм.` };
   if (frameWidth && frameWidth + offset <= 0) return { level: "error", text: `Не може да се скъси с повече от ширината (${frameWidth} мм).` };
   return null;
@@ -618,9 +653,13 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
       if (num(form.wingWidth) && Math.min(...s.paneWidths) <= 0) {
         put("wingWidth", { level: "error", text: `Крилото не се побира в рамка с ширина ${width} мм.` });
       } else if (Math.min(...s.paneWidths, s.paneHeight) < SUSPICIOUS_MM && (form.panes.length > 1 || num(form.wingWidth))) {
+        const narrowest = Math.min(...s.paneWidths);
         put("layout", {
-          level: s.paneWidths.some((w) => w <= 0) ? "error" : "warning",
-          text: `Частите излизат тесни (${Math.max(0, Math.min(...s.paneWidths))} мм). Проверете ширината или изберете по-малко части.`,
+          level: narrowest <= 0 ? "error" : "warning",
+          text:
+            narrowest < SUSPICIOUS_MM
+              ? `Частите излизат тесни (${Math.max(0, narrowest)} мм). Проверете ширината или изберете по-малко части.`
+              : `Частите излизат ниски (${s.paneHeight} мм). Проверете височината.`,
         });
       }
     }
@@ -629,7 +668,12 @@ export function windowIssues(prices: DogramaPrices, form: WindowForm): Issues {
 
   if (framed) {
     effectiveWings(form).forEach((w, i) => {
-      if (w.net.type) put(`net.${i}.count`, countIssue(w.net.count, 0));
+      if (w.net.type) {
+        put(`net.${i}.count`, countIssue(w.net.count));
+        if (w.count && whole(w.net.count) > w.count) {
+          put(`net.${i}.count`, { level: "error", text: `Не може да са повече от крилата – те са ${w.count}.` });
+        }
+      }
       const net = toNet(w.net, form.product, w.count);
       if (net) put(`net.${i}`, netIssue(prices, net.type, w.width, w.height));
     });

@@ -136,6 +136,12 @@ export function isTripleGlass(prices: DogramaPrices, id: GlassId): boolean {
   return prices.glass.find((g) => g.id === id)?.group === "triple";
 }
 
+/** Стъклопакет ли е (поне две стъкла). Аргон и дистанционер има само в стъклопакет. */
+export function isInsulatingGlass(prices: DogramaPrices, id: GlassId): boolean {
+  const group = prices.glass.find((g) => g.id === id)?.group;
+  return group !== undefined && group !== "single";
+}
+
 export function glassPrice(prices: DogramaPrices, id: GlassId, color: DogramaColor): number {
   if (id === GLASS_PANEL) return prices.panel[color];
   if (id === GLASS_PANEL_MIRROR) return prices.panel[color] + prices.panelMirror;

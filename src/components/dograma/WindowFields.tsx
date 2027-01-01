@@ -7,7 +7,9 @@ import {
   DEMOLITION_LABELS,
   DOOR_TRIM_LABELS,
   FRAME_PROFILE_LABELS,
+  NET_LABELS,
   SILL_LABELS,
+  sillOptionLabel,
   THRESHOLD_LABELS,
 } from "@/content/dogramaTexts";
 import {
@@ -25,6 +27,7 @@ import {
   emptyNet,
   emptyWing,
   hasErrors,
+  hasInsulatingGlass,
   isManual,
   layoutsFor,
   layoutSizes,
@@ -34,6 +37,8 @@ import {
   samePanes,
   toLayout,
   toManual,
+  toWithoutFrame,
+  withGlass,
   withProduct,
   type Issues,
   type SillKey,
@@ -236,7 +241,7 @@ export function WindowFields({
             ]}
           />
         )}
-        {issues.layout ? <IssueText issue={issues.layout} /> : null}
+        {issues.layout ? <IssueText issue={issues.layout} standalone /> : null}
         {issues.bigWing ? <IssueText issue={issues.bigWing} /> : null}
 
         {!manual && openCount > 0 && allowsTilt(form.product) ? (
@@ -270,7 +275,7 @@ export function WindowFields({
               <strong className="whitespace-nowrap font-semibold text-slate-900">
                 {sizes.wingWidth} × {sizes.wingHeight} мм
               </strong>
-              {openCount > 1 ? `, ${openCount} бр.` : ""}. Това е достатъчно за ориентировъчна цена.
+              {openCount > 1 ? `, ${openCount} бр. ` : ". "}Това е достатъчно за ориентировъчна цена.
             </p>
             {form.panes.includes("fixed") ? (
               <div className="mt-3 max-w-xs">
@@ -294,25 +299,28 @@ export function WindowFields({
       <Step n={3} title="Стъкло">
         <GlassChoice
           value={form.glass}
-          onChange={(glass) => set({ glass })}
+          onChange={(glass) => onChange(withGlass(form, { glass }))}
           priceOf={(glass) => change({ glass })}
         />
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <Check
-            checked={form.argon}
-            onChange={(argon) => set({ argon })}
-            title="С аргон"
-            text="Газ между стъклата, който намалява загубата на топлина."
-            price={form.argon ? undefined : change({ argon: true })}
-          />
-          <Check
-            checked={form.pvcSpacer}
-            onChange={(pvcSpacer) => set({ pvcSpacer })}
-            title="С PVC дистанционер"
-            text="Лентата между стъклата е от PVC и пропуска по-малко топлина от алуминиевата."
-            price={form.pvcSpacer ? undefined : change({ pvcSpacer: true })}
-          />
-        </div>
+        {/* Газ и лента между стъклата има само в стъклопакет. */}
+        {hasInsulatingGlass(form) ? (
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <Check
+              checked={form.argon}
+              onChange={(argon) => set({ argon })}
+              title="С аргон"
+              text="Газ между стъклата, който намалява загубата на топлина."
+              price={form.argon ? undefined : change({ argon: true })}
+            />
+            <Check
+              checked={form.pvcSpacer}
+              onChange={(pvcSpacer) => set({ pvcSpacer })}
+              title="С PVC дистанционер"
+              text="Лентата между стъклата е от PVC и пропуска по-малко топлина от алуминиевата."
+              price={form.pvcSpacer ? undefined : change({ pvcSpacer: true })}
+            />
+          </div>
+        ) : null}
       </Step>
 
       <Step n={4} title="Екстри">
@@ -320,6 +328,10 @@ export function WindowFields({
           <>
             {!manual && openCount === 0 ? (
               <p className="text-base text-slate-600">Комарник може да се добави само към част, която се отваря.</p>
+            ) : !manual && !wings.length ? (
+              <SelectField label="Комарник" value="" onChange={() => {}} hint="Първо въведете размерите." disabled>
+                <option value="">{form.wings[0]?.net.type ? NET_LABELS[form.wings[0].net.type] : "Без комарник"}</option>
+              </SelectField>
             ) : (
               wings.map((w, i) => {
                 const net = form.wings[i]?.net ?? emptyNet();
@@ -331,6 +343,7 @@ export function WindowFields({
                       types={allowedNets(form.product)}
                       optional
                       label={many ? `Комарник за крило ${i + 1}` : "Комарник"}
+                      issue={issues[`net.${i}`]}
                       onChange={(next) => setWing(i, { net: next })}
                     />
                     {net.type && w.count > 1 ? (
@@ -346,7 +359,6 @@ export function WindowFields({
                         />
                       </div>
                     ) : null}
-                    {issues[`net.${i}`] ? <IssueText issue={issues[`net.${i}`]} /> : null}
                   </div>
                 );
               })
@@ -372,7 +384,7 @@ export function WindowFields({
                   <option value="">Без</option>
                   {DOGRAMA_PRICES.sills[key].map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.label}
+                      {sillOptionLabel(key, s.id)}
                     </option>
                   ))}
                 </SelectField>
@@ -479,12 +491,12 @@ export function WindowFields({
 
           <Check
             checked={form.twoGlasses}
-            onChange={(twoGlasses) => set({ twoGlasses })}
+            onChange={(twoGlasses) => onChange(withGlass(form, { twoGlasses }))}
             title="Два вида стъкло в едно изделие"
             text="Например долу плътен панел, а горе стъклопакет."
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_10rem]">
-              <GlassSelect label="Второ стъкло" value={form.glass2} onChange={(glass2) => set({ glass2 })} allowNone />
+              <GlassSelect label="Второ стъкло" value={form.glass2} onChange={(glass2) => onChange(withGlass(form, { glass2 }))} allowNone />
               <NumberField
                 label="Дял на първото"
                 value={form.glassPercent}
@@ -593,7 +605,7 @@ export function WindowFields({
           <Check
             checked={form.withoutFrame}
             onChange={(withoutFrame) =>
-              onChange(withoutFrame ? { ...toManual(form), withoutFrame: true } : { ...form, withoutFrame: false })
+              onChange(withoutFrame ? toWithoutFrame(form) : { ...form, withoutFrame: false })
             }
             title="Само крило, без рамка"
             text="Когато рамката остава и сменяте само крилото."

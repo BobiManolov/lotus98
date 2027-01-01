@@ -52,6 +52,8 @@ export type PvcRectangleDiagram = {
   innerRightTiltTurnSinglePane?: boolean;
   /** Равномерен мащаб на цялата PVC диаграма (рамка, стъкло, дръжка, линии); липсва = 1. */
   diagramUniformScale?: number;
+  /** Хоризонтален делител в крилото: на каква част от височината е, отгоре надолу (0–1). */
+  horizontalDividerRatio?: number;
 };
 
 /** Врата + горен/хоризонтален прозоречен ред (L по план на общата кутия). */
@@ -82,6 +84,8 @@ export type PvcBrandPrices = { viva: ByColor; aluplast: ByColor };
 
 export type PvcPricingCardData = {
   id: string;
+  /** Показва се над цените, когато от чертежа не се разбира какво е изделието. */
+  title?: string;
   diagram: PvcWindowDiagramSpec;
   /** Показване на размерите — точните числа от източника */
   dimensionsDisplay: string;
@@ -153,6 +157,7 @@ export const PVC_FIRST_CARD_LEFT_PANE_ONLY_DIAGRAM: PvcRectangleDiagram = {
   diagramDimHeightMm: 2000,
   panels: [{ type: "opening", openingStyle: "tilt-turn" }],
   leftPaneOfTwoPaneTotalWidthMm: 1500,
+  horizontalDividerRatio: 0.62,
 };
 
 /**
@@ -281,6 +286,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   },
   {
     id: "l-door-window",
+    title: "Балконска врата с хоризонтален делител и прозорец",
     diagram: PVC_L_DOOR_PAIR_DIAGRAM,
     dimensionsDisplay: PVC_L_DOOR_PAIR_DIMENSIONS_DISPLAY,
     prices: { viva: { white: 482, colored: 562 }, aluplast: { white: 534, colored: 701 } },
@@ -292,6 +298,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   },
   {
     id: "l-door-double",
+    title: "Балконска врата с хоризонтален делител и двоен прозорец",
     diagram: PVC_L_DOOR_TRIPLE_DIAGRAM,
     dimensionsDisplay:
       "Вертикална част (врата): 700×2250 mm. Хоризонтална част (двоен прозорец): 2050×1350 mm. Обща ширина: 2750 mm.",
@@ -304,6 +311,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   },
   {
     id: "single-door-700-2000",
+    title: "Балконска врата с хоризонтален делител",
     diagram: PVC_FIRST_CARD_LEFT_PANE_ONLY_DIAGRAM,
     dimensionsDisplay: "700 mm × 2000 mm",
     prices: { viva: { white: 266, colored: 317 }, aluplast: { white: 299, colored: 406 } },

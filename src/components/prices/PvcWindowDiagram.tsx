@@ -483,6 +483,7 @@ function GlassSashPane({
   defsId,
   braceStroke = OPENING_BRACE_STROKE,
   omitSashProfile = false,
+  dividerRatio,
 }: {
   cellBox: Box;
   panel: PvcPanelSpec;
@@ -494,6 +495,8 @@ function GlassSashPane({
   braceStroke?: string;
   /** Без сивия саш профил — директно стъкло (само за избрани схеми). */
   omitSashProfile?: boolean;
+  /** Хоризонтален делител: на каква част от височината е, отгоре надолу (0–1). */
+  dividerRatio?: number;
 }) {
   const { x, y, w, h } = cellBox;
   const g = SASH_INSET;
@@ -529,6 +532,7 @@ function GlassSashPane({
         strokeWidth={1.05}
         filter={`url(#${defsId}-glassSoft)`}
       />
+      {dividerRatio ? <HorizontalDivider box={glassBox} centerY={glassBox.y + glassBox.h * dividerRatio} thickness={3.4} /> : null}
       <OpeningMarksForPanel
         box={glassBox}
         panel={panel}
@@ -539,6 +543,21 @@ function GlassSashPane({
         braceStroke={braceStroke}
       />
     </g>
+  );
+}
+
+/** Хоризонтален делител в крило на врата, от единия до другия край на стъклото. */
+function HorizontalDivider({ box, centerY, thickness }: { box: Box; centerY: number; thickness: number }) {
+  return (
+    <rect
+      x={box.x}
+      y={centerY - thickness / 2}
+      width={box.w}
+      height={thickness}
+      fill={MULLION_FILL}
+      stroke={MULLION_STROKE}
+      strokeWidth={0.88}
+    />
   );
 }
 
@@ -978,6 +997,7 @@ function RectangleDiagram({
             count={panels.length}
             tiltTurnApexX={tiltApex}
             tiltTurnExactLeftApexJoin={useInnerRightTiltStyling && i === 0}
+            dividerRatio={spec.horizontalDividerRatio}
             defsId={defsId}
           />
         );
@@ -1251,6 +1271,8 @@ function LDoorWindow2050PairContent({
           filter={`url(#${defsId}-glassSoft)`}
         />
       </g>
+      {/* Хоризонталният делител на вратата – под диагоналите, на височината на долния край на прозореца. */}
+      <HorizontalDivider box={doorGlass} centerY={oy + winH - PAIR_FRAME_TO_GLASS / 2} thickness={g + 1.6} />
       {/* <!-- DIAGONALS --> */}
       <g>
         <GlassReinforcementLeftSashConverge
@@ -1460,6 +1482,8 @@ function LDoorWindow2050TripleContent({
           filter={`url(#${defsId}-glassSoft)`}
         />
       </g>
+      {/* Хоризонталният делител на вратата – под диагоналите, на височината на долния край на прозореца. */}
+      <HorizontalDivider box={doorGlass} centerY={oy + winH - PAIR_FRAME_TO_GLASS / 2} thickness={g + 1.6} />
       <g>
         <GlassReinforcementLeftSashConverge
           box={doorGlass}

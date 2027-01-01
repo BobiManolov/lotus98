@@ -85,6 +85,9 @@ export const ADAPTER_LABELS: Record<ExtraAdapterType, string> = {
 };
 
 export const SILL_LABELS = { internal: "Вътрешен перваз", external: "Външен перваз", canopy: "Козирка" } as const;
+/** Размерът е пръв, за да се вижда и в тясно поле: „200 мм, алуминиев“. */
+export const sillOptionLabel = (key: keyof typeof SILL_LABELS, id: string) =>
+  ({ internal: `${id === "200" ? "до " : ""}${id} мм, PVC`, external: `${id} мм, алуминиев`, canopy: `${id} мм, алуминиева` })[key];
 export const DOOR_TRIM_LABELS = { none: "Без перваз", "28": "Перваз 28 мм", "50": "Перваз 50 мм" } as const;
 export const THRESHOLD_LABELS = { open: "Без праг", closed: "С праг" } as const;
 export const CYLINDER_LABELS = { key: "Патрон с ключ", wc: "WC патрон" } as const;

@@ -1,8 +1,9 @@
 import { useId } from "react";
 import type { WindowForm } from "@/lib/dogramaForm";
-import { effectiveWings, isManual, num, type Pane } from "@/lib/dogramaForm";
+import { effectiveWings, isManual, num, windowToInput, type Pane } from "@/lib/dogramaForm";
 import { drawingParts, MAX_DRAWN } from "@/lib/dogramaDrawing";
-import { GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR, isDoor, isSliding } from "@/lib/dogramaCalc";
+import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
+import { GLASS_NONE, GLASS_PANEL, GLASS_PANEL_MIRROR, isDoor, isInsulatingGlass, isSliding, type GlassId } from "@/lib/dogramaCalc";
 
 const LINE = "#64748b";
 const LABEL = "#475569";
@@ -43,113 +44,140 @@ export function WindowDrawing({ form, className }: { form: WindowForm; className
   const sliding = isSliding(form.product);
 
   const opening = shown.filter((p) => p.kind === "open").length;
+  const allWings = known ? wings.reduce((sum, w) => sum + w.count, 0) : opening;
+  /** Много на брой или големи крила не се побират в схемата. */
+  const partly = opening > 0 && opening < allWings ? `Показани са ${opening} от ${allWings} крила.` : "";
+  const parts = Math.max(1, shown.length - opening + allWings);
+  const fillings = fillingsText(form);
   const description = [
     measured ? `Схема: ${Math.round(width)} на ${Math.round(height)} милиметра` : known ? "Схема" : "Примерна схема",
-    `${shown.length || 1} ${shown.length > 1 ? "части" : "част"}`,
-    opening ? `отварящи се: ${opening}` : "не се отваря",
+    `${parts} ${parts > 1 ? "части" : "част"}`,
+    allWings ? `отварящи се: ${allWings}` : "не се отваря",
   ].join(", ");
 
   return (
-    <svg viewBox="0 0 370 300" className={className} role="img" aria-label={description}>
-      <defs>
-        <pattern id={`${uid}net`} width="5" height="5" patternUnits="userSpaceOnUse">
-          <path d="M0 0H5M0 0V5" stroke="#334155" strokeWidth="0.6" opacity="0.55" />
-        </pattern>
-        <pattern id={`${uid}blinds`} width="8" height="6" patternUnits="userSpaceOnUse">
-          <path d="M0 3H8" stroke="#64748b" strokeWidth="1.4" opacity="0.6" />
-        </pattern>
-      </defs>
+    <figure className={className}>
+      <svg viewBox="0 0 370 300" className="block w-full" role="img" aria-label={description}>
+        <defs>
+          <pattern id={`${uid}net`} width="5" height="5" patternUnits="userSpaceOnUse">
+            <path d="M0 0H5M0 0V5" stroke="#334155" strokeWidth="0.6" opacity="0.55" />
+          </pattern>
+          <pattern id={`${uid}blinds`} width="8" height="6" patternUnits="userSpaceOnUse">
+            <path d="M0 3H8" stroke="#64748b" strokeWidth="1.4" opacity="0.6" />
+          </pattern>
+        </defs>
 
-      {form.sills.canopy.id && framed ? (
-        <rect x={left - 7} y={top - 7} width={w + 14} height={5} rx={1} fill="#94a3b8" stroke={LINE} strokeWidth={0.8} />
-      ) : null}
-
-      <g transform={`translate(${left} ${top})`}>
-        {framed || !known ? (
-          <>
-            <rect width={w} height={h} rx={2} fill={frameFill} stroke={stroke} strokeWidth={1.8} />
-            <rect x={rim} y={rim} width={Math.max(1, w - 2 * rim)} height={Math.max(1, h - 2 * rim)} fill={sliding && form.product === "alSlidingSingle" ? "#ffffff" : glassFill} stroke={stroke} strokeWidth={0.9} />
-          </>
+        {form.sills.canopy.id && framed ? (
+          <rect x={left - 7} y={top - 7} width={w + 14} height={5} rx={1} fill="#94a3b8" stroke={LINE} strokeWidth={0.8} />
         ) : null}
 
-        {shown.map((p, i) => {
-          const x = px(p.x);
-          const y = px(p.y);
-          const pw = Math.max(6, px(p.w));
-          const ph = Math.max(6, px(p.h));
-          const next = shown[i + 1];
-          // Дръжката е към средата на прозореца.
-          const handleRight = shown.length === 1 || p.x + p.w / 2 <= W / 2 + 1;
-          const hx = handleRight ? x + pw - sash / 2 : x + sash / 2;
-          const inner = { x: x + sash, y: y + sash, w: Math.max(2, pw - 2 * sash), h: Math.max(2, ph - 2 * sash) };
-          const handleX = handleRight ? inner.x + inner.w : inner.x;
-          const hingeX = handleRight ? inner.x : inner.x + inner.w;
-          return (
-            <g key={i}>
-              {p.kind === "open" ? (
-                <>
-                  <rect x={x} y={y} width={pw} height={ph} fill={wingFill} stroke={stroke} strokeWidth={1.3} />
-                  <rect x={inner.x} y={inner.y} width={inner.w} height={inner.h} fill={glassFill} stroke={stroke} strokeWidth={0.8} />
-                  {form.product === "alDoor" && form.threshold === "open" ? (
-                    <rect x={inner.x} y={y + ph - sash * 1.6} width={inner.w} height={sash * 1.6} fill={wingFill} stroke={stroke} strokeWidth={0.8} />
-                  ) : null}
-                </>
-              ) : (
-                <rect x={x} y={y} width={pw} height={ph} fill={glassFill} stroke={stroke} strokeWidth={0.9} />
-              )}
-              {form.blinds !== "none" ? (
-                <rect x={p.kind === "open" ? inner.x : x} y={p.kind === "open" ? inner.y : y} width={p.kind === "open" ? inner.w : pw} height={p.kind === "open" ? inner.h : ph} fill={`url(#${uid}blinds)`} />
-              ) : null}
-              {p.net ? <rect x={inner.x} y={inner.y} width={inner.w} height={inner.h} fill={`url(#${uid}net)`} /> : null}
+        <g transform={`translate(${left} ${top})`}>
+          {framed || !known ? (
+            <>
+              <rect width={w} height={h} rx={2} fill={frameFill} stroke={stroke} strokeWidth={1.8} />
+              <rect x={rim} y={rim} width={Math.max(1, w - 2 * rim)} height={Math.max(1, h - 2 * rim)} fill={sliding && form.product === "alSlidingSingle" ? "#ffffff" : glassFill} stroke={stroke} strokeWidth={0.9} />
+            </>
+          ) : null}
 
-              {p.kind === "open" && !sliding ? (
-                <g fill="none" stroke="#0a6d8a" strokeWidth={1.3} strokeDasharray="5 3">
-                  <path d={`M${hingeX} ${inner.y}L${handleX} ${inner.y + inner.h / 2}L${hingeX} ${inner.y + inner.h}`} />
-                  {p.tilt ? <path d={`M${inner.x} ${inner.y + inner.h}L${inner.x + inner.w / 2} ${inner.y}L${inner.x + inner.w} ${inner.y + inner.h}`} /> : null}
-                </g>
-              ) : null}
-              {p.kind === "open" && sliding ? (
-                <path
-                  d={(() => {
-                    const cx = x + pw / 2;
-                    const cy = y + ph / 2;
-                    const d = Math.min(16, pw / 3) * (handleRight ? 1 : -1);
-                    return `M${cx - d} ${cy}H${cx + d}M${cx + d - d * 0.45} ${cy - 5}L${cx + d} ${cy}L${cx + d - d * 0.45} ${cy + 5}`;
-                  })()}
-                  fill="none"
-                  stroke="#0a6d8a"
-                  strokeWidth={1.8}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              ) : null}
-              {p.kind === "open" && !sliding ? (
-                <rect x={hx - 1.4} y={y + ph / 2 - 6} width={2.8} height={12} rx={1.4} fill={colored ? "#f8fafc" : "#334155"} />
-              ) : null}
-              {!isManual(drawn) && next && !sliding && next.x > p.x + p.w + 1 ? (
-                <rect x={x + pw} y={y} width={Math.max(2, px(next.x - p.x - p.w))} height={ph} fill={frameFill} stroke={stroke} strokeWidth={0.8} />
-              ) : null}
-            </g>
-          );
-        })}
-      </g>
+          {shown.map((p, i) => {
+            const x = px(p.x);
+            const y = px(p.y);
+            const pw = Math.max(6, px(p.w));
+            const ph = Math.max(6, px(p.h));
+            const next = shown[i + 1];
+            // Дръжката е към средата на прозореца.
+            const handleRight = shown.length === 1 || p.x + p.w / 2 <= W / 2 + 1;
+            const hx = handleRight ? x + pw - sash / 2 : x + sash / 2;
+            const inner = { x: x + sash, y: y + sash, w: Math.max(2, pw - 2 * sash), h: Math.max(2, ph - 2 * sash) };
+            const handleX = handleRight ? inner.x + inner.w : inner.x;
+            const hingeX = handleRight ? inner.x : inner.x + inner.w;
+            return (
+              <g key={i}>
+                {p.kind === "open" ? (
+                  <>
+                    <rect x={x} y={y} width={pw} height={ph} fill={wingFill} stroke={stroke} strokeWidth={1.3} />
+                    <rect x={inner.x} y={inner.y} width={inner.w} height={inner.h} fill={glassFill} stroke={stroke} strokeWidth={0.8} />
+                    {form.product === "alDoor" && form.threshold === "open" ? (
+                      <rect x={inner.x} y={y + ph - sash * 1.6} width={inner.w} height={sash * 1.6} fill={wingFill} stroke={stroke} strokeWidth={0.8} />
+                    ) : null}
+                  </>
+                ) : (
+                  <rect x={x} y={y} width={pw} height={ph} fill={glassFill} stroke={stroke} strokeWidth={0.9} />
+                )}
+                {form.blinds !== "none" ? (
+                  <rect x={p.kind === "open" ? inner.x : x} y={p.kind === "open" ? inner.y : y} width={p.kind === "open" ? inner.w : pw} height={p.kind === "open" ? inner.h : ph} fill={`url(#${uid}blinds)`} />
+                ) : null}
+                {p.net ? <rect x={inner.x} y={inner.y} width={inner.w} height={inner.h} fill={`url(#${uid}net)`} /> : null}
 
-      {(form.sills.external.id || form.sills.internal.id) && framed ? (
-        <rect x={left - 7} y={top + h + 2} width={w + 14} height={5} rx={1} fill="#94a3b8" stroke={LINE} strokeWidth={0.8} />
-      ) : null}
-
-      {measured ? (
-        <g fill={LABEL} fontSize="13" fontWeight="600" textAnchor="middle">
-          <path d={`M${left} ${top + h + 13}v8M${left + w} ${top + h + 13}v8M${left} ${top + h + 17}H${left + w}`} stroke="#94a3b8" fill="none" />
-          <text x={left + w / 2} y={Math.min(297, top + h + 32)}>
-            {Math.round(width)} мм
-          </text>
-          <path d={`M${left - 20} ${top}h8M${left - 20} ${top + h}h8M${left - 16} ${top}V${top + h}`} stroke="#94a3b8" fill="none" />
-          <text transform={`translate(${left - 25} ${top + h / 2}) rotate(-90)`}>{Math.round(height)} мм</text>
+                {p.kind === "open" && !sliding ? (
+                  <g fill="none" stroke="#0a6d8a" strokeWidth={1.3} strokeDasharray="5 3">
+                    <path d={`M${hingeX} ${inner.y}L${handleX} ${inner.y + inner.h / 2}L${hingeX} ${inner.y + inner.h}`} />
+                    {p.tilt ? <path d={`M${inner.x} ${inner.y + inner.h}L${inner.x + inner.w / 2} ${inner.y}L${inner.x + inner.w} ${inner.y + inner.h}`} /> : null}
+                  </g>
+                ) : null}
+                {p.kind === "open" && sliding ? (
+                  <path
+                    d={(() => {
+                      const cx = x + pw / 2;
+                      const cy = y + ph / 2;
+                      const d = Math.min(16, pw / 3) * (handleRight ? 1 : -1);
+                      return `M${cx - d} ${cy}H${cx + d}M${cx + d - d * 0.45} ${cy - 5}L${cx + d} ${cy}L${cx + d - d * 0.45} ${cy + 5}`;
+                    })()}
+                    fill="none"
+                    stroke="#0a6d8a"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                ) : null}
+                {p.kind === "open" && !sliding ? (
+                  <rect x={hx - 1.4} y={y + ph / 2 - 6} width={2.8} height={12} rx={1.4} fill={colored ? "#f8fafc" : "#334155"} />
+                ) : null}
+                {!isManual(drawn) && next && !sliding && next.x > p.x + p.w + 1 ? (
+                  <rect x={x + pw} y={y} width={Math.max(2, px(next.x - p.x - p.w))} height={ph} fill={frameFill} stroke={stroke} strokeWidth={0.8} />
+                ) : null}
+              </g>
+            );
+          })}
         </g>
+
+        {(form.sills.external.id || form.sills.internal.id) && framed ? (
+          <rect x={left - 7} y={top + h + 2} width={w + 14} height={5} rx={1} fill="#94a3b8" stroke={LINE} strokeWidth={0.8} />
+        ) : null}
+
+        {measured ? (
+          <g fill={LABEL} fontSize="13" fontWeight="600" textAnchor="middle">
+            <path d={`M${left} ${top + h + 13}v8M${left + w} ${top + h + 13}v8M${left} ${top + h + 17}H${left + w}`} stroke="#94a3b8" fill="none" />
+            <text x={left + w / 2} y={Math.min(297, top + h + 32)}>
+              {Math.round(width)} мм
+            </text>
+            <path d={`M${left - 20} ${top}h8M${left - 20} ${top + h}h8M${left - 16} ${top}V${top + h}`} stroke="#94a3b8" fill="none" />
+            <text transform={`translate(${left - 25} ${top + h / 2}) rotate(-90)`}>{Math.round(height)} мм</text>
+          </g>
+        ) : null}
+      </svg>
+      {partly || fillings ? (
+        <figcaption className="mt-1 text-center text-base leading-snug text-slate-600">
+          {partly ? <span className="block">{partly}</span> : null}
+          {fillings ? <span className="block">{fillings}</span> : null}
+        </figcaption>
       ) : null}
-    </svg>
+    </figure>
   );
+}
+
+/** „50% стъклопакет, 50% панел“ – схемата не показва кой пълнеж къде е. */
+function fillingsText(form: WindowForm): string {
+  if (!form.twoGlasses) return "";
+  const { glassPercent, glass, glass2 } = windowToInput(form);
+  const percent = (n: number) => String(Math.round(n * 10) / 10).replace(".", ",");
+  return `${percent(glassPercent)}% ${fillingName(glass)}, ${percent(100 - glassPercent)}% ${fillingName(glass2)}`;
+}
+function fillingName(id: GlassId): string {
+  if (id === GLASS_NONE) return "без пълнеж";
+  if (id === GLASS_PANEL) return "панел";
+  if (id === GLASS_PANEL_MIRROR) return "панел с огледало";
+  return isInsulatingGlass(DOGRAMA_PRICES, id) ? "стъклопакет" : "единично стъкло";
 }
 
 /** Малка картинка за избора на разделяне. */

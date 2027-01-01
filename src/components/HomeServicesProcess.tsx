@@ -12,6 +12,19 @@ function PhoneIcon({ className }: { className?: string }) {
   );
 }
 
+/**
+ * Стрелките между стъпките: начало и връх (x1, y1, x2, y2). Линията е прекъсната, а върхът е плътен.
+ * Върхът е отделен path, а не marker: Safari прекъсва и marker-а заедно с линията.
+ */
+const ARROWS = [
+  [160, 86, 263, 86],
+  [417, 86, 521, 86],
+  [663, 130, 757, 192],
+  [763, 288, 663, 350],
+  [521, 394, 417, 394],
+  [263, 394, 160, 394],
+] as const;
+
 export function HomeServicesProcess() {
   const steps = HOME_SERVICES_PROCESS_STEPS;
 
@@ -80,25 +93,16 @@ export function HomeServicesProcess() {
               className="pointer-events-none absolute inset-0 h-full w-full"
               aria-hidden="true"
             >
-              <defs>
-                <marker id="lt-arrow" markerWidth="10" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
-                  <path d="M0,0 L7,3 L0,6" fill="none" stroke="#9ca3af" strokeWidth="1.3" />
-                </marker>
-              </defs>
-              <g stroke="#9ca3af" strokeWidth="2" strokeDasharray="6 7" fill="none" markerEnd="url(#lt-arrow)">
-                {/* 1→2 */}
-                <line x1="160" y1="86" x2="263" y2="86" />
-                {/* 2→3 */}
-                <line x1="417" y1="86" x2="521" y2="86" />
-                {/* 3→4 */}
-                <line x1="663" y1="130" x2="757" y2="192" />
-                {/* 4→5 */}
-                <line x1="763" y1="288" x2="663" y2="350" />
-                {/* 5→6 */}
-                <line x1="521" y1="394" x2="417" y2="394" />
-                {/* 6→7 */}
-                <line x1="263" y1="394" x2="160" y2="394" />
-              </g>
+              {ARROWS.map(([x1, y1, x2, y2]) => (
+                <g key={`${x1}-${y1}`} stroke="#9ca3af" fill="none">
+                  <line x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth="2" strokeDasharray="6 7" />
+                  <path
+                    d="M-14,-6 L0,0 L-14,6"
+                    strokeWidth="2.6"
+                    transform={`translate(${x2} ${y2}) rotate(${Math.round((Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI)})`}
+                  />
+                </g>
+              ))}
             </svg>
 
             {STEPS.map((s) => (

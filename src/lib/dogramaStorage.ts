@@ -21,8 +21,8 @@ export const INQUIRY_STORAGE_KEY = "lotos98:inquiry";
 const VERSION = 2;
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
+/** Отвореният раздел не се пази: калкулаторът винаги започва от „Дограма“. */
 export type CalculatorState = {
-  tab: "window" | "extras";
   window: WindowForm;
   extras: ExtrasForm;
   offer: Offer;
@@ -31,7 +31,6 @@ export type CalculatorState = {
 };
 
 export const emptyState = (): CalculatorState => ({
-  tab: "window",
   window: emptyWindow(),
   extras: emptyExtras(),
   offer: emptyOffer(),
@@ -99,17 +98,19 @@ export function readSaved(): { state: CalculatorState; savedAt: number } | null 
     const transport = { ...fresh.offer.transport, ...state.offer.transport };
     // Във версия 1 двата курса извън София се записваха сами, без клиентът да ги е избирал.
     if (data.version === 1 && transport.trips === "2") transport.trips = "";
+    const edited = items.find((i) => i.id === state.editingId);
+    // Недовършена редакция на добавка се отказва: иначе „Запази промяната“ в „Дограма“ би я заменила с прозорец.
+    const editsExtras = edited?.kind === "extras";
     const restored: CalculatorState = {
-      tab: state.tab === "extras" ? "extras" : "window",
       window: restoreWindow(state.window),
-      extras: restoreExtras(state.extras),
+      extras: editsExtras ? fresh.extras : restoreExtras(state.extras),
       offer: {
         number: state.offer.number ?? "",
         items,
         client: { ...fresh.offer.client, ...state.offer.client },
         transport,
       },
-      editingId: items.some((i) => i.id === state.editingId) ? state.editingId : null,
+      editingId: edited && !editsExtras ? edited.id : null,
     };
     return { state: restored, savedAt: data.savedAt };
   } catch {

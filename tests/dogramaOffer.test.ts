@@ -175,6 +175,19 @@ test("записът пази офертата и коя позиция се р�
   assert.equal(loadState().editingId, null);
 });
 
+test("недовършена редакция на добавка не се продължава в „Дограма“, а офертата остава", () => {
+  const data = fakeStorage();
+  const extras: ExtrasForm = { ...emptyExtras(), netOn: true };
+  const items: OfferItem[] = [item("a"), { id: "n", kind: "extras", form: extras }];
+  // Записите отпреди промяната пазят и отворения раздел.
+  const write = (editingId: string | null) =>
+    data.set(OFFER_STORAGE_KEY, JSON.stringify({ version: 2, savedAt: Date.now(), state: { ...emptyState(), tab: "extras", extras, offer: offer(items), editingId } }));
+  write("n");
+  assert.deepEqual(loadState(), { ...emptyState(), offer: offer(items) });
+  write(null);
+  assert.deepEqual(loadState(), { ...emptyState(), extras, offer: offer(items) });
+});
+
 test("повреден или стар запис не чупи страницата", () => {
   const data = fakeStorage();
   const write = (state: unknown) => data.set(OFFER_STORAGE_KEY, JSON.stringify({ version: 1, savedAt: Date.now(), state }));

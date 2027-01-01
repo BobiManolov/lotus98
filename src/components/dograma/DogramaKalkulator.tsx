@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { ADVANCE_HINT, DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
-import { INQUIRY_PATH, PRICES_VALID_FROM } from "@/content/site";
+import { INQUIRY_PATH, PRICES_VALID_FROM, PVC_CALCULATOR_PATH } from "@/content/site";
 import { NoScriptContacts } from "@/components/NoScriptContacts";
 import { useIsHydrated } from "@/components/useConsent";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
@@ -80,13 +80,13 @@ function nextWindow(form: WindowForm): WindowForm {
 }
 
 const sameState = (a: CalculatorState, b: CalculatorState) =>
-  a.tab === b.tab && a.window === b.window && a.extras === b.extras && a.offer === b.offer && a.editingId === b.editingId;
+  a.window === b.window && a.extras === b.extras && a.offer === b.offer && a.editingId === b.editingId;
 
 function Calculator({ saved }: { saved: boolean }) {
   const router = useRouter();
   const [initial] = useState<CalculatorState>(() => (saved ? loadState() : emptyState()));
   const [today] = useState(() => new Date());
-  const [tab, setTab] = useState(initial.tab);
+  const [tab, setTab] = useState<OfferItem["kind"]>("window");
   const [windowForm, setWindowForm] = useState(initial.window);
   const [extrasForm, setExtrasForm] = useState(initial.extras);
   const [offer, setOffer] = useState<Offer>(initial.offer);
@@ -112,8 +112,8 @@ function Calculator({ saved }: { saved: boolean }) {
   const editingId = editingAt >= 0 ? editing : null;
 
   const state = useMemo<CalculatorState>(
-    () => ({ tab, window: windowForm, extras: extrasForm, offer, editingId }),
-    [tab, windowForm, extrasForm, offer, editingId],
+    () => ({ window: windowForm, extras: extrasForm, offer, editingId }),
+    [windowForm, extrasForm, offer, editingId],
   );
   const latest = useRef(state);
   /** Последното, което е записано или прочетено. Нищо не се записва, преди клиентът да е въвел нещо. */
@@ -246,12 +246,24 @@ function Calculator({ saved }: { saved: boolean }) {
     setExtrasForm(draft?.extras ?? (isWindow ? extrasForm : emptyExtras()));
   }
 
-  function openTab(key: CalculatorState["tab"]) {
+  function openTab(key: OfferItem["kind"]) {
     if (key === tab) return;
     if (editingId) finishEdit();
     setTab(key);
     setNotice(null);
   }
+
+  /** Линк към калкулатора от менюто или футъра, докато той вече е отворен: страницата не се зарежда наново. */
+  const onCalculatorLink = useEffectEvent((e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target instanceof Element ? e.target.closest("a") : null;
+    if (link?.getAttribute("href") === PVC_CALCULATOR_PATH) openTab("window");
+  });
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => onCalculatorLink(e);
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   function edit(id: string) {
     const item = offer.items.find((i) => i.id === id);

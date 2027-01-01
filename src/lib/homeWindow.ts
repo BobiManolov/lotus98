@@ -30,5 +30,5 @@ export function homeQuote(form: WindowForm): { price: number | null; message: st
 export function openInCalculator(form: WindowForm, touched: boolean): void {
   const state = readSaved()?.state ?? emptyState();
   if (!touched && (state.window.width || state.window.height || state.window.withoutFrame)) return;
-  saveState({ ...state, tab: "window", window: form, editingId: null });
+  saveState({ ...state, window: form, editingId: null });
 }

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { ADVANCE_HINT, DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
 import { INQUIRY_PATH, PRICES_VALID_FROM } from "@/content/site";
+import { NoScriptContacts } from "@/components/NoScriptContacts";
 import { useIsHydrated } from "@/components/useConsent";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
 import {
@@ -387,6 +388,7 @@ function Calculator({ saved }: { saved: boolean }) {
     <>
       <div ref={rootRef} data-calculator className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <NoScriptContacts what="Калкулаторът" />
           <div ref={topRef} className="scroll-mt-24">
             <div role="tablist" aria-label="Какво смятате" className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-200/80 p-1 sm:inline-grid sm:min-w-[26rem]">
               {(

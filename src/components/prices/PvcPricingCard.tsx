@@ -44,7 +44,10 @@ export function PvcPricingCard({ card }: { card: PvcPricingCardData }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
-        {card.title ? <h3 className="text-base font-bold leading-snug text-slate-900">{card.title}</h3> : null}
+        <h3 className={card.title ? "text-base font-bold leading-snug text-slate-900" : "sr-only"}>
+          {card.title ?? "Прозорец"}
+          <span className="sr-only">: {card.dimensionsDisplay}</span>
+        </h3>
         <PvcBrandPriceList prices={card.prices} />
 
         <div className="mt-auto min-h-[196px] border-t border-slate-100 pt-4">

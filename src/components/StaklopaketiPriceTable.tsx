@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { GLASS_GROUPS } from "@/content/staklopaketi";
+import { GLASS_ABBREVIATIONS, GLASS_GROUPS } from "@/content/staklopaketi";
+import { searchGlass } from "@/lib/glassSearch";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const ALL_ID = "all";
-
-/** Без интервали, за да се намира и „24мм“, и „24 мм“. */
-const searchable = (text: string) => text.toLowerCase().replace(/\s/g, "");
 
 function ChevronDown({ open }: { open: boolean }) {
   return (
@@ -42,19 +40,12 @@ export function StaklopaketiPriceTable() {
     });
   };
 
-  const q = searchable(search);
-  const isSearching = q.length > 0;
+  const isSearching = search.trim().length > 0;
 
-  const visibleGroups = useMemo(() => {
-    return GLASS_GROUPS.map((g) => ({
-      ...g,
-      filtered: isSearching
-        ? g.rows.filter((r) => searchable(r.name).includes(q))
-        : g.rows,
-    }))
-      .filter((g) => filter === ALL_ID || g.id === filter)
-      .filter((g) => !isSearching || g.filtered.length > 0);
-  }, [filter, q, isSearching]);
+  const visibleGroups = useMemo(
+    () => searchGlass(GLASS_GROUPS.filter((g) => filter === ALL_ID || g.id === filter), search),
+    [filter, search],
+  );
 
   return (
     <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
@@ -85,11 +76,13 @@ export function StaklopaketiPriceTable() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Търсене по вид стъкло..."
+              aria-label="Търсене по вид стъкло"
+              placeholder="Например: двоен, 4 сезона"
               className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
             />
           </div>
           <select
+            aria-label="Дебелина на стъклопакета"
             value={filter}
             onChange={(e) => {
               const id = e.target.value;
@@ -109,6 +102,23 @@ export function StaklopaketiPriceTable() {
           </select>
         </div>
 
+        <details className="group mt-4 rounded-xl border border-sky-100 bg-sky-50">
+          <summary className="flex min-h-11 cursor-pointer items-center px-4 text-base font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-accent-dark">
+            Какво значат съкращенията
+            <svg className="ml-auto h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden>
+              <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <dl className="grid gap-x-8 gap-y-1.5 px-4 pb-4 text-base leading-relaxed text-slate-700 sm:grid-cols-2">
+            {GLASS_ABBREVIATIONS.map(({ short, text }) => (
+              <div key={short} className="flex gap-2">
+                <dt className="w-12 shrink-0 font-semibold text-slate-900">{short}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+
         {/* No results */}
         {visibleGroups.length === 0 && (
           <p className="mt-10 text-center text-base text-slate-500">
@@ -119,8 +129,8 @@ export function StaklopaketiPriceTable() {
         {/* Accordion groups */}
         <div className="mt-6 space-y-2.5">
           {visibleGroups.map((group) => {
-            const rows = isSearching ? group.filtered : group.rows;
-            const isOpen = isSearching || openSet.has(group.id) || filter === group.id;
+            const { rows } = group;
+            const isOpen = isSearching || openSet.has(group.id);
             return (
               <div
                 key={group.id}

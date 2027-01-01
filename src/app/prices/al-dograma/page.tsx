@@ -45,6 +45,12 @@ function sizeOf({ size }: SplitPriceCard) {
   return { widthMm, heightMm };
 }
 
+/** Размерът с думи за екранен четец – чертежът е скрит за него. */
+function sizeText(card: SplitPriceCard) {
+  const { widthMm, heightMm } = sizeOf(card);
+  return `ширина ${widthMm} мм, височина ${heightMm} мм`;
+}
+
 function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colorLabel: string }) {
   const { white, color } = card;
   const headCell =
@@ -116,6 +122,7 @@ export default function AluminumPricesPage() {
             {ALUMINUM_DOOR_PRICE_CARDS.map((card) => (
               <article key={card.size} className={PRICING_CARD_ARTICLE_CLASS}>
                 <div className="border-b border-slate-100 bg-slate-50/50 p-4">
+                  <h3 className="sr-only">Алуминиева врата: {sizeText(card)}</h3>
                   <AluminumDoorDiagram {...sizeOf(card)} />
                 </div>
                 <div className="flex flex-1 flex-col gap-1 p-4 sm:p-5">
@@ -207,6 +214,7 @@ export default function AluminumPricesPage() {
                 {SINGLE_SLIDING_PRICE_CARDS.map((card) => (
                   <article key={card.size} className={`group h-full ${PRICING_CARD_ARTICLE_CLASS}`}>
                     <div className="border-b border-slate-100 bg-slate-50/50 p-4">
+                      <h4 className="sr-only">Отвор: {sizeText(card)}</h4>
                       <SlidingDiagram variant="single" {...sizeOf(card)} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
@@ -223,6 +231,7 @@ export default function AluminumPricesPage() {
                 {DOUBLE_SLIDING_PRICE_CARDS.map((card) => (
                   <article key={card.size} className={`group h-full ${PRICING_CARD_ARTICLE_CLASS}`}>
                     <div className="border-b border-slate-100 bg-slate-50/50 p-4">
+                      <h4 className="sr-only">Размер: {sizeText(card)}</h4>
                       <SlidingDiagram variant="double" {...sizeOf(card)} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
@@ -239,6 +248,7 @@ export default function AluminumPricesPage() {
                 {FOUR_PANEL_SLIDING_PRICE_CARDS.map((card) => (
                   <article key={card.size} className={`group h-full ${PRICING_CARD_ARTICLE_CLASS}`}>
                     <div className="border-b border-slate-100 bg-slate-50/50 p-4">
+                      <h4 className="sr-only">Размер: {sizeText(card)}</h4>
                       <SlidingDiagram variant="four" {...sizeOf(card)} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">

@@ -87,7 +87,7 @@ export type PvcPricingCardData = {
   /** Показва се над цените, когато от чертежа не се разбира какво е изделието. */
   title?: string;
   diagram: PvcWindowDiagramSpec;
-  /** Показване на размерите — точните числа от източника */
+  /** Размерите с думи за екранен четец – чертежът е скрит за него. */
   dimensionsDisplay: string;
   prices: PvcBrandPrices;
   accessories: PvcAccessoryRow[];
@@ -105,7 +105,7 @@ export const PVC_L_DOOR_PAIR_DIAGRAM: PvcLShapeDiagram = {
 };
 
 export const PVC_L_DOOR_PAIR_DIMENSIONS_DISPLAY =
-  "Вертикална част (врата): 700×2250 mm. Хоризонтална част (прозорец): 1350×1350 mm. Обща ширина: 2050 mm.";
+  "врата 700 × 2250 мм, прозорец 1350 × 1350 мм, обща ширина 2050 мм";
 
 /** Врата + квадрат + тесно отваряемо крило (картка `l-door-double`) — същите пропорции като `PVC_L_DOOR_PAIR_DIAGRAM` плюс тясно крило вдясно. */
 export const PVC_L_DOOR_TRIPLE_DIAGRAM: PvcLShapeDiagram = {
@@ -182,7 +182,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   {
     id: "std-2pane-1500-1400",
     diagram: PVC_FIRST_CARD_1500_1400_DIAGRAM,
-    dimensionsDisplay: "1500 mm × 1400 mm",
+    dimensionsDisplay: "ширина 1500 мм, височина 1400 мм",
     prices: { viva: { white: 314, colored: 365 }, aluplast: { white: 347, colored: 455 } },
     accessories: [
       ...sillRows(1500),
@@ -199,7 +199,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       mergeAfterFirst: true,
       panels: [{ type: "opening", openingStyle: "tilt-turn" }, { type: "fixed" }],
     },
-    dimensionsDisplay: "2050 mm × 1350 mm",
+    dimensionsDisplay: "ширина 2050 мм, височина 1350 мм",
     prices: { viva: { white: 379, colored: 434 }, aluplast: { white: 415, colored: 529 } },
     accessories: [
       ...sillRows(2050),
@@ -215,7 +215,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
       heightMm: 1350,
       panels: [{ type: "fixed" }, { type: "opening", openingStyle: "tilt-turn" }, { type: "fixed" }],
     },
-    dimensionsDisplay: "2050 mm × 1350 mm",
+    dimensionsDisplay: "ширина 2050 мм, височина 1350 мм",
     prices: { viva: { white: 398, colored: 459 }, aluplast: { white: 438, colored: 565 } },
     accessories: [
       ...sillRows(2050),
@@ -235,7 +235,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
         { type: "opening", openingStyle: "tilt-turn" },
       ],
     },
-    dimensionsDisplay: "2050 mm × 1350 mm",
+    dimensionsDisplay: "ширина 2050 мм, височина 1350 мм",
     prices: { viva: { white: 460, colored: 539 }, aluplast: { white: 511, colored: 676 } },
     accessories: [
       ...sillRows(2050),
@@ -256,7 +256,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
         { type: "fixed" },
       ],
     },
-    dimensionsDisplay: "3300 mm × 1600 mm",
+    dimensionsDisplay: "ширина 3300 мм, височина 1600 мм",
     prices: { viva: { white: 741, colored: 850 }, aluplast: { white: 811, colored: 1039 } },
     accessories: [
       ...sillRows(3300),
@@ -276,7 +276,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
         { type: "opening", openingStyle: "tilt-turn" },
       ],
     },
-    dimensionsDisplay: "2800 mm × 1700 mm",
+    dimensionsDisplay: "ширина 2800 мм, височина 1700 мм",
     prices: { viva: { white: 672, colored: 771 }, aluplast: { white: 736, colored: 946 } },
     accessories: [
       ...sillRows(2800),
@@ -301,7 +301,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     title: "Балконска врата с хоризонтален делител и двоен прозорец",
     diagram: PVC_L_DOOR_TRIPLE_DIAGRAM,
     dimensionsDisplay:
-      "Вертикална част (врата): 700×2250 mm. Хоризонтална част (двоен прозорец): 2050×1350 mm. Обща ширина: 2750 mm.",
+      "врата 700 × 2250 мм, двоен прозорец 2050 × 1350 мм, обща ширина 2750 мм",
     prices: { viva: { white: 658, colored: 768 }, aluplast: { white: 729, colored: 960 } },
     accessories: [
       ...sillRows(2050),
@@ -313,7 +313,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
     id: "single-door-700-2000",
     title: "Балконска врата с хоризонтален делител",
     diagram: PVC_FIRST_CARD_LEFT_PANE_ONLY_DIAGRAM,
-    dimensionsDisplay: "700 mm × 2000 mm",
+    dimensionsDisplay: "ширина 700 мм, височина 2000 мм",
     prices: { viva: { white: 266, colored: 317 }, aluplast: { white: 299, colored: 406 } },
     accessories: [
       { label: "вътрешен PVC перваз 200 мм", value: "няма" },
@@ -325,7 +325,7 @@ export const PVC_PRICING_CARDS: PvcPricingCardData[] = [
   {
     id: "square-500-500",
     diagram: PVC_STD_2PANE_1500_1400_DIAGRAM,
-    dimensionsDisplay: "500 mm × 500 mm",
+    dimensionsDisplay: "ширина 500 мм, височина 500 мм",
     prices: { viva: { white: 155, colored: 173 }, aluplast: { white: 167, colored: 204 } },
     accessories: [
       ...sillRows(500),

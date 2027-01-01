@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { NoScriptContacts } from "@/components/NoScriptContacts";
 import { MapEmbed } from "@/components/MapEmbed";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ViberIcon } from "@/components/ViberIcon";
@@ -104,6 +105,7 @@ export default function ContactPage() {
             Изпратете ни вашето запитване
           </SectionHeading>
           <div className="mx-auto mt-6 w-full max-w-4xl">
+            <NoScriptContacts what="Формата" />
             <ContactForm />
           </div>
         </div>

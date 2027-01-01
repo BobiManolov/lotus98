@@ -21,9 +21,10 @@ test("достатъчен е само телефон или само имейл
 
 test("празна форма, грешен имейл, грешен телефон и непознат избор дават грешка", () => {
   assert.deepEqual(Object.keys(validateContact(fields({ name: "", phone: "", message: "" }))), ["name", "phone", "message"]);
-  for (const email of ["ivan", "ivan@abv", "ivan @abv.bg", "a@b.bg, c@d.bg"]) assert.ok(validateContact(fields({ email })).email, email);
-  for (const phone of ["123", "123456", "0888 12 345", "+359 888 12 345", "02 963 36"]) assert.ok(validateContact(fields({ phone })).phone, phone);
-  for (const phone of ["0888123456", "+359 888 123 456", "00359888123456", "02 123 45 67", "+359 2 123 45 67", "0888 123 456 / 0889 123 456", "+44 20 7946 0958"])
+  for (const email of ["ivan", "ivan@abv", "ivan @abv.bg", "a@b.bg, c@d.bg", "a@example..bg", "a@b.bg/", "a@b.bg.", "a@-b.bg", ".a@b.bg", "a..b@c.bg", "a@b@c.bg", "a@b.b"]) assert.ok(validateContact(fields({ email })).email, email);
+  for (const phone of ["123", "123456", "0888 12 345", "+359 888 12 345", "02 963 36", "000000000", "+359 000 000 000", "1111111111"]) assert.ok(validateContact(fields({ phone })).phone, phone);
+  for (const email of ["ivan.petrov+dograma@mail.example.co.uk", "i_p-98@abv.bg", "иван@пример.бг"]) assert.equal(validateContact(fields({ email })).email, undefined, email);
+  for (const phone of ["0888123456", "+359 888 123 456", "00359888123456", "02 123 45 67", "+359 2 123 45 67", "0888 123 456 / 0889 123 456", "+44 20 7946 0958", "+1 212 555 0100", "0030 21 0123 4567"])
     assert.equal(validateContact(fields({ phone })).phone, undefined, phone);
   assert.ok(validateContact(fields({ interest: "Покриви" })).interest);
 });
@@ -47,7 +48,7 @@ test("снимките се смаляват, а PDF над лимита се о
   assert.equal(shrunk.accepted[0].size, MB / 2);
   const pdf = await prepareFiles([file("плик.pdf", 5 * MB, "application/pdf")], [], noShrink);
   assert.equal(pdf.accepted.length, 0);
-  assert.match(pdf.errors[0], /„плик\.pdf“ .*5 MB.*4 MB/);
+  assert.match(pdf.errors[0], /Файлът надхвърля лимита от 4 MB.*„плик\.pdf“ е 5 MB/);
 });
 
 test("общият размер, броят и видът на файловете са ограничени", async () => {

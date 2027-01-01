@@ -23,8 +23,8 @@ export default function PvcCalculatorPage() {
       <InnerPageHero
         title={DOGRAMA_TITLE}
         subtitle="Въведете размерите и веднага вижте ориентировъчна цена. Съберете всички прозорци и врати в една оферта."
-        imageSrc="/images/snimki/merene.webp"
-        imagePosition="50% 62%"
+        imageSrc="/images/snimki/pvc-mostri-ugli.webp"
+        imagePosition="50% 70%"
       />
       <DogramaKalkulator />
       <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">

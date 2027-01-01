@@ -8,6 +8,13 @@ export type AboutSectionNavItem = { readonly href: string; readonly label: strin
 const pillBase =
   "chip whitespace-nowrap border transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
+/**
+ * Колко под лентата се гледа кой раздел е на екрана: малко над средата на видимата част.
+ * Не повече от 320 px, за да свети и къс раздел, когато се отвори от лентата (най-късият е 380 px).
+ */
+const READING_SHARE = 0.45;
+const READING_MAX_PX = 320;
+
 type Props = {
   items: readonly AboutSectionNavItem[];
   /** Бутон към друга страница, накрая на реда. С бял фон, за да не прилича на избраната част. */
@@ -24,14 +31,13 @@ export function AboutSectionNav({ items, action }: Props) {
     const nav = navRef.current;
     if (!nav || ids.length === 0) return;
 
-    const line = window.scrollY + nav.getBoundingClientRect().bottom;
+    const { bottom } = nav.getBoundingClientRect();
+    const line = bottom + Math.min(Math.max(window.innerHeight - bottom, 0) * READING_SHARE, READING_MAX_PX);
     let current: string | null = ids[0] ?? null;
 
     for (const id of ids) {
       const el = document.getElementById(id);
-      if (!el) continue;
-      const sectionTop = el.getBoundingClientRect().top + window.scrollY;
-      if (sectionTop <= line + 16) current = id;
+      if (el && el.getBoundingClientRect().top <= line) current = id;
     }
 
     setActiveId(current);

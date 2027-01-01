@@ -25,7 +25,7 @@ function RelatedCard({ article }: { article: Article }) {
           {article.title}
         </h3>
         <span className="mt-auto inline-flex items-center gap-1 pt-5 text-base font-semibold text-accent-dark">
-          Прочети повече
+          Прочетете повече
           <span
             aria-hidden
             className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"

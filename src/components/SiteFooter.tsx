@@ -77,9 +77,9 @@ function LinkGroup({ title, links, className, listClassName = "" }: { title: str
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-brand-900 text-white">
-      {/* Телефон: две колони с линкове. От 1280 px всичко е на един ред. */}
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-6 lg:px-10 lg:py-14 xl:grid-cols-[1.12fr_0.92fr_1.12fr_0.55fr_1.35fr] xl:gap-x-7 xl:px-12">
-        <div className="col-span-2 xl:col-span-1">
+      {/* Телефон: две колони с линкове, а при едър шрифт – една. От 1280 px всичко е на един ред. */}
+      <div className="mx-auto grid max-w-7xl grid-cols-[repeat(auto-fit,minmax(max(8.25rem,40%),1fr))] gap-x-6 gap-y-10 px-4 py-12 sm:px-6 md:grid-cols-6 lg:px-10 lg:py-14 xl:grid-cols-[1.12fr_0.92fr_1.12fr_0.55fr_1.35fr] xl:gap-x-7 xl:px-12">
+        <div className="col-span-full md:col-span-2 xl:col-span-1">
           <Link
             href="/"
             className="inline-flex w-fit items-center rounded-xl bg-white px-3.5 py-2.5 shadow-sm ring-1 ring-white/15 transition-opacity duration-300 hover:opacity-90"
@@ -108,11 +108,11 @@ export function SiteFooter() {
         <LinkGroup
           title="Фирмата"
           links={COMPANY}
-          className="col-span-2 md:order-3 xl:order-none xl:col-span-1"
-          listClassName="grid grid-cols-2 md:block"
+          className="col-span-full md:order-3 md:col-span-2 xl:order-none xl:col-span-1"
+          listClassName="grid grid-cols-[repeat(auto-fit,minmax(max(8.25rem,40%),1fr))] md:block"
         />
 
-        <div className="col-span-2 md:order-2 md:col-span-4 xl:order-none xl:col-span-1">
+        <div className="col-span-full md:order-2 md:col-span-4 xl:order-none xl:col-span-1">
           <p className={HEADING}>Работно време</p>
           <div className="mt-4 grid gap-6 text-base leading-relaxed text-white/85 sm:grid-cols-2 xl:grid-cols-1">
             {LOCATIONS.map((location) => (

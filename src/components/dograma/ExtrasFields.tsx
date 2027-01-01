@@ -1,13 +1,14 @@
 "use client";
 
 import { DOGRAMA_PRICES, type DogramaColor, type NetType } from "@/content/dogramaPrices";
-import { ADAPTER_LABELS, COLOR_LABELS, floorLabel, NET_LABELS, SILL_LABELS } from "@/content/dogramaTexts";
+import { ADAPTER_LABELS, COLOR_LABELS, floorLabel, NET_LABELS, SILL_LABELS, sillOptionLabel } from "@/content/dogramaTexts";
 import { INSTALL_LIMITS } from "@/content/site";
-import type { ExtraAdapterType } from "@/lib/dogramaCalc";
+import { isInsulatingGlass, type ExtraAdapterType } from "@/lib/dogramaCalc";
 import {
   emptyRow,
   MAX_FLOOR,
   MAX_SIZE_ROWS,
+  withExtrasGlass,
   type ExtrasForm,
   type Issues,
   type SillKey,
@@ -30,7 +31,7 @@ export function ExtrasFields({
   const set = (patch: Partial<ExtrasForm>) => onChange({ ...form, ...patch });
   return (
     <div className="space-y-5">
-      <Step n={1} title="Какво ви трябва?">
+      <Step n={1} title="Какво Ви трябва?">
         <Check
           checked={form.netOn}
           onChange={(netOn) => set({ netOn })}
@@ -54,7 +55,7 @@ export function ExtrasFields({
                 <option value="">Без</option>
                 {DOGRAMA_PRICES.sills[key].map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.label}
+                    {sillOptionLabel(key, s.id)}
                   </option>
                 ))}
               </SelectField>
@@ -91,15 +92,17 @@ export function ExtrasFields({
           title="Стъклопакети и стъкла"
           text="Когато сменяте само стъклото."
         >
-          <GlassSelect label="Вид стъкло" value={form.glass.id} onChange={(id) => set({ glass: { ...form.glass, id } })} />
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <Check checked={form.glass.argon} onChange={(argon) => set({ glass: { ...form.glass, argon } })} title="С аргон" />
-            <Check
-              checked={form.glass.pvcSpacer}
-              onChange={(pvcSpacer) => set({ glass: { ...form.glass, pvcSpacer } })}
-              title="С PVC дистанционер"
-            />
-          </div>
+          <GlassSelect label="Вид стъкло" value={form.glass.id} onChange={(id) => onChange(withExtrasGlass(form, id))} />
+          {isInsulatingGlass(DOGRAMA_PRICES, form.glass.id) ? (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <Check checked={form.glass.argon} onChange={(argon) => set({ glass: { ...form.glass, argon } })} title="С аргон" />
+              <Check
+                checked={form.glass.pvcSpacer}
+                onChange={(pvcSpacer) => set({ glass: { ...form.glass, pvcSpacer } })}
+                title="С PVC дистанционер"
+              />
+            </div>
+          ) : null}
           <SizeRows
             name="Стъкло"
             rows={form.glass.rows}

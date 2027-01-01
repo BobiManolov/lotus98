@@ -4,8 +4,8 @@ import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 const CARD_SECTION_LABEL_CLASS = "text-base font-bold uppercase tracking-wide text-slate-900";
 
 const BRANDS = [
-  { key: "viva", name: "VIVA PLAST" },
-  { key: "aluplast", name: "ALUPLAST" },
+  { key: "viva", name: "Вива пласт" },
+  { key: "aluplast", name: "Aluplast" },
 ] as const;
 const COLORS = [
   { key: "white", label: "бял, с монтаж" },
@@ -18,7 +18,7 @@ export function PvcBrandPriceList({ prices }: { prices: PvcBrandPrices }) {
     <div className="space-y-3">
       {BRANDS.map((brand) => (
         <div key={brand.key} className="border-slate-100 not-first:border-t not-first:pt-3">
-          <p className={CARD_SECTION_LABEL_CLASS}>{brand.name}</p>
+          <p className="text-base font-bold text-slate-900">{brand.name}</p>
           <dl className="mt-2 space-y-1.5 text-base">
             {COLORS.map((color) => (
               <div key={color.key} className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">
@@ -44,6 +44,10 @@ export function PvcPricingCard({ card }: { card: PvcPricingCardData }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
+        <h3 className={card.title ? "text-base font-bold leading-snug text-slate-900" : "sr-only"}>
+          {card.title ?? "Прозорец"}
+          <span className="sr-only">: {card.dimensionsDisplay}</span>
+        </h3>
         <PvcBrandPriceList prices={card.prices} />
 
         <div className="mt-auto min-h-[196px] border-t border-slate-100 pt-4">

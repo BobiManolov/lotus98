@@ -59,11 +59,16 @@ export default function StaklopaketiPricesPage() {
                     key={fee.description}
                     className={i < EXTRA_FEES.length - 1 ? "border-b border-slate-200" : ""}
                   >
-                    <td className="border-r border-slate-200 px-5 py-3 text-base text-slate-800">
+                    <td className="border-r border-slate-200 px-5 py-3 text-base text-slate-800 max-sm:px-3">
                       {fee.description}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center text-base tabular-nums font-semibold text-slate-900">
-                      {fee.eur}
+                    <td className="px-4 py-3 text-center text-base tabular-nums font-semibold text-slate-900 max-sm:px-2.5 sm:whitespace-nowrap">
+                      {/* На телефон цената се пренася само между отделните числа. */}
+                      {fee.eur.split(" / ").map((part, n, parts) => (
+                        <span key={n}>
+                          <span className="whitespace-nowrap">{n < parts.length - 1 ? `${part} /` : part}</span>{" "}
+                        </span>
+                      ))}
                     </td>
                   </tr>
                 ))}

@@ -2,11 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { ColorSwatches } from "@/components/prices/ColorSwatches";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
+import { ScrollTable } from "@/components/ScrollTable";
 import { SectionHeading } from "@/components/SectionHeading";
+import { SILL_COLORS } from "@/content/colors";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type DogramaColor } from "@/content/dogramaPrices";
-import { INSTALL_LIMITS, PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
+import { CANOPY_PHOTO_NOTE, INSTALL_LIMITS, PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
 import type { SillKey } from "@/lib/dogramaCalc";
 import { SILL_INSTALL_PER_METER, sillPerMeter } from "@/lib/pagePrices";
 import { staticPageMetadata } from "@/lib/seo";
@@ -35,12 +38,12 @@ const CANOPY_ROWS = priceTable("canopy", AL_IDS);
 // ── Shared sub-components ─────────────────────────────────────────────────────
 
 
-function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; rows: { label: string; eurs: number[] }[]; headerBg?: "slate" | "white" }) {
+function PriceTable({ label, widths, rows }: { label: string; widths: string[]; rows: { label: string; eurs: number[] }[] }) {
   return (
-    <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200/80 bg-white shadow-sm">
+    <ScrollTable label={label} className="mt-6">
       <table className="w-full border-collapse text-base">
         <thead>
-          <tr className={headerBg === "white" ? "bg-white" : "bg-slate-50"}>
+          <tr className="bg-slate-50">
             <th className="whitespace-nowrap border-b border-r border-slate-200 px-2 sm:px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               Ширина
             </th>
@@ -72,7 +75,7 @@ function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; ro
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollTable>
   );
 }
 
@@ -129,7 +132,7 @@ export default function PervaziKozirkiPricesPage() {
                     Полата разполага с горен гребен, който влиза между ребрата на рамката за по-добро уплътнение.
                   </p>
                   <p className="mt-3 text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
-                    При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете с нас при запитване.
+                    При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете го с нас при запитване.
                   </p>
                   <p className="mt-4 text-base font-semibold leading-relaxed text-red-800">
                     {INSTALL_LIMITS.internalSill}
@@ -139,7 +142,7 @@ export default function PervaziKozirkiPricesPage() {
             </div>
           </article>
 
-          <PriceTable widths={PVC_WIDTHS} rows={PVC_ROWS} />
+          <PriceTable label="Цени на вътрешни PVC первази" widths={PVC_WIDTHS} rows={PVC_ROWS} />
 
           <p className="mt-4 text-base text-slate-600">
             * Цената на комплект капачки за PVC перваз е <span className="font-semibold">5 €</span>
@@ -182,7 +185,7 @@ export default function PervaziKozirkiPricesPage() {
             </div>
           </article>
 
-          <PriceTable widths={AL_WIDTHS} rows={AL_ROWS} />
+          <PriceTable label="Цени на външни алуминиеви первази" widths={AL_WIDTHS} rows={AL_ROWS} />
         </div>
       </section>
 
@@ -198,16 +201,19 @@ export default function PervaziKozirkiPricesPage() {
 
           <article className="mt-8 overflow-hidden rounded-xl border border-slate-200/80 shadow-sm">
             <div className="grid sm:grid-cols-[2fr_3fr]">
-              <div className="h-56 overflow-hidden sm:h-72 bg-slate-50">
-                <Image
-                  src="/images/snimki/kozirki.webp"
-                  alt="Алуминиеви профили в бордо, кафяво, зелено и бяло"
-                  width={500}
-                  height={288}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+              <figure className="bg-white">
+                <div className="h-56 overflow-hidden bg-slate-50 sm:h-72">
+                  <Image
+                    src="/images/snimki/kozirki.webp"
+                    alt="Алуминиеви профили в бордо, кафяво, зелено и бяло"
+                    width={500}
+                    height={288}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <figcaption className="px-4 py-2 text-base text-slate-600">{CANOPY_PHOTO_NOTE}</figcaption>
+              </figure>
               <div className="flex flex-col justify-center border-l border-l-[#e5e7eb] bg-white p-6 sm:p-8">
                 <div className="border-l-[3px] border-l-accent pl-4">
                   <p className="text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
@@ -221,7 +227,7 @@ export default function PervaziKozirkiPricesPage() {
             </div>
           </article>
 
-          <PriceTable widths={AL_WIDTHS} rows={CANOPY_ROWS} />
+          <PriceTable label="Цени на алуминиеви козирки" widths={AL_WIDTHS} rows={CANOPY_ROWS} />
         </div>
       </section>
 
@@ -288,25 +294,7 @@ export default function PervaziKozirkiPricesPage() {
 
           <div className="mt-6 rounded-2xl bg-white px-8 py-6 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
             <h3 className="text-base font-semibold text-[#1e2a3a]">Налични цветове за PVC поли</h3>
-            <div className="mt-3 flex flex-wrap justify-start gap-x-4 gap-y-4 pt-4 sm:gap-x-5 sm:gap-y-4">
-              {[
-                { label: "бял", swatchClass: "bg-[#FFFFFF] border-slate-200/90" },
-                { label: "златен дъб", swatchClass: "bg-[#C4A35A]" },
-                { label: "орех", swatchClass: "bg-[#8B5E3C]" },
-                { label: "тъмен дъб", swatchClass: "bg-[#3B1F0E]" },
-                { label: "махагон", swatchClass: "bg-[#7B1D1D]" },
-              ].map((c) => (
-                <div key={c.label} className="group flex w-[108px] flex-col items-center gap-2.5 text-center">
-                  <div
-                    className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
-                    aria-hidden
-                  />
-                  <span className="text-base font-semibold leading-tight tracking-[0.01em] text-slate-800">
-                    {c.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ColorSwatches colors={SILL_COLORS} className="mt-3 pt-4" />
           </div>
 
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">

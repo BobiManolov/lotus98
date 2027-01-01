@@ -128,7 +128,7 @@ export default function AboutPage() {
 
       <section
         id={ABOUT.who.id}
-        className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] py-16 sm:py-20"
+        className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:items-stretch lg:gap-x-16 xl:gap-x-20 lg:gap-y-0">
@@ -162,7 +162,7 @@ export default function AboutPage() {
             </div>
             <div
               id={ABOUT.base.id}
-              className="flex min-h-0 min-w-0 flex-col scroll-mt-[calc(var(--site-header-h)+5.5rem)] lg:h-full"
+              className="flex min-h-0 min-w-0 flex-col scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] lg:h-full"
             >
               <SectionHeading
                 align="center"
@@ -196,7 +196,7 @@ export default function AboutPage() {
 
       <section
         id={ABOUT.timeline.id}
-        className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-y border-slate-200/80 bg-slate-50/90 py-16 sm:py-20"
+        className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-y border-slate-200/80 bg-slate-50/90 py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
@@ -234,7 +234,7 @@ export default function AboutPage() {
 
       <section
         id={ABOUT.strengths.id}
-        className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/50 bg-gradient-to-b from-slate-50/70 via-[var(--background)] to-[var(--background)] py-20 sm:py-24"
+        className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/50 bg-gradient-to-b from-slate-50/70 via-[var(--background)] to-[var(--background)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
@@ -274,7 +274,7 @@ export default function AboutPage() {
 
       <section
         id={ABOUT.quality.id}
-        className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-16 sm:py-20"
+        className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-white py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-x-12 xl:gap-x-16">
@@ -332,7 +332,7 @@ export default function AboutPage() {
 
       <section
         id={ABOUT.distributors.id}
-        className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] py-16 sm:py-20"
+        className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.87fr)_minmax(0,1.13fr)] lg:items-center lg:gap-x-12 xl:gap-x-16">

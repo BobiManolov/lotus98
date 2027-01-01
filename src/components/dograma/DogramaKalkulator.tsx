@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { DOGRAMA_PRICES } from "@/content/dogramaPrices";
 import { ADVANCE_HINT, DOGRAMA_DISCLAIMER } from "@/content/dogramaTexts";
 import { INQUIRY_PATH, PRICES_VALID_FROM } from "@/content/site";
+import { NoScriptContacts } from "@/components/NoScriptContacts";
 import { useIsHydrated } from "@/components/useConsent";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
 import {
@@ -14,6 +15,8 @@ import {
   hasErrors,
   num,
   windowIssues,
+  withGlass,
+  withValidNetCounts,
   type ExtrasForm,
   type WindowForm,
 } from "@/lib/dogramaForm";
@@ -90,8 +93,8 @@ function Calculator({ saved }: { saved: boolean }) {
   const [editing, setEditing] = useState<string | null>(initial.editingId);
   /** Започнатото изделие отпреди „Редактирай“ – връща се, когато редакцията свърши. */
   const [draft, setDraft] = useState<Pick<CalculatorState, "window" | "extras"> | null>(null);
-  /** Предишната оферта – за „Върни“ след изтриване. */
-  const [undo, setUndo] = useState<Offer | null>(null);
+  /** Предишната оферта – за „Върни“ след изтриване. „Изчисти всичко“ пази и бележките на започнатото изделие. */
+  const [undo, setUndo] = useState<{ offer: Offer; notes?: { window: string; extras: string } } | null>(null);
   const [notice, setNotice] = useState<NoticeData | null>(null);
   const [offerMessage, setOfferMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -180,7 +183,7 @@ function Calculator({ saved }: { saved: boolean }) {
   const doc = useMemo(() => buildOfferDoc(offer, today), [offer, today]);
 
   const emptyText = invalid
-    ? "Проверете отбелязаните размери."
+    ? "Проверете отбелязаните полета."
     : isWindow
       ? windowForm.withoutFrame
         ? "Въведете размерите на крилото."
@@ -192,7 +195,7 @@ function Calculator({ saved }: { saved: boolean }) {
   }
 
   function changeWindow(form: WindowForm) {
-    setWindowForm(form);
+    setWindowForm(withValidNetCounts(form));
     if (notice?.error) setNotice(null);
   }
   function changeExtras(form: ExtrasForm) {
@@ -209,10 +212,13 @@ function Calculator({ saved }: { saved: boolean }) {
     if (!price) {
       setNotice({ text: emptyText, error: true });
       const field =
-        formRef.current?.querySelector<HTMLInputElement>('input[data-issue="error"]') ??
+        formRef.current?.querySelector<HTMLElement>('[data-issue="error"]') ??
         Array.from(formRef.current?.querySelectorAll<HTMLInputElement>('input[inputmode="decimal"]') ?? []).find(
           (input) => !input.value && !input.disabled && input.offsetParent !== null,
         );
+      // Полето може да е в затворените „Още настройки“.
+      const closed = field?.closest("details");
+      if (closed) closed.open = true;
       field?.focus();
       field?.scrollIntoView({ block: "center" });
       return;
@@ -287,29 +293,36 @@ function Calculator({ saved }: { saved: boolean }) {
   }
 
   function remove(id: string) {
-    setUndo(offer);
+    setUndo({ offer });
     setOffer({ ...offer, items: offer.items.filter((i) => i.id !== id) });
     if (editingId === id) finishEdit();
     setOfferMessage("");
   }
 
   function clearAll() {
-    setUndo(offer);
+    setUndo({ offer, notes: { window: (draft?.window ?? windowForm).notes, extras: (draft?.extras ?? extrasForm).notes } });
     setOffer(emptyOffer());
     if (editingId) finishEdit();
+    setNotes("", "");
     setOfferMessage("");
+  }
+
+  function setNotes(forWindow: string, forExtras: string) {
+    setWindowForm((form) => ({ ...form, notes: forWindow }));
+    setExtrasForm((form) => ({ ...form, notes: forExtras }));
   }
 
   function undoChange() {
     if (!undo) return;
     // Име, адрес и транспорт, въведени след изтриването, остават; само „Изчисти всичко“ връща и тях.
-    setOffer(offer.items.length || offer.number ? { ...offer, number: undo.number, items: undo.items } : undo);
+    setOffer(offer.items.length || offer.number ? { ...offer, number: undo.offer.number, items: undo.offer.items } : undo.offer);
+    if (undo.notes && !windowForm.notes && !extrasForm.notes) setNotes(undo.notes.window, undo.notes.extras);
     setUndo(null);
     setOfferMessage("");
   }
 
   function bulk(change: BulkChange) {
-    setUndo(offer);
+    setUndo({ offer });
     setOffer({
       ...offer,
       items: offer.items.map((item): OfferItem => {
@@ -318,7 +331,7 @@ function Calculator({ saved }: { saved: boolean }) {
           ...(change.install ? { install: change.install === "yes" } : {}),
         };
         return item.kind === "window"
-          ? { ...item, form: { ...item.form, ...shared, ...(change.glass ? { glass: change.glass } : {}) } }
+          ? { ...item, form: withGlass({ ...item.form, ...shared }, change.glass ? { glass: change.glass } : {}) }
           : { ...item, form: { ...item.form, ...shared } };
       }),
     });
@@ -375,6 +388,7 @@ function Calculator({ saved }: { saved: boolean }) {
     <>
       <div ref={rootRef} data-calculator className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <NoScriptContacts what="Калкулаторът" />
           <div ref={topRef} className="scroll-mt-24">
             <div role="tablist" aria-label="Какво смятате" className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-200/80 p-1 sm:inline-grid sm:min-w-[26rem]">
               {(

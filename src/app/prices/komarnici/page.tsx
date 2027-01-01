@@ -2,9 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { ColorSwatches } from "@/components/prices/ColorSwatches";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
+import { ScrollTable } from "@/components/ScrollTable";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
+import { DOGRAMA_COLORS } from "@/content/colors";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
 import { ROLLER_REPAIR } from "@/content/netRepair";
@@ -45,12 +48,12 @@ const MOSQUITO_TYPES = [
   {
     title: "Комарници едностранно плисе",
     img: "/images/komarnici/plise-edno.webp",
-    desc: `Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. ${maxSize("plisse")} Събира се хоризонтално в единия край.`,
+    desc: `Подходящи за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. ${maxSize("plisse")} Събират се хоризонтално в единия край.`,
   },
   {
     title: "Комарници двустранно плисе",
     img: "/images/komarnici/plise-dve.webp",
-    desc: `Подходящ за врати с големи размери. ${maxSize("plisse2")} Събира се от двата края към средата. Заема много малко място в събрано положение.`,
+    desc: `Подходящи за врати с големи размери. ${maxSize("plisse2")} Събират се в двата края, а се затварят към средата. Заемат много малко място в събрано положение.`,
   },
 ];
 
@@ -117,26 +120,7 @@ export default function KomahniciPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="rounded-2xl bg-white px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
             <h3 className="text-base font-semibold text-[#1e2a3a]">Налични цветове</h3>
-            <div className="mt-3 flex flex-wrap justify-start gap-x-4 gap-y-4 pt-6 sm:gap-x-5 sm:gap-y-4">
-              {[
-                { label: "бял", swatchClass: "bg-[#FFFFFF] border-slate-200/90" },
-                { label: "златен дъб", swatchClass: "bg-[#C4A35A]" },
-                { label: "орех", swatchClass: "bg-[#7B4F2E]" },
-                { label: "тъмен дъб", swatchClass: "bg-[#3B2314]" },
-                { label: "махагон", swatchClass: "bg-[#6B1A1A]" },
-                { label: "антрацитно сиво", swatchClass: "bg-[#4A4F55]" },
-              ].map((c) => (
-                <div key={c.label} className="group flex w-[108px] flex-col items-center gap-2.5 text-center">
-                  <div
-                    className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
-                    aria-hidden
-                  />
-                  <span className="text-base font-semibold leading-tight tracking-[0.01em] text-slate-800">
-                    {c.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ColorSwatches colors={DOGRAMA_COLORS} className="mt-3 pt-6" />
           </div>
         </div>
       </section>
@@ -148,7 +132,7 @@ export default function KomahniciPricesPage() {
             align="start"
             titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
-            Ремонт на статични и на панти комарници
+            Ремонт на статични комарници и комарници на панти
           </SectionHeading>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Смяна на мрежа" tone="teal">
@@ -182,17 +166,17 @@ export default function KomahniciPricesPage() {
             Цени за смяна на мрежа на вертикални ролетни комарници с ДДС.
           </p>
 
-          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200/80 shadow-sm">
+          <ScrollTable label="Цени за смяна на мрежа на ролетни комарници" className="mt-6">
             <table className="w-full min-w-[900px] border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-50">
-                  <th className="whitespace-nowrap border-b border-r border-slate-200 px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="border-b border-r border-slate-200 px-3 py-3 text-left sm:whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Височина \ Ширина
                   </th>
                   {ROLLER_REPAIR.widths.map((w) => (
                     <th
                       key={w}
-                      className="border-b border-r border-slate-200 px-3 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
+                      className="border-b border-r border-slate-200 px-1.5 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-500 last:border-r-0"
                     >
                       {w} мм
                     </th>
@@ -207,7 +191,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.upTo1600.map((eur, i) => (
                     <td
                       key={i}
-                      className="border-b border-r border-slate-200 whitespace-nowrap px-3 py-2.5 text-center tabular-nums last:border-r-0"
+                      className="border-b border-r border-slate-200 whitespace-nowrap px-1.5 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
                     </td>
@@ -220,7 +204,7 @@ export default function KomahniciPricesPage() {
                   {ROLLER_REPAIR.over1600.map((eur, i) => (
                     <td
                       key={i}
-                      className="border-r border-slate-200 whitespace-nowrap px-3 py-2.5 text-center tabular-nums last:border-r-0"
+                      className="border-r border-slate-200 whitespace-nowrap px-1.5 py-2.5 text-center tabular-nums last:border-r-0"
                     >
                       <span className="block font-semibold text-slate-900">{eur} €</span>
                     </td>
@@ -228,7 +212,7 @@ export default function KomahniciPricesPage() {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
 
           <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50 p-5 sm:p-6">
             <h3 className="text-base font-semibold text-slate-900">Допълнителни условия</h3>

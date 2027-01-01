@@ -66,9 +66,21 @@ export const emptyOffer = (): Offer => ({
   transport: { place: "free", city: "", km: "", trips: "" },
 });
 
+/** Има ли останали данни от предишна оферта, дори да няма изделия. */
+export const hasDetails = ({ number, client, transport }: Offer) =>
+  Boolean(number || client.name || client.contact || client.address || transport.city || transport.km);
+
 const pad = (n: number) => String(n).padStart(2, "0");
+/** Без 0, O, 1, I и L – бъркат се, когато номерът се диктува по телефона. */
+const CODE_LETTERS = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+const CODE_LENGTH = 4;
+/**
+ * Дата, час и кратък случаен код: две оферти от една и съща минута имат различни номера.
+ * Прави се веднъж и се пази в офертата, затова PDF файлът и печатът винаги са с един и същ номер.
+ */
 export function newOfferNumber(now: Date): string {
-  return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const code = Array.from({ length: CODE_LENGTH }, () => CODE_LETTERS[Math.floor(Math.random() * CODE_LETTERS.length)]).join("");
+  return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}-${code}`;
 }
 export const newItemId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -89,11 +101,10 @@ const mm = (n: number) => String(Math.round(n));
 /** Има ли в позицията нещо, което наистина монтираме. */
 const hasInstall = (item: OfferItem) => (item.kind === "window" ? item.form.install : extrasToInput(item.form).install);
 
-/** Безплатно в София е само при дограма с монтаж; щом има монтаж на добавки, доставката е задължителна. */
+/** Безплатно в София е само при дограма с монтаж; щом се монтират само добавки, доставката е задължителна, каквото и друго да има в офертата. */
 export function transportPlaces(items: OfferItem[]): TransportPlace[] {
   if (items.some((i) => i.kind === "window" && i.form.install)) return ["free", "outside"];
-  const extrasInstall = items.length > 0 && items.every((i) => i.kind === "extras") && items.some(hasInstall);
-  return extrasInstall ? ["measure", "delivery", "outside"] : ["none", "measure", "delivery", "outside"];
+  return items.some(hasInstall) ? ["measure", "delivery", "outside"] : ["none", "measure", "delivery", "outside"];
 }
 /**
  * С монтаж извън София са 2 курса: вземане на размери и монтаж. Без монтаж е 1 – само доставка;
@@ -227,7 +238,10 @@ function describeWindow(form: WindowForm): Description {
   if (i.angles) details.push(`Ъгли, различни от 90°: ${i.angles} бр., стъкла с неправилна форма: ${i.irregularPanes} бр.`);
   if (details.length) lines.push(details.join(" · "));
 
-  const nets = i.wings.flatMap((w) => (w.net ? [netText(w.net)] : []));
+  // При крила с различни размери се казва за кое от тях е комарникът.
+  const nets = i.wings.flatMap((w) =>
+    w.net ? [`${netText(w.net)}${i.wings.length > 1 ? ` за крило ${mm(w.width)} × ${mm(w.height)} мм` : ""}`] : [],
+  );
   if (nets.length) lines.push(`Комарници: ${nets.join("; ")}`);
   if (i.blinds !== "none") lines.push(`Вътрешни щори: ${i.blinds === "white" ? "бели" : "цветни"}`);
 

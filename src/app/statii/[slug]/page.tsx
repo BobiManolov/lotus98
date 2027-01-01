@@ -162,8 +162,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </article>
             </div>
 
-            {/* RIGHT — sticky sidebar */}
-            <aside className="lg:sticky lg:top-[80px] lg:self-start lg:h-[calc(100vh-80px)] lg:flex lg:flex-col lg:justify-center">
+            {/* Картите започват наравно с текста. Залепват само когато и трите се събират на екрана. */}
+            <aside className="lg:self-start lg:[@media(min-height:58rem)]:sticky lg:[@media(min-height:58rem)]:top-[calc(var(--site-header-h)+1.5rem)]">
               <div className="flex flex-col gap-5">
                 <div className="rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-5">
                   <h2 className="text-xl font-bold tracking-tight text-brand-900">Интересувате се?</h2>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV, PRODUCT_PAGE_CARD_DATA, SITE } from "@/content/site";
 
 function navActive(pathname: string, href: string) {
@@ -41,6 +41,8 @@ function PhoneIcon({ className }: { className?: string }) {
 const navTypo =
   "whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.06em] min-[1140px]:text-[15px] min-[1140px]:tracking-[0.1em] xl:text-[16px]";
 
+const PRODUCT_LINKS = PRODUCT_PAGE_CARD_DATA.map(({ href, title }) => ({ href, label: title }));
+
 /** Desktop nav link: soft underline on hover, stronger bar when active. */
 function desktopNavLinkClass(active: boolean, group?: "drop") {
   const groupHover =
@@ -62,10 +64,27 @@ function desktopNavLinkClass(active: boolean, group?: "drop") {
 }
 
 /**
- * „Продукти“ на компютър. С мишка се отваря при посочване, а с клавиатура и докосване – от стрелката.
+ * Меню с подменю на компютър („Продукти“ и „Полезно“). С мишка се отваря при посочване, а с клавиатура и докосване – от бутона.
  * Затваря се с Esc, при избор на страница и при клик или преминаване извън него.
+ * С href името е линк, а бутонът е само стрелката. Без href целият надпис е бутон.
  */
-function ProductsMenu({ label, active }: { label: string; active: boolean }) {
+function DropMenu({
+  id,
+  label,
+  href,
+  buttonLabel,
+  active,
+  items,
+  allLink,
+}: {
+  id: string;
+  label: string;
+  href?: string;
+  buttonLabel?: string;
+  active: boolean;
+  items: readonly { readonly href: string; readonly label: string }[];
+  allLink?: { readonly href: string; readonly label: string };
+}) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -111,49 +130,56 @@ function ProductsMenu({ label, active }: { label: string; active: boolean }) {
       }}
     >
       <div className="flex items-center gap-1.5 py-1">
-        <Link href="/produkti" className={desktopNavLinkClass(active, "drop")} onClick={close}>
-          {label}
-        </Link>
+        {href ? (
+          <Link href={href} className={desktopNavLinkClass(active, "drop")} onClick={close}>
+            {label}
+          </Link>
+        ) : null}
         <button
           ref={buttonRef}
           type="button"
-          className="-my-1 -ml-1.5 -mr-3.5 flex h-11 cursor-pointer items-center pl-1.5 pr-3.5"
-          aria-label="Покажи продуктите"
+          className={`flex cursor-pointer items-center ${href ? "-my-1 -ml-1.5 -mr-3.5 h-11 pl-1.5 pr-3.5" : "gap-1.5"}`}
+          aria-label={buttonLabel}
           aria-expanded={open}
-          aria-controls="products-menu"
+          aria-controls={id}
           // Мишката вече го е отворила при посочване – кликът не бива да го затваря.
           onClick={() => setOpen((value) => mouseInside.current || !value)}
         >
+          {href ? null : <span className={desktopNavLinkClass(active, "drop")}>{label}</span>}
           <ChevronDown
             className={`h-4 w-4 shrink-0 transition-all duration-300 ease-out ${open ? "rotate-180 text-brand-800" : "text-slate-500"}`}
           />
         </button>
       </div>
       <div
-        id="products-menu"
+        id={id}
         className={`absolute left-1/2 top-full z-50 w-max min-w-[16rem] -translate-x-1/2 pt-4 transition-all duration-200 ease-out ${
           open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-2 opacity-0"
         }`}
       >
         <div className="rounded-lg border border-slate-100/80 bg-white py-3 shadow-lg">
-          {PRODUCT_PAGE_CARD_DATA.map((p) => (
+          {items.map((item) => (
             <Link
-              key={p.slug}
-              href={p.href}
+              key={item.href}
+              href={item.href}
               className="block px-5 py-2.5 text-[16px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
               onClick={close}
             >
-              {p.title}
+              {item.label}
             </Link>
           ))}
-          <div className="my-1 border-t border-slate-100" />
-          <Link
-            href="/produkti"
-            className="block px-5 py-2.5 text-[16px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
-            onClick={close}
-          >
-            Всички продукти →
-          </Link>
+          {allLink ? (
+            <>
+              <div className="my-1 border-t border-slate-100" />
+              <Link
+                href={allLink.href}
+                className="block px-5 py-2.5 text-[16px] font-semibold text-brand-800 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-brand-900"
+                onClick={close}
+              >
+                {allLink.label}
+              </Link>
+            </>
+          ) : null}
         </div>
       </div>
     </div>
@@ -166,14 +192,34 @@ export function SiteHeader() {
   const [mobileProdukti, setMobileProdukti] = useState(false);
   const [mobilePolezno, setMobilePolezno] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const usefulNavActive = NAV.useful.items.some((item) => navActive(pathname, item.href));
 
+  /** Затваря мобилното меню заедно с подменютата му. */
+  const closeMenu = useCallback(() => {
+    setOpen(false);
+    setMobileProdukti(false);
+    setMobilePolezno(false);
+  }, []);
+
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    // При завъртане на таблета екранът става широк и мобилното меню се скрива – страницата трябва да се отключи.
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      closeMenu();
+      menuButtonRef.current?.focus();
+    };
+    wide.addEventListener("change", closeMenu);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      wide.removeEventListener("change", closeMenu);
+      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 6);
@@ -181,13 +227,6 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  /** Затваря мобилното меню заедно с подменютата му. */
-  function closeMenu() {
-    setOpen(false);
-    setMobileProdukti(false);
-    setMobilePolezno(false);
-  }
 
   /** Ред в мобилното меню без подменю. */
   function mobileLink(href: (typeof NAV.main)[number]["href"]) {
@@ -245,35 +284,25 @@ export function SiteHeader() {
         >
           {NAV.main.filter((item) => item.href !== "/").map((item) => {
             if (item.href === "/produkti") {
-              return <ProductsMenu key={item.href} label={item.label} active={navActive(pathname, item.href)} />;
+              return (
+                <DropMenu
+                  key={item.href}
+                  id="products-menu"
+                  label={item.label}
+                  href={item.href}
+                  buttonLabel="Покажи продуктите"
+                  active={navActive(pathname, item.href)}
+                  items={PRODUCT_LINKS}
+                  allLink={{ href: item.href, label: "Всички продукти →" }}
+                />
+              );
             }
 
             if (item.href === "/galeriya") {
               const active = navActive(pathname, item.href);
               return (
                 <div key="nav-galeriya-polezno" className="flex items-center gap-x-4 xl:gap-x-6 2xl:gap-x-7">
-                  <div className="group/drop relative flex items-center">
-                    <div className="flex cursor-default items-center gap-1.5 py-1">
-                      <span className={desktopNavLinkClass(usefulNavActive, "drop")}>{NAV.useful.label}</span>
-                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-all duration-300 ease-out group-hover/drop:rotate-180 group-hover/drop:text-brand-800" />
-                    </div>
-                    <div
-                      className="pointer-events-none invisible absolute left-1/2 top-full z-50 w-max min-w-[16rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-all duration-200 ease-out group-hover/drop:pointer-events-auto group-hover/drop:visible group-hover/drop:translate-y-0 group-hover/drop:opacity-100 group-focus-within/drop:pointer-events-auto group-focus-within/drop:visible group-focus-within/drop:translate-y-0 group-focus-within/drop:opacity-100"
-                      role="presentation"
-                    >
-                      <div className="rounded-lg border border-slate-100/80 bg-white py-3 shadow-lg">
-                        {NAV.useful.items.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            className="block px-5 py-2.5 text-[16px] font-medium text-slate-600 transition-[background-color,color] duration-300 ease-out hover:bg-slate-100 hover:text-slate-900"
-                          >
-                            {link.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  <DropMenu id="useful-menu" label={NAV.useful.label} active={usefulNavActive} items={NAV.useful.items} />
                   <Link href={item.href} className={desktopNavLinkClass(active)}>
                     {item.label}
                   </Link>
@@ -299,6 +328,7 @@ export function SiteHeader() {
             <span className="tabular-nums">0894 724 164</span>
           </a>
           <button
+            ref={menuButtonRef}
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200/90 text-slate-800 shadow-sm shadow-slate-900/5 transition-all duration-300 ease-out hover:border-slate-300 hover:bg-slate-50/90 hover:shadow-md hover:shadow-slate-900/8 active:scale-[0.98] lg:hidden"
             aria-expanded={open}
@@ -321,7 +351,7 @@ export function SiteHeader() {
         id="mobile-menu"
         className={[
           // Страницата отдолу не се скролва, затова дългото меню се скролва само.
-          "max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-slate-200/80 bg-white/95 backdrop-blur-md backdrop-saturate-150 lg:hidden",
+          "max-h-[calc(100dvh-4.625rem)] overflow-y-auto overscroll-contain border-t border-slate-200/80 bg-white/95 backdrop-blur-md backdrop-saturate-150 lg:hidden",
           open ? "block" : "hidden",
         ].join(" ")}
       >

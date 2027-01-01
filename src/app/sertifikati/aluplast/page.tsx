@@ -11,21 +11,29 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
     src: "/certificates/aluplast/authorization.png",
     label: "Certificate of Authorization",
     alt: "Aluplast Certificate of Authorization за Lotos 98 Ltd",
+    width: 727,
+    height: 1024,
   },
   {
     src: "/certificates/aluplast/garantie.png",
     label: "Garantie-Zertifikat",
     alt: "Aluplast Garantie-Zertifikat за Lotos 98 Ltd",
+    width: 691,
+    height: 1024,
   },
   {
     src: "/certificates/aluplast/bsi-1.png",
     label: "BSI Certificate – стр. 1",
     alt: "BSI Certificate of Registration ISO 9001 — Aluplast GmbH, страница 1",
+    width: 528,
+    height: 742,
   },
   {
     src: "/certificates/aluplast/bsi-2.png",
     label: "BSI Certificate – стр. 2",
     alt: "BSI Certificate of Registration — локации и дейности, страница 2",
+    width: 526,
+    height: 742,
   },
 ];
 

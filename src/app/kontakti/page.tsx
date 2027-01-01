@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/ContactForm";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { NoScriptContacts } from "@/components/NoScriptContacts";
 import { MapEmbed } from "@/components/MapEmbed";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ViberIcon } from "@/components/ViberIcon";
@@ -101,9 +102,10 @@ export default function ContactPage() {
       <section id="zapitvane" className="scroll-mt-20 bg-[#f8f9fa] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="center" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-[#1e2a3a]">
-            Изпратете ни вашето запитване
+            Изпратете ни Вашето запитване
           </SectionHeading>
           <div className="mx-auto mt-6 w-full max-w-4xl">
+            <NoScriptContacts what="Формата" />
             <ContactForm />
           </div>
         </div>
@@ -112,7 +114,7 @@ export default function ContactPage() {
       <section className="border-t border-slate-200/80 bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-6 lg:gap-8">
-            <article className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
+            <article className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
               <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
                 <div className="flex min-w-0 flex-col">
                   <div className="flex min-w-0 items-center gap-3">
@@ -160,7 +162,7 @@ export default function ContactPage() {
               </div>
             </article>
 
-            <article className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
+            <article className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
               <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
                 <div className="flex min-w-0 flex-col">
                   <div className="flex min-w-0 items-center gap-3">

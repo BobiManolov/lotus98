@@ -11,18 +11,22 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
     src: "/certificates/viva-plast/iso-9001.png",
     label: "Сертификат ISO 9001:2008",
     alt: "Сертификат ISO 9001:2008 за управление на качеството — ВИАС ЕООД, Вива пласт",
+    width: 725,
+    height: 1024,
   },
   {
     src: "/certificates/viva-plast/pvc-profiles.png",
     label: "Сертификат за PVC профили",
     alt: "Сертификат за PVC профили — съответствие с БДС EN за врати и прозорци",
+    width: 711,
+    height: 1024,
   },
   {
     src: "/certificates/viva-plast/registration-horizontal.png",
     label: "Свидетелство за регистрация",
-    alt: "Свидетелство за регистрация на търговска марка VIVA PLAST — OHIM",
-    imageWidth: 1024,
-    imageHeight: 720,
+    alt: "Свидетелство за регистрация на търговска марка Вива пласт — OHIM",
+    width: 1024,
+    height: 720,
   },
 ];
 

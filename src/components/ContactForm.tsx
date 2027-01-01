@@ -122,7 +122,8 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
 
   function addFiles(incoming: FileList | null) {
     const list = Array.from(incoming ?? []);
-    if (!list.length) return;
+    // Докато се изпраща, формата е заключена – също и за пуснати с мишката файлове.
+    if (!list.length || sendingRef.current) return;
     setFileErrors([]);
     setPreparing(true);
     queuedRef.current += 1;
@@ -225,244 +226,246 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
       noValidate
       className="relative space-y-4 rounded-2xl border border-slate-200 bg-card p-6 shadow-sm"
     >
-      {inquiry ? (
-        <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-base leading-relaxed text-slate-800">
-          <p>
-            Попълнихме съобщението с офертата ви от калкулатора. Проверете го, допълнете името и телефона или имейла и натиснете
-            „Изпрати“.
-          </p>
-          <button
-            type="button"
-            className="mt-1 min-h-11 font-semibold text-accent-dark underline underline-offset-4"
-            onClick={() => {
-              clearInquiry();
-              setInquiry(null);
-            }}
-          >
-            Изчисти и напиши друго
-          </button>
-        </div>
-      ) : null}
-      <div>
-        <label htmlFor="name" className={LABEL_CLASS}>
-          Име
-        </label>
-        <input
-          key={inquiry ? "filled" : "empty"}
-          id="name"
-          name="name"
-          defaultValue={inquiry?.name}
-          required
-          autoComplete="name"
-          placeholder="Вашето име"
-          aria-invalid={Boolean(fieldErrors.name)}
-          aria-describedby={fieldErrors.name ? "name-error" : undefined}
-          className={FIELD_CLASS}
-        />
-        <FieldError id="name-error" text={fieldErrors.name} />
-      </div>
-      <div>
-        <label htmlFor="phone" className={LABEL_CLASS}>
-          Телефон
-        </label>
-        <input
-          key={inquiry ? "filled" : "empty"}
-          id="phone"
-          name="phone"
-          defaultValue={inquiry?.phone}
-          type="tel"
-          autoComplete="tel"
-          placeholder="Вашият телефон"
-          aria-invalid={Boolean(fieldErrors.phone)}
-          aria-describedby={fieldErrors.phone ? "phone-error phone-hint" : "phone-hint"}
-          className={FIELD_CLASS}
-        />
-        <FieldError id="phone-error" text={fieldErrors.phone} />
-        <p id="phone-hint" className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          Попълнете поне едно: телефон или имейл.
-        </p>
-      </div>
-      <div>
-        <label htmlFor="email" className={LABEL_CLASS}>
-          Имейл
-        </label>
-        <input
-          key={inquiry ? "filled" : "empty"}
-          id="email"
-          name="email"
-          defaultValue={inquiry?.email}
-          type="email"
-          autoComplete="email"
-          placeholder="Вашият имейл"
-          aria-invalid={Boolean(fieldErrors.email)}
-          aria-describedby={fieldErrors.email ? "email-error" : undefined}
-          className={FIELD_CLASS}
-        />
-        <FieldError id="email-error" text={fieldErrors.email} />
-      </div>
-      <div>
-        <label htmlFor="interest" className={LABEL_CLASS}>
-          Какво ви интересува (по желание)
-        </label>
-        <div className="relative mt-1">
-          {/* appearance-none маха сивия вид на Safari. Без избор текстът е блед като подсказките в другите полета. */}
-          <select
-            id="interest"
-            name="interest"
-            defaultValue=""
-            aria-invalid={Boolean(fieldErrors.interest)}
-            aria-describedby={fieldErrors.interest ? "interest-error" : undefined}
-            className={`${FIELD_CLASS} mt-0! cursor-pointer appearance-none truncate bg-transparent pr-10 has-[option[value='']:checked]:text-slate-500`}
-          >
-            <option value="" className="text-slate-900">
-              Изберете от списъка
-            </option>
-            {INTERESTS.map((interest) => (
-              <option key={interest} value={interest} className="text-slate-900">
-                {interest}
-              </option>
-            ))}
-          </select>
-          <svg
-            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.75}
-            aria-hidden
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="m4 6 4 4 4-4" />
-          </svg>
-        </div>
-        <FieldError id="interest-error" text={fieldErrors.interest} />
-      </div>
-      <div>
-        <label htmlFor="message" className={LABEL_CLASS}>
-          Съобщение
-        </label>
-        <textarea
-          key={inquiry ? "filled" : "empty"}
-          id="message"
-          name="message"
-          required
-          rows={inquiry ? 14 : 5}
-          defaultValue={inquiry?.message}
-          aria-invalid={Boolean(fieldErrors.message)}
-          aria-describedby={fieldErrors.message ? "message-error" : undefined}
-          className={FIELD_CLASS}
-        />
-        <FieldError id="message-error" text={fieldErrors.message} />
-      </div>
-
-      {/* Прикачване на файлове */}
-      <div>
-        <label htmlFor="files" className={LABEL_CLASS}>
-          Прикачете снимки или документи (по желание)
-        </label>
-
-        <div
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setIsDragging(false);
-            addFiles(e.dataTransfer.files);
-          }}
-          className={[
-            "mt-1 flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-dashed px-3 py-2 transition",
-            isDragging ? "border-accent bg-accent/5" : "border-slate-300 bg-slate-50/60",
-          ].join(" ")}
-        >
-          <PaperclipIcon className="h-4 w-4 shrink-0 text-slate-400" />
-          <span className="hidden text-base text-slate-600 sm:inline">
-            Пуснете файлове тук или
-          </span>
-          <button
-            type="button"
-            className="btn btn-small btn-secondary ml-auto"
-          >
-            Изберете файлове
-          </button>
+      <fieldset disabled={sending} className={`min-w-0 space-y-4 transition-opacity ${sending ? "opacity-60" : ""}`}>
+        {inquiry ? (
+          <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-base leading-relaxed text-slate-800">
+            <p>
+              Попълнихме съобщението с офертата Ви от калкулатора. Проверете го, допълнете името и телефона или имейла и натиснете
+              „Изпрати“.
+            </p>
+            <button
+              type="button"
+              className="mt-1 min-h-11 font-semibold text-accent-dark underline underline-offset-4"
+              onClick={() => {
+                clearInquiry();
+                setInquiry(null);
+              }}
+            >
+              Изчисти и напиши друго
+            </button>
+          </div>
+        ) : null}
+        <div>
+          <label htmlFor="name" className={LABEL_CLASS}>
+            Име
+          </label>
           <input
-            ref={inputRef}
-            id="files"
-            name="files"
-            type="file"
-            multiple
-            accept={ACCEPT_ATTRIBUTE}
-            className="sr-only"
-            // Спира повторното задействане на onClick на контейнера.
-            onClick={(e) => e.stopPropagation()}
-            onChange={(e) => {
-              addFiles(e.target.files);
-              e.target.value = "";
-            }}
+            key={inquiry ? "filled" : "empty"}
+            id="name"
+            name="name"
+            defaultValue={inquiry?.name}
+            required
+            autoComplete="name"
+            placeholder="Вашето име"
+            aria-invalid={Boolean(fieldErrors.name)}
+            aria-describedby={fieldErrors.name ? "name-error" : undefined}
+            className={FIELD_CLASS}
           />
+          <FieldError id="name-error" text={fieldErrors.name} />
+        </div>
+        <div>
+          <label htmlFor="phone" className={LABEL_CLASS}>
+            Телефон
+          </label>
+          <input
+            key={inquiry ? "filled" : "empty"}
+            id="phone"
+            name="phone"
+            defaultValue={inquiry?.phone}
+            type="tel"
+            autoComplete="tel"
+            placeholder="Вашият телефон"
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "phone-error phone-hint" : "phone-hint"}
+            className={FIELD_CLASS}
+          />
+          <FieldError id="phone-error" text={fieldErrors.phone} />
+          <p id="phone-hint" className="mt-1.5 text-xs leading-relaxed text-slate-500">
+            Попълнете поне едно: телефон или имейл.
+          </p>
+        </div>
+        <div>
+          <label htmlFor="email" className={LABEL_CLASS}>
+            Имейл
+          </label>
+          <input
+            key={inquiry ? "filled" : "empty"}
+            id="email"
+            name="email"
+            defaultValue={inquiry?.email}
+            type="email"
+            autoComplete="email"
+            placeholder="Вашият имейл"
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? "email-error" : undefined}
+            className={FIELD_CLASS}
+          />
+          <FieldError id="email-error" text={fieldErrors.email} />
+        </div>
+        <div>
+          <label htmlFor="interest" className={LABEL_CLASS}>
+            Какво Ви интересува (по желание)
+          </label>
+          <div className="relative mt-1">
+            {/* appearance-none маха сивия вид на Safari. Без избор текстът е блед като подсказките в другите полета. */}
+            <select
+              id="interest"
+              name="interest"
+              defaultValue=""
+              aria-invalid={Boolean(fieldErrors.interest)}
+              aria-describedby={fieldErrors.interest ? "interest-error" : undefined}
+              className={`${FIELD_CLASS} mt-0! cursor-pointer appearance-none truncate bg-transparent pr-10 has-[option[value='']:checked]:text-slate-500`}
+            >
+              <option value="" className="text-slate-900">
+                Изберете от списъка
+              </option>
+              {INTERESTS.map((interest) => (
+                <option key={interest} value={interest} className="text-slate-900">
+                  {interest}
+                </option>
+              ))}
+            </select>
+            <svg
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              aria-hidden
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4 6 4 4 4-4" />
+            </svg>
+          </div>
+          <FieldError id="interest-error" text={fieldErrors.interest} />
+        </div>
+        <div>
+          <label htmlFor="message" className={LABEL_CLASS}>
+            Съобщение
+          </label>
+          <textarea
+            key={inquiry ? "filled" : "empty"}
+            id="message"
+            name="message"
+            required
+            rows={inquiry ? 14 : 5}
+            defaultValue={inquiry?.message}
+            aria-invalid={Boolean(fieldErrors.message)}
+            aria-describedby={fieldErrors.message ? "message-error" : undefined}
+            className={FIELD_CLASS}
+          />
+          <FieldError id="message-error" text={fieldErrors.message} />
         </div>
 
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-          JPG, PNG, WEBP или PDF · до {MAX_FILES} файла · общо до {formatFileSize(MAX_TOTAL_SIZE)}. Големите снимки се
-          смаляват автоматично.
-        </p>
+        {/* Прикачване на файлове */}
+        <div>
+          <label htmlFor="files" className={LABEL_CLASS}>
+            Прикачете снимки или документи (по желание)
+          </label>
 
-        <p role="status" className="text-base text-slate-600 not-empty:mt-2">
-          {preparing ? "Подготвяме файловете…" : null}
-        </p>
+          <div
+            onClick={() => inputRef.current?.click()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragging(false);
+              addFiles(e.dataTransfer.files);
+            }}
+            className={[
+              "mt-1 flex cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-dashed px-3 py-2 transition",
+              isDragging ? "border-accent bg-accent/5" : "border-slate-300 bg-slate-50/60",
+            ].join(" ")}
+          >
+            <PaperclipIcon className="h-4 w-4 shrink-0 text-slate-400" />
+            <span className="hidden text-base text-slate-600 sm:inline">
+              Пуснете файлове тук или
+            </span>
+            <button
+              type="button"
+              className="btn btn-small btn-secondary ml-auto"
+            >
+              Изберете файлове
+            </button>
+            <input
+              ref={inputRef}
+              id="files"
+              name="files"
+              type="file"
+              multiple
+              accept={ACCEPT_ATTRIBUTE}
+              className="sr-only"
+              // Спира повторното задействане на onClick на контейнера.
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => {
+                addFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
+          </div>
 
-        {fileErrors.length > 0 ? (
-          <ul role="alert" className="mt-2 space-y-1">
-            {fileErrors.map((err) => (
-              <li key={err} className="text-base leading-relaxed text-red-600">
-                {err}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+            JPG, PNG, WEBP или PDF · до {MAX_FILES} файла · общо до {formatFileSize(MAX_TOTAL_SIZE)}. Големите снимки се
+            смаляват автоматично.
+          </p>
 
-        {files.length > 0 ? (
-          <ul className="mt-3 space-y-2">
-            {files.map(({ file }, i) => (
-              <li
-                key={`${file.name}-${file.size}-${i}`}
-                className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2.5"
-              >
-                <span className="min-w-0 flex-1 truncate text-base text-slate-800">{file.name}</span>
-                <span className="shrink-0 text-xs text-slate-500">{formatFileSize(file.size)}</span>
-                <button
-                  type="button"
-                  onClick={() => removeFile(i)}
-                  aria-label={`Премахни ${file.name}`}
-                  className="-my-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg leading-none text-slate-500 transition hover:bg-slate-200 hover:text-slate-900"
+          <p role="status" className="text-base text-slate-600 not-empty:mt-2">
+            {preparing ? "Подготвяме файловете…" : null}
+          </p>
+
+          {fileErrors.length > 0 ? (
+            <ul role="alert" className="mt-2 space-y-1">
+              {fileErrors.map((err) => (
+                <li key={err} className="text-base leading-relaxed text-red-600">
+                  {err}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {files.length > 0 ? (
+            <ul className="mt-3 space-y-2">
+              {files.map(({ file }, i) => (
+                <li
+                  key={`${file.name}-${file.size}-${i}`}
+                  className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2.5"
                 >
-                  ×
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
+                  <span className="min-w-0 flex-1 truncate text-base text-slate-800">{file.name}</span>
+                  <span className="shrink-0 text-xs text-slate-500">{formatFileSize(file.size)}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeFile(i)}
+                    aria-label={`Премахни ${file.name}`}
+                    className="-my-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg leading-none text-slate-500 transition hover:bg-slate-200 hover:text-slate-900"
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
 
-      {/* Капан за ботове: извън екрана, без фокус и скрит за екранните четци. */}
-      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={TRAP_FIELD}>Не попълвайте това поле</label>
-        <input id={TRAP_FIELD} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+        {/* Капан за ботове: извън екрана, без фокус и скрит за екранните четци. */}
+        <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor={TRAP_FIELD}>Не попълвайте това поле</label>
+          <input id={TRAP_FIELD} name={TRAP_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+        </div>
 
-      <button
-        type="submit"
-        // Преди страницата да е заредила докрай, браузърът би пратил данните в адреса.
-        disabled={!canPrefill || sending || preparing}
-        className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
-      >
-        {sending ? "Изпращане…" : "Изпрати"}
-      </button>
+        <button
+          type="submit"
+          // Преди страницата да е заредила докрай, браузърът би пратил данните в адреса.
+          disabled={!canPrefill || sending || preparing}
+          className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          {sending ? "Изпращане…" : "Изпрати"}
+        </button>
+      </fieldset>
 
       <p className="text-center text-xs leading-relaxed text-slate-500">
-        Използваме данните ви, за да отговорим на запитването. Вижте{" "}
+        Използваме данните Ви, за да отговорим на запитването. Вижте{" "}
         <Link href={LEGAL_ROUTES.privacy} className="text-accent-dark underline underline-offset-2">
           Политиката за поверителност
         </Link>
@@ -471,7 +474,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
 
       {status === "sent" ? (
         <p role="status" className="text-center text-base text-muted">
-          Благодарим! Получихме вашето запитване и ще се свържем с вас възможно най-скоро.
+          Благодарим! Получихме Вашето запитване и ще се свържем с Вас възможно най-скоро.
         </p>
       ) : null}
 

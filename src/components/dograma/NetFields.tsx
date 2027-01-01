@@ -3,7 +3,7 @@
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
 import { NET_HINTS, NET_LABELS } from "@/content/dogramaTexts";
 import { netRange, NETS_WITH_FRAME_40 } from "@/lib/dogramaCalc";
-import type { NetForm } from "@/lib/dogramaForm";
+import type { Issue, NetForm } from "@/lib/dogramaForm";
 import { Check, SelectField } from "./fields";
 
 /** Вид комарник и екстрите му – общо за прозорец и за „Само добавки“. */
@@ -12,6 +12,7 @@ export function NetFields<T extends NetForm>({
   types,
   optional,
   label = "Вид комарник",
+  issue,
   onChange,
 }: {
   net: T;
@@ -19,6 +20,7 @@ export function NetFields<T extends NetForm>({
   /** Дали може да се избере „Без комарник“. */
   optional?: boolean;
   label?: string;
+  issue?: Issue;
   onChange: (net: T) => void;
 }) {
   const range = net.type ? netRange(DOGRAMA_PRICES, net.type) : null;
@@ -26,6 +28,7 @@ export function NetFields<T extends NetForm>({
     <>
       <SelectField
         label={label}
+        issue={issue}
         value={net.type}
         onChange={(type) =>
           onChange({ ...net, type: type as NetType | "", springHinges: false, frame25: false, frame40: false })

@@ -93,7 +93,7 @@ export default function ProductsPage() {
                     href="/galeriya"
                     className="btn btn-primary mt-7"
                   >
-                    Виж галерията →
+                    Вижте галерията →
                   </Link>
                 </div>
               </div>

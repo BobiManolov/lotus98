@@ -66,6 +66,17 @@ function isShortPhone(phone: string): boolean {
   return digits.length < (/^08[789]/.test(digits) ? 10 : 9);
 }
 
+/** „000000000“ – една и съща цифра не е номер. */
+const isFakePhone = (phone: string) => /^(\d)\1*$/.test(phone.replace(/\D/g, "").replace(/^(00)?359/, "0"));
+
+/** Име без „@“ и интервали, после домейн от части, разделени с по една точка, като последната е поне 2 букви. */
+const EMAIL_NAME = /^[^\s@<>,;:"()[\]\\/]+$/;
+const EMAIL_DOMAIN = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+[\p{L}\p{N}-]{2,}$/u;
+function isEmail(email: string): boolean {
+  const [name, domain, ...rest] = email.split("@");
+  return !rest.length && EMAIL_NAME.test(name) && !/^\.|\.\.|\.$/.test(name) && EMAIL_DOMAIN.test(domain ?? "");
+}
+
 export function validateContact(fields: ContactFields): ContactFieldErrors {
   const errors: ContactFieldErrors = {};
   const { name, email, phone, interest, message } = fields;
@@ -74,12 +85,12 @@ export function validateContact(fields: ContactFields): ContactFieldErrors {
   else if (name.length > MAX_LINE_LENGTH) errors.name = "Името е твърде дълго.";
 
   if (!phone && !email) {
-    errors.phone = "Моля, оставете телефон или имейл, за да можем да ви отговорим.";
+    errors.phone = "Моля, оставете телефон или имейл, за да можем да Ви отговорим.";
   } else {
-    if (phone && (phone.length > MAX_LINE_LENGTH || isShortPhone(phone))) {
+    if (phone && (phone.length > MAX_LINE_LENGTH || isShortPhone(phone) || isFakePhone(phone))) {
       errors.phone = "Моля, проверете телефона. Пример: 0888 123 456.";
     }
-    if (email && (email.length > MAX_LINE_LENGTH || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email))) {
+    if (email && (email.length > MAX_LINE_LENGTH || !isEmail(email))) {
       errors.email = "Моля, проверете имейла. Пример: ime@abv.bg.";
     }
   }

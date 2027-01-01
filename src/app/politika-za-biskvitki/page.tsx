@@ -31,7 +31,7 @@ export default function CookiePolicyPage() {
       <LegalParagraph>
         Бисквитките („cookies“) са малки текстови файлове, които уебсайтовете запазват във Вашия
         браузър. Те се използват, за да работи сайтът правилно, да запомни Вашите настройки или да
-        събира статистика. Подобни технологии са localStorage, sessionStorage и вградените съдържания от
+        събира статистика. Подобни технологии са localStorage, sessionStorage и вграденото съдържание от
         трети страни.
       </LegalParagraph>
       <LegalParagraph>

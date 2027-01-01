@@ -1,43 +1,31 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FIELD_GRID, IssueText } from "@/components/dograma/fields";
+import { NoScriptContacts } from "@/components/NoScriptContacts";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ADVANCE_HINT } from "@/content/dogramaTexts";
+import { useIsHydrated } from "@/components/useConsent";
 import { useHideContactButtons } from "@/components/useHideContactButtons";
 import type { NetType } from "@/content/dogramaPrices";
-import { CONTACTS, LEAD_TIME, PRICES_VALID_FROM, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
+import { CONTACTS, INQUIRY_PATH, LEAD_TIME, PRICES_VALID_FROM, SITE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT, VISIT_FEE_EUR, WARRANTY } from "@/content/site";
 import type { Issue } from "@/lib/dogramaForm";
-import { euro } from "@/lib/dogramaOffer";
+import { euro, newItemId } from "@/lib/dogramaOffer";
+import { clearInquiry, saveInquiry } from "@/lib/dogramaStorage";
+import {
+  emptyNetOrder,
+  hasDelivery,
+  loadNetOrder,
+  netOrderToText,
+  netOrderTotals,
+  priceNetItems,
+  saveNetOrder,
+  type NetOrder,
+  type NetOrderItem,
+} from "@/lib/netOrder";
 import { at50, NET_EXTRAS, netLine } from "@/lib/netPricing";
-
-// ── Types ─────────────────────────────────────────────────────────────────────
-
-interface BasketItem {
-  id: number;
-  tp: NetType;
-  label: string;
-  wInput: number;
-  hInput: number;
-  rw: number;
-  rh: number;
-  isColor: boolean;
-  qty: number;
-  unitPrice: number;
-  price: number;
-  hasFrame: boolean;
-  frameAdd: number;
-  hasHinges: boolean;
-}
-
-const TYPE_LABELS: Record<NetType, string> = {
-  static:  "Статичен комарник (25/17 мм)",
-  window:  "Комарник на панти за прозорец (25/17 мм)",
-  door:    "Комарник на панти за балконска врата (42/17 мм)",
-  roller:  "Ролетен комарник",
-  plisse:  "Комарник едностранно плисе",
-  plisse2: "Комарник двустранно плисе",
-};
+import { keepTogether } from "@/lib/typography";
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
@@ -128,8 +116,6 @@ const FIELD_LABEL = "mb-1.5 block text-base font-semibold text-slate-700";
 const INPUT_CLASS =
   "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 transition-colors";
 
-let idCounter = 0;
-
 /** Поле за размер или брой. Докато се пише, грешка не се показва: „7“ по пътя към „700“ не е грешка. */
 function NumberInput({
   id,
@@ -173,7 +159,15 @@ function NumberInput({
   );
 }
 
+/** Запазената поръчка е само в браузъра, затова се чете едва след зареждането на страницата. */
 export function KomarnitsiKalkulator() {
+  const hydrated = useIsHydrated();
+  return <Calculator key={hydrated ? "browser" : "server"} saved={hydrated} />;
+}
+
+function Calculator({ saved }: { saved: boolean }) {
+  const router = useRouter();
+  const [initial] = useState<NetOrder>(() => (saved ? loadNetOrder() : emptyNetOrder()));
   const [form, setForm] = useState({
     tp: "static" as NetType,
     w: "",
@@ -183,10 +177,13 @@ export function KomarnitsiKalkulator() {
     hasFrame: false,
     hasHinges: false,
   });
-  const [basket, setBasket] = useState<BasketItem[]>([]);
-  const [services, setServices] = useState({ montage: false, delivery: false, measurement: false });
+  const [items, setItems] = useState(initial.items);
+  const [services, setServices] = useState(initial.services);
   const [showHelp, setShowHelp] = useState(false);
   const [message, setMessage] = useState("");
+  /** Съобщенията на „Изпратете запитване“ и „Печат“ стоят до самите бутони. */
+  const [inquiryMessage, setInquiryMessage] = useState("");
+  const [printMessage, setPrintMessage] = useState("");
   const sectionRef = useRef<HTMLElement>(null);
   const helpButtonRef = useRef<HTMLButtonElement>(null);
   const closeHelpRef = useRef<HTMLButtonElement>(null);
@@ -237,25 +234,18 @@ export function KomarnitsiKalkulator() {
     hv: line.height,
     frameAdd: line.quote.frameAdd,
   };
-  /** При монтаж доставката е задължителна; като се махне монтажът, важи пак изборът на клиента. */
-  const delivery = services.delivery || services.montage;
+  const order = useMemo<NetOrder>(() => ({ items, services }), [items, services]);
+  const basket = useMemo(() => priceNetItems(items), [items]);
+  const totals = useMemo(() => netOrderTotals(order), [order]);
+  const delivery = hasDelivery(services);
 
-  // ── Totals ────────────────────────────────────────────────────────────────
-  const totals = useMemo(() => {
-    const sumItems = basket.reduce((s, i) => s + i.price, 0);
-    const pieces = basket.reduce((s, i) => s + i.qty, 0);
-    const montage = services.montage ? pieces * NET_EXTRAS.install : 0;
-    const deliveryFee = delivery ? SOFIA_DELIVERY_EUR : 0;
-    const measurement = services.measurement ? VISIT_FEE_EUR : 0;
-    return {
-      sumItems,
-      pieces,
-      montage,
-      grand: sumItems + montage + deliveryFee + measurement,
-      // Доставката и огледът са с една цена, независимо от аванса.
-      grand50: at50(sumItems + montage) + deliveryFee + measurement,
-    };
-  }, [basket, services, delivery]);
+  useEffect(() => {
+    // Нищо не се записва, преди клиентът да е променил нещо.
+    if (order.items === initial.items && order.services === initial.services) return;
+    saveNetOrder(order);
+    // Подготвеното запитване вече е със стара поръчка: „Контакти“ не бива да го показва.
+    clearInquiry();
+  }, [order, initial]);
 
   // ── Handlers ──────────────────────────────────────────────────────────────
   function handleTypeChange(tp: NetType) {
@@ -269,29 +259,31 @@ export function KomarnitsiKalkulator() {
       document.getElementById(!form.w.trim() || width?.level === "error" ? "kk-w" : !form.h.trim() || height?.level === "error" ? "kk-h" : "kk-qty")?.focus();
       return;
     }
-    const { qty, unit: unitPrice, frameAdd } = preview;
-
-    const item: BasketItem = {
-      id: ++idCounter,
-      tp: form.tp,
-      label: TYPE_LABELS[form.tp],
-      wInput: preview.wv, hInput: preview.hv,
-      rw: preview.rw, rh: preview.rh,
-      isColor: form.isColor,
-      qty,
-      unitPrice,
-      price: unitPrice * qty,
-      hasFrame: form.hasFrame, frameAdd,
-      hasHinges: form.hasHinges,
+    const item: NetOrderItem = {
+      id: newItemId(),
+      type: form.tp,
+      width: preview.wv,
+      height: preview.hv,
+      count: preview.qty,
+      colored: form.isColor,
+      frame: form.hasFrame,
+      springHinges: form.hasHinges,
     };
 
     setMessage("");
-    setBasket((b) => [...b, item]);
+    setPrintMessage("");
+    setItems((list) => [...list, item]);
     setForm((f) => ({ ...f, w: "", h: "", qty: "1", hasFrame: false, hasHinges: false }));
   }
 
-  function removeFromBasket(id: number) {
-    setBasket((b) => b.filter((i) => i.id !== id));
+  function removeFromBasket(id: string) {
+    setItems((list) => list.filter((i) => i.id !== id));
+  }
+
+  function inquiry() {
+    const message = ["Здравейте! Изпращам поръчката, която направих в калкулатора за комарници на сайта.", "", netOrderToText(order)].join("\n");
+    if (saveInquiry({ name: "", email: "", phone: "", message })) router.push(INQUIRY_PATH);
+    else setInquiryMessage("Браузърът не позволи прехвърляне. Запишете поръчката с „Печат / Запази като PDF“ или ни се обадете.");
   }
 
   function handleMontageChange(v: boolean) {
@@ -300,7 +292,7 @@ export function KomarnitsiKalkulator() {
 
   function handlePrint() {
     if (basket.length === 0) {
-      setMessage("Първо добавете поне един комарник към поръчката.");
+      setPrintMessage("Първо добавете поне един комарник към поръчката.");
       return;
     }
     const { pieces, montage, grand, grand50 } = totals;
@@ -315,22 +307,22 @@ export function KomarnitsiKalkulator() {
 
     const tableRows = basket
       .map((item, i) => {
-        const wRound = item.wInput !== item.rw ? `<br><span style="color:#888;font-size:11px;">табл. ${item.rw} мм</span>` : "";
-        const hRound = item.hInput !== item.rh ? `<br><span style="color:#888;font-size:11px;">табл. ${item.rh} мм</span>` : "";
+        const wRound = item.width !== item.tableWidth ? `<br><span style="color:#888;font-size:11px;">табл. ${item.tableWidth} мм</span>` : "";
+        const hRound = item.height !== item.tableHeight ? `<br><span style="color:#888;font-size:11px;">табл. ${item.tableHeight} мм</span>` : "";
         const bg = i % 2 === 1 ? "background:#fafafa;" : "";
         let extras = "";
-        if (item.hasFrame || item.hasHinges) {
+        if (item.frame || item.springHinges) {
           const p: string[] = [];
-          if (item.hasFrame) p.push(`Каса +${item.frameAdd} €`);
-          if (item.hasHinges) p.push(`Напрегнати панти +${NET_EXTRAS.springHinges} €`);
+          if (item.frame) p.push(`Каса +${item.frameAdd} €`);
+          if (item.springHinges) p.push(`Напрегнати панти +${NET_EXTRAS.springHinges} €`);
           extras = `<br><span style="color:#143e4a;font-size:11px;">${p.join(" · ")}</span>`;
         }
         return `<tr style="${bg}">
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;">${item.label}${extras}<br><span style="color:#888;font-size:11px;">${item.isColor ? "Цветен" : "Бял"}</span></td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.wInput}${wRound}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.hInput}${hRound}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.qty}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;">${euro(item.unitPrice)}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;">${item.label}${extras}<br><span style="color:#888;font-size:11px;">${item.colored ? "Цветен" : "Бял"}</span></td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.width}${wRound}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.height}${hRound}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:center;">${item.count}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;">${euro(item.unit)}</td>
           <td style="padding:8px 10px;border-bottom:1px solid #eee;font-size:12px;text-align:right;font-weight:600;">${euro(item.price)}</td>
         </tr>`;
       })
@@ -345,13 +337,13 @@ export function KomarnitsiKalkulator() {
       servicesSection = `<p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:20px 0 8px;">Допълнителни услуги</p><table style="width:100%;border-collapse:collapse;border:1px solid #eee;"><tbody>${rows}</tbody></table>`;
     }
 
-    const html = `<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><title>Оферта_Лотос98</title>
+    const html = `<!DOCTYPE html><html lang="bg"><head><meta charset="UTF-8"><title>Ориентировъчна_оферта_Лотос98</title>
 <style>@page{margin:14mm 16mm;size:A4;}body{font-family:Arial,sans-serif;font-size:13px;color:#1a1a1a;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}*{box-sizing:border-box;}</style>
 </head><body>
 <table style="width:100%;border-collapse:collapse;border-bottom:2px solid #143e4a;padding-bottom:14px;margin-bottom:20px;">
   <tr>
     <td style="vertical-align:top;padding-bottom:14px;"><div style="font-size:22px;font-weight:700;color:#143e4a;letter-spacing:0.05em;margin-bottom:5px;">${SITE.name}</div><div style="font-size:11px;color:#555;line-height:1.7;">${CONTACTS.officeLozenets.addressLines.join(", ")} (${CONTACTS.officeLozenets.hoursShort})<br>${CONTACTS.production.addressLines.join(", ")} (${CONTACTS.production.hoursShort})<br>GSM: ${CONTACTS.officeLozenets.phones[0]} · ${CONTACTS.production.phones[0]}<br>${CONTACTS.officeLozenets.email}</div></td>
-    <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ценова оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС, при 100% аванс · Валидни от ${PRICES_VALID_FROM}</div></td>
+    <td style="vertical-align:top;text-align:right;padding-bottom:14px;"><div style="font-size:24px;font-weight:700;color:#1a1a1a;margin-bottom:5px;">Ориентировъчна оферта</div><div style="font-size:12px;color:#555;">Дата: ${dateStr} · ${timeStr}</div><div style="font-size:11px;color:#143e4a;margin-top:4px;">Цени с ДДС, при 100% аванс · Валидни от ${keepTogether(PRICES_VALID_FROM)}</div></td>
   </tr>
 </table>
 <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#143e4a;margin:0 0 8px;">Комарници</p>
@@ -383,10 +375,10 @@ ${servicesSection}
 
     const w = window.open("", "_blank", "width=794,height=1123");
     if (!w) {
-      setMessage("Браузърът спря новия прозорец. Разрешете изскачащите прозорци за този сайт и опитайте отново.");
+      setPrintMessage("Браузърът спря новия прозорец. Разрешете изскачащите прозорци за този сайт и опитайте отново.");
       return;
     }
-    setMessage("");
+    setPrintMessage("");
     w.document.write(html);
     w.document.close();
     w.focus();
@@ -401,6 +393,7 @@ ${servicesSection}
     <section ref={sectionRef} id="kalkulator" data-calculator className="scroll-mt-24 border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
 
+        <NoScriptContacts what="Калкулаторът" />
         {/* Heading row */}
         <div className="flex flex-wrap items-end justify-between gap-3">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
@@ -582,28 +575,28 @@ ${servicesSection}
                       <div className="min-w-32 flex-1">
                         <p className="text-base font-medium text-slate-800">{item.label}</p>
                         <p className="mt-0.5 text-xs text-slate-500">
-                          {item.qty > 1 && <strong className="text-slate-700">{item.qty} бр. · </strong>}
-                          {item.wInput}
-                          {item.wInput !== item.rw && (
-                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-xs font-semibold text-slate-500">↑ {item.rw}</span>
+                          {item.count > 1 && <strong className="text-slate-700">{item.count} бр. · </strong>}
+                          {item.width}
+                          {item.width !== item.tableWidth && (
+                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-xs font-semibold text-slate-500">↑ {item.tableWidth}</span>
                           )}
                           {" × "}
-                          {item.hInput}
-                          {item.hInput !== item.rh && (
-                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-xs font-semibold text-slate-500">↑ {item.rh}</span>
+                          {item.height}
+                          {item.height !== item.tableHeight && (
+                            <span className="ml-1 inline-block rounded-full bg-slate-100 px-1.5 py-px text-xs font-semibold text-slate-500">↑ {item.tableHeight}</span>
                           )}
                           {" мм · "}
-                          {item.isColor ? <span className="text-accent-dark">цветен</span> : "бял"}
+                          {item.colored ? <span className="text-accent-dark">цветен</span> : "бял"}
                         </p>
-                        {(item.hasFrame || item.hasHinges) && (
+                        {(item.frame || item.springHinges) && (
                           <p className="mt-0.5 text-xs text-accent-dark">
-                            {item.hasFrame && `+ каса ${item.frameAdd} €`}
-                            {item.hasFrame && item.hasHinges && " · "}
-                            {item.hasHinges && `+ напрегнати панти ${NET_EXTRAS.springHinges} €`}
+                            {item.frame && `+ каса ${item.frameAdd} €`}
+                            {item.frame && item.springHinges && " · "}
+                            {item.springHinges && `+ напрегнати панти ${NET_EXTRAS.springHinges} €`}
                           </p>
                         )}
-                        {item.qty > 1 && (
-                          <p className="mt-0.5 text-xs text-slate-400">{item.qty} × {euro(item.unitPrice)}</p>
+                        {item.count > 1 && (
+                          <p className="mt-0.5 text-xs text-slate-400">{item.count} × {euro(item.unit)}</p>
                         )}
                       </div>
                       <div className="text-right">
@@ -727,6 +720,14 @@ ${servicesSection}
                 <p className="mt-2 text-base text-white/85">
                   При 50% аванс: <strong className="font-semibold tabular-nums text-white">{euro(totals.grand50)}</strong>
                 </p>
+                <button
+                  type="button"
+                  onClick={inquiry}
+                  className="btn mt-4 w-full bg-white text-brand-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Изпратете запитване
+                </button>
+                <p role="status" className="mt-2 text-base font-semibold text-white empty:hidden">{inquiryMessage}</p>
               </div>
             )}
           </div>
@@ -745,6 +746,7 @@ ${servicesSection}
           </svg>
           Печат / Запази като PDF
         </button>
+        <p role="status" className="mt-2 text-center text-base font-semibold text-red-800 empty:hidden">{printMessage}</p>
       </div>
 
       {/* Instructions modal */}
@@ -803,8 +805,8 @@ ${servicesSection}
                 },
                 {
                   n: "6",
-                  title: "Запазете офертата",
-                  text: "Натиснете „Печат / Запази като PDF“ за разпечатка или запазване на офертата в PDF формат.",
+                  title: "Изпратете или запазете офертата",
+                  text: "Натиснете „Изпратете запитване“, за да ни пратите поръчката, или „Печат / Запази като PDF“ за разпечатка или запазване на офертата в PDF формат.",
                 },
               ].map((step) => (
                 <div key={step.n} className="flex gap-4">

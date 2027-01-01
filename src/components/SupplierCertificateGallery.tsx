@@ -1,18 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type SupplierCertificateItem = {
   src: string;
   label: string;
   alt: string;
-  /** Intrinsic pixel size for `next/image` (correct aspect ratio for landscape assets). */
-  imageWidth?: number;
-  imageHeight?: number;
+  /** Истинските размери на файла в пиксели. По тях се пази мястото, преди снимката да се зареди. */
+  width: number;
+  height: number;
 };
 
-export type SupplierCertificateGalleryLayout = "grid" | "twoThenOne";
+export type SupplierCertificateGalleryLayout = "grid" | "twoThenOne" | "single";
 
 /** `wide`: centered landscape-friendly width (e.g. OHIM certificate). `narrow`: one column width, portrait-friendly. */
 export type SecondRowWidthMode = "wide" | "narrow";
@@ -23,76 +23,105 @@ const WIDE_CENTER_SIZES = "(max-width: 1024px) 100vw, min(52rem, calc(100vw - 2r
 const SECOND_ROW_NARROW_WRAP = "w-full min-w-0 max-w-full lg:max-w-[calc((100%-2rem)/2)]";
 const SECOND_ROW_WIDE_WRAP = "w-full min-w-0 max-w-4xl xl:max-w-[52rem]";
 
-function lightboxDimensions(item: SupplierCertificateItem) {
-  if (item.imageWidth != null && item.imageHeight != null) {
-    const maxSide = 2400;
-    const s = maxSide / Math.max(item.imageWidth, item.imageHeight);
-    return {
-      w: Math.max(1, Math.round(item.imageWidth * s)),
-      h: Math.max(1, Math.round(item.imageHeight * s)),
-    };
-  }
-  return { w: 1800, h: 2400 };
-}
+const LIGHTBOX_BUTTON = "btn btn-small border border-white/30 text-white hover:bg-white/15";
 
-function LightboxImage({ item, onClose }: { item: SupplierCertificateItem; onClose: () => void }) {
-  const { w, h } = lightboxDimensions(item);
+/** Ширина, при която целият сертификат се вижда: 6rem са лентата с бутоните и полетата. */
+const fitWidth = ({ width, height }: SupplierCertificateItem) => `min(100vw - 2rem, (100dvh - 6rem) * ${width / height})`;
+/** При увеличение: 2,5 пъти, но поне истинската ширина на файла. */
+const zoomedWidth = (item: SupplierCertificateItem) => `max(${item.width}px, 2.5 * ${fitWidth(item)})`;
+
+/**
+ * Сертификатът на цял екран. <dialog> сам вкарва фокуса вътре, държи го там, затваря се с Esc,
+ * връща фокуса след затваряне и стои над плаващите бутони и банера.
+ */
+function CertificateLightbox({ item, onClose }: { item: SupplierCertificateItem; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [zoomed, setZoomed] = useState(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, []);
+
+  // Увеличеният сертификат се отваря от горната му част, по средата.
+  useEffect(() => {
+    const box = scrollRef.current;
+    if (box && zoomed) box.scrollTo({ left: (box.scrollWidth - box.clientWidth) / 2, top: 0 });
+  }, [zoomed]);
+
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-[2px]"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
       aria-label={item.label}
-      onClick={onClose}
+      onClose={onClose}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none flex-col overflow-hidden bg-slate-950 text-white open:flex"
     >
-      <button
-        type="button"
-        className="absolute right-4 top-4 z-10 rounded-full border border-white/25 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25"
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
-        }}
-      >
-        Затвори
-      </button>
-      <div
-        className="max-h-[90vh] max-w-[min(96vw,56rem)] overflow-auto rounded-lg bg-white p-2 shadow-2xl ring-1 ring-white/10"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Image src={item.src} alt={item.alt} width={w} height={h} className="h-auto w-full object-contain" sizes="96vw" priority />
+      <div className="flex shrink-0 items-center justify-end gap-2.5 px-4 py-2.5">
+        <p className="mr-auto min-w-0 truncate text-base font-semibold max-sm:hidden">{item.label}</p>
+        <button type="button" className={LIGHTBOX_BUTTON} aria-pressed={zoomed} onClick={() => setZoomed((value) => !value)}>
+          {zoomed ? "Намалете" : "Увеличете"}
+        </button>
+        <button type="button" className={LIGHTBOX_BUTTON} onClick={() => dialogRef.current?.close()}>
+          Затворете
+        </button>
       </div>
-    </div>
+      <div ref={scrollRef} className="flex min-h-0 flex-1 overflow-auto overscroll-contain p-4 pt-1" tabIndex={zoomed ? 0 : -1}>
+        <Image
+          src={item.src}
+          alt={item.alt}
+          width={item.width}
+          height={item.height}
+          className={`m-auto h-auto max-w-none shrink-0 bg-white ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
+          style={{ width: `calc(${zoomed ? zoomedWidth(item) : fitWidth(item)})` }}
+          sizes="100vw"
+          onClick={() => setZoomed((value) => !value)}
+        />
+      </div>
+    </dialog>
   );
 }
 
 function CertificatePreviewCard({
   item,
-  index,
   onOpen,
   sizes,
 }: {
   item: SupplierCertificateItem;
-  index: number;
-  onOpen: (i: number) => void;
+  onOpen: (item: SupplierCertificateItem) => void;
   sizes: string;
 }) {
   return (
     <figure className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/[0.04]">
       <button
         type="button"
-        onClick={() => onOpen(index)}
-        className="group w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/40"
+        onClick={() => onOpen(item)}
+        className="group w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/40"
       >
-        <span className="sr-only">Отвори по-голям изглед: {item.label}</span>
+        <span className="sr-only">Отворете по-голям изглед: {item.label}</span>
         <div className="flex w-full items-center justify-center bg-slate-50/35 px-2 py-2 sm:px-3 sm:py-3">
-          <Image
-            src={item.src}
-            alt={item.alt}
-            width={item.imageWidth ?? 1200}
-            height={item.imageHeight ?? 1600}
-            className="h-auto max-h-[min(72vh,820px)] w-auto max-w-full object-contain transition-opacity duration-200 group-hover:opacity-92"
-            sizes={sizes}
-          />
+          {/* Мястото е запазено предварително, за да не подскача страницата. Не е по-голямо от самия файл. */}
+          <div
+            className="relative"
+            style={{
+              aspectRatio: `${item.width} / ${item.height}`,
+              width: `min(100%, ${item.width}px, min(72vh, 820px) * ${item.width / item.height})`,
+            }}
+          >
+            <Image
+              src={item.src}
+              alt={item.alt}
+              fill
+              className="object-contain transition-opacity duration-200 group-hover:opacity-92"
+              sizes={sizes}
+            />
+          </div>
         </div>
       </button>
       <figcaption className="border-t border-slate-100 px-3 py-2.5 text-center text-sm font-semibold text-slate-800 sm:px-4 sm:py-3">
@@ -111,66 +140,32 @@ export function SupplierCertificateGallery({
   layout?: SupplierCertificateGalleryLayout;
   secondRowWidth?: SecondRowWidthMode;
 }) {
-  const [active, setActive] = useState<number | null>(null);
-
-  const close = useCallback(() => setActive(null), []);
-
-  useEffect(() => {
-    if (active === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [active, close]);
-
-  useEffect(() => {
-    if (active === null) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [active]);
+  const [active, setActive] = useState<SupplierCertificateItem | null>(null);
 
   const useTwoThenOne = layout === "twoThenOne" && items.length >= 3;
+  const inGrid = useTwoThenOne ? items.slice(0, 2) : items;
+  const narrow = secondRowWidth === "narrow";
 
   return (
     <>
-      {useTwoThenOne ? (
-        <div className="flex flex-col gap-6 sm:gap-7 lg:gap-8">
-          <ul className="grid grid-cols-1 items-start gap-6 sm:gap-7 lg:grid-cols-2 lg:gap-8">
-            <li className="min-w-0">
-              <CertificatePreviewCard item={items[0]} index={0} onOpen={setActive} sizes={HALF_COL_SIZES} />
-            </li>
-            <li className="min-w-0">
-              <CertificatePreviewCard item={items[1]} index={1} onOpen={setActive} sizes={HALF_COL_SIZES} />
-            </li>
-          </ul>
-          <div className="flex w-full justify-center">
-            <div className={secondRowWidth === "narrow" ? SECOND_ROW_NARROW_WRAP : SECOND_ROW_WIDE_WRAP}>
-              <CertificatePreviewCard
-                item={items[2]}
-                index={2}
-                onOpen={setActive}
-                sizes={secondRowWidth === "narrow" ? HALF_COL_SIZES : WIDE_CENTER_SIZES}
-              />
-            </div>
-          </div>
-        </div>
-      ) : (
-        <ul className="grid grid-cols-1 items-start gap-6 sm:gap-7 lg:grid-cols-2 lg:gap-8">
-          {items.map((item, i) => (
+      <div className="flex flex-col gap-6 sm:gap-7 lg:gap-8">
+        <ul className={`grid grid-cols-1 items-start gap-6 sm:gap-7 lg:gap-8 ${layout === "single" ? "mx-auto w-full max-w-xl" : "lg:grid-cols-2"}`}>
+          {inGrid.map((item) => (
             <li key={item.src} className="min-w-0">
-              <CertificatePreviewCard item={item} index={i} onOpen={setActive} sizes={HALF_COL_SIZES} />
+              <CertificatePreviewCard item={item} onOpen={setActive} sizes={HALF_COL_SIZES} />
             </li>
           ))}
         </ul>
-      )}
+        {useTwoThenOne ? (
+          <div className="flex w-full justify-center">
+            <div className={narrow ? SECOND_ROW_NARROW_WRAP : SECOND_ROW_WIDE_WRAP}>
+              <CertificatePreviewCard item={items[2]} onOpen={setActive} sizes={narrow ? HALF_COL_SIZES : WIDE_CENTER_SIZES} />
+            </div>
+          </div>
+        ) : null}
+      </div>
 
-      {active !== null ? (
-        <LightboxImage item={items[active]} onClose={close} />
-      ) : null}
+      {active ? <CertificateLightbox item={active} onClose={() => setActive(null)} /> : null}
     </>
   );
 }

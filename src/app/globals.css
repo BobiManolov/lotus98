@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --site-header-h: 4rem;
+  /* Истинската височина на горната лента, когато е залепена. */
+  --site-header-h: 4.3125rem;
+  /* Редът с бутони към разделите (AboutSectionNav). */
+  --section-nav-h: 4rem;
   --background: #f8fafb;
   --foreground: #0f172a;
   --brand-900: #143e4a;
@@ -117,15 +120,21 @@ body {
   font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
-@media (min-width: 640px) {
-  :root {
-    --site-header-h: 4.125rem;
+/* Тесен екран и едър шрифт: дума, по-дълга от реда, се пренася, вместо да избута страницата надясно.
+   Таблиците не участват – те имат собствено плъзгане. */
+@media (width < 40rem) {
+  main,
+  footer {
+    overflow-wrap: anywhere;
+  }
+  table {
+    overflow-wrap: normal;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --site-header-h: 4.375rem;
+    --site-header-h: 4.8125rem;
   }
 }
 
@@ -215,6 +224,38 @@ body {
   body[data-calculator-visible] {
     --fab: 3.5rem;
   }
+}
+
+/* На ценовите страници с карти бутоните биха стояли върху цените. Под 640 px и от 1440 px нагоре не пречат. */
+@media screen and (40rem <= width < 90rem) {
+  body:has([data-price-cards]) .site-fab {
+    display: none;
+  }
+}
+/* Страница 404 на телефон: номерът е по средата на екрана и бутоните биха го закрили. */
+@media screen and (width < 40rem) {
+  body:has([data-own-phone]) .site-fab {
+    display: none;
+  }
+}
+@media print {
+  .site-fab {
+    display: none;
+  }
+}
+
+/* Таблица, която се плъзга настрани: първата колона стои на място. Фонът е плътен, за да не прозира цената под нея. */
+.scroll-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: #fff;
+  /* Линиите на таблицата се плъзгат с нея: хоризонталните прозират, а дясната се рисува тук. */
+  background-clip: padding-box;
+  box-shadow: 1px 0 #e2e8f0;
+}
+.scroll-table thead th:first-child {
+  background-color: #f8fafc;
 }
 
 /* Когато страницата има [data-print-only], се печата само тя. */

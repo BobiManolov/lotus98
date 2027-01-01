@@ -36,7 +36,7 @@ export const GLASS_GROUP_LABELS: Record<GlassGroup, string> = {
 /** Четирите стъклопакета, които се показват като големи бутони. */
 export const FEATURED_GLASS = [
   { id: "bw-bw-24", title: "Двоен, стандартен", text: "Бяло/бяло, 24 мм" },
-  { id: "bw-ka-24", title: "Двоен, пази топлината", text: "Бяло/Ка, 24 мм. Стъклото Ка не пуска топлината от стаята навън." },
+  { id: "bw-ka-24", title: "Двоен, пази топлината", text: "Бяло/Ка, 24 мм. Стъклото Ка намалява загубата на топлина." },
   { id: "4s-bw-24", title: "Двоен „4 сезона“", text: "4 сезона/бяло, 24 мм. Отразява топлината в двете посоки." },
   { id: "4s-bw-ka-32", title: "Троен „4 сезона“ и Ка", text: "4 сезона/бяло/Ка, 32 мм. Три стъкла, от които две пазят топлината." },
 ] as const;
@@ -60,7 +60,7 @@ export const NET_HINTS: Record<NetType, string> = {
   door: "Закрепен е отвън на панти, за балконска врата.",
   roller: "Мрежата се навива в кутия.",
   plisse: "Мрежата се сгъва и се събира в единия край.",
-  plisse2: "Мрежата се сгъва и се събира от двата края към средата.",
+  plisse2: "Мрежата се сгъва и се събира в двата края, а се затваря към средата.",
 };
 
 export const DEMOLITION_LABELS: Record<Demolition, string> = {
@@ -85,6 +85,9 @@ export const ADAPTER_LABELS: Record<ExtraAdapterType, string> = {
 };
 
 export const SILL_LABELS = { internal: "Вътрешен перваз", external: "Външен перваз", canopy: "Козирка" } as const;
+/** Размерът е пръв, за да се вижда и в тясно поле: „200 мм, алуминиев“. */
+export const sillOptionLabel = (key: keyof typeof SILL_LABELS, id: string) =>
+  ({ internal: `${id === "200" ? "до " : ""}${id} мм, PVC`, external: `${id} мм, алуминиев`, canopy: `${id} мм, алуминиева` })[key];
 export const DOOR_TRIM_LABELS = { none: "Без перваз", "28": "Перваз 28 мм", "50": "Перваз 50 мм" } as const;
 export const THRESHOLD_LABELS = { open: "Без праг", closed: "С праг" } as const;
 export const CYLINDER_LABELS = { key: "Патрон с ключ", wc: "WC патрон" } as const;

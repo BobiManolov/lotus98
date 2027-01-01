@@ -3,7 +3,6 @@ import { DogramaKalkulator } from "@/components/dograma/DogramaKalkulator";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { DOGRAMA_DISCLAIMER, DOGRAMA_TITLE } from "@/content/dogramaTexts";
-import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { CONTACTS, JOINTS, LEAD_TIME, VISIT, WARRANTY } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -24,7 +23,8 @@ export default function PvcCalculatorPage() {
       <InnerPageHero
         title={DOGRAMA_TITLE}
         subtitle="Въведете размерите и веднага вижте ориентировъчна цена. Съберете всички прозорци и врати в една оферта."
-        imageSrc={PRODUCT_CATEGORY_IMAGES["pvc-dograma"]}
+        imageSrc="/images/snimki/merene.webp"
+        imagePosition="50% 62%"
       />
       <DogramaKalkulator />
       <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">

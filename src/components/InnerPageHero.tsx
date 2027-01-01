@@ -29,14 +29,16 @@ export type InnerPageHeroProps = {
   title: string;
   subtitle: string;
   imageSrc?: string;
+  /** Коя част от снимката се вижда (CSS object-position). Без него е средата. */
+  imagePosition?: string;
   actions?: ReactNode;
 };
 
-export function InnerPageHero({ title, subtitle, imageSrc = DEFAULT_IMAGE_SRC, actions }: InnerPageHeroProps) {
+export function InnerPageHero({ title, subtitle, imageSrc = DEFAULT_IMAGE_SRC, imagePosition, actions }: InnerPageHeroProps) {
   return (
     <header className="relative overflow-hidden border-b border-slate-200/90">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <Image src={imageSrc} alt="" fill className={IMAGE_CLASS} sizes="100vw" priority />
+        <Image src={imageSrc} alt="" fill className={IMAGE_CLASS} style={{ objectPosition: imagePosition }} sizes="100vw" priority />
         <div className={OVERLAY_CLASS} />
       </div>
 

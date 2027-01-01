@@ -230,7 +230,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         {inquiry ? (
           <div className="rounded-xl border border-accent/30 bg-accent/[0.07] px-4 py-3 text-base leading-relaxed text-slate-800">
             <p>
-              Попълнихме съобщението с офертата ви от калкулатора. Проверете го, допълнете името и телефона или имейла и натиснете
+              Попълнихме съобщението с офертата Ви от калкулатора. Проверете го, допълнете името и телефона или имейла и натиснете
               „Изпрати“.
             </p>
             <button
@@ -304,7 +304,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         </div>
         <div>
           <label htmlFor="interest" className={LABEL_CLASS}>
-            Какво ви интересува (по желание)
+            Какво Ви интересува (по желание)
           </label>
           <div className="relative mt-1">
             {/* appearance-none маха сивия вид на Safari. Без избор текстът е блед като подсказките в другите полета. */}
@@ -465,7 +465,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
       </fieldset>
 
       <p className="text-center text-xs leading-relaxed text-slate-500">
-        Използваме данните ви, за да отговорим на запитването. Вижте{" "}
+        Използваме данните Ви, за да отговорим на запитването. Вижте{" "}
         <Link href={LEGAL_ROUTES.privacy} className="text-accent-dark underline underline-offset-2">
           Политиката за поверителност
         </Link>
@@ -474,7 +474,7 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
 
       {status === "sent" ? (
         <p role="status" className="text-center text-base text-muted">
-          Благодарим! Получихме вашето запитване и ще се свържем с вас възможно най-скоро.
+          Благодарим! Получихме Вашето запитване и ще се свържем с Вас възможно най-скоро.
         </p>
       ) : null}
 

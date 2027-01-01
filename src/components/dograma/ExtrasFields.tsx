@@ -31,7 +31,7 @@ export function ExtrasFields({
   const set = (patch: Partial<ExtrasForm>) => onChange({ ...form, ...patch });
   return (
     <div className="space-y-5">
-      <Step n={1} title="Какво ви трябва?">
+      <Step n={1} title="Какво Ви трябва?">
         <Check
           checked={form.netOn}
           onChange={(netOn) => set({ netOn })}

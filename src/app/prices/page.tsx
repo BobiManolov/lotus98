@@ -42,7 +42,7 @@ export default function PricesOverviewPage() {
               className="group col-span-full flex flex-col items-start gap-5 rounded-3xl bg-brand-900 p-6 text-white shadow-md outline-none transition-colors hover:bg-brand-800 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:justify-between sm:p-8"
             >
               <span>
-                <span className="block text-2xl font-bold">Сметнете цената по ваши размери</span>
+                <span className="block text-2xl font-bold">Сметнете цената по Ваши размери</span>
                 <span className="mt-2 block max-w-2xl text-base leading-relaxed text-white/85">
                   Калкулатор за PVC и алуминиева дограма: профил, стъклопакет, комарници, первази и монтаж. Съберете всичко
                   в една оферта и я запазете като PDF.

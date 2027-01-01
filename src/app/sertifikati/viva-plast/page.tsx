@@ -24,7 +24,7 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
   {
     src: "/certificates/viva-plast/registration-horizontal.png",
     label: "Свидетелство за регистрация",
-    alt: "Свидетелство за регистрация на търговска марка VIVA PLAST — OHIM",
+    alt: "Свидетелство за регистрация на търговска марка Вива пласт — OHIM",
     width: 1024,
     height: 720,
   },

@@ -48,12 +48,12 @@ const MOSQUITO_TYPES = [
   {
     title: "Комарници едностранно плисе",
     img: "/images/komarnici/plise-edno.webp",
-    desc: `Подходящ за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. ${maxSize("plisse")} Събира се хоризонтално в единия край.`,
+    desc: `Подходящи за врати — еднокрили и двукрили с летящ делител, хармоники, фолксваген. ${maxSize("plisse")} Събират се хоризонтално в единия край.`,
   },
   {
     title: "Комарници двустранно плисе",
     img: "/images/komarnici/plise-dve.webp",
-    desc: `Подходящ за врати с големи размери. ${maxSize("plisse2")} Събира се от двата края към средата. Заема много малко място в събрано положение.`,
+    desc: `Подходящи за врати с големи размери. ${maxSize("plisse2")} Събират се в двата края, а се затварят към средата. Заемат много малко място в събрано положение.`,
   },
 ];
 
@@ -132,7 +132,7 @@ export default function KomahniciPricesPage() {
             align="start"
             titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
-            Ремонт на статични и на панти комарници
+            Ремонт на статични комарници и комарници на панти
           </SectionHeading>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <PvcInfoBox title="Смяна на мрежа" tone="teal">

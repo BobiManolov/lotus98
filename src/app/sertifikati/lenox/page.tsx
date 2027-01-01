@@ -10,7 +10,7 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
   {
     src: "/certificates/lenox/declaration.png",
     label: "Декларация за съответствие",
-    alt: "Декларация за съответствие — Lenox Aluminium Systems, алуминиеви профили",
+    alt: "Декларация за съответствие — алуминиеви профили Ленокс",
     width: 724,
     height: 1024,
   },

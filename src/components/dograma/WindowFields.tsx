@@ -103,7 +103,7 @@ export function WindowFields({
 
   return (
     <div className="space-y-5">
-      <Step n={1} title="Какво ви трябва?">
+      <Step n={1} title="Какво Ви трябва?">
         <Choice
           legend="Материал"
           value={pvc ? "pvc" : "al"}

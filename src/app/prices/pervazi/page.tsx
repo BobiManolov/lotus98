@@ -132,7 +132,7 @@ export default function PervaziKozirkiPricesPage() {
                     Полата разполага с горен гребен, който влиза между ребрата на рамката за по-добро уплътнение.
                   </p>
                   <p className="mt-3 text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
-                    При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете с нас при запитване.
+                    При монтаж на PVC пола челно към дограмата може да е по-удачно полата да се изработи от камък — обсъдете го с нас при запитване.
                   </p>
                   <p className="mt-4 text-base font-semibold leading-relaxed text-red-800">
                     {INSTALL_LIMITS.internalSill}

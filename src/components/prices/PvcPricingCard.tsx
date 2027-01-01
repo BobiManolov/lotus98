@@ -4,8 +4,8 @@ import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 const CARD_SECTION_LABEL_CLASS = "text-base font-bold uppercase tracking-wide text-slate-900";
 
 const BRANDS = [
-  { key: "viva", name: "VIVA PLAST" },
-  { key: "aluplast", name: "ALUPLAST" },
+  { key: "viva", name: "Вива пласт" },
+  { key: "aluplast", name: "Aluplast" },
 ] as const;
 const COLORS = [
   { key: "white", label: "бял, с монтаж" },
@@ -18,7 +18,7 @@ export function PvcBrandPriceList({ prices }: { prices: PvcBrandPrices }) {
     <div className="space-y-3">
       {BRANDS.map((brand) => (
         <div key={brand.key} className="border-slate-100 not-first:border-t not-first:pt-3">
-          <p className={CARD_SECTION_LABEL_CLASS}>{brand.name}</p>
+          <p className="text-base font-bold text-slate-900">{brand.name}</p>
           <dl className="mt-2 space-y-1.5 text-base">
             {COLORS.map((color) => (
               <div key={color.key} className="flex flex-wrap justify-between gap-x-2 gap-y-0.5">

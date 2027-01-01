@@ -102,7 +102,7 @@ export default function ContactPage() {
       <section id="zapitvane" className="scroll-mt-20 bg-[#f8f9fa] py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="center" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-[#1e2a3a]">
-            Изпратете ни вашето запитване
+            Изпратете ни Вашето запитване
           </SectionHeading>
           <div className="mx-auto mt-6 w-full max-w-4xl">
             <NoScriptContacts what="Формата" />

@@ -85,7 +85,7 @@ export function validateContact(fields: ContactFields): ContactFieldErrors {
   else if (name.length > MAX_LINE_LENGTH) errors.name = "Името е твърде дълго.";
 
   if (!phone && !email) {
-    errors.phone = "Моля, оставете телефон или имейл, за да можем да ви отговорим.";
+    errors.phone = "Моля, оставете телефон или имейл, за да можем да Ви отговорим.";
   } else {
     if (phone && (phone.length > MAX_LINE_LENGTH || isShortPhone(phone) || isFakePhone(phone))) {
       errors.phone = "Моля, проверете телефона. Пример: 0888 123 456.";

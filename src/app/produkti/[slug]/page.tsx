@@ -215,7 +215,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-4 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
                 <div className="space-y-4 text-base leading-relaxed text-slate-700">
                   <p>
-                    Алуминият е добър проводник на температура. При висока влажност и големи температурни разлики може да
+                    Алуминият е добър проводник на топлина. При висока влажност и големи температурни разлики може да
                     се образува конденз. Затова има профили с прекъснат термомост: между външната и вътрешната част на
                     профила има материал, който спира топлината.
                   </p>
@@ -624,7 +624,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       },
       {
         title: "Ролетни комарници",
-        text: "Гъвкаво решение - могат да се вдигат и свалят.",
+        text: "Гъвкаво решение — могат да се вдигат и свалят.",
         image: "/images/snimki/komarnik-roleten-3.webp",
       },
       {
@@ -687,7 +687,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <ul className="space-y-3 text-base leading-relaxed text-slate-700">
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Защита от комари и насекоми</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Свободно проветряване</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Лесна поддръжка</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Устойчиви алуминиеви рамки</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Подходящи за прозорци и врати</li>
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />Различни варианти според нуждите</li>
@@ -774,35 +773,35 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
-                    <strong className="font-semibold text-slate-900">Ако има външни щори</strong> - може да пречат на
-                    монтажа
+                    <strong className="font-semibold text-slate-900">Ако има външни щори</strong> — може да пречат на
+                    монтажа.
                   </span>
                 </li>
                 <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
-                    <strong className="font-semibold text-slate-900">Ако има решетки</strong> - може да блокират
-                    поставянето
+                    <strong className="font-semibold text-slate-900">Ако има решетки</strong> — може да блокират
+                    поставянето.
                   </span>
                 </li>
                 <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
-                    <strong className="font-semibold text-slate-900">Ако има външни дръжки</strong> - изисква се
-                    специално решение
+                    <strong className="font-semibold text-slate-900">Ако има външни дръжки</strong> — изисква се
+                    специално решение.
                   </span>
                 </li>
                 <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
-                    <strong className="font-semibold text-slate-900">Ако дограмата е стара</strong> - монтажът може да е
-                    труден
+                    <strong className="font-semibold text-slate-900">Ако дограмата е стара</strong> — монтажът може да е
+                    труден.
                   </span>
                 </li>
                 <li className="flex gap-3 px-4 py-3 text-base leading-relaxed text-slate-700 sm:px-5 sm:py-4">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-200 text-xs font-bold text-amber-900">!</span>
                   <span>
-                    <strong className="font-semibold text-slate-900">Ако касата е скрита</strong> - монтажът се усложнява
+                    <strong className="font-semibold text-slate-900">Ако касата е скрита</strong> — монтажът се усложнява.
                   </span>
                 </li>
               </ul>
@@ -814,15 +813,15 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <ol className="grid divide-y divide-slate-200 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
                   <li className="p-5 sm:p-6">
                     <h3 className="text-base font-semibold text-slate-900">Свържете се с нас</h3>
-                    <p className="mt-2 text-base leading-relaxed text-slate-700">Ще преценим най-доброто решение</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">Ще преценим най-доброто решение.</p>
                   </li>
                   <li className="p-5 sm:p-6">
                     <h3 className="text-base font-semibold text-slate-900">Предлагаме алтернативи</h3>
-                    <p className="mt-2 text-base leading-relaxed text-slate-700">Плисе или ролетни системи</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">Плисе или ролетни системи.</p>
                   </li>
                   <li className="p-5 sm:p-6">
                     <h3 className="text-base font-semibold text-slate-900">Индивидуален подход</h3>
-                    <p className="mt-2 text-base leading-relaxed text-slate-700">Съобразено с конкретната ситуация</p>
+                    <p className="mt-2 text-base leading-relaxed text-slate-700">Съобразен с конкретната ситуация.</p>
                   </li>
                 </ol>
               </div>
@@ -1073,7 +1072,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </SectionHeading>
               <p className={`max-w-3xl text-pretty text-base leading-relaxed text-slate-700 ${sectionAfterHeadingSpacing}`}>
                 Первазите и козирките са важен завършващ елемент към прозорците и вратите. Те имат както практична, така
-                и естетическа функция - предпазват стените, отвеждат водата и допринасят за завършения вид на отвора.
+                и естетическа функция — предпазват стените, отвеждат водата и допринасят за завършения вид на отвора.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -1111,17 +1110,17 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="rounded-3xl border border-sky-200/75 bg-sky-50/45 p-6 ring-1 ring-sky-400/10 sm:p-7">
                   <h3 className="text-xl font-semibold tracking-tight text-slate-900">Вътрешни первази</h3>
                   <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Завършват отвора от вътрешната страна</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Предпазват стената от прах и евентуален конденз</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Допринасят за по-завършен интериорен вид</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Завършват отвора от вътрешната страна.</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Предпазват стената от прах и евентуален конденз.</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden />Допринасят за по-завършен интериорен вид.</li>
                   </ul>
                 </div>
                 <div className="rounded-3xl border border-emerald-200/75 bg-emerald-50/45 p-6 ring-1 ring-emerald-400/10 sm:p-7">
                   <h3 className="text-xl font-semibold tracking-tight text-slate-900">Външни первази и козирки</h3>
                   <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-slate-700">
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Предпазват фасадата от стичаща се вода</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Подобряват отвеждането на водата</li>
-                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Подходящи са за по-добра защита на външната стена</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Предпазват фасадата от стичаща се вода.</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Подобряват отвеждането на водата.</li>
+                    <li className="flex gap-2.5"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />Подходящи са за по-добра защита на външната стена.</li>
                   </ul>
                 </div>
               </div>
@@ -1151,10 +1150,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     върху тях.
                   </p>
                   <ul className="space-y-2 text-base leading-relaxed">
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за вътрешно приложение</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Различни ширини според отвора</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Изчистен и завършен вид</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Трябва да се предвидят предварително</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за вътрешно приложение.</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Различни ширини според отвора.</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Изчистен и завършен вид.</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Трябва да се предвидят предварително.</li>
                   </ul>
                 </div>
               </div>
@@ -1181,19 +1180,19 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">За външна защита</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-700">Предпазват фасадата от вода</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Предпазват фасадата от вода.</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">Отвеждане на водата</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-700">Подобряват поведението при дъжд и сняг</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Подобряват поведението при дъжд и сняг.</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">Различни размери</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-700">Подходящи за различни отвори</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Подходящи за различни отвори.</p>
                 </div>
                 <div className="rounded-2xl border border-slate-200 bg-slate-50/65 p-5">
                   <h3 className="text-base font-semibold text-slate-900">Завършен външен вид</h3>
-                  <p className="mt-2 text-base leading-relaxed text-slate-700">Придават по-добра визия на прозореца</p>
+                  <p className="mt-2 text-base leading-relaxed text-slate-700">Придават по-добра визия на прозореца.</p>
                 </div>
               </div>
             </article>
@@ -1211,10 +1210,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     Важно е да се планират навреме и да се поръчат заедно с дограмата.
                   </p>
                   <ul className="space-y-2 text-base leading-relaxed">
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за външни отвори</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Допълнителна защита от вода</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Добро решение за тераси и по-изнесени прозорци</li>
-                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Най-добре е да се предвидят предварително</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Подходящи за външни отвори.</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Допълнителна защита от вода.</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Добро решение за тераси и по-изнесени прозорци.</li>
+                    <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Най-добре е да се предвидят предварително.</li>
                   </ul>
                 </div>
                 <figure>
@@ -1238,10 +1237,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <aside className="rounded-3xl border border-amber-300/50 bg-amber-50/70 p-6 shadow-sm ring-1 ring-amber-400/15 sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">Важно при планирането</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Предвидете ги още при поръчката на дограмата</div>
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Съобразете вътрешна и външна ширина</div>
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Помислете за отвеждането на водата</div>
-                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Изберете решение според мястото и приложението</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Предвидете ги още при поръчката на дограмата.</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Съобразете вътрешна и външна ширина.</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Помислете за отвеждането на водата.</div>
+                <div className="rounded-2xl border border-amber-200/70 bg-white/75 p-4 text-base font-medium text-slate-800">Изберете решение според мястото и приложението.</div>
               </div>
               <p className="mt-5 text-base leading-relaxed text-slate-700">
                 Первазите и козирките не са просто детайл, а важна част от правилното завършване на отвора. Най-добрият
@@ -1471,7 +1470,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </p>
                 <ul className="mt-4 space-y-3 text-base leading-relaxed text-slate-700">
                   <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />При подмяна на стара дограма: измерва се външният отвор от стена до стена и се добавят 10–20 мм</li>
-                  <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />При нова дограма: измерва се отворът и се намаляват 30–50 мм</li>
+                  <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />При нова дограма: измерва се отворът и се изваждат 30–50 мм</li>
                 </ul>
                 <p className="mt-4 text-base leading-relaxed text-slate-700">
                   Когато поръчката е с монтаж, ние извършваме точно измерване на място. След заявка посещаваме обекта,

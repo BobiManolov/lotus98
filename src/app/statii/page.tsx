@@ -38,7 +38,7 @@ export default function ArticlesPage() {
                     {article.title}
                   </h2>
                   <span className="mt-auto pt-5 inline-flex items-center gap-1 text-base font-semibold text-accent-dark">
-                    Прочети повече
+                    Прочетете повече
                     <span
                       aria-hidden
                       className="transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-1"

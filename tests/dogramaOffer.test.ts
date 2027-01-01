@@ -14,6 +14,7 @@ import {
   isTooFar,
   needsKilometers,
   offerToText,
+  transportPlaces,
   TRANSPORT_FINAL,
   type Offer,
   type OfferItem,
@@ -92,7 +93,7 @@ test("добавки: не се предлага монтаж, който фир
     assert.ok(price({ ...part, install: true, ourFrames: true }).price100 > theirs.price100);
   }
   const ours = price({ ...glass, install: true, ourFrames: true });
-  assert.equal(ours.price100 - price({ ...glass, install: false }).price100, DOGRAMA_PRICES.install.glassSmall + 18);
+  assert.equal(ours.price100 - price({ ...glass, install: false }).price100, Math.round(DOGRAMA_PRICES.install.glassSmall + 13.5));
   assert.ok(ours.lines.includes("Качване до етаж 4 без асансьор"));
 
   // Вътрешен перваз и козирка: никога.
@@ -219,4 +220,16 @@ test("забранена памет: страницата тръгва праз�
   Object.assign(globalThis, { window: { localStorage: { getItem: blocked, setItem: blocked, removeItem: blocked } } });
   assert.deepEqual(loadState(), emptyState());
   assert.equal(saveState(emptyState()), false);
+});
+
+test("без монтаж: само размери е 1 курс, размери и доставка са 2", () => {
+  const items = [item("1", { install: false })];
+  const transport = (place: "sizes" | "measure" | "delivery") =>
+    buildOfferDoc({ ...emptyOffer(), items, transport: { place, city: "", km: "", trips: "" } }, new Date()).transport;
+  assert.ok(transportPlaces(items).includes("sizes"));
+  assert.equal(transport("sizes").label, "Вземане на размери в София, 1 курс");
+  assert.equal(transport("measure").label, "Вземане на размери и доставка в София, 2 курса");
+  const euros = (place: "sizes" | "measure" | "delivery") => Number.parseInt(transport(place).value, 10);
+  assert.ok(Math.abs(euros("measure") - 2 * euros("sizes")) <= 1);
+  assert.equal(euros("sizes"), euros("delivery"));
 });

@@ -28,6 +28,7 @@ export default function ShtoriPricesPage() {
         subtitle={`Ориентировъчни цени за вътрешни хоризонтални щори за PVC и алуминиева дограма. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
+      <div data-price-cards hidden />
 
       {/* Product — Вътрешни хоризонтални щори */}
       <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
@@ -61,6 +62,9 @@ export default function ShtoriPricesPage() {
                   </p>
                   <p className="mt-2 text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
                     Цени без монтаж и с ДДС.
+                  </p>
+                  <p className="mt-2 text-base text-[#374151]" style={{ lineHeight: 1.7 }}>
+                    Предлагаме и сини щори. За цената им попитайте при запитването.
                   </p>
                 </div>
 

@@ -47,7 +47,7 @@ export const ALUMINUM_DOORS_FILLINGS = [
 export const ALUMINUM_DOORS_THRESHOLD_OPTIONS = [
   "Без праг (отворена каса) – с долна табла с четка.",
   "С праг (затворена каса) – с височина 50 мм или 60 мм",
-  "Цената е еднаква и за двата варианта.",
+  "Цените в таблиците са без праг. С праг цената е малко по-висока.",
 ] as const;
 
 export const ALUMINUM_DOORS_SIZE_NOTES = [

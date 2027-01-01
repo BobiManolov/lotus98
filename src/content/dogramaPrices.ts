@@ -90,7 +90,7 @@ export const DOGRAMA_PRICES = {
     /** Само стъклопакет: до 1,5 м² и над 1,5 м², €/бр. */
     glassSmall: 21,
     glassLarge: 42,
-    /** Качване на стъклопакет, €/м² по номера на етажа: до 4-ти етаж × 4 (виж liftByFloorNumber в dogramaFixes.ts). */
+    /** Качване на стъклопакет, €/м² за всеки етаж над първия: до 4-ти етаж × 3 (виж liftByFloorNumber в dogramaFixes.ts). */
     liftDouble: 3,
     liftTriple: 6,
   },

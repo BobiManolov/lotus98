@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useIsHydrated } from "@/components/useConsent";
 import { LEGAL_ROUTES } from "@/content/legal";
-import { CONTACTS } from "@/content/site";
+import { CONTACTS, RESPONSE_TIME } from "@/content/site";
 import {
   CONTACT_FORM_SUBMIT_EVENT,
   ELAPSED_FIELD,
@@ -84,6 +84,43 @@ function PaperclipIcon({ className }: { className?: string }) {
         d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"
       />
     </svg>
+  );
+}
+
+/** Застава на мястото на формата, за да не може да се пропусне, че запитването е изпратено. */
+function SentNotice({ onNew }: { onNew: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Формата е по-висока от съобщението: без това на телефон екранът остава под него.
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.scrollIntoView({ block: "center" });
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      tabIndex={-1}
+      role="status"
+      className="flex min-h-[26rem] flex-col items-center justify-center rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-6 text-center outline-none sm:p-10"
+    >
+      <svg viewBox="0 0 80 80" className="h-20 w-20" aria-hidden>
+        <circle cx="40" cy="40" r="40" className="fill-emerald-600" />
+        <path className="sent-check" pathLength={1} d="M23 41.5 35 53.5 58 29" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <h3 className="mt-6 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Запитването е изпратено</h3>
+      <p className="mt-3 max-w-md text-base text-balance text-slate-700">Благодарим Ви! Ще Ви отговорим до {RESPONSE_TIME}.</p>
+      <p className="mt-1 max-w-md text-base text-balance text-slate-700">
+        Ако е спешно, обадете се на{" "}
+        <a className="whitespace-nowrap font-semibold text-accent-dark underline underline-offset-2" href={PHONE_HREF}>
+          {PHONE}
+        </a>
+        .
+      </p>
+      <button type="button" onClick={onNew} className="btn btn-secondary mt-8">
+        Ново запитване
+      </button>
+    </div>
   );
 }
 
@@ -218,6 +255,17 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
   }
 
   const sending = status === "sending";
+
+  if (status === "sent") {
+    return (
+      <SentNotice
+        onNew={() => {
+          openedAtRef.current = Date.now();
+          setStatus("idle");
+        }}
+      />
+    );
+  }
 
   return (
     <form
@@ -471,12 +519,6 @@ function Form({ canPrefill }: { canPrefill: boolean }) {
         </Link>
         .
       </p>
-
-      {status === "sent" ? (
-        <p role="status" className="text-center text-base text-muted">
-          Благодарим! Получихме Вашето запитване и ще се свържем с Вас възможно най-скоро.
-        </p>
-      ) : null}
 
       {status === "error" ? (
         <div role="alert" className="text-center text-base leading-relaxed text-red-600">

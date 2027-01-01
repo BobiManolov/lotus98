@@ -104,14 +104,14 @@ const hasInstall = (item: OfferItem) => (item.kind === "window" ? item.form.inst
 /** Безплатно в София е само при дограма с монтаж; щом се монтират само добавки, доставката е задължителна, каквото и друго да има в офертата. */
 export function transportPlaces(items: OfferItem[]): TransportPlace[] {
   if (items.some((i) => i.kind === "window" && i.form.install)) return ["free", "outside"];
-  return items.some(hasInstall) ? ["measure", "delivery", "outside"] : ["none", "measure", "delivery", "outside"];
+  return items.some(hasInstall) ? ["measure", "delivery", "outside"] : ["none", "sizes", "measure", "delivery", "outside"];
 }
 /**
  * С монтаж извън София са 2 курса: вземане на размери и монтаж. Без монтаж е 1 – само доставка;
  * ако клиентът иска и вземане на размери, сам избира 2. В София двете услуги се избират отделно.
  */
 export function minTrips(place: TransportPlace, items: OfferItem[]): number {
-  if (place === "delivery") return 1;
+  if (place === "delivery" || place === "sizes") return 1;
   return place === "outside" && !items.some(hasInstall) ? 1 : 2;
 }
 export const MAX_TRIPS = 5;
@@ -158,6 +158,8 @@ function transportLine(t: TransportInput, price100: number, items: OfferItem[]):
       return { label: "Транспорт в София", value: "безплатно" };
     case "none":
       return { label: "Без вземане на размери и доставка", value: "–" };
+    case "sizes":
+      return { label: `Вземане на размери в София, ${tripsText(t.trips)}`, value: euro(price100) };
     case "delivery":
       return { label: `Доставка в София, ${tripsText(t.trips)}`, value: euro(price100) };
     case "measure":

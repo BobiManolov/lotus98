@@ -144,8 +144,8 @@ const near = (actual: number, expected: number, message?: string) =>
   assert.ok(Math.abs(actual - expected) < 1e-6, `${message ?? ""} получено ${actual}, очаквано ${expected}`);
 const advance = (1 - prices.advance.at50 / 100) * (1 - prices.advance.at100 / 100);
 
-test("в сайта са включени всички поправки", () => {
-  assert.deepEqual(DOGRAMA_FIXES, ON);
+test("в сайта са включени всички поправки, а качването по етажи е като в калкулатора на фирмата", () => {
+  assert.deepEqual(DOGRAMA_FIXES, { ...ON, liftByFloorNumber: false });
 });
 
 test("шнаперът се начислява на брой и на каса", () => {
@@ -185,18 +185,18 @@ test("троен стъклопакет без монтаж няма добав�
   near(gross(OFF, { ...input, install: true }), gross(ON, { ...input, install: true }), "с монтаж не се променя:");
 });
 
-test("качване по етажи: номерът на етажа, както в примера на lotos98.eu", () => {
+test("качване по етажи: в сайта се броят етажите над първия", () => {
   const glass = { id: "bw-bw-24", argon: false, pvcSpacer: false, floor: 1, rows: [{ width: 1000, height: 1500, count: 1 }] };
   /** Колко от крайната цена е качването до този етаж. */
   const lift = (fixes: DogramaFixes, id: string, floor: number) => {
     const at = (f: number) => calcExtras(prices, fixes, { ...cases.extrasDefaults, install: true, glass: { ...glass, id, floor: f } })?.gross ?? 0;
     return (at(floor) - at(1)) * advance;
   };
-  // Примерът: 1,5 м² до 4-ти етаж = 1,5 × 3 × 4 = 18 €. Старият калкулатор даваше 13,50 €.
+  // Примерът в „Цени“: 1,5 м² до 4-ти етаж = 1,5 × 3 × 3 = 13,50 €. С поправката се броеше и първият етаж (18 €).
+  near(lift(DOGRAMA_FIXES, "bw-bw-24", 4), 13.5);
   near(lift(ON, "bw-bw-24", 4), 18);
-  near(lift(OFF, "bw-bw-24", 4), 13.5);
-  near(lift(ON, "bw-bw-24", 2), 1.5 * 3 * 2);
-  near(lift(ON, "4s-bw-ka-32", 4), 1.5 * 6 * 4);
+  near(lift(DOGRAMA_FIXES, "bw-bw-24", 2), 1.5 * 3);
+  near(lift(DOGRAMA_FIXES, "4s-bw-ka-32", 4), 1.5 * 6 * 3);
 });
 
 test("качването по етажи променя само стъклата с монтаж над първия етаж", () => {

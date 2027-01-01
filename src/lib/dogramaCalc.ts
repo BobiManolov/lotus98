@@ -794,15 +794,16 @@ export function calcExtras(prices: DogramaPrices, fixes: DogramaFixes, input: Ex
 
 /**
  * free – безплатно в София (само при дограма с монтаж); none – клиентът си взема поръчката;
- * delivery – само доставка в София; measure – вземане на размери и доставка в София; outside – извън София.
+ * sizes – само вземане на размери в София; delivery – само доставка в София; measure – вземане на размери и доставка в София;
+ * outside – извън София.
  */
-export type TransportPlace = "free" | "none" | "delivery" | "measure" | "outside";
+export type TransportPlace = "free" | "none" | "sizes" | "delivery" | "measure" | "outside";
 export type TransportInput = { place: TransportPlace; city: string; km: number; trips: number };
 
 /** Сумата за транспорт преди процентите за аванс. */
 export function transportGross(prices: DogramaPrices, t: TransportInput): number {
   if (t.place === "delivery") return prices.transport.sofiaDelivery * t.trips;
-  if (t.place === "measure") return prices.transport.sofiaMeasureAndDelivery * t.trips;
+  if (t.place === "sizes" || t.place === "measure") return prices.transport.sofiaMeasureAndDelivery * t.trips;
   if (t.place === "outside") return (t.km || 0) * prices.transport.perKm * t.trips;
   return 0;
 }

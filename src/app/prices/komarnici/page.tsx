@@ -67,6 +67,7 @@ export default function KomahniciPricesPage() {
         subtitle={`Ориентировъчни стандартни цени за София. Крайната оферта зависи от размери, вид и конфигурация. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
+      <div data-price-cards hidden />
 
       {/* Types of mosquito nets */}
       <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">

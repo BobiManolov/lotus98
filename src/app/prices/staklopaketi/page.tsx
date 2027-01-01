@@ -27,6 +27,7 @@ export default function StaklopaketiPricesPage() {
         subtitle="Ценова листа · Цени с ДДС · Лотос 98 ООД"
         imageSrc={HERO_IMAGE}
       />
+      <div data-price-cards hidden />
 
       {/* Interactive price table — client component */}
       <StaklopaketiPriceTable />
@@ -141,9 +142,9 @@ export default function StaklopaketiPricesPage() {
                 Три стъкла: <span className="font-semibold">{install.liftTriple} €/м² на етаж</span>
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Пример: стъклопакет с две стъкла, 1,5 м², до 4-ти етаж
-                = 1,5 × {install.liftDouble} × 4 ={" "}
-                <span className="whitespace-nowrap font-semibold text-slate-700">{1.5 * install.liftDouble * 4} €</span>
+                Първият етаж не се брои. Пример: стъклопакет с две стъкла, 1,5 м², до 4-ти етаж
+                = 1,5 × {install.liftDouble} × 3 ={" "}
+                <span className="whitespace-nowrap font-semibold text-slate-700">{(1.5 * install.liftDouble * 3).toFixed(2).replace(".", ",")} €</span>
               </p>
             </PvcInfoBox>
 

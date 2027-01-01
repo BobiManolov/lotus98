@@ -389,7 +389,7 @@ function Calculator({ saved }: { saved: boolean }) {
       <div ref={rootRef} data-calculator className="border-t border-slate-200/80 bg-[#f8f9fa] pb-12 pt-8 sm:pt-12 lg:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <NoScriptContacts what="Калкулаторът" />
-          <div ref={topRef} className="scroll-mt-24">
+          <div ref={topRef} id="kalkulator" className="scroll-mt-24">
             <div role="tablist" aria-label="Какво смятате" className="grid grid-cols-2 gap-1 rounded-2xl bg-slate-200/80 p-1 sm:inline-grid sm:min-w-[26rem]">
               {(
                 [

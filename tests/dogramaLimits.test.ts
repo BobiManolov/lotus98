@@ -33,7 +33,9 @@ const pvcWindows = PVC_PRICING_CARDS.flatMap(({ diagram: d }): WingSize[] => {
   const parts: Pane[] = d.mergeAfterFirst ? [...panes, "fixed"] : panes;
   return [wing("vivaplast", d.diagramDimWidthMm ?? d.widthMm, d.diagramDimHeightMm ?? d.heightMm, parts)];
 });
-const pvcExamples = [...pvcWindows, ...pvcDoors];
+/** Висока врата, потвърдена от собственика на 01.01.2027. В „Цени“ я няма като пример. */
+const tallDoor = wing("vivaplastDoor", 1000, 2100, ["open"]);
+const pvcExamples = [...pvcWindows, ...pvcDoors, tallDoor];
 const sizes = (cards: { size: string }[]) => cards.map((c) => c.size.split(" x ").map(Number));
 const aluminiumExamples = [
   ...sizes(ALUMINUM_DOOR_PRICE_CARDS).map(([w, h]) => wing("alDoor", w, h, ["open"])),
@@ -66,8 +68,8 @@ test("точно на границата няма бележка, над нея 
     [form("vivaplast", "700", "2250"), false],
     [form("vivaplast", "701", "2250"), true],
     [form("vivaplast", "700", "2251"), true],
-    [form("aluplastDoor", "1000", "2000"), false],
-    [form("aluplastDoor", "1000", "2001"), true],
+    [form("aluplastDoor", "1000", "2100"), false],
+    [form("aluplastDoor", "1000", "2101"), true],
     [form("vivaplast", "2800", "1700", ["open", "fixed", "open"]), false],
     [form("vivaplast", "6000", "2700", ["fixed"]), false],
     [form("alSlidingSingle", "2000", "2000"), false],

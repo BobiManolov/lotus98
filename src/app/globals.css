@@ -203,6 +203,19 @@ body {
   }
 }
 
+/* Отметката след изпратено запитване се изписва веднъж. */
+@media (prefers-reduced-motion: no-preference) {
+  .sent-check {
+    stroke-dasharray: 1;
+    animation: sent-check 0.45s 0.1s ease-out backwards;
+  }
+}
+@keyframes sent-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* Размер на кръглите бутони за телефон и Viber (FloatingPhoneButton). */
 :root {
   --fab: 3.5rem;
@@ -221,12 +234,13 @@ body {
   }
 }
 @media screen and (90rem <= width < 96rem) {
-  body[data-calculator-visible] {
+  body[data-calculator-visible],
+  body:has([data-price-cards]) {
     --fab: 3.5rem;
   }
 }
 
-/* На ценовите страници с карти бутоните биха стояли върху цените. Под 640 px и от 1440 px нагоре не пречат. */
+/* На ценовите страници бутоните биха стояли върху цените. Под 640 px и от 1440 px нагоре не пречат. */
 @media screen and (40rem <= width < 90rem) {
   body:has([data-price-cards]) .site-fab {
     display: none;

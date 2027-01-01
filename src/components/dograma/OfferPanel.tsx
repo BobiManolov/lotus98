@@ -34,6 +34,7 @@ import { GlassSelect } from "./GlassFields";
 const PLACE_LABELS: Record<TransportPlace, string> = {
   free: "София – безплатно",
   none: "Без вземане на размери и без доставка",
+  sizes: `София – само размери (около ${TRANSPORT_FINAL.measure} на курс)`,
   measure: `София – размери и доставка (около ${TRANSPORT_FINAL.measure} на курс)`,
   delivery: `София – само доставка (около ${TRANSPORT_FINAL.delivery} на курс)`,
   outside: "Извън София",

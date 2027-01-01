@@ -6,7 +6,7 @@ import { ColorSwatches } from "@/components/prices/ColorSwatches";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { ScrollTable } from "@/components/ScrollTable";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SILL_COLORS } from "@/content/colors";
+import { DOGRAMA_COLORS } from "@/content/colors";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type DogramaColor } from "@/content/dogramaPrices";
 import { CANOPY_PHOTO_NOTE, INSTALL_LIMITS, PRICES_VALID_NOTE, SOFIA_DELIVERY_EUR, TRANSPORT, VISIT_FEE_EUR } from "@/content/site";
@@ -93,6 +93,7 @@ export default function PervaziKozirkiPricesPage() {
         subtitle={`Ориентировъчни стандартни цени за София. Крайната оферта зависи от ширина, материал и монтаж. ${PRICES_VALID_NOTE}`}
         imageSrc={HERO_IMAGE}
       />
+      <div data-price-cards hidden />
 
       {/* Product 1 — PVC interior window sill */}
       <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
@@ -294,7 +295,7 @@ export default function PervaziKozirkiPricesPage() {
 
           <div className="mt-6 rounded-2xl bg-white px-8 py-6 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
             <h3 className="text-base font-semibold text-[#1e2a3a]">Налични цветове за PVC поли</h3>
-            <ColorSwatches colors={SILL_COLORS} className="mt-3 pt-4" />
+            <ColorSwatches colors={DOGRAMA_COLORS} className="mt-3 pt-4" />
           </div>
 
           <div className="mt-6 rounded-2xl border border-amber-200/80 bg-amber-50/50 p-5 sm:p-7">

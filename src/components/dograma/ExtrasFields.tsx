@@ -117,7 +117,7 @@ export function ExtrasFields({
               label="На кой етаж е обектът?"
               value={form.glass.floor}
               onChange={(floor) => set({ glass: { ...form.glass, floor } })}
-              hint="Качването без асансьор се заплаща на м² за всеки етаж: до 4-ти етаж са 4 етажа."
+              hint="Качването без асансьор се заплаща на м² за всеки етаж над първия: до 4-ти етаж са 3 етажа."
             >
               <option value="1">Първи етаж или има асансьор</option>
               {Array.from({ length: MAX_FLOOR - 1 }, (_, i) => (

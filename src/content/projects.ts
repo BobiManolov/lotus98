@@ -29,7 +29,7 @@ export const PROJECT_PHOTOS: readonly ProjectPhoto[] = [
   { file: "pvc-trapec.webp", category: "PVC дограма", caption: "Трапецовидна рамка по размер" },
   { file: "vrata-pvc-darvo.webp", category: "PVC дограма", caption: "Входна врата в цвят дърво" },
   { file: "al-plazgane-1.webp", category: "Плъзгащи системи", caption: "Плъзгащ прозорец в дървена къща" },
-  { file: "al-plazgane-2.webp", category: "Плъзгащи системи", caption: "Плъзгаща врата в дървена къща" },
+  { file: "al-plazgane-2.webp", category: "Плъзгащи системи", caption: "Плъзгащ прозорец, отворен" },
   { file: "al-plazgane-3.webp", category: "Плъзгащи системи", caption: "Плъзгащ прозорец, поглед отвън" },
   { file: "al-pregrada-2.webp", category: "Плъзгащи системи", caption: "Вътрешна преграда с матирани стъкла" },
   { file: "vrata-drazhka-bronz.webp", category: "Алуминиеви врати", caption: "Врата в цвят дърво, детайл" },

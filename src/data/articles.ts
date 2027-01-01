@@ -33,7 +33,7 @@ export const ARTICLES: Article[] = [
     title: "PVC или алуминиева дограма — кое да изберем?",
     excerpt:
       "Това е може би най-честият въпрос, който чуваме от клиенти. И разбираемо — дограмата не е нещо, което се сменя всяка година.",
-    image: "/images/snimki/pvc-ili-al.webp",
+    image: "/images/snimki/hero-profili.webp",
     content: [
       {
         type: "paragraph",

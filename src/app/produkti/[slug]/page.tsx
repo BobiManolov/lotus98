@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionHeading, sectionAfterHeadingSpacing } from "@/components/SectionHeading";
 import { getProductDetailBySlug, PRODUCT_DETAIL_PAGES } from "@/content/productDetailPages";
-import { INQUIRY_PATH, INSTALL_LIMITS, PROFILES, PVC_CALCULATOR_PATH } from "@/content/site";
+import { CANOPY_PHOTO_NOTE, INQUIRY_PATH, INSTALL_LIMITS, PROFILES, PVC_CALCULATOR_PATH } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 type ProductDetailPageProps = {
@@ -613,7 +613,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       {
         title: "Статични комарници",
         text: "Подходящи за стандартни прозорци с външен достъп.",
-        image: "/images/snimki/komarnik-prozorec-2.webp",
+        image: "/images/komarnici/statichni.webp",
+        // Снимката е висока и тясна – показва се цялата, без рязане.
+        whole: true,
       },
       {
         title: "Комарници на панти",
@@ -713,7 +715,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_20px_rgba(0,0,0,0.05)]"
                   >
                     <div className="relative aspect-[16/10]">
-                      <Image src={item.image} alt={item.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 42vw" />
+                      <Image src={item.image} alt={item.title} fill className={"whole" in item ? "object-contain p-3" : "object-cover"} sizes="(max-width: 1024px) 100vw, 42vw" />
                     </div>
                     <div className="p-5">
                       <h3 className="text-xl font-semibold tracking-tight text-slate-900">{item.title}</h3>
@@ -1215,15 +1217,18 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     <li className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />Най-добре е да се предвидят предварително</li>
                   </ul>
                 </div>
-                <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-slate-200/80 sm:min-h-[360px]">
-                  <Image
-                    src="/images/snimki/kozirki.webp"
-                    alt="Алуминиеви профили в бордо, кафяво, зелено и бяло"
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 30vw"
-                  />
-                </div>
+                <figure>
+                  <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-slate-200/80 sm:min-h-[360px]">
+                    <Image
+                      src="/images/snimki/kozirki.webp"
+                      alt="Алуминиеви профили в бордо, кафяво, зелено и бяло"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 30vw"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-base text-slate-600">{CANOPY_PHOTO_NOTE}</figcaption>
+                </figure>
               </div>
               <aside className="mt-6 rounded-2xl border border-rose-200/80 bg-rose-50/60 p-4 text-sm font-medium leading-relaxed text-rose-900 sm:text-base">
                 {INSTALL_LIMITS.canopy}

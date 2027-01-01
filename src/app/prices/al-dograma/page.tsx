@@ -3,6 +3,8 @@ import { AboutSectionNav } from "@/components/AboutSectionNav";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { AluminumDoorDiagram } from "@/components/prices/AluminumDoorDiagram";
+import { ColorSwatches } from "@/components/prices/ColorSwatches";
+import { SlidingDiagram } from "@/components/prices/SlidingDiagram";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   ALUMINUM_DOORS_ADDITIONAL_CONDITIONS,
@@ -21,6 +23,7 @@ import {
   SINGLE_SLIDING_PRICE_CARDS,
   type SplitPriceCard,
 } from "@/content/aluminumPricesPageData";
+import { DOGRAMA_COLORS } from "@/content/colors";
 import { PRICES_VALID_NOTE, PVC_CALCULATOR_PATH, TRANSPORT } from "@/content/site";
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -36,168 +39,10 @@ const SUBNAV = [
 
 export const metadata = staticPageMetadata("/prices/al-dograma");
 
-function SlidingSystemDiagram({ variant, size }: { variant: "single" | "double" | "four"; size: string }) {
-  const [widthLabel = "", heightLabel = ""] = size.split(" x ");
-  const showSingle2000HeightLabel = variant === "single" && heightLabel === "2000";
-  const leftHeightText = showSingle2000HeightLabel ? "2000" : heightLabel;
-  const leftHeightX = -6;
-
-  return (
-    <svg viewBox="-24 0 276 166" className="mx-auto block h-[126px] w-auto overflow-visible" aria-hidden>
-      <defs>
-        <linearGradient id="sliding-active-pane" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#edf7fd" />
-          <stop offset="100%" stopColor="#cee4f2" />
-        </linearGradient>
-        <linearGradient id="sliding-passive-pane" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e8f3fb" />
-          <stop offset="100%" stopColor="#c6deed" />
-        </linearGradient>
-      </defs>
-
-      <rect x="18" y="14" width="184" height="110" rx="0" fill="#ffffff" stroke="#4b4b4b" strokeWidth="1.25" />
-      <rect x="24" y="20" width="172" height="98" rx="0" fill="#fafafa" stroke="#6d6d6d" strokeWidth="0.95" />
-
-      {variant === "single" ? (
-        <>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:translate-x-[12px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2.4px_2.8px_rgba(15,23,42,0.20))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="24" y="20" width="56" height="98" rx="0" fill="url(#sliding-active-pane)" stroke="#676767" strokeWidth="0.95" />
-            <path
-              d="M 40 69 H 60 M 54 63 L 60 69 L 54 75"
-              fill="none"
-              stroke="#3d3d3d"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-85 transition-opacity duration-[320ms] ease-out group-hover:opacity-100"
-            />
-          </g>
-          {/* fixed panel is exactly 2x wider than the moving sash (112 vs 56) */}
-          <rect
-            x="80"
-            y="20"
-            width="112"
-            height="98"
-            rx="0"
-            fill="url(#sliding-passive-pane)"
-            stroke="#676767"
-            strokeWidth="0.95"
-            className="transition-opacity duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-90"
-          />
-          <line x1="80" y1="20" x2="80" y2="118" stroke="#5c5c5c" strokeWidth="0.95" />
-        </>
-      ) : variant === "double" ? (
-        <>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:-translate-x-[6px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2px_2px_rgba(15,23,42,0.18))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="36" y="20" width="72" height="98" rx="0" fill="url(#sliding-passive-pane)" stroke="#676767" strokeWidth="0.95" />
-            <path
-              d="M 82 69 H 62 M 68 63 L 62 69 L 68 75"
-              fill="none"
-              stroke="#3d3d3d"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-85 transition-opacity duration-[320ms] ease-out group-hover:opacity-100"
-            />
-          </g>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:translate-x-[6px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2px_2px_rgba(15,23,42,0.18))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="108" y="20" width="72" height="98" rx="0" fill="url(#sliding-active-pane)" stroke="#676767" strokeWidth="0.95" />
-            <path
-              d="M 130 69 H 150 M 144 63 L 150 69 L 144 75"
-              fill="none"
-              stroke="#3d3d3d"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-85 transition-opacity duration-[320ms] ease-out group-hover:opacity-100"
-            />
-          </g>
-          <line x1="108" y1="20" x2="108" y2="118" stroke="#5c5c5c" strokeWidth="0.95" />
-        </>
-      ) : (
-        <>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:-translate-x-[6px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2px_2px_rgba(15,23,42,0.18))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="24" y="20" width="43" height="98" rx="0" fill="url(#sliding-passive-pane)" stroke="#676767" strokeWidth="0.95" />
-          </g>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:-translate-x-[6px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2px_2px_rgba(15,23,42,0.18))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="67" y="20" width="43" height="98" rx="0" fill="url(#sliding-active-pane)" stroke="#676767" strokeWidth="0.95" />
-            <path
-              d="M 67 69 H 56 M 61 63 L 55 69 L 61 75 M 67 69 H 78 M 73 63 L 79 69 L 73 75"
-              fill="none"
-              stroke="#3d3d3d"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-85 transition-opacity duration-[320ms] ease-out group-hover:opacity-100"
-            />
-          </g>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:translate-x-[6px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2px_2px_rgba(15,23,42,0.18))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="110" y="20" width="43" height="98" rx="0" fill="url(#sliding-passive-pane)" stroke="#676767" strokeWidth="0.95" />
-          </g>
-          <g
-            className="will-change-transform transition-[transform,filter] duration-[360ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none group-hover:translate-x-[6px] [filter:drop-shadow(0_0.6px_0.8px_rgba(15,23,42,0.10))] group-hover:[filter:drop-shadow(0_2px_2px_rgba(15,23,42,0.18))]"
-            style={{ transformBox: "fill-box", transformOrigin: "center" }}
-          >
-            <rect x="153" y="20" width="43" height="98" rx="0" fill="url(#sliding-active-pane)" stroke="#676767" strokeWidth="0.95" />
-            <path
-              d="M 153 69 H 142 M 147 63 L 141 69 L 147 75 M 153 69 H 164 M 159 63 L 165 69 L 159 75"
-              fill="none"
-              stroke="#3d3d3d"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-85 transition-opacity duration-[320ms] ease-out group-hover:opacity-100"
-            />
-          </g>
-          <line x1="67" y1="20" x2="67" y2="118" stroke="#5c5c5c" strokeWidth="0.95" />
-          <line x1="110" y1="20" x2="110" y2="118" stroke="#5c5c5c" strokeWidth="0.95" />
-          <line x1="153" y1="20" x2="153" y2="118" stroke="#5c5c5c" strokeWidth="0.95" />
-        </>
-      )}
-
-      <g stroke="#374151" strokeWidth="1.2" fill="none">
-        <line x1="18" y1="136" x2="202" y2="136" />
-        <line x1="18" y1="131" x2="18" y2="141" />
-        <line x1="202" y1="131" x2="202" y2="141" />
-        <line x1="8" y1="14" x2="8" y2="124" />
-        <line x1="3" y1="14" x2="13" y2="14" />
-        <line x1="3" y1="124" x2="13" y2="124" />
-      </g>
-
-      <g fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="13.5" fontWeight="700" fill="#111827">
-        <text x="110" y="158" textAnchor="middle">
-          {widthLabel}
-        </text>
-        <text
-          x={leftHeightX}
-          y="69"
-          textAnchor="middle"
-          dominantBaseline="middle"
-          transform={`rotate(-90 ${leftHeightX} 69)`}
-        >
-          {leftHeightText}
-        </text>
-      </g>
-    </svg>
-  );
+/** „700 x 2000“ → ширина и височина в милиметри. */
+function sizeOf({ size }: SplitPriceCard) {
+  const [widthMm, heightMm] = size.split(" x ").map(Number);
+  return { widthMm, heightMm };
 }
 
 function PriceComparisonTable({ card, colorLabel }: { card: SplitPriceCard; colorLabel: string }) {
@@ -271,7 +116,7 @@ export default function AluminumPricesPage() {
             {ALUMINUM_DOOR_PRICE_CARDS.map((card) => (
               <article key={card.size} className={PRICING_CARD_ARTICLE_CLASS}>
                 <div className="border-b border-slate-100 bg-slate-50/50 p-4">
-                  <AluminumDoorDiagram widthMm={Number(card.size.split(" x ")[0])} heightMm={Number(card.size.split(" x ")[1])} />
+                  <AluminumDoorDiagram {...sizeOf(card)} />
                 </div>
                 <div className="flex flex-1 flex-col gap-1 p-4 sm:p-5">
                   <PriceComparisonTable card={card} colorLabel="Цветен" />
@@ -362,7 +207,7 @@ export default function AluminumPricesPage() {
                 {SINGLE_SLIDING_PRICE_CARDS.map((card) => (
                   <article key={card.size} className={`group h-full ${PRICING_CARD_ARTICLE_CLASS}`}>
                     <div className="border-b border-slate-100 bg-slate-50/50 p-4">
-                      <SlidingSystemDiagram variant="single" size={card.size} />
+                      <SlidingDiagram variant="single" {...sizeOf(card)} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
                       <PriceComparisonTable card={card} colorLabel="Цвят дървесен декор" />
@@ -378,7 +223,7 @@ export default function AluminumPricesPage() {
                 {DOUBLE_SLIDING_PRICE_CARDS.map((card) => (
                   <article key={card.size} className={`group h-full ${PRICING_CARD_ARTICLE_CLASS}`}>
                     <div className="border-b border-slate-100 bg-slate-50/50 p-4">
-                      <SlidingSystemDiagram variant="double" size={card.size} />
+                      <SlidingDiagram variant="double" {...sizeOf(card)} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
                       <PriceComparisonTable card={card} colorLabel="Цвят дървесен декор" />
@@ -394,7 +239,7 @@ export default function AluminumPricesPage() {
                 {FOUR_PANEL_SLIDING_PRICE_CARDS.map((card) => (
                   <article key={card.size} className={`group h-full ${PRICING_CARD_ARTICLE_CLASS}`}>
                     <div className="border-b border-slate-100 bg-slate-50/50 p-4">
-                      <SlidingSystemDiagram variant="four" size={card.size} />
+                      <SlidingDiagram variant="four" {...sizeOf(card)} />
                     </div>
                     <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
                       <PriceComparisonTable card={card} colorLabel="Цвят дървесен декор" />
@@ -475,26 +320,7 @@ export default function AluminumPricesPage() {
           <div className="mt-6">
             <div className="rounded-2xl bg-white px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
               <h3 className="text-base font-semibold text-[#1e2a3a]">Налични цветове</h3>
-              <div className="mt-3 flex flex-wrap justify-start gap-x-4 gap-y-4 pt-6 sm:gap-x-5 sm:gap-y-4">
-                {[
-                  { label: "бял", swatchClass: "bg-[#FFFFFF] border-slate-200/90" },
-                  { label: "златен дъб", swatchClass: "bg-[#C4A35A]" },
-                  { label: "орех", swatchClass: "bg-[#7B4F2E]" },
-                  { label: "тъмен дъб", swatchClass: "bg-[#3B2314]" },
-                  { label: "махагон", swatchClass: "bg-[#6B1A1A]" },
-                  { label: "антрацитно сиво", swatchClass: "bg-[#4A4F55]" },
-                ].map((c) => (
-                  <div key={c.label} className="group flex w-[108px] flex-col items-center gap-2.5 text-center">
-                    <div
-                      className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
-                      aria-hidden
-                    />
-                    <span className="text-base font-semibold leading-tight tracking-[0.01em] text-slate-800">
-                      {c.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <ColorSwatches colors={DOGRAMA_COLORS} className="mt-3 pt-6" />
             </div>
           </div>
 

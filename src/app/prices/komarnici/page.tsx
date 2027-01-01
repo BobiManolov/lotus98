@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { ColorSwatches } from "@/components/prices/ColorSwatches";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { ScrollTable } from "@/components/ScrollTable";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
+import { DOGRAMA_COLORS } from "@/content/colors";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type NetType } from "@/content/dogramaPrices";
 import { ROLLER_REPAIR } from "@/content/netRepair";
@@ -118,26 +120,7 @@ export default function KomahniciPricesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="rounded-2xl bg-white px-8 py-3 shadow-[0_4px_18px_rgba(15,23,42,0.06)]">
             <h3 className="text-base font-semibold text-[#1e2a3a]">Налични цветове</h3>
-            <div className="mt-3 flex flex-wrap justify-start gap-x-4 gap-y-4 pt-6 sm:gap-x-5 sm:gap-y-4">
-              {[
-                { label: "бял", swatchClass: "bg-[#FFFFFF] border-slate-200/90" },
-                { label: "златен дъб", swatchClass: "bg-[#C4A35A]" },
-                { label: "орех", swatchClass: "bg-[#7B4F2E]" },
-                { label: "тъмен дъб", swatchClass: "bg-[#3B2314]" },
-                { label: "махагон", swatchClass: "bg-[#6B1A1A]" },
-                { label: "антрацитно сиво", swatchClass: "bg-[#4A4F55]" },
-              ].map((c) => (
-                <div key={c.label} className="group flex w-[108px] flex-col items-center gap-2.5 text-center">
-                  <div
-                    className={`h-[56px] w-[56px] rounded-[12px] border border-slate-200/90 shadow-[0_3px_10px_rgba(15,23,42,0.10)] ring-1 ring-slate-900/[0.04] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_8px_16px_rgba(15,23,42,0.14)] ${c.swatchClass}`}
-                    aria-hidden
-                  />
-                  <span className="text-base font-semibold leading-tight tracking-[0.01em] text-slate-800">
-                    {c.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ColorSwatches colors={DOGRAMA_COLORS} className="mt-3 pt-6" />
           </div>
         </div>
       </section>

@@ -2,12 +2,12 @@ import Link from "next/link";
 import { AboutSectionNav } from "@/components/AboutSectionNav";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
+import { ColorSwatches } from "@/components/prices/ColorSwatches";
 import { PvcCalculatorPlaceholder } from "@/components/prices/PvcCalculatorPlaceholder";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
 import { PvcBrandPriceList, PvcPricingCard } from "@/components/prices/PvcPricingCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
-  PVC_COLOR_SWATCHES,
   PVC_DOOR_CARDS,
   PVC_GLAZING_SURCHARGES,
   PVC_NOTES,
@@ -16,6 +16,7 @@ import {
   PVC_TWO_WAY_MECHANISM,
   type PvcRectangleDiagram,
 } from "@/content/pvcPricesPageData";
+import { DOGRAMA_COLORS } from "@/content/colors";
 import { PvcWindowDiagram } from "@/components/prices/PvcWindowDiagram";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { PRICES_VALID_NOTE, PVC_CALCULATOR_PATH } from "@/content/site";
@@ -100,19 +101,7 @@ export default function PvcPricesPage() {
               <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Налични цветове
               </SectionHeading>
-              <div className="mt-8 flex flex-wrap justify-start gap-x-1 gap-y-4">
-                {PVC_COLOR_SWATCHES.map((c) => (
-                  <div key={c.label} className="group flex w-[96px] flex-col items-center gap-2.5 text-center">
-                    <div
-                      className={`h-[62px] w-[62px] rounded-[12px] border border-slate-200/90 shadow-[0_4px_14px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/[0.05] transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-[1.02] group-hover:shadow-[0_10px_20px_rgba(15,23,42,0.12)] ${c.swatchClass}`}
-                      aria-hidden
-                    />
-                    <span className="text-base font-semibold leading-tight text-slate-800">
-                      {c.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <ColorSwatches colors={DOGRAMA_COLORS} large className="mt-8" />
             </div>
             <div className="flex lg:justify-end">
               <PvcCalculatorPlaceholder />

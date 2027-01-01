@@ -359,12 +359,3 @@ export const PVC_NOTES = [
   TRANSPORT.sofia,
   TRANSPORT.outside,
 ] as const;
-
-export const PVC_COLOR_SWATCHES = [
-  { label: "бял", swatchClass: "bg-white ring-1 ring-slate-200" },
-  { label: "златен дъб", swatchClass: "bg-[#c4a574]" },
-  { label: "орех", swatchClass: "bg-[#6b4e3d]" },
-  { label: "тъмен дъб", swatchClass: "bg-[#3d2f26]" },
-  { label: "махагон", swatchClass: "bg-[#4a2323]" },
-  { label: "антрацитно сиво", swatchClass: "bg-[#3d4450]" },
-] as const;

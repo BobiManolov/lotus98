@@ -14,10 +14,9 @@ import { useConsent } from "@/components/useConsent";
 import { CONSENT_OPTIONS, LEGAL_LABELS, LEGAL_ROUTES } from "@/content/legal";
 
 /** „Само необходими“ и „Приемам всички“ са еднакви нарочно: никой от двата избора не бива да изпъква. */
-const MAIN_BUTTON =
-  "btn btn-primary";
+const MAIN_BUTTON = "btn btn-primary max-sm:px-3";
 const SETTINGS_BUTTON =
-  "btn btn-secondary col-span-2";
+  "btn btn-secondary col-span-2 [@media(max-height:30rem)_and_(min-width:30rem)]:col-span-1 lg:col-span-2";
 
 export function CookieConsent() {
   const { consent, hasDecision, hydrated } = useConsent();
@@ -89,10 +88,11 @@ function Banner({
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
       tabIndex={-1}
-      className="fixed inset-x-0 bottom-0 z-50 max-h-[calc(100dvh-10.5rem)] overflow-y-auto border-t border-slate-200 bg-white/95 shadow-[0_-8px_30px_-12px_rgba(15,23,42,0.25)] outline-none backdrop-blur"
+      // z-40: отвореното меню (z-50) стои над банера. Превърта се само текстът – трите бутона се виждат винаги.
+      className="fixed inset-x-0 bottom-0 z-40 flex max-h-[calc(100dvh-10.5rem)] flex-col border-t [@media(max-height:30rem)]:max-h-[calc(100dvh-5rem)] border-slate-200 bg-white/95 shadow-[0_-8px_30px_-12px_rgba(15,23,42,0.25)] outline-none backdrop-blur"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-5">
-        <div className="min-w-0">
+      <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 [@media(max-height:30rem)]:gap-3 [@media(max-height:30rem)]:py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-5">
+        <div className="min-h-0 min-w-0 overflow-y-auto overscroll-contain lg:max-h-full">
           <h2 id="cookie-consent-title" className="text-xl font-bold tracking-tight text-brand-900">
             {showSettings ? LEGAL_LABELS.settings : "Използваме бисквитки"}
           </h2>
@@ -121,7 +121,7 @@ function Banner({
           ) : null}
         </div>
 
-        <div className="grid shrink-0 grid-cols-2 gap-2.5 lg:w-90">
+        <div className="grid shrink-0 grid-cols-2 gap-2.5 [@media(max-height:30rem)_and_(min-width:30rem)]:grid-cols-3 lg:w-90 lg:grid-cols-2">
           <button type="button" onClick={() => onDecide(CONSENT_NECESSARY_ONLY)} className={MAIN_BUTTON}>
             Само необходими
           </button>

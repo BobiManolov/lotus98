@@ -112,7 +112,7 @@ export default function ContactPage() {
       <section className="border-t border-slate-200/80 bg-white py-8 sm:py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-6 lg:gap-8">
-            <article className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
+            <article className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
               <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
                 <div className="flex min-w-0 flex-col">
                   <div className="flex min-w-0 items-center gap-3">
@@ -160,7 +160,7 @@ export default function ContactPage() {
               </div>
             </article>
 
-            <article className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
+            <article className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.03] sm:p-10">
               <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
                 <div className="flex min-w-0 flex-col">
                   <div className="flex min-w-0 items-center gap-3">

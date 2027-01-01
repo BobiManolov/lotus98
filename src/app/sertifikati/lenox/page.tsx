@@ -11,16 +11,22 @@ const CERTIFICATES: readonly SupplierCertificateItem[] = [
     src: "/certificates/lenox/declaration.png",
     label: "Декларация за съответствие",
     alt: "Декларация за съответствие — Lenox Aluminium Systems, алуминиеви профили",
+    width: 724,
+    height: 1024,
   },
   {
     src: "/certificates/lenox/calculation.png",
     label: "Технически сертификат – изчисление",
     alt: "Техническо изчисление на коефициент на топлопреминаване Uf по EN ISO 10077-2 — система Lenox LT60",
+    width: 726,
+    height: 1024,
   },
   {
     src: "/certificates/lenox/technical-analysis.png",
     label: "Технически анализ",
     alt: "Термо-технически анализ на профилно сечение — Technoform Bautec",
+    width: 724,
+    height: 1024,
   },
 ];
 

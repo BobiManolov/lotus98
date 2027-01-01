@@ -14,7 +14,7 @@ const secondaryButtonClass =
 
 export default function NotFound() {
   return (
-    <section className="flex min-h-[60vh] items-center justify-center px-4 py-16 sm:px-6">
+    <section data-own-phone className="flex min-h-[60vh] items-center justify-center px-4 py-16 sm:px-6">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Страницата не е намерена</h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600">

@@ -127,7 +127,14 @@ function ArrowIcon({ isOpen }: { isOpen: boolean }) {
 }
 
 function AccordionGroup({ group }: { group: FaqGroup }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Отворените остават отворени: ако предишният се затваряше, страницата подскачаше под пръста.
+  const [openItems, setOpenItems] = useState<ReadonlySet<number>>(new Set());
+  const toggle = (i: number) =>
+    setOpenItems((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(i)) next.add(i);
+      return next;
+    });
   const baseId = useId();
 
   return (
@@ -138,7 +145,7 @@ function AccordionGroup({ group }: { group: FaqGroup }) {
 
       <div className="mt-6 space-y-3">
         {group.items.map((item, i) => {
-          const isOpen = openIndex === i;
+          const isOpen = openItems.has(i);
           const buttonId = `${baseId}-q${i}`;
           const answerId = `${baseId}-a${i}`;
           return (
@@ -154,7 +161,7 @@ function AccordionGroup({ group }: { group: FaqGroup }) {
                   type="button"
                   id={buttonId}
                   className="flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-dark"
-                  onClick={() => setOpenIndex(isOpen ? null : i)}
+                  onClick={() => toggle(i)}
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                 >

@@ -258,9 +258,10 @@ export default function AluminumPricesPage() {
   return (
     <>
       <InnerPageHero title={ALUMINUM_PRICES_TITLE} subtitle={`${ALUMINUM_PRICES_SUBTITLE} ${PRICES_VALID_NOTE}`} imageSrc={ALUMINUM_HERO_IMAGE} />
+      <div data-price-cards hidden />
       <AboutSectionNav items={SUBNAV} action={{ href: PVC_CALCULATOR_PATH, label: "Калкулатор" }} />
 
-      <section id="aluminum-doors" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="aluminum-doors" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Алуминиеви врати
@@ -348,7 +349,7 @@ export default function AluminumPricesPage() {
         </div>
       </section>
 
-      <section id="sliding-aluminum" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
+      <section id="sliding-aluminum" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Плъзгаща се алуминиева дограма
@@ -406,7 +407,7 @@ export default function AluminumPricesPage() {
         </div>
       </section>
 
-      <section id="informatsiya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="informatsiya" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Допълнителна информация
@@ -442,7 +443,7 @@ export default function AluminumPricesPage() {
         </div>
       </section>
 
-      <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
+      <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-[#f8f9fa] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1e2a3a]">Бележки и условия</h2>

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 export type AboutSectionNavItem = { readonly href: string; readonly label: string };
 
 const pillBase =
-  "chip border transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
+  "chip whitespace-nowrap border transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/35 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]";
 
 type Props = {
   items: readonly AboutSectionNavItem[];
@@ -16,6 +16,7 @@ type Props = {
 
 export function AboutSectionNav({ items, action }: Props) {
   const navRef = useRef<HTMLElement>(null);
+  const rowRef = useRef<HTMLUListElement>(null);
   const ids = useMemo(() => items.map((i) => i.href.replace(/^#/, "")), [items]);
   const [activeId, setActiveId] = useState<string | null>(() => ids[0] ?? null);
 
@@ -48,14 +49,26 @@ export function AboutSectionNav({ items, action }: Props) {
     };
   }, [updateActive]);
 
+  // Избраният бутон се вижда и когато редът не се събира на екрана.
+  useEffect(() => {
+    const row = rowRef.current;
+    const pill = row?.querySelector<HTMLElement>("[aria-current]");
+    if (!row || !pill) return;
+    row.scrollTo({ left: pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2, behavior: "smooth" });
+  }, [activeId]);
+
   return (
     <nav
       ref={navRef}
       className="sticky top-[var(--site-header-h)] z-20 border-b border-slate-200/75 bg-[var(--background)]/88 backdrop-blur-md"
       aria-label="Секции на страницата"
     >
-      <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 sm:py-3.5">
-        <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+      {/* Един ред, който се плъзга настрани. Височината му е --section-nav-h в globals.css – по нея спират разделите. */}
+      <div className="mx-auto max-w-6xl">
+        <ul
+          ref={rowRef}
+          className="relative flex h-(--section-nav-h) items-center gap-2 overflow-x-auto overscroll-x-contain px-4 [scrollbar-width:none] sm:gap-2.5 sm:px-6 [&>li]:shrink-0 [&>li:first-child]:ml-auto [&>li:last-child]:mr-auto"
+        >
           {items.map((item) => {
             const id = item.href.replace(/^#/, "");
             const active = activeId === id;
@@ -64,6 +77,7 @@ export function AboutSectionNav({ items, action }: Props) {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  aria-current={active ? "location" : undefined}
                   className={[
                     pillBase,
                     active

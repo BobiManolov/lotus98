@@ -40,9 +40,10 @@ export default function PvcPricesPage() {
   return (
     <>
       <InnerPageHero title="PVC дограма – Цени" subtitle={HERO_SUBTITLE} imageSrc={HERO_IMAGE} />
+      <div data-price-cards hidden />
       <AboutSectionNav items={SUBNAV} action={{ href: PVC_CALCULATOR_PATH, label: "Калкулатор" }} />
 
-      <section id="prozortsi" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
+      <section id="prozortsi" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Външни PVC прозорци
@@ -55,7 +56,7 @@ export default function PvcPricesPage() {
         </div>
       </section>
 
-      <section id="vrati" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="vrati" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Външни PVC врати
@@ -91,7 +92,7 @@ export default function PvcPricesPage() {
         </div>
       </section>
 
-      <section id="tsvetove" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
+      <section id="tsvetove" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-[var(--background)] py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:items-center lg:gap-8">
             <div className="lg:self-start">
@@ -119,7 +120,7 @@ export default function PvcPricesPage() {
         </div>
       </section>
 
-      <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+5.5rem)] border-t border-slate-200/80 bg-white py-12 sm:py-16">
+      <section id="usloviya" className="scroll-mt-[calc(var(--site-header-h)+var(--section-nav-h))] border-t border-slate-200/80 bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading align="start" titleClassName="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Допълнителни условия, оскъпявания и информация

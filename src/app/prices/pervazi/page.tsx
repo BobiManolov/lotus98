@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
+import { ScrollTable } from "@/components/ScrollTable";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
 import { DOGRAMA_PRICES, type DogramaColor } from "@/content/dogramaPrices";
@@ -35,12 +36,12 @@ const CANOPY_ROWS = priceTable("canopy", AL_IDS);
 // ── Shared sub-components ─────────────────────────────────────────────────────
 
 
-function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; rows: { label: string; eurs: number[] }[]; headerBg?: "slate" | "white" }) {
+function PriceTable({ label, widths, rows }: { label: string; widths: string[]; rows: { label: string; eurs: number[] }[] }) {
   return (
-    <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200/80 bg-white shadow-sm">
+    <ScrollTable label={label} className="mt-6">
       <table className="w-full border-collapse text-base">
         <thead>
-          <tr className={headerBg === "white" ? "bg-white" : "bg-slate-50"}>
+          <tr className="bg-slate-50">
             <th className="whitespace-nowrap border-b border-r border-slate-200 px-2 sm:px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
               Ширина
             </th>
@@ -72,7 +73,7 @@ function PriceTable({ widths, rows, headerBg = "slate" }: { widths: string[]; ro
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollTable>
   );
 }
 
@@ -139,7 +140,7 @@ export default function PervaziKozirkiPricesPage() {
             </div>
           </article>
 
-          <PriceTable widths={PVC_WIDTHS} rows={PVC_ROWS} />
+          <PriceTable label="Цени на вътрешни PVC первази" widths={PVC_WIDTHS} rows={PVC_ROWS} />
 
           <p className="mt-4 text-base text-slate-600">
             * Цената на комплект капачки за PVC перваз е <span className="font-semibold">5 €</span>
@@ -182,7 +183,7 @@ export default function PervaziKozirkiPricesPage() {
             </div>
           </article>
 
-          <PriceTable widths={AL_WIDTHS} rows={AL_ROWS} />
+          <PriceTable label="Цени на външни алуминиеви первази" widths={AL_WIDTHS} rows={AL_ROWS} />
         </div>
       </section>
 
@@ -221,7 +222,7 @@ export default function PervaziKozirkiPricesPage() {
             </div>
           </article>
 
-          <PriceTable widths={AL_WIDTHS} rows={CANOPY_ROWS} />
+          <PriceTable label="Цени на алуминиеви козирки" widths={AL_WIDTHS} rows={CANOPY_ROWS} />
         </div>
       </section>
 

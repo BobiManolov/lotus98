@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaStrip } from "@/components/CtaStrip";
 import { InnerPageHero } from "@/components/InnerPageHero";
 import { PvcInfoBox } from "@/components/prices/PvcInfoBox";
+import { ScrollTable } from "@/components/ScrollTable";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KomarnitsiKalkulator } from "@/components/KomarnitsiKalkulator";
 import { PRODUCT_CATEGORY_IMAGES } from "@/content/productCategoryImages";
@@ -182,11 +183,11 @@ export default function KomahniciPricesPage() {
             Цени за смяна на мрежа на вертикални ролетни комарници с ДДС.
           </p>
 
-          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200/80 shadow-sm">
+          <ScrollTable label="Цени за смяна на мрежа на ролетни комарници" className="mt-6">
             <table className="w-full min-w-[900px] border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-50">
-                  <th className="whitespace-nowrap border-b border-r border-slate-200 px-3 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <th className="border-b border-r border-slate-200 px-3 py-3 text-left sm:whitespace-nowrap text-xs font-semibold uppercase tracking-wide text-slate-500">
                     Височина \ Ширина
                   </th>
                   {ROLLER_REPAIR.widths.map((w) => (
@@ -228,7 +229,7 @@ export default function KomahniciPricesPage() {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </ScrollTable>
 
           <div className="mt-6 rounded-2xl border border-sky-100 bg-sky-50 p-5 sm:p-6">
             <h3 className="text-base font-semibold text-slate-900">Допълнителни условия</h3>
